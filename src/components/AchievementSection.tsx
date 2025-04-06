@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import AchievementBadge from './AchievementBadge';
 
 interface AchievementSectionProps {
@@ -14,8 +14,19 @@ export default function AchievementSection({
   toggleAchievements,
   completedYears
 }: AchievementSectionProps) {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (achievementsShown && sectionRef.current) {
+      sectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [achievementsShown]);
+
   return (
-    <div className='achievements-section mt-12 pt-8 border-t border-dashed border-gray-300'>
+    <div
+      ref={sectionRef}
+      className='achievements-section mt-12 pt-8 border-t border-dashed border-gray-300'
+    >
       <h2
         id='achievements-title'
         className='text-4xl mb-6 leading-normal font-bold'
