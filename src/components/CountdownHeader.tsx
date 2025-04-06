@@ -2,7 +2,7 @@
 import React, { useEffect } from 'react';
 import { animate } from 'animejs';
 
-export default function CountdownHeader() {
+export default function LoveHeader() {
   useEffect(() => {
     animate('.char', {
       y: [
@@ -30,10 +30,10 @@ export default function CountdownHeader() {
           textShadow: '2px 2px 4px rgba(0,0,0,0.1)'
         }}
       >
-        Countdown to{' '}
+        Time in{' '}
         <strong className='inline-flex title-strong'>
-          <span className='char inline-block'>{'F'}</span>
-          {'reedom'.split('').map((char, index) => (
+          <span className='char inline-block'>{'L'}</span>
+          {'ove'.split('').map((char, index) => (
             <span key={index + 7} className='char inline-block'>
               {char}
             </span>
@@ -41,7 +41,7 @@ export default function CountdownHeader() {
         </strong>
       </h1>
       <p className='text-xl mb-8 text-gray-500 italic'>
-        &quot;50 more years...&quot; -Her
+        &quot;Every moment with you is a blessing&quot;
       </p>
     </>
   );

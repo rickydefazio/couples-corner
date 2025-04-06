@@ -2,25 +2,26 @@
 
 import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
-import CountdownHeader from './CountdownHeader';
-import CountdownTimer from './CountdownTimer';
+import LoveHeader from './CountdownHeader';
+import TimeTracker from './CountdownTimer';
 import AchievementSection from './AchievementSection';
 import FloatingHearts from './FloatingHearts';
-import { useCountdown } from '@/hooks/useCountdown';
+import { useTimeTracker } from '@/hooks/useCountdown';
 import { useAchievements } from '@/hooks/useAchievements';
 
-export default function CountdownApp() {
-  const [countdownStarted, setCountdownStarted] = useState(false);
+interface LoveTimerAppProps {
+  startDate: string;
+}
+
+export default function LoveTimerApp({ startDate }: LoveTimerAppProps) {
+  const [timerActive, setTimerActive] = useState(false);
   const [achievementsShown, setAchievementsShown] = useState(false);
 
-  const targetDateStr = '07/30/2072';
-  const startDateStr = '07/30/2022';
+  const { timeData, calculateTimeElapsed } = useTimeTracker(startDate);
+  const { completedYears, updateAchievements } = useAchievements(startDate);
 
-  const { countdownData, calculateCountdown } = useCountdown(targetDateStr);
-  const { completedYears, updateAchievements } = useAchievements(startDateStr);
-
-  const toggleCountdown = () => {
-    setCountdownStarted(prev => !prev);
+  const toggleTimer = () => {
+    setTimerActive(prev => !prev);
   };
 
   const toggleAchievements = () => {
@@ -28,22 +29,22 @@ export default function CountdownApp() {
   };
 
   useEffect(() => {
-    // Only set up the interval if countdown is started
-    if (!countdownStarted) return;
+    // Only set up the interval if timer is active
+    if (!timerActive) return;
 
     // Initial calculation
-    calculateCountdown();
+    calculateTimeElapsed();
     updateAchievements();
 
     // Set up interval for updates
     const interval = setInterval(() => {
-      calculateCountdown();
+      calculateTimeElapsed();
       updateAchievements();
     }, 1000);
 
     // Clean up interval on unmount or when dependencies change
     return () => clearInterval(interval);
-  }, [countdownStarted, calculateCountdown, updateAchievements]);
+  }, [timerActive, calculateTimeElapsed, updateAchievements]);
 
   useEffect(() => {
     // Trigger confetti when achievements are revealed
@@ -80,17 +81,19 @@ export default function CountdownApp() {
   return (
     <div className='opacity-90 min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#f5f7fa] to-[#c3cfe2] p-8 text-center'>
       <div className='max-w-[900px] mx-auto bg-white/90 rounded-2xl p-10 shadow-lg relative overflow-hidden'>
-        <CountdownHeader />
+        <LoveHeader />
 
         <button
-          onClick={toggleCountdown}
+          onClick={toggleTimer}
           className='bg-[#e74c3c] text-white px-6 py-2 text-base rounded-full font-bold mb-8 shadow-md transition-all hover:bg-[#c0392b] hover:-translate-y-1 hover:shadow-lg cursor-pointer'
           id='toggleBtn'
         >
-          {countdownStarted ? 'Hide My Fate' : 'Show My Remaining Sentence'}
+          {timerActive
+            ? 'Hide Our Love Timer'
+            : 'Show Time Since We Fell in Love'}
         </button>
 
-        {countdownStarted && <CountdownTimer countdownData={countdownData} />}
+        {timerActive && <TimeTracker timeData={timeData} />}
 
         <AchievementSection
           achievementsShown={achievementsShown}
@@ -101,9 +104,7 @@ export default function CountdownApp() {
         <FloatingHearts />
       </div>
 
-      <footer className='mt-8 text-xs text-gray-500'>
-        Made with ❤️ (and mild concern)
-      </footer>
+      <footer className='mt-8 text-xs text-gray-500'>Made with ❤️</footer>
     </div>
   );
 }

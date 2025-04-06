@@ -23,7 +23,13 @@ export default function AchievementBadge({
         <div className='achievement-year text-xl font-bold text-[#e74c3c] leading-tight'>
           {year}
         </div>
-        <div className='achievement-text text-xs mt-1 text-gray-500'>Year</div>
+        <div className='achievement-text text-xs mt-1 text-gray-500'>
+          {year === 1
+            ? 'First Year'
+            : year === 50
+            ? 'Love of a Lifetime'
+            : 'Years'}
+        </div>
       </div>
     </div>
   );

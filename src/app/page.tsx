@@ -1,6 +1,6 @@
 import React from 'react';
-import CountdownApp from '@/components/CountdownApp';
+import LoveTimerApp from '@/components/CountdownApp';
 
 export default function Home() {
-  return <CountdownApp />;
+  return <LoveTimerApp startDate='07/30/2022' />;
 }

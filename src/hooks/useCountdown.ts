@@ -1,43 +1,39 @@
 import { useState, useCallback, useMemo } from 'react';
 
-interface CountdownData {
+interface TimeData {
   years: number;
   months: number;
   days: number;
   hours: number;
   minutes: number;
   seconds: number;
-  finished?: boolean;
 }
 
-export function useCountdown(targetDateStr: string) {
-  const [countdownData, setCountdownData] = useState<CountdownData | null>(
-    null
-  );
+export function useTimeTracker(startDateStr: string) {
+  const [timeData, setTimeData] = useState<TimeData | null>(null);
 
   const parseDate = useCallback((dateStr: string) => {
     const [month, day, year] = dateStr.split('/');
     return new Date(`${year}-${month}-${day}`);
   }, []);
 
-  const targetDate = useMemo(
-    () => parseDate(targetDateStr),
-    [parseDate, targetDateStr]
+  const startDate = useMemo(
+    () => parseDate(startDateStr),
+    [parseDate, startDateStr]
   );
 
-  const calculateCountdown = useCallback(() => {
+  const calculateTimeElapsed = useCallback(() => {
     const now = new Date();
-    let diff = targetDate.getTime() - now.getTime();
+    let diff = now.getTime() - startDate.getTime();
 
     if (diff < 0) {
-      setCountdownData({
+      setTimeData({
         years: 0,
         months: 0,
         days: 0,
         hours: 0,
         minutes: 0,
-        seconds: 0,
-        finished: true
+        seconds: 0
       });
       return;
     }
@@ -59,8 +55,8 @@ export function useCountdown(targetDateStr: string) {
 
     const seconds = Math.floor(diff / 1000);
 
-    setCountdownData({ years, months, days, hours, minutes, seconds });
-  }, [targetDate]);
+    setTimeData({ years, months, days, hours, minutes, seconds });
+  }, [startDate]);
 
-  return { countdownData, calculateCountdown };
+  return { timeData, calculateTimeElapsed };
 }

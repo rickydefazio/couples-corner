@@ -25,23 +25,21 @@ export default function AchievementSection({
           textShadow: '1px 1px 3px rgba(0,0,0,0.1)'
         }}
       >
-        Achievements
+        Our Love Journey
       </h2>
       <button
         onClick={toggleAchievements}
         className='bg-[#e74c3c] text-white px-6 py-2 text-base rounded-full font-bold mb-6 shadow-md transition-all hover:bg-[#c0392b] hover:-translate-y-1 hover:shadow-lg cursor-pointer'
         id='toggleAchievementsBtn'
       >
-        {achievementsShown
-          ? 'Hide My Accomplishments'
-          : 'Reveal My Trophy Cabinet'}
+        {achievementsShown ? 'Hide Our Milestones' : 'Show Our Love Story'}
       </button>
       <div
         id='achievements-content'
         className={`${achievementsShown ? '' : 'hidden'}`}
       >
         <p className='achievements-intro mb-8 text-gray-500'>
-          Relationship milestones unlocked so far:
+          Beautiful moments we&apos;ve shared together:
         </p>
         <div
           id='achievements-container'
