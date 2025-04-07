@@ -3,15 +3,7 @@ import { useState, useCallback, useMemo } from 'react';
 export function useAchievements(startDateStr: string) {
   const [completedYears, setCompletedYears] = useState(0);
 
-  const parseDate = useCallback((dateStr: string) => {
-    const [month, day, year] = dateStr.split('/');
-    return new Date(`${year}-${month}-${day}`);
-  }, []);
-
-  const startDate = useMemo(
-    () => parseDate(startDateStr),
-    [parseDate, startDateStr]
-  );
+  const startDate = useMemo(() => new Date(startDateStr), [startDateStr]);
 
   const updateAchievements = useCallback(() => {
     const now = new Date();

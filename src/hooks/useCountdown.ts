@@ -12,15 +12,7 @@ interface TimeData {
 export function useTimeTracker(startDateStr: string) {
   const [timeData, setTimeData] = useState<TimeData | null>(null);
 
-  const parseDate = useCallback((dateStr: string) => {
-    const [month, day, year] = dateStr.split('/');
-    return new Date(`${year}-${month}-${day}`);
-  }, []);
-
-  const startDate = useMemo(
-    () => parseDate(startDateStr),
-    [parseDate, startDateStr]
-  );
+  const startDate = useMemo(() => new Date(startDateStr), [startDateStr]);
 
   const calculateTimeElapsed = useCallback(() => {
     const now = new Date();
