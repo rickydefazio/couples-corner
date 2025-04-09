@@ -12,7 +12,7 @@ export default function AchievementBadge({
   return (
     <div
       id={`achievement-${year}`}
-      className={`achievement-badge relative w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center shadow-md transition-all border-4 border-[#e74c3c] overflow-hidden cursor-pointer ${
+      className={`achievement-badge relative w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center shadow-md transition-all border-4 border-[#e74c3c] cursor-pointer overflow-hidden ${
         unlocked
           ? 'opacity-100 filter-none scale-105'
           : 'opacity-30 filter grayscale'

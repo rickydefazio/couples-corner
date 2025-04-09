@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
-import LoveHeader from './CountdownHeader';
+import LoveHeader from './LoveHeader';
 import TimeTracker from './CountdownTimer';
 import AchievementSection from './AchievementSection';
 import FloatingHearts from './FloatingHearts';
@@ -20,11 +20,18 @@ export default function LoveTimerApp({ startDate }: LoveTimerAppProps) {
   const { timeData, calculateTimeElapsed } = useTimeTracker(startDate);
   const { completedYears, updateAchievements } = useAchievements(startDate);
 
+  useEffect(() => {
+    updateAchievements();
+  }, [updateAchievements]);
+
   const toggleTimer = () => {
     setTimerActive(prev => !prev);
   };
 
   const toggleAchievements = () => {
+    if (!timerActive) {
+      updateAchievements();
+    }
     setAchievementsShown(prev => !prev);
   };
 
@@ -79,8 +86,10 @@ export default function LoveTimerApp({ startDate }: LoveTimerAppProps) {
   }, [achievementsShown]);
 
   return (
-    <div className='opacity-90 min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#f5f7fa] to-[#c3cfe2] p-8 text-center'>
-      <div className='max-w-[900px] mx-auto bg-white/90 rounded-2xl p-10 shadow-lg relative overflow-hidden'>
+    <div className='min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#f5f7fa] to-[#c3cfe2] p-8 text-center'>
+      <div className='max-w-[900px] mx-auto bg-white/90 rounded-2xl p-10 shadow-lg relative'>
+        <FloatingHearts />
+
         <LoveHeader />
 
         <button
@@ -100,8 +109,6 @@ export default function LoveTimerApp({ startDate }: LoveTimerAppProps) {
           toggleAchievements={toggleAchievements}
           completedYears={completedYears}
         />
-
-        <FloatingHearts />
       </div>
 
       <footer className='mt-8 text-xs text-gray-500'>Made with ❤️</footer>

@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useRef } from 'react';
 import AchievementBadge from './AchievementBadge';
 
@@ -27,15 +29,7 @@ export default function AchievementSection({
       ref={sectionRef}
       className='achievements-section mt-12 pt-8 border-t border-dashed border-gray-300'
     >
-      <h2
-        id='achievements-title'
-        className='text-4xl mb-6 leading-normal font-bold'
-        style={{
-          fontFamily: 'Pacifico, cursive',
-          color: '#e74c3c',
-          textShadow: '1px 1px 3px rgba(0,0,0,0.1)'
-        }}
-      >
+      <h2 id='achievements-title' className='text-4xl mb-6 leading-normal'>
         Our Love Journey
       </h2>
       <button

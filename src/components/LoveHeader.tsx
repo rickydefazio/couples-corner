@@ -21,7 +21,7 @@ export default function LoveHeader() {
   }, []);
 
   return (
-    <>
+    <div className='text-center'>
       <h1
         className='text-5xl mb-6 leading-normal font-bold'
         style={{
@@ -43,6 +43,6 @@ export default function LoveHeader() {
       <p className='text-xl mb-8 text-gray-500 italic'>
         &quot;Every moment with you is a blessing&quot;
       </p>
-    </>
+    </div>
   );
 }
