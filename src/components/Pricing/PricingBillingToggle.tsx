@@ -1,4 +1,4 @@
-export default function BillingToggle({
+export default function PricingBillingToggle({
   isYearly,
   toggleBilling
 }: {

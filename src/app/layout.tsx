@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Montserrat, Pacifico } from 'next/font/google';
+import Navigation from '@/components/Navigation';
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -28,7 +29,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang='en' className={`${montserrat.variable} ${pacifico.variable}`}>
-      <body className='antialiased'>{children}</body>
+      <body className='antialiased'>
+        <Navigation />
+        {children}
+      </body>
     </html>
   );
 }

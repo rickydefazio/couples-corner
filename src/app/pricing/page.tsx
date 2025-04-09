@@ -1,11 +1,11 @@
 'use client';
 
-import BillingToggle from '@/components/BillingToggle';
+import PricingBillingToggle from '@/components/Pricing/PricingBillingToggle';
 import FloatingHearts from '@/components/FloatingHearts';
-import PricingFAQ from '@/components/PricingFAQ';
-import PricingHeader from '@/components/PricingHeader';
-import PricingTestimonials from '@/components/PricingTestimonials';
-import PricingTierCards from '@/components/PricingTierCards';
+import PricingFAQ from '@/components/Pricing/PricingFAQ';
+import PricingHeader from '@/components/Pricing/PricingHeader';
+import PricingTestimonials from '@/components/Pricing/PricingTestimonials';
+import PricingTierCards from '@/components/Pricing/PricingTierCards';
 import { useState } from 'react';
 
 export default function Pricing() {
@@ -55,7 +55,10 @@ export default function Pricing() {
 
         <PricingHeader />
 
-        <BillingToggle isYearly={isYearly} toggleBilling={toggleBilling} />
+        <PricingBillingToggle
+          isYearly={isYearly}
+          toggleBilling={toggleBilling}
+        />
 
         <PricingTierCards
           freeFeatures={freeFeatures}
