@@ -49,7 +49,7 @@ export default function Pricing() {
   ];
 
   return (
-    <div className='bg-gradient-to-br from-gray-100 to-blue-100 p-8 min-h-screen relative'>
+    <div className='bg-gradient-to-br from-gray-100 to-blue-100 p-16 min-h-screen relative'>
       <div className='max-w-5xl mx-auto bg-white rounded-xl p-8 shadow-lg relative z-10 overflow-hidden'>
         <FloatingHearts />
 

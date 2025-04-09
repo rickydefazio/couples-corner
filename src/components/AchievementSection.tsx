@@ -7,6 +7,7 @@ interface AchievementSectionProps {
   achievementsShown: boolean;
   toggleAchievements: () => void;
   completedYears: number;
+  buttonRef: React.RefObject<HTMLButtonElement | null>;
 }
 
 const achievementMilestones = [1, 2, 3, 4, 5, 10, 15, 20, 25, 50];
@@ -14,7 +15,8 @@ const achievementMilestones = [1, 2, 3, 4, 5, 10, 15, 20, 25, 50];
 export default function AchievementSection({
   achievementsShown,
   toggleAchievements,
-  completedYears
+  completedYears,
+  buttonRef
 }: AchievementSectionProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -33,6 +35,7 @@ export default function AchievementSection({
         Our Love Journey
       </h2>
       <button
+        ref={buttonRef}
         onClick={toggleAchievements}
         className='bg-[#e74c3c] text-white px-6 py-2 text-base rounded-full font-bold mb-6 shadow-md transition-all hover:bg-[#c0392b] hover:-translate-y-1 hover:shadow-lg cursor-pointer'
         id='toggleAchievementsBtn'
