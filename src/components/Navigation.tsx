@@ -11,7 +11,7 @@ export default function Navigation() {
   };
 
   return (
-    <nav className='absolute top-4 right-6 z-10'>
+    <nav className='z-10 flex items-center gap-6'>
       <ul className='flex items-center space-x-6'>
         <li>
           <Link
