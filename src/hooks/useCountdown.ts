@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo, useEffect } from 'react';
 
 interface TimeData {
   years: number;
@@ -52,5 +52,16 @@ export function useTimeTracker(startDateStr: string) {
     setTimeData({ years, months, days, hours, minutes, seconds });
   }, [startDate]);
 
-  return { timeData, calculateTimeElapsed };
+  // Handle timer updates internally instead of in the component
+  useEffect(() => {
+    calculateTimeElapsed();
+
+    const interval = setInterval(() => {
+      calculateTimeElapsed();
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [calculateTimeElapsed]);
+
+  return { timeData };
 }

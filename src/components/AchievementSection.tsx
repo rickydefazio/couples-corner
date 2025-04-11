@@ -1,15 +1,20 @@
+'use client';
+
 import React from 'react';
 import AchievementBadge from './AchievementBadge';
+import { useAchievements } from '@/hooks/useAchievements';
 
 interface AchievementSectionProps {
-  completedYears: number;
+  startDate: string;
 }
 
 const achievementMilestones = [1, 2, 3, 4, 5, 10, 15, 20, 25, 50];
 
 export default function AchievementSection({
-  completedYears
+  startDate
 }: AchievementSectionProps) {
+  const { completedYears } = useAchievements(startDate);
+
   return (
     <div className='achievements-section mt-12 pt-8 border-t border-dashed border-gray-300'>
       <h2 id='achievements-title' className='text-4xl mb-6 leading-normal'>

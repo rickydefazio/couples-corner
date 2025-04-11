@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo, useEffect } from 'react';
 
 export function useAchievements(startDateStr: string) {
   const [completedYears, setCompletedYears] = useState(0);
@@ -15,5 +15,16 @@ export function useAchievements(startDateStr: string) {
     setCompletedYears(Math.floor(yearsPassed));
   }, [startDate]);
 
-  return { completedYears, updateAchievements };
+  // Handle achievement updates internally instead of in the component
+  useEffect(() => {
+    updateAchievements();
+
+    const interval = setInterval(() => {
+      updateAchievements();
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [updateAchievements]);
+
+  return { completedYears };
 }

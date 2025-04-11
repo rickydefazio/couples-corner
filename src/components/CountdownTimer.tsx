@@ -1,20 +1,16 @@
+'use client';
+
 import React from 'react';
 import TimeBox from './TimeBox';
-
-interface TimeData {
-  years: number;
-  months: number;
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-}
+import { useTimeTracker } from '@/hooks/useCountdown';
 
 interface TimeTrackerProps {
-  timeData: TimeData | null;
+  startDate: string;
 }
 
-export default function TimeTracker({ timeData }: TimeTrackerProps) {
+export default function TimeTracker({ startDate }: TimeTrackerProps) {
+  const { timeData } = useTimeTracker(startDate);
+
   if (!timeData) return null;
 
   return (
