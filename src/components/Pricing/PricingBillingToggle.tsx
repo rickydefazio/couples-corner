@@ -7,7 +7,9 @@ export default function PricingBillingToggle({
 }) {
   return (
     <div className='flex justify-center items-center mb-10'>
-      <span className={!isYearly ? 'font-bold text-red-500' : 'text-gray-500'}>
+      <span
+        className={!isYearly ? 'font-bold text-color-primary' : 'text-gray-500'}
+      >
         Monthly
       </span>
       <button
@@ -20,8 +22,10 @@ export default function PricingBillingToggle({
           }`}
         ></span>
       </button>
-      <span className={isYearly ? 'font-bold text-red-500' : 'text-gray-500'}>
-        Yearly <span className='text-xs text-red-500'>Save 16%</span>
+      <span
+        className={isYearly ? 'font-bold text-color-primary' : 'text-gray-500'}
+      >
+        Yearly <span className='text-xs text-slate-700'>(Save 20%)</span>
       </span>
     </div>
   );

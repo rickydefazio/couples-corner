@@ -74,11 +74,6 @@ export default function Footer() {
   return (
     <footer className='bg-white'>
       <div className='mx-auto max-w-7xl overflow-hidden px-6 py-10 lg:px-8'>
-        <p className='text-center text-sm/6 text-gray-600 mb-6'>
-          Made with <span className='text-md'>❤️</span> for{' '}
-          <span className='font-bold text-color-primary'>couples</span>{' '}
-          everywhere
-        </p>
         <hr className='my-6 border-t border-gray-200' />
         <nav
           aria-label='Footer'
@@ -88,7 +83,7 @@ export default function Footer() {
             <a
               key={item.name}
               href={item.href}
-              className='text-gray-600 hover:text-red-500'
+              className='text-gray-600 hover:text-[#e74c3c]'
             >
               {item.name}
             </a>
@@ -99,7 +94,7 @@ export default function Footer() {
             <a
               key={item.name}
               href={item.href}
-              className='text-gray-600 hover:text-red-500'
+              className='text-gray-600 hover:text-[#e74c3c]'
             >
               <span className='sr-only'>{item.name}</span>
               <item.icon aria-hidden='true' className='size-6' />

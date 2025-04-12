@@ -26,6 +26,10 @@ export function useConfettiEffect(
     if (!shouldTriggerConfetti || !buttonRef.current) return;
 
     const button = buttonRef.current;
+
+    const scalar = 2;
+    const hearts = confetti.shapeFromText({ text: '❤️', scalar });
+
     const rect = button.getBoundingClientRect();
     const buttonCenter = rect.left + rect.width / 2;
 
@@ -34,6 +38,8 @@ export function useConfettiEffect(
 
     const xOrigin = buttonCenter / windowWidth;
     const customConfig = {
+      shapes: [hearts],
+      scalar,
       particleCount: options.particleCount || 100,
       spread: options.spread || 70,
       origin: { y: rect.bottom / windowHeight, x: xOrigin },
@@ -52,17 +58,5 @@ export function useConfettiEffect(
     };
 
     confetti(customConfig);
-
-    setTimeout(() => {
-      confetti({
-        ...customConfig,
-        particleCount: 50,
-        spread: 60,
-        origin: {
-          y: (rect.top + rect.height / 2) / windowHeight,
-          x: xOrigin
-        }
-      });
-    }, 300);
   }, [isTriggered, buttonRef, options]);
 }
