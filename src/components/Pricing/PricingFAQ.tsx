@@ -2,12 +2,23 @@
 
 import React, { useState } from 'react';
 
-interface FAQItem {
-  question: string;
-  answer: string;
-}
+export default function PricingFAQ() {
+  const faqItems = [
+    {
+      question: 'How do I switch between Free and Premium?',
+      answer:
+        'You can upgrade or downgrade at any time from your account settings page.'
+    },
+    {
+      question: 'What payment methods do you accept?',
+      answer: 'We accept all major credit cards, PayPal, and Apple Pay.'
+    },
+    {
+      question: 'Can I cancel my subscription at any time?',
+      answer: 'Yes! You can cancel your Premium subscription at any time.'
+    }
+  ];
 
-export default function PricingFAQ({ faqItems }: { faqItems: FAQItem[] }) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   const toggleFAQ = (index: number) => {
@@ -21,7 +32,7 @@ export default function PricingFAQ({ faqItems }: { faqItems: FAQItem[] }) {
   return (
     <div className='mt-16 max-w-3xl mx-auto'>
       <h2
-        className='text-3xl mb-6 text-center primary-font text-red-500'
+        className='text-3xl mb-6 text-center font-primary text-red-500'
         style={{ fontFamily: 'cursive' }}
       >
         Frequently Asked Questions

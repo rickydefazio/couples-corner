@@ -12,7 +12,7 @@ export default function PricingTierCards({
   return (
     <div className='flex flex-col md:flex-row gap-8 justify-center'>
       {/* Free tier */}
-      <div className='flex-1 border rounded-xl p-6 shadow-md hover:shadow-lg transition-all flex flex-col'>
+      <div className='text-left flex-1 border rounded-xl p-6 shadow-md hover:shadow-lg transition-all flex flex-col'>
         <h3 className='text-2xl font-bold mb-2 text-gray-700'>Basic</h3>
         <div className='mb-4'>
           <span className='text-3xl font-bold'>Free</span>
@@ -38,8 +38,8 @@ export default function PricingTierCards({
       </div>
 
       {/* Premium tier */}
-      <div className='flex-1 border-2 border-red-500 rounded-xl p-6 shadow-md hover:shadow-lg transition-all bg-gradient-to-br from-white to-red-50 flex flex-col'>
-        <h3 className='text-2xl font-bold mb-2 text-red-500 secondary-font'>
+      <div className='text-left flex-1 border-2 border-red-500 rounded-xl p-6 shadow-md hover:shadow-lg transition-all bg-gradient-to-br from-white to-red-50 flex flex-col'>
+        <h3 className='text-2xl font-bold mb-2 text-red-500 font-secondary'>
           Premium
         </h3>
         <div className='mb-4'>

@@ -29,13 +29,17 @@ export default function Header() {
   }, []);
 
   return (
-    <header className='border-b border-slate-200 bg-white flex justify-center'>
-      <div className='container flex h-16 items-center justify-between'>
-        <div className='flex items-center gap-2 logo-container primary-font primary-color'>
+    <header className='border-b border-slate-200 bg-white flex justify-center w-full'>
+      <div className='container flex h-16 px-4 md:px-6 items-center justify-between w-full'>
+        <div className='flex items-center gap-1 sm:gap-2 logo-container font-primary text-color-primary'>
           <span ref={root} className='inline-block'>
-            <span className='heart-logo text-2xl inline-block'>❤️</span>
+            <span className='heart-logo text-xl sm:text-2xl inline-block'>
+              ❤️
+            </span>
           </span>
-          <span className='text-3xl'>Couples Corner</span>
+          <span className='text-base sm:text-xl md:text-2xl lg:text-3xl'>
+            Couples Corner
+          </span>
         </div>
 
         <NavBar />

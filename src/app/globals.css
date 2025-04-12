@@ -2,22 +2,25 @@
 
 body {
   font-family: var(--font-montserrat);
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
-h1 h2,
+h1,
+h2,
 .logo-container {
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.primary-font {
+.font-primary {
   font-family: var(--font-pacifico);
 }
 
-.primary-color {
+.text-color-primary {
   color: #e74c3c;
 }
 
-.secondary-font {
+.font-secondary {
   font-family: var(--font-montserrat);
 }
 
@@ -25,6 +28,7 @@ h1 h2,
   display: none;
 }
 
+/* Animation for floating hearts */
 @keyframes float {
   0%,
   100% {
@@ -49,8 +53,8 @@ h1 h2,
 
 .heart {
   position: absolute;
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
   background-color: rgba(231, 76, 60, 0.7);
   transform: rotate(45deg);
   animation: float 4s infinite ease-in-out;
@@ -58,24 +62,31 @@ h1 h2,
   box-shadow: 0 2px 6px rgba(231, 76, 60, 0.4);
 }
 
+@media (min-width: 640px) {
+  .heart {
+    width: 40px;
+    height: 40px;
+  }
+}
+
 .heart:before,
 .heart:after {
   content: '';
-  width: 40px;
-  height: 40px;
+  width: 100%;
+  height: 100%;
   background-color: rgba(231, 76, 60, 0.7);
   border-radius: 50%;
   position: absolute;
 }
 
 .heart:before {
-  top: -20px;
+  top: -50%;
   left: 0;
 }
 
 .heart:after {
   top: 0;
-  left: -20px;
+  left: -50%;
 }
 
 .heart-1 {

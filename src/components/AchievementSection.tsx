@@ -16,28 +16,26 @@ export default function AchievementSection({
   const { completedYears } = useAchievements(startDate);
 
   return (
-    <div className='achievements-section mt-12 pt-8 border-t border-dashed border-gray-300'>
+    <div className='achievements-section mt-8 sm:mt-10 md:mt-12 pt-6 sm:pt-8 border-t border-dashed border-gray-300'>
       <h2
         id='achievements-title'
-        className='text-4xl mb-6 leading-normal primary-font primary-color'
+        className='text-3xl sm:text-4xl mb-4 sm:mb-6 leading-normal font-primary text-color-primary'
       >
         Our Love Journey
       </h2>
 
       <div id='achievements-content'>
-        <p className='achievements-intro mb-8 text-gray-500'>
+        <p className='achievements-intro mb-6 sm:mb-8 text-gray-500 px-2'>
           Beautiful moments we&apos;ve shared together:
         </p>
         <div
           id='achievements-container'
-          className='flex flex-wrap justify-center gap-4 max-w-2xl mx-auto'
+          className='flex flex-wrap justify-center gap-4'
         >
           {achievementMilestones.map((year, index) => (
-            <AchievementBadge
-              key={index}
-              year={year}
-              unlocked={year <= completedYears}
-            />
+            <div key={index} className='flex justify-center'>
+              <AchievementBadge year={year} unlocked={year <= completedYears} />
+            </div>
           ))}
         </div>
       </div>
