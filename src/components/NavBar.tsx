@@ -52,16 +52,6 @@ export default function NavBar() {
           </Link>
         </li>
         <li>
-          <Link
-            href='/about'
-            className={`transition-colors hover:text-[#e74c3c] ${
-              isActive('/about') ? 'text-[#e74c3c] font-bold' : 'text-gray-600'
-            }`}
-          >
-            About
-          </Link>
-        </li>
-        <li>
           <button
             onClick={handleAuthClick}
             className='bg-[#e74c3c] text-white px-4 py-2 text-base rounded-full font-bold shadow-md transition-all hover:bg-[#c0392b] hover:-translate-y-1 hover:shadow-lg cursor-pointer'

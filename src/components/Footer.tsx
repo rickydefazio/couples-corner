@@ -3,7 +3,6 @@ const navigation = {
     { name: 'Home', href: '/' },
     { name: 'Challenges', href: '/challenges' },
     { name: 'Pricing', href: '/pricing' },
-    { name: 'About', href: '/about' },
     { name: 'Contact', href: '/contact' }
   ],
   social: [

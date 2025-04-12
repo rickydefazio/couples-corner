@@ -20,7 +20,7 @@ export default function Home() {
         className='bg-[#e74c3c] text-white px-4 sm:px-6 py-2 text-sm sm:text-base rounded-full font-bold mt-6 sm:mt-8 shadow-md transition-all hover:bg-[#c0392b] hover:-translate-y-1 hover:shadow-lg cursor-pointer'
         id='toggleBtn'
       >
-        Share to Social Media
+        Share Our Love Story
       </button>
 
       <AchievementSection startDate={startDate} />
