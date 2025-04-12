@@ -1,8 +1,8 @@
 'use client';
 
-import NavBar from './NavBar';
 import { useRef, useEffect } from 'react';
 import { animate, createScope, createSpring, type Scope } from 'animejs';
+import NavBar from './NavBar';
 
 export default function Header() {
   const root = useRef<HTMLElement>(null);
@@ -29,8 +29,8 @@ export default function Header() {
   }, []);
 
   return (
-    <header className='border-b border-slate-200 bg-white flex justify-center w-full'>
-      <div className='container flex h-16 px-4 md:px-6 items-center justify-between w-full'>
+    <header className='border-b border-slate-200 bg-white w-full'>
+      <div className='container mx-auto flex h-16 px-4 md:px-6 items-center justify-between'>
         <div className='flex items-center gap-1 sm:gap-2 logo-container font-primary text-color-primary'>
           <span ref={root} className='inline-block'>
             <span className='heart-logo text-xl sm:text-2xl inline-block'>

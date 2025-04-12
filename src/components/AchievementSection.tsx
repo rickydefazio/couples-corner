@@ -19,7 +19,7 @@ export default function AchievementSection({
     <div className='achievements-section mt-8 sm:mt-10 md:mt-12 pt-6 sm:pt-8 border-t border-dashed border-gray-300'>
       <h2
         id='achievements-title'
-        className='text-3xl sm:text-4xl mb-4 sm:mb-6 leading-normal font-primary text-color-primary'
+        className='text-3xl sm:text-4xl mb-4 leading-normal font-primary text-color-primary'
       >
         Our Love Journey
       </h2>
