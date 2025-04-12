@@ -8,7 +8,7 @@ export default function PricingHeader() {
 
   return (
     <div ref={root} className='text-center'>
-      <h1 className='text-5xl mb-6 leading-normal font-bold'>
+      <h1 className='text-5xl mb-6 leading-normal font-bold primary-font primary-color'>
         Choose Your{' '}
         <strong className='inline-flex title-strong'>
           <span className='char inline-block'>{'L'}</span>

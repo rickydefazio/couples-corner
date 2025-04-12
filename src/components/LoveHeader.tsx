@@ -8,14 +8,7 @@ export default function LoveHeader() {
 
   return (
     <div ref={root} className='text-center'>
-      <h1
-        className='text-5xl mb-6 leading-normal font-bold'
-        style={{
-          fontFamily: 'Pacifico, cursive',
-          color: '#e74c3c',
-          textShadow: '2px 2px 4px rgba(0,0,0,0.1)'
-        }}
-      >
+      <h1 className='text-5xl mb-6 leading-normal font-bold primary-font primary-color'>
         Time in{' '}
         <strong className='inline-flex title-strong'>
           <span className='char inline-block'>{'L'}</span>

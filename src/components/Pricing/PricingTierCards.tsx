@@ -39,10 +39,7 @@ export default function PricingTierCards({
 
       {/* Premium tier */}
       <div className='flex-1 border-2 border-red-500 rounded-xl p-6 shadow-md hover:shadow-lg transition-all bg-gradient-to-br from-white to-red-50 flex flex-col'>
-        <h3
-          className='text-2xl font-bold mb-2 text-red-500'
-          style={{ fontFamily: 'cursive' }}
-        >
+        <h3 className='text-2xl font-bold mb-2 text-red-500 secondary-font'>
           Premium
         </h3>
         <div className='mb-4'>

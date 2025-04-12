@@ -26,7 +26,7 @@ export default function Home() {
       </div>
 
       <footer className='mt-8 text-xs text-gray-500'>
-        Made with ❤️ for couples everywhere
+        Made with ❤️ for <span className='font-bold'>couples</span> everywhere
       </footer>
     </div>
   );

@@ -21,7 +21,7 @@ export default function PricingFAQ({ faqItems }: { faqItems: FAQItem[] }) {
   return (
     <div className='mt-16 max-w-3xl mx-auto'>
       <h2
-        className='text-3xl mb-6 text-center text-red-500'
+        className='text-3xl mb-6 text-center primary-font text-red-500'
         style={{ fontFamily: 'cursive' }}
       >
         Frequently Asked Questions
