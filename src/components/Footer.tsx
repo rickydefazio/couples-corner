@@ -74,7 +74,7 @@ const navigation = {
 export default function Footer() {
   return (
     <footer className='bg-white'>
-      <div className='mx-auto max-w-7xl overflow-hidden px-6 py-20 sm:py-24 lg:px-8'>
+      <div className='mx-auto max-w-7xl overflow-hidden px-6 py-10 lg:px-8'>
         <p className='text-center text-sm/6 text-gray-600 mb-6'>
           Made with <span className='text-md'>❤️</span> for{' '}
           <span className='font-bold text-color-primary'>couples</span>{' '}
