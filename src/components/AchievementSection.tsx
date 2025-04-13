@@ -25,7 +25,7 @@ export default function AchievementSection({
       </h2>
 
       <div id="achievements-content">
-        <p className="achievements-intro mb-6 px-2 text-center text-gray-500 sm:mb-8">
+        <p className="achievements-intro text-secondary mb-6 px-2 text-center sm:mb-8">
           Beautiful moments we&apos;ve shared together:
         </p>
         <div

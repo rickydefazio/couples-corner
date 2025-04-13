@@ -50,7 +50,7 @@ export default function PricingFAQ() {
             </span>
           </button>
           <div
-            className={`mt-2 text-gray-600 ${
+            className={`text-secondary mt-2 ${
               openFaqIndex === index ? 'block' : 'hidden'
             }`}
           >

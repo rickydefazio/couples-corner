@@ -21,7 +21,7 @@ export default function AchievementBadge({
         <div className="achievement-year text-primary text-xl leading-tight font-bold xl:text-2xl">
           {year}
         </div>
-        <div className="achievement-text mt-1 text-xs text-gray-500 xl:text-sm">
+        <div className="achievement-text text-secondary mt-1 text-xs xl:text-sm">
           {year === 1
             ? 'First Year'
             : year === 50

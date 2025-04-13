@@ -12,7 +12,7 @@ export default function LoveTrackerCard({ startDate }: { startDate: string }) {
   useConfettiEffect(buttonRef, isTriggered);
 
   return (
-    <div className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-white to-[#fef5f5] p-8 shadow-lg md:p-12">
+    <div className="to-neutral relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-white p-8 shadow-lg md:p-12">
       <div className="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-[#fde2e2]/50"></div>
       <div className="absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-[#fde2e2]/50"></div>
 

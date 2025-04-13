@@ -22,7 +22,7 @@ export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
       <PricingTierCard
         title="Basic"
         price="Free"
-        description="Start your relationship journey with the basics"
+        description="Start your relationship journey with the basics!"
         features={freeFeatures}
         buttonText="Get Started"
         isPremium={false}
@@ -32,7 +32,7 @@ export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
         title="Premium"
         price={isYearly ? '$47.99' : '$4.99'}
         pricePeriod={isYearly ? '/year' : '/month'}
-        description="Everything you need to enrich your relationship"
+        description="Everything you need to enrich your relationship!"
         features={premiumFeatures}
         buttonText={isYearly ? 'Subscribe Yearly' : 'Subscribe Monthly'}
         isPremium={true}

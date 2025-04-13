@@ -19,7 +19,7 @@ export default function NavLink({
     <Link
       href={href}
       className={`transition-colors ${
-        isActive ? 'text-primary font-bold' : 'text-gray-600'
+        isActive ? 'text-primary font-bold' : 'text-secondary'
       } hover:text-primary ${className}`}
       onClick={onClick}
     >
