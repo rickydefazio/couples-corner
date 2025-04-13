@@ -1,0 +1,38 @@
+'use client';
+
+import { useRef, useState } from 'react';
+import { useConfettiEffect } from '@/hooks/useConfettiEffect';
+import LoveHeading from './LoveHeading';
+import TimeTracker from './TimeTracker';
+
+export default function LoveTrackerCard({ startDate }: { startDate: string }) {
+  const [isTriggered, setIsTriggered] = useState(false);
+  const buttonRef = useRef(null);
+
+  useConfettiEffect(buttonRef, isTriggered);
+
+  return (
+    <div className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-white to-[#fef5f5] p-8 shadow-lg md:p-12">
+      <div className="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-[#fde2e2]/50"></div>
+      <div className="absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-[#fde2e2]/50"></div>
+
+      <div className="relative">
+        <LoveHeading />
+
+        <TimeTracker startDate={startDate} />
+
+        <div className="mt-6 flex justify-center">
+          <button
+            ref={buttonRef}
+            onClick={() => {
+              setIsTriggered(true);
+            }}
+            className="bg-primary hover:bg-primary-dark inline-flex h-10 cursor-pointer items-center justify-center rounded-md px-4 py-2 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg active:scale-95"
+          >
+            Share Our Love Story
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

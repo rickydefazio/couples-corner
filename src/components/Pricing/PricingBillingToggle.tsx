@@ -1,9 +1,9 @@
 export default function PricingBillingToggle({
   isYearly,
-  toggleBilling,
+  setIsYearly,
 }: {
   isYearly: boolean;
-  toggleBilling: () => void;
+  setIsYearly: (isYearly: boolean) => void;
 }) {
   return (
     <div className="mb-10 flex items-center justify-center">
@@ -11,7 +11,7 @@ export default function PricingBillingToggle({
         Monthly
       </span>
       <button
-        onClick={toggleBilling}
+        onClick={() => setIsYearly(!isYearly)}
         className="relative mx-3 inline-flex h-6 w-12 cursor-pointer items-center rounded-full bg-gray-200"
       >
         <span

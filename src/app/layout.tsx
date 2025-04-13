@@ -3,6 +3,7 @@ import './globals.css';
 import { Montserrat, Pacifico } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import FloatingHearts from '@/components/FloatingHearts';
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -32,11 +33,12 @@ export default function RootLayout({
     <html lang="en" className={`${montserrat.variable} ${pacifico.variable}`}>
       <body className="font-secondary antialiased">
         <Header />
-        <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-gray-100 to-blue-100 px-4 py-20 sm:px-6 md:px-8 lg:px-16">
-          <div className="relative mx-auto w-full max-w-5xl overflow-hidden rounded-lg bg-white p-4 py-10 text-center shadow-lg sm:p-6 md:p-8 lg:p-10">
-            {children}
+        <main className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-white">
+          <FloatingHearts />
+          <div className="py-12 md:py-20">
+            <div className="container mx-auto max-w-5xl px-4">{children}</div>
           </div>
-        </div>
+        </main>
         <Footer />
       </body>
     </html>

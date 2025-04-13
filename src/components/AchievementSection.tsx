@@ -16,16 +16,16 @@ export default function AchievementSection({
   const { completedYears } = useAchievements(startDate);
 
   return (
-    <div className="achievements-section mt-8 border-t border-dashed border-gray-300 pt-6 sm:mt-10 sm:pt-8 md:mt-12">
+    <div className="achievements-section mt-8 pt-6 sm:mt-10 sm:pt-8 md:mt-12">
       <h2
         id="achievements-title"
-        className="font-primary text-primary mb-2 text-3xl leading-normal sm:text-4xl md:text-5xl lg:text-6xl"
+        className="font-primary text-primary mb-2 text-center text-3xl leading-normal sm:text-4xl md:text-5xl"
       >
         Our Love Journey
       </h2>
 
       <div id="achievements-content">
-        <p className="achievements-intro mb-6 px-2 text-gray-500 sm:mb-8">
+        <p className="achievements-intro mb-6 px-2 text-center text-gray-500 sm:mb-8">
           Beautiful moments we&apos;ve shared together:
         </p>
         <div

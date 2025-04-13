@@ -13,7 +13,7 @@ type ConfettiOptions = {
 export function useConfettiEffect(
   buttonRef: RefObject<HTMLElement | null>,
   isTriggered: boolean,
-  options: ConfettiOptions = {}
+  options: ConfettiOptions = {},
 ) {
   const prevTriggeredRef = useRef(false);
 
@@ -48,13 +48,13 @@ export function useConfettiEffect(
         '#ff88a1',
         '#ff5a79',
         '#ff9494',
-        '#ffc0cb'
+        '#ffc0cb',
       ],
       zIndex: 1000,
       disableForReducedMotion:
         options.disableForReducedMotion !== undefined
           ? options.disableForReducedMotion
-          : true
+          : true,
     };
 
     confetti(customConfig);

@@ -1,4 +1,5 @@
-// hooks/useCharAnimation.ts
+'use client';
+
 import { useEffect, useRef } from 'react';
 import { animate, createScope } from 'animejs';
 
@@ -14,16 +15,16 @@ export function useCharAnimation() {
       animate('.char', {
         y: [
           { to: '-2.75rem', ease: 'outExpo', duration: 600 },
-          { to: 0, ease: 'outBounce', duration: 800, delay: 100 }
+          { to: 0, ease: 'outBounce', duration: 800, delay: 100 },
         ],
         rotate: {
           from: '-1turn',
-          delay: 0
+          delay: 0,
         },
         delay: (_, i) => i * 50,
         ease: 'inOutCirc',
         loopDelay: 1000,
-        loop: true
+        loop: true,
       });
     });
 

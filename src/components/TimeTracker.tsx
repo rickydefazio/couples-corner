@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import TimeBox from './TimeBox';
 import { useTimeTracker } from '@/hooks/useTimeTracker';
