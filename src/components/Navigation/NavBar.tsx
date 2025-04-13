@@ -7,8 +7,10 @@ import HamburgerButton from './HamburgerButton';
 
 const navigationItems = [
   { name: 'Home', href: '/' },
+  { name: 'Timeline', href: '/timeline' },
   { name: 'Challenges', href: '/challenges' },
   { name: 'Pricing', href: '/pricing' },
+  { name: 'Contact', href: '/contact' },
 ];
 
 export default function NavBar() {

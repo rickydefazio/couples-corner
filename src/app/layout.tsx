@@ -31,12 +31,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${montserrat.variable} ${pacifico.variable}`}>
-      <body className="font-secondary antialiased">
+      <body className="font-secondary overflow-x-hidden antialiased">
         <Header />
         <main className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-white">
           <FloatingHearts />
-          <div className="py-12 md:py-20">
-            <div className="container mx-auto max-w-5xl px-4">{children}</div>
+          <div className="container mx-auto max-w-5xl px-4 py-12 md:py-20">
+            {children}
           </div>
         </main>
         <Footer />

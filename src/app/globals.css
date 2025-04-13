@@ -6,14 +6,9 @@
   --color-secondary: #314158;
   --color-light: #dbeafe;
   --color-neutral: #fff5f5;
-  --color-success: #26c485;
+  --color-accent: #17a398;
   --font-primary: 'Pacifico', cursive;
   --font-secondary: 'Montserrat', sans-serif;
-}
-
-body {
-  overflow-x: hidden;
-  -webkit-text-size-adjust: 100%;
 }
 
 h1,
@@ -21,45 +16,15 @@ h2 {
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-/* Animation for floating hearts */
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(45deg);
-  }
-
-  50% {
-    transform: translateY(-20px) rotate(45deg);
-  }
-}
-
-.hearts-container {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  pointer-events: none;
-  opacity: 0.1;
-}
+/* Floating hearts */
 
 .heart {
   position: absolute;
-  width: 30px;
-  height: 30px;
   background-color: color-mix(in srgb, var(--color-primary) 70%, transparent);
   transform: rotate(45deg);
   animation: float 4s infinite ease-in-out;
   z-index: -1;
   box-shadow: 0 2px 6px rgba(var(--color-primary) 0.4);
-}
-
-@media (min-width: 640px) {
-  .heart {
-    width: 40px;
-    height: 40px;
-  }
 }
 
 .heart:before,
@@ -104,4 +69,15 @@ h2 {
   bottom: 10%;
   right: 10%;
   animation-delay: 3s;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(45deg);
+  }
+
+  50% {
+    transform: translateY(-20px) rotate(45deg);
+  }
 }

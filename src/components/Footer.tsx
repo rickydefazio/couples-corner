@@ -3,6 +3,8 @@ import Link from 'next/link';
 const navigation = {
   main: [
     { name: 'Home', href: '/' },
+    { name: 'Timeline', href: '/timeline' },
+    { name: 'Challenges', href: '/challenges' },
     { name: 'Pricing', href: '/pricing' },
     { name: 'Contact', href: '/contact' },
   ],

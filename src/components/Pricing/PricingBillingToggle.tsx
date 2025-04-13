@@ -22,7 +22,7 @@ export default function PricingBillingToggle({
       </button>
       <span className={isYearly ? 'text-primary font-bold' : 'text-secondary'}>
         Yearly{' '}
-        <span className="text-success inline-block animate-bounce text-xs font-bold">
+        <span className="inline-block animate-bounce text-xs font-bold text-green-500">
           (Save 20%)
         </span>
       </span>
