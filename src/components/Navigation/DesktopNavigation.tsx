@@ -1,0 +1,38 @@
+import AuthButton from './AuthButton';
+import NavLink from './NavLink';
+
+type DesktopNavigationProps = {
+  items: {
+    name: string;
+    href: string;
+  }[];
+  currentPath: string;
+  isLoggedIn: boolean;
+  onAuthClick: () => void;
+};
+
+export default function DesktopNavigation({
+  items,
+  currentPath,
+  isLoggedIn,
+  onAuthClick,
+}: DesktopNavigationProps) {
+  return (
+    <ul className="hidden items-center space-x-6 md:flex">
+      {items.map((item) => (
+        <li key={item.name}>
+          <NavLink href={item.href} isActive={currentPath === item.href}>
+            {item.name}
+          </NavLink>
+        </li>
+      ))}
+      <li>
+        <AuthButton
+          isLoggedIn={isLoggedIn}
+          onClick={onAuthClick}
+          className="border-primary text-primary hover:bg-neutral inline-flex h-9 w-26 items-center justify-center rounded-md border bg-white px-4 py-2 text-sm font-bold shadow-sm transition-all hover:animate-pulse"
+        />
+      </li>
+    </ul>
+  );
+}

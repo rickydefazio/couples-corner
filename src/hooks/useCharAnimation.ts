@@ -23,8 +23,6 @@ export function useCharAnimation() {
         },
         delay: (_, i) => i * 50,
         ease: 'inOutCirc',
-        loopDelay: 1000,
-        loop: true,
       });
     });
 

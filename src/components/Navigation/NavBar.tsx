@@ -1,0 +1,50 @@
+import React, { useState } from 'react';
+import { usePathname } from 'next/navigation';
+import useScrollLock from '@/hooks/useScrollLock';
+import DesktopNavigation from './DesktopNavigation';
+import MobileNavigation from './MobileNavigation';
+import HamburgerButton from './HamburgerButton';
+
+const navigationItems = [
+  { name: 'Home', href: '/' },
+  { name: 'Challenges', href: '/challenges' },
+  { name: 'Pricing', href: '/pricing' },
+];
+
+export default function NavBar() {
+  const pathname = usePathname();
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const handleAuthClick = () => {
+    setIsLoggedIn(!isLoggedIn);
+  };
+
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen);
+  };
+
+  useScrollLock(isMenuOpen);
+
+  return (
+    <nav className="z-10 flex items-center gap-6">
+      <HamburgerButton isOpen={isMenuOpen} onClick={toggleMenu} />
+
+      <DesktopNavigation
+        items={navigationItems}
+        currentPath={pathname}
+        isLoggedIn={isLoggedIn}
+        onAuthClick={handleAuthClick}
+      />
+
+      <MobileNavigation
+        items={navigationItems}
+        currentPath={pathname}
+        isOpen={isMenuOpen}
+        isLoggedIn={isLoggedIn}
+        onAuthClick={handleAuthClick}
+        onLinkClick={toggleMenu}
+      />
+    </nav>
+  );
+}
