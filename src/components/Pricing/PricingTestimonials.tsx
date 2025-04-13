@@ -12,13 +12,13 @@ export default function PricingTestimonials() {
   const testimonials: Testimonial[] = [
     {
       quote: 'Premium tier has been a relationship game-changer for us!',
-      author: 'Riccardo & Asmara'
+      author: 'Riccardo & Asmara',
     },
     {
       quote:
         'The couple challenges have brought so much joy to our relationship.',
-      author: 'Paul & Isabelle'
-    }
+      author: 'Paul & Isabelle',
+    },
   ];
 
   const AUTOPLAY_INTERVAL = 6000;
@@ -46,21 +46,21 @@ export default function PricingTestimonials() {
   const resumeAutoPlay = () => setAutoPlayEnabled(true);
 
   return (
-    <div className='mt-10 relative'>
+    <div className="relative mt-10">
       <div
-        className='overflow-hidden'
+        className="overflow-hidden"
         ref={emblaRef}
         onMouseEnter={pauseAutoPlay}
         onMouseLeave={resumeAutoPlay}
       >
-        <div className='flex'>
+        <div className="flex">
           {testimonials.map((testimonial, index) => (
             <div
               key={index}
-              className='opacity-80 min-w-full p-6 bg-gray-50 rounded-full italic text-gray-600 text-center min-h-[160px] flex flex-col justify-center transition-opacity duration-500'
+              className="flex min-h-[160px] min-w-full flex-col justify-center rounded-full bg-gray-50 p-6 text-center text-gray-600 italic opacity-80 transition-opacity duration-500"
             >
-              <p className='text-lg'>&quot;{testimonial.quote}&quot;</p>
-              <div className='mt-2 text-red-500 font-medium'>
+              <p className="text-lg">&quot;{testimonial.quote}&quot;</p>
+              <div className="text-primary mt-2 font-medium">
                 - {testimonial.author}
               </div>
             </div>

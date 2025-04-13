@@ -12,7 +12,7 @@ export default function TimeBox({ value, label }: TimeBoxProps) {
         <span
           className={`time text-2xl font-bold sm:text-3xl md:text-4xl ${
             label === 'Years' || label === 'Months'
-              ? 'text-color-primary'
+              ? 'text-primary'
               : 'text-slate-700'
           }`}
         >

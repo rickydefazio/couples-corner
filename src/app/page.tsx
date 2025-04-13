@@ -17,8 +17,8 @@ export default function Home() {
       <TimeTracker startDate={startDate} />
 
       <button
-        className='bg-[#e74c3c] text-white px-4 sm:px-6 py-2 text-sm sm:text-base rounded-full font-bold mt-6 sm:mt-8 shadow-md transition-all hover:bg-[#c0392b] hover:-translate-y-1 hover:shadow-lg cursor-pointer'
-        id='toggleBtn'
+        className="bg-primary hover:bg-primary-dark mt-6 cursor-pointer rounded-full px-4 py-2 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-1 hover:shadow-lg sm:mt-8 sm:px-6 sm:text-base"
+        id="toggleBtn"
       >
         Share Our Love Story
       </button>

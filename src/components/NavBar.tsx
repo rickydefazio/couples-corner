@@ -80,8 +80,8 @@ export default function NavBar() {
         <li>
           <Link
             href="/"
-            className={`transition-colors hover:text-[#e74c3c] ${
-              isActive('/') ? 'font-bold text-[#e74c3c]' : 'text-gray-600'
+            className={`hover:text-primary transition-colors ${
+              isActive('/') ? 'text-primary font-bold' : 'text-gray-600'
             }`}
           >
             Home
@@ -90,9 +90,9 @@ export default function NavBar() {
         <li>
           <Link
             href="/challenges"
-            className={`transition-colors hover:text-[#e74c3c] ${
+            className={`hover:text-primary transition-colors ${
               isActive('/challenges')
-                ? 'font-bold text-[#e74c3c]'
+                ? 'text-primary font-bold'
                 : 'text-gray-600'
             }`}
           >
@@ -102,10 +102,8 @@ export default function NavBar() {
         <li>
           <Link
             href="/pricing"
-            className={`transition-colors hover:text-[#e74c3c] ${
-              isActive('/pricing')
-                ? 'font-bold text-[#e74c3c]'
-                : 'text-gray-600'
+            className={`hover:text-primary transition-colors ${
+              isActive('/pricing') ? 'text-primary font-bold' : 'text-gray-600'
             }`}
           >
             Pricing
@@ -114,7 +112,7 @@ export default function NavBar() {
         <li>
           <button
             onClick={handleAuthClick}
-            className="cursor-pointer rounded-full bg-[#e74c3c] px-4 py-2 text-base font-bold text-white shadow-md transition-all hover:-translate-y-1 hover:bg-[#c0392b] hover:shadow-lg"
+            className="bg-primary hover:bg-primary-dark cursor-pointer rounded-full px-4 py-2 text-base font-bold text-white shadow-md transition-all hover:-translate-y-1 hover:shadow-lg"
           >
             {isLoggedIn ? 'Sign Out' : 'Sign In'}
           </button>
@@ -164,8 +162,8 @@ export default function NavBar() {
             <li>
               <Link
                 href="/"
-                className={`text-xl transition-colors hover:text-[#e74c3c] ${
-                  isActive('/') ? 'font-bold text-[#e74c3c]' : 'text-gray-600'
+                className={`hover:text-primary text-xl transition-colors ${
+                  isActive('/') ? 'text-primary font-bold' : 'text-gray-600'
                 }`}
                 onClick={toggleMenu}
               >
@@ -175,9 +173,9 @@ export default function NavBar() {
             <li>
               <Link
                 href="/challenges"
-                className={`text-xl transition-colors hover:text-[#e74c3c] ${
+                className={`hover:text-primary text-xl transition-colors ${
                   isActive('/challenges')
-                    ? 'font-bold text-[#e74c3c]'
+                    ? 'text-primary font-bold'
                     : 'text-gray-600'
                 }`}
                 onClick={toggleMenu}
@@ -188,9 +186,9 @@ export default function NavBar() {
             <li>
               <Link
                 href="/pricing"
-                className={`text-xl transition-colors hover:text-[#e74c3c] ${
+                className={`hover:text-primary text-xl transition-colors ${
                   isActive('/pricing')
-                    ? 'font-bold text-[#e74c3c]'
+                    ? 'text-primary font-bold'
                     : 'text-gray-600'
                 }`}
                 onClick={toggleMenu}
@@ -204,7 +202,7 @@ export default function NavBar() {
                   handleAuthClick();
                   toggleMenu();
                 }}
-                className="cursor-pointer rounded-full bg-[#e74c3c] px-6 py-3 text-xl font-bold text-white shadow-md transition-all hover:bg-[#c0392b]"
+                className="bg-primary hover:bg-primary-dark cursor-pointer rounded-full px-6 py-3 text-xl font-bold text-white shadow-md transition-all"
               >
                 {isLoggedIn ? 'Sign Out' : 'Sign In'}
               </button>

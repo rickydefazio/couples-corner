@@ -31,13 +31,15 @@ export default function Header() {
   return (
     <header className="w-full border-b border-slate-200 bg-white">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
-        <div className="logo-container font-primary text-color-primary flex items-center gap-1 sm:gap-2">
+        <div className="logo-container font-primary text-primary flex items-center gap-1 sm:gap-2">
           <span ref={root} className="inline-block">
             <span className="heart-logo inline-block text-xl sm:text-2xl">
               ❤️
             </span>
           </span>
-          <span className="text-2xl lg:text-3xl">Couples Corner</span>
+          <span className="text-primary text-2xl lg:text-3xl">
+            Couples Corner
+          </span>
         </div>
 
         <NavBar />

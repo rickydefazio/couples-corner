@@ -7,20 +7,20 @@ export default function PricingHeading() {
   const { root } = useCharAnimation();
 
   return (
-    <div ref={root} className='text-center'>
-      <h1 className='text-5xl mb-6 leading-normal font-bold font-primary text-color-primary'>
+    <div ref={root} className="text-center">
+      <h1 className="font-primary text-primary mb-6 text-5xl leading-normal font-bold">
         Choose Your{' '}
-        <strong className='inline-flex title-strong'>
-          <span className='char inline-block'>{'L'}</span>
+        <strong className="title-strong inline-flex">
+          <span className="char inline-block">{'L'}</span>
           {'ove'.split('').map((char, index) => (
-            <span key={index + 7} className='char inline-block'>
+            <span key={index + 7} className="char inline-block">
               {char}
             </span>
           ))}
         </strong>{' '}
         Plan
       </h1>
-      <p className='text-xl mb-8 text-gray-500 italic'>
+      <p className="mb-8 text-xl text-gray-500 italic">
         &quot;Invest in your relationship journey&quot;
       </p>
     </div>

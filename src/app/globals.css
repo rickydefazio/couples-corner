@@ -1,7 +1,17 @@
 @import 'tailwindcss';
 
+@theme {
+  --color-primary: #e74c3c;
+  --color-primary-dark: #c0392b;
+  --color-secondary: #314158;
+  --color-light: #dbeafe;
+  --color-neutral: #fff8e1;
+  --color-success: #26c485;
+  --font-primary: 'Pacifico', cursive;
+  --font-secondary: 'Montserrat', sans-serif;
+}
+
 body {
-  font-family: var(--font-montserrat);
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
 }
@@ -10,22 +20,6 @@ h1,
 h2,
 .logo-container {
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.font-primary {
-  font-family: var(--font-pacifico);
-}
-
-.text-color-primary {
-  color: #e74c3c;
-}
-
-.font-secondary {
-  font-family: var(--font-montserrat);
-}
-
-.hidden {
-  display: none;
 }
 
 /* Animation for floating hearts */
@@ -55,11 +49,11 @@ h2,
   position: absolute;
   width: 30px;
   height: 30px;
-  background-color: rgba(231, 76, 60, 0.7);
+  background-color: color-mix(in srgb, var(--color-primary) 70%, transparent);
   transform: rotate(45deg);
   animation: float 4s infinite ease-in-out;
   z-index: -1;
-  box-shadow: 0 2px 6px rgba(231, 76, 60, 0.4);
+  box-shadow: 0 2px 6px #e74c3c66;
 }
 
 @media (min-width: 640px) {
@@ -74,7 +68,7 @@ h2,
   content: '';
   width: 100%;
   height: 100%;
-  background-color: rgba(231, 76, 60, 0.7);
+  background-color: color-mix(in srgb, var(--color-primary) 70%, transparent);
   border-radius: 50%;
   position: absolute;
 }

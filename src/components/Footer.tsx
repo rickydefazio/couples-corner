@@ -83,7 +83,7 @@ export default function Footer() {
             <a
               key={item.name}
               href={item.href}
-              className="text-gray-600 hover:text-[#e74c3c]"
+              className="hover:text-primary text-gray-600"
             >
               {item.name}
             </a>
@@ -94,7 +94,7 @@ export default function Footer() {
             <a
               key={item.name}
               href={item.href}
-              className="text-gray-600 hover:text-[#e74c3c]"
+              className="hover:text-primary text-gray-600"
             >
               <span className="sr-only">{item.name}</span>
               <item.icon aria-hidden="true" className="size-6" />

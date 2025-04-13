@@ -1,20 +1,18 @@
 export default function PricingBillingToggle({
   isYearly,
-  toggleBilling
+  toggleBilling,
 }: {
   isYearly: boolean;
   toggleBilling: () => void;
 }) {
   return (
-    <div className='flex justify-center items-center mb-10'>
-      <span
-        className={!isYearly ? 'font-bold text-color-primary' : 'text-gray-500'}
-      >
+    <div className="mb-10 flex items-center justify-center">
+      <span className={!isYearly ? 'text-primary font-bold' : 'text-gray-500'}>
         Monthly
       </span>
       <button
         onClick={toggleBilling}
-        className='mx-3 relative inline-flex h-6 w-12 items-center rounded-full bg-gray-200 cursor-pointer'
+        className="relative mx-3 inline-flex h-6 w-12 cursor-pointer items-center rounded-full bg-gray-200"
       >
         <span
           className={`inline-block h-4 w-4 transform rounded-full bg-white transition ${
@@ -22,10 +20,8 @@ export default function PricingBillingToggle({
           }`}
         ></span>
       </button>
-      <span
-        className={isYearly ? 'font-bold text-color-primary' : 'text-gray-500'}
-      >
-        Yearly <span className='text-xs text-slate-700'>(Save 20%)</span>
+      <span className={isYearly ? 'text-primary font-bold' : 'text-gray-500'}>
+        Yearly <span className="text-xs text-slate-700">(Save 20%)</span>
       </span>
     </div>
   );
