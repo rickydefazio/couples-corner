@@ -2,6 +2,13 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+// Define navigation items in a central array
+const navigationItems = [
+  { name: 'Home', href: '/' },
+  { name: 'Challenges', href: '/challenges' },
+  { name: 'Pricing', href: '/pricing' },
+];
+
 export default function NavBar() {
   const pathname = usePathname();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -57,6 +64,7 @@ export default function NavBar() {
         onClick={toggleMenu}
         className="flex cursor-pointer flex-col items-center justify-center gap-1.5 md:hidden"
         aria-label="Toggle menu"
+        aria-expanded={isMenuOpen}
       >
         <span
           className={`block h-0.5 w-6 bg-gray-600 transition-transform duration-300 ${
@@ -77,42 +85,22 @@ export default function NavBar() {
 
       {/* Desktop navigation */}
       <ul className="hidden items-center space-x-6 md:!flex">
-        <li>
-          <Link
-            href="/"
-            className={`hover:text-primary transition-colors ${
-              isActive('/') ? 'text-primary font-bold' : 'text-gray-600'
-            }`}
-          >
-            Home
-          </Link>
-        </li>
-        <li>
-          <Link
-            href="/challenges"
-            className={`hover:text-primary transition-colors ${
-              isActive('/challenges')
-                ? 'text-primary font-bold'
-                : 'text-gray-600'
-            }`}
-          >
-            Challenges
-          </Link>
-        </li>
-        <li>
-          <Link
-            href="/pricing"
-            className={`hover:text-primary transition-colors ${
-              isActive('/pricing') ? 'text-primary font-bold' : 'text-gray-600'
-            }`}
-          >
-            Pricing
-          </Link>
-        </li>
+        {navigationItems.map((item) => (
+          <li key={item.name}>
+            <Link
+              href={item.href}
+              className={`hover:text-primary transition-colors ${
+                isActive(item.href) ? 'text-primary font-bold' : 'text-gray-600'
+              }`}
+            >
+              {item.name}
+            </Link>
+          </li>
+        ))}
         <li>
           <button
             onClick={handleAuthClick}
-            className="bg-primary hover:bg-primary-dark cursor-pointer rounded-full px-4 py-2 text-base font-bold text-white shadow-md transition-all hover:-translate-y-1 hover:shadow-lg"
+            className="border-primary text-primary hover:bg-neutral inline-flex h-9 w-24 cursor-pointer items-center justify-center rounded-md border bg-white px-4 py-2 text-sm font-medium shadow-sm transition-colors active:scale-95"
           >
             {isLoggedIn ? 'Sign Out' : 'Sign In'}
           </button>
@@ -159,50 +147,28 @@ export default function NavBar() {
             </button>
           </div>
           <ul className="flex flex-1 flex-col items-center justify-center space-y-6">
-            <li>
-              <Link
-                href="/"
-                className={`hover:text-primary text-xl transition-colors ${
-                  isActive('/') ? 'text-primary font-bold' : 'text-gray-600'
-                }`}
-                onClick={toggleMenu}
-              >
-                Home
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/challenges"
-                className={`hover:text-primary text-xl transition-colors ${
-                  isActive('/challenges')
-                    ? 'text-primary font-bold'
-                    : 'text-gray-600'
-                }`}
-                onClick={toggleMenu}
-              >
-                Challenges
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/pricing"
-                className={`hover:text-primary text-xl transition-colors ${
-                  isActive('/pricing')
-                    ? 'text-primary font-bold'
-                    : 'text-gray-600'
-                }`}
-                onClick={toggleMenu}
-              >
-                Pricing
-              </Link>
-            </li>
+            {navigationItems.map((item) => (
+              <li key={item.name}>
+                <Link
+                  href={item.href}
+                  className={`hover:text-primary text-xl transition-colors ${
+                    isActive(item.href)
+                      ? 'text-primary font-bold'
+                      : 'text-gray-600'
+                  }`}
+                  onClick={toggleMenu}
+                >
+                  {item.name}
+                </Link>
+              </li>
+            ))}
             <li>
               <button
                 onClick={() => {
                   handleAuthClick();
                   toggleMenu();
                 }}
-                className="bg-primary hover:bg-primary-dark cursor-pointer rounded-full px-6 py-3 text-xl font-bold text-white shadow-md transition-all"
+                className="bg-primary hover:bg-primary-dark w-32 cursor-pointer rounded-full px-6 py-3 text-xl font-bold text-white shadow-md transition-all active:scale-95"
               >
                 {isLoggedIn ? 'Sign Out' : 'Sign In'}
               </button>

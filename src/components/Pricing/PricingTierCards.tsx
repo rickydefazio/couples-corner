@@ -1,32 +1,38 @@
-'use client';
-
 import PricingTierCard from './PricingTierCard';
 
-export default function PricingTierCards({
-  freeFeatures,
-  premiumFeatures,
-  isYearly
-}: {
-  freeFeatures: { text: string }[];
-  premiumFeatures: { text: string }[];
-  isYearly: boolean;
-}) {
+export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
+  const freeFeatures = [
+    { text: 'Digital Relationship Footprint' },
+    { text: 'Time in Love' },
+    { text: 'Milestone Achievements w/ Highlight Journal' },
+    { text: '4 Couple Challenges' },
+    { text: 'Ad-Supported Experience' },
+  ];
+
+  const premiumFeatures = [
+    { text: 'Everything in Basic' },
+    { text: 'Milestone Achievements w/ Photo Highlights' },
+    { text: '12 Curated Couple Challenges' },
+    { text: 'Daily Relationship Insights' },
+    { text: 'Ad-Free Experience' },
+  ];
+
   return (
-    <div className='flex flex-col md:flex-row gap-8 justify-center'>
+    <div className="flex flex-col justify-center gap-8 md:flex-row">
       <PricingTierCard
-        title='Basic'
-        price='Free'
-        description='Start your relationship journey with the basics'
+        title="Basic"
+        price="Free"
+        description="Start your relationship journey with the basics"
         features={freeFeatures}
-        buttonText='Get Started'
+        buttonText="Get Started"
         isPremium={false}
       />
 
       <PricingTierCard
-        title='Premium'
+        title="Premium"
         price={isYearly ? '$47.99' : '$4.99'}
         pricePeriod={isYearly ? '/year' : '/month'}
-        description='Everything you need to enrich your relationship'
+        description="Everything you need to enrich your relationship"
         features={premiumFeatures}
         buttonText={isYearly ? 'Subscribe Yearly' : 'Subscribe Monthly'}
         isPremium={true}

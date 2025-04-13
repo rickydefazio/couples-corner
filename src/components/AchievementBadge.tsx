@@ -1,5 +1,3 @@
-import React from 'react';
-
 interface AchievementBadgeProps {
   year: number;
   unlocked: boolean;
@@ -30,6 +28,7 @@ export default function AchievementBadge({
               ? 'Love of a Lifetime'
               : 'Years'}
         </div>
+        {unlocked && <div className="text-primary">❤️</div>}
       </div>
     </div>
   );

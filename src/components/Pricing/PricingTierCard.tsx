@@ -1,5 +1,3 @@
-'use client';
-
 import { useConfettiEffect } from '@/hooks/useConfettiEffect';
 import React, { useRef, useState } from 'react';
 
@@ -72,7 +70,7 @@ export default function PricingTierCard({
       <button
         ref={buttonRef}
         onClick={() => setIsTriggered(true)}
-        className={`mt-auto w-full cursor-pointer rounded-full px-4 py-2 font-bold transition-colors ${
+        className={`mt-auto w-full cursor-pointer rounded-full px-4 py-2 font-bold transition-colors active:scale-95 ${
           isPremium
             ? 'bg-red-500 text-white hover:bg-red-600'
             : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
