@@ -15,15 +15,15 @@ export default function TimeTracker({ startDate }: TimeTrackerProps) {
 
   return (
     <div
-      id='output'
-      className='flex flex-wrap justify-center gap-2 sm:gap-3 md:gap-4 xl:gap-2 my-4'
+      id="output"
+      className="mx-4 my-4 flex flex-wrap justify-center gap-2 sm:gap-3 md:gap-4 xl:gap-2"
     >
-      <TimeBox value={timeData.years} label='Years' />
-      <TimeBox value={timeData.months} label='Months' />
-      <TimeBox value={timeData.days} label='Days' />
-      <TimeBox value={timeData.hours} label='Hours' />
-      <TimeBox value={timeData.minutes} label='Minutes' />
-      <TimeBox value={timeData.seconds} label='Seconds' />
+      <TimeBox value={timeData.years} label="Years" />
+      <TimeBox value={timeData.months} label="Months" />
+      <TimeBox value={timeData.days} label="Days" />
+      <TimeBox value={timeData.hours} label="Hours" />
+      <TimeBox value={timeData.minutes} label="Minutes" />
+      <TimeBox value={timeData.seconds} label="Seconds" />
     </div>
   );
 }
