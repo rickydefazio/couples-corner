@@ -84,7 +84,7 @@ export default function NavBar() {
       </button>
 
       {/* Desktop navigation */}
-      <ul className="hidden items-center space-x-6 md:!flex">
+      <ul className="hidden items-center space-x-6 md:flex">
         {navigationItems.map((item) => (
           <li key={item.name}>
             <Link
@@ -119,7 +119,7 @@ export default function NavBar() {
       {/* Mobile navigation */}
       <div
         ref={menuRef}
-        className={`fixed top-0 right-0 z-50 h-full w-[280px] bg-white transition-transform duration-300 ease-in-out md:hidden ${
+        className={`fixed top-0 right-0 z-50 h-full w-full bg-white transition-transform duration-300 ease-in-out sm:w-[280px] md:hidden ${
           isMenuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
