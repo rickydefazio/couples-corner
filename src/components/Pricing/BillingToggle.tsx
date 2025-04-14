@@ -1,4 +1,4 @@
-export default function PricingBillingToggle({
+export default function BillingToggle({
   isYearly,
   setIsYearly,
 }: {
@@ -7,7 +7,7 @@ export default function PricingBillingToggle({
 }) {
   return (
     <div className="mb-10 flex items-center justify-center">
-      <span className={!isYearly ? 'text-primary font-bold' : 'text-secondary'}>
+      <span className={!isYearly ? 'text-primary font-bold' : 'text-slate-700'}>
         Monthly
       </span>
       <button
@@ -20,7 +20,7 @@ export default function PricingBillingToggle({
           }`}
         ></span>
       </button>
-      <span className={isYearly ? 'text-primary font-bold' : 'text-secondary'}>
+      <span className={isYearly ? 'text-primary font-bold' : 'text-slate-700'}>
         Yearly{' '}
         <span className="inline-block animate-bounce text-xs font-bold text-green-500">
           (Save 20%)

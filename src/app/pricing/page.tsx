@@ -2,11 +2,11 @@
 
 import { useState } from 'react';
 
-import PricingBillingToggle from '@/components/Pricing/PricingBillingToggle';
-import PricingFAQ from '@/components/Pricing/PricingFAQ';
+import BillingToggle from '@/components/Pricing/BillingToggle';
+import FAQ from '@/components/FAQ';
 import PricingHeading from '@/components/Pricing/PricingHeading';
-import PricingTestimonials from '@/components/Pricing/PricingTestimonials';
 import PricingTierCards from '@/components/Pricing/PricingTierCards';
+import TestimonialCarousel from '@/components/TestimonialCarousel';
 
 export default function Pricing() {
   const [isYearly, setIsYearly] = useState(false);
@@ -14,10 +14,10 @@ export default function Pricing() {
   return (
     <>
       <PricingHeading />
-      <PricingBillingToggle isYearly={isYearly} setIsYearly={setIsYearly} />
+      <BillingToggle isYearly={isYearly} setIsYearly={setIsYearly} />
       <PricingTierCards isYearly={isYearly} />
-      <PricingFAQ />
-      <PricingTestimonials />
+      <FAQ />
+      <TestimonialCarousel />
     </>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useRef, useEffect } from 'react';
 import { animate, createScope, createSpring, type Scope } from 'animejs';
-import NavBar from './Navigation/NavBar';
+import NavBar from '@/components/Navigation/NavBar';
 
 export default function Header() {
   const root = useRef<HTMLElement>(null);

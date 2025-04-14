@@ -73,7 +73,7 @@ export default function Footer() {
             <Link
               key={item.name}
               href={item.href}
-              className="hover:text-primary text-secondary"
+              className="hover:text-primary text-slate-700"
             >
               {item.name}
             </Link>
@@ -84,14 +84,14 @@ export default function Footer() {
             <a
               key={item.name}
               href={item.href}
-              className="hover:text-primary text-secondary"
+              className="hover:text-primary text-slate-700"
             >
               <span className="sr-only">{item.name}</span>
               <item.icon aria-hidden="true" className="size-6" />
             </a>
           ))}
         </div>
-        <p className="text-secondary mt-10 text-center text-sm/6">
+        <p className="mt-10 text-center text-sm/6 text-slate-700">
           &copy; 2025 Couples Corner, Inc. All rights reserved.
         </p>
       </div>

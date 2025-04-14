@@ -3,10 +3,7 @@
 @theme {
   --color-primary: #e74c3c;
   --color-primary-dark: #c0392b;
-  --color-secondary: #314158;
-  --color-light: #dbeafe;
   --color-neutral: #fff5f5;
-  --color-accent: #17a398;
   --font-primary: 'Pacifico', cursive;
   --font-secondary: 'Montserrat', sans-serif;
 }

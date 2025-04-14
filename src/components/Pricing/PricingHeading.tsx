@@ -6,16 +6,15 @@ export default function PricingHeading() {
 
   return (
     <div ref={root} className="text-center">
-      <h1 className="font-primary text-primary mb-6 text-5xl leading-normal font-bold">
+      <h1 className="font-primary text-primary mb-6 text-5xl leading-normal font-medium md:text-6xl">
         Choose Your{' '}
-        <strong className="title-strong inline-flex">
-          <span className="char inline-block">{'L'}</span>
-          {'ove'.split('').map((char, index) => (
-            <span key={index + 7} className="char inline-block">
+        <span className="inline-flex">
+          {'Love'.split('').map((char, index) => (
+            <span key={index} className="char inline-block">
               {char}
             </span>
           ))}
-        </strong>{' '}
+        </span>{' '}
         Plan
       </h1>
       <p className="mb-8 text-xl text-gray-500 italic">

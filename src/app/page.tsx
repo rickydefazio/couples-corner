@@ -27,7 +27,7 @@ export default function Home() {
           </span>{' '}
           Together
         </h1>
-        <p className="mx-auto my-6 max-w-2xl text-lg text-gray-500 md:text-xl">
+        <p className="mx-auto my-10 max-w-2xl text-lg text-gray-500 md:text-xl">
           Track your love journey, celebrate milestones, and strengthen your
           relationship with thoughtful challenges designed just for couples.
         </p>

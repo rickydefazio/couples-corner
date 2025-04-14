@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-export default function PricingFAQ() {
+export default function FAQ() {
   const faqItems = [
     {
       question: 'How do I switch between Free and Premium?',
@@ -50,7 +50,7 @@ export default function PricingFAQ() {
             </span>
           </button>
           <div
-            className={`text-secondary mt-2 ${
+            className={`mt-2 text-slate-700 ${
               openFaqIndex === index ? 'block' : 'hidden'
             }`}
           >
