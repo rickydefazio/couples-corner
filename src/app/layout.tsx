@@ -20,8 +20,8 @@ const pacifico = Pacifico({
 });
 
 export const metadata: Metadata = {
-  title: '50 More Years',
-  description: 'Countdown to Freedom',
+  title: 'Couples Corner',
+  description: 'Track your love journey, celebrate milestones, and strengthen your relationship with thoughtful challenges designed just for couples.',
 };
 
 export default function RootLayout({

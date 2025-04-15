@@ -1,5 +1,6 @@
 {
   "name": "couples-corner",
+  "description": "Track your love journey, celebrate milestones, and strengthen your relationship with thoughtful challenges designed just for couples.",
   "version": "0.1.0",
   "private": true,
   "scripts": {
