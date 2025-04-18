@@ -39,7 +39,7 @@ export default function PricingTierCard({
     >
       <h3
         className={`mb-2 text-2xl font-bold ${
-          isPremium ? 'text-primary font-secondary' : 'text-slate-700'
+          isPremium ? 'text-primary font-secondary' : 'text-gray-700'
         }`}
       >
         {title}
@@ -51,10 +51,10 @@ export default function PricingTierCard({
           {price}
         </span>
         {pricePeriod && (
-          <span className="ml-1 text-sm text-slate-700">{pricePeriod}</span>
+          <span className="ml-1 text-sm text-gray-700">{pricePeriod}</span>
         )}
       </div>
-      <p className="mb-4 font-medium text-slate-700">{description}</p>
+      <p className="mb-4 font-medium text-gray-700">{description}</p>
 
       <div className="mb-6">
         <ul className="space-y-2">

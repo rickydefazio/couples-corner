@@ -50,7 +50,7 @@ export default function FAQ() {
             </span>
           </button>
           <div
-            className={`mt-2 text-slate-700 ${
+            className={`mt-2 text-gray-700 ${
               openFaqIndex === index ? 'block' : 'hidden'
             }`}
           >

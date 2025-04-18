@@ -13,12 +13,12 @@ export default function TimeBox({ value, label }: TimeBoxProps) {
           className={`time text-3xl font-bold sm:text-4xl lg:text-5xl ${
             label === 'Years' || label === 'Months'
               ? 'text-primary'
-              : 'text-slate-700'
+              : 'text-gray-700'
           }`}
         >
           {value}
         </span>
-        <span className="label mt-1 text-xs tracking-wider text-slate-700 uppercase sm:mt-2 sm:text-sm">
+        <span className="label mt-1 text-xs tracking-wider text-gray-700 uppercase sm:mt-2 sm:text-sm">
           {label}
         </span>
       </div>

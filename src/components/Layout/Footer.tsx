@@ -63,7 +63,7 @@ const navigation = {
 export default function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-white">
-      <div className="mx-auto max-w-7xl overflow-hidden px-6 py-12 lg:px-8">
+      <div className="mx-auto max-w-7xl overflow-hidden px-6 pt-8 pb-4 lg:px-8">
         <nav
           aria-label="Footer"
           className="-mb-6 flex flex-wrap justify-center gap-x-12 gap-y-3 text-sm/6"
@@ -72,7 +72,7 @@ export default function Footer() {
             <Link
               key={item.name}
               href={item.href}
-              className="hover:text-primary text-slate-700"
+              className="hover:text-primary text-gray-700"
             >
               {item.name}
             </Link>
@@ -83,15 +83,15 @@ export default function Footer() {
             <a
               key={item.name}
               href={item.href}
-              className="hover:text-primary text-slate-700"
+              className="hover:text-primary text-gray-700"
             >
               <span className="sr-only">{item.name}</span>
               <item.icon aria-hidden="true" className="size-6" />
             </a>
           ))}
         </div>
-        <p className="mt-10 text-center text-sm/6 text-slate-700">
-          &copy; 2025 Couples Corner, Inc. All rights reserved.
+        <p className="mt-10 text-center text-sm/6 text-gray-700">
+          &copy; 2025 Couples Corner, LLC. All rights reserved.
         </p>
       </div>
     </footer>
