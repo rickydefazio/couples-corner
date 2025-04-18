@@ -62,9 +62,8 @@ const navigation = {
 
 export default function Footer() {
   return (
-    <footer className="bg-white">
-      <div className="mx-auto max-w-7xl overflow-hidden px-6 py-10 lg:px-8">
-        <hr className="my-6 border-t border-gray-200" />
+    <footer className="border-t border-slate-200 bg-white">
+      <div className="mx-auto max-w-7xl overflow-hidden px-6 py-12 lg:px-8">
         <nav
           aria-label="Footer"
           className="-mb-6 flex flex-wrap justify-center gap-x-12 gap-y-3 text-sm/6"

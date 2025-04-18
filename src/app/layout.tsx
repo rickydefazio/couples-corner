@@ -39,7 +39,7 @@ export default function RootLayout({
         <Header />
         <main className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-white">
           <FloatingHearts />
-          <div className="container mx-auto max-w-5xl px-4 py-12 md:py-20">
+          <div className="container mx-auto max-w-5xl px-4 py-20">
             {children}
           </div>
         </main>
