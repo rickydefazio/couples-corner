@@ -59,8 +59,10 @@ export default function PricingTierCard({
       <div className="mb-6">
         <ul className="space-y-2">
           {features.map((feature, index) => (
-            <li key={index} className="flex items-start">
-              <span className="text-primary mr-2">❤️</span>
+            <li key={index} className="flex items-start gap-2">
+              <span className="flex h-[1lh] items-center">
+                <span className="text-xs">❤️</span>
+              </span>
               <span>{feature.text}</span>
             </li>
           ))}
