@@ -67,7 +67,7 @@ export default function ChallengeCollection() {
       image: '/board-game.png?height=400&width=300',
       completed: false,
       locked: true,
-      isPremium: false,
+      isPremium: true,
       badge: {
         name: 'Game Masters',
         image: <AwardIcon size={20} fill="currentColor" />,
@@ -88,7 +88,7 @@ export default function ChallengeCollection() {
       image: '/road-trip.png?height=400&width=300',
       completed: false,
       locked: true,
-      isPremium: false,
+      isPremium: true,
       badge: {
         name: 'Road Warriors',
         image: <AwardIcon size={20} fill="currentColor" />,
@@ -107,7 +107,12 @@ export default function ChallengeCollection() {
     //   spice: '🌶️🌶️🌶️',
     //   image: '/date-placeholder.png?height=400&width=300',
     //   completed: true,
-    //   locked: true,
+    //   locked: false,
+    //   isPremium: true,
+    //   badge: {
+    //     name: 'Road Warriors',
+    //     image: <AwardIcon size={20} fill="currentColor" />,
+    //   },
     // },
   ];
 
