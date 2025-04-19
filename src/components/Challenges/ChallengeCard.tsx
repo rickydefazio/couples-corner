@@ -45,7 +45,7 @@ export default function ChallengeCard({ challenge }: ChallengeCardProps) {
 
   return (
     <div
-      className={`relative h-full w-full transition-transform duration-300 ease-in-out hover:-translate-y-1 ${locked ? 'opacity-80' : ''}`}
+      className={`relative h-full w-full max-w-sm transition-transform duration-300 ease-in-out hover:-translate-y-1 ${locked ? 'opacity-80' : ''} last:mx-auto last:sm:col-start-1 last:sm:col-end-3 last:lg:col-start-auto last:lg:col-end-auto`}
     >
       <div className="h-full overflow-hidden rounded-xl bg-white shadow-md transition-all hover:shadow-lg">
         {!showDetails ? (
