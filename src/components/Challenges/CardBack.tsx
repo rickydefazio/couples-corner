@@ -1,5 +1,5 @@
 import React from 'react';
-import { Challenge } from '@/components/Challenges/ChallengeCollection';
+import { type Challenge } from '@/components/Challenges/ChallengeCollection';
 import BadgeDisplay from './BadgeDisplay';
 import ExpectationsList from './ExpectationList';
 
@@ -16,7 +16,7 @@ export default function CardBack({
   isFlipping,
   onCardClick,
 }: CardBackProps) {
-  const { title, description, badge } = challenge;
+  const { title, description, badge, expectations } = challenge;
 
   return (
     <div
@@ -27,7 +27,7 @@ export default function CardBack({
           <h3 className="font-primary text-primary mb-4 text-2xl">{title}</h3>
           <p className="mb-6 line-clamp-5 text-gray-600">{description}</p>
 
-          <ExpectationsList />
+          <ExpectationsList expectations={expectations} />
 
           {badge && <BadgeDisplay badge={badge} />}
         </div>

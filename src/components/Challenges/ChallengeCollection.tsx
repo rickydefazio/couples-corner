@@ -27,6 +27,7 @@ export interface Challenge {
     name: string;
     image: React.ReactNode;
   };
+  expectations: string[];
 }
 
 export default function ChallengeCollection() {
@@ -51,6 +52,11 @@ export default function ChallengeCollection() {
         name: 'Adventurers',
         image: <AwardIcon size={20} fill="currentColor" />,
       },
+      expectations: [
+        'Intimate moments together',
+        'Emotional connection',
+        'Surprising revelations',
+      ],
     },
     {
       id: 2,
@@ -72,6 +78,11 @@ export default function ChallengeCollection() {
         name: 'Game Masters',
         image: <AwardIcon size={20} fill="currentColor" />,
       },
+      expectations: [
+        'Intimate moments together',
+        'Emotional connection',
+        'Surprising revelations',
+      ],
     },
     {
       id: 3,
@@ -93,6 +104,11 @@ export default function ChallengeCollection() {
         name: 'Road Warriors',
         image: <AwardIcon size={20} fill="currentColor" />,
       },
+      expectations: [
+        'Intimate moments together',
+        'Emotional connection',
+        'Surprising revelations',
+      ],
     },
     // {
     //   id: 4,
@@ -113,6 +129,11 @@ export default function ChallengeCollection() {
     //     name: 'Road Warriors',
     //     image: <AwardIcon size={20} fill="currentColor" />,
     //   },
+    //   expectations: [
+    //     'Intimate moments together',
+    //     'Emotional connection',
+    //     'Surprising revelations',
+    //   ],
     // },
   ];
 
