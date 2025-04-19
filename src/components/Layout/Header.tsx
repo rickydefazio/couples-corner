@@ -4,6 +4,7 @@ import { useRef, useEffect } from 'react';
 import { animate, createScope, createSpring, type Scope } from 'animejs';
 import NavBar from '@/components/Navigation/NavBar';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function Header() {
   const root = useRef<HTMLDivElement>(null);
@@ -43,9 +44,9 @@ export default function Header() {
               />
             </span>
           </div>
-          <span className="text-primary text-2xl lg:text-3xl">
+          <Link className="text-primary text-2xl lg:text-3xl" href="/">
             Couples Corner
-          </span>
+          </Link>
         </div>
 
         <NavBar />
