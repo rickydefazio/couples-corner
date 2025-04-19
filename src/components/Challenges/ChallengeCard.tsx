@@ -1,32 +1,18 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import { CheckIcon, LockIcon } from '@/components/Icons';
-
-interface Tag {
-  icon: React.ReactNode;
-  label: string;
-}
-
-export interface Challenge {
-  id: number;
-  title: string;
-  description: string;
-  tags: Tag[];
-  spice?: '🌶️' | '🌶️🌶️' | '🌶️🌶️🌶️';
-  image: string;
-  completed?: boolean;
-  locked?: boolean;
-  isPremium?: boolean;
-}
+import { Challenge } from './ChallengeCollection';
+import { useCardFlip } from '@/hooks/useCardFlip';
 
 interface ChallengeCardProps {
   challenge: Challenge;
 }
 
 export default function ChallengeCard({ challenge }: ChallengeCardProps) {
-  const [showDetails, setShowDetails] = useState(false);
+  const { root, isFlipping, showDetails, handleFlip } = useCardFlip();
+
   const {
     title,
     description,
@@ -36,20 +22,26 @@ export default function ChallengeCard({ challenge }: ChallengeCardProps) {
     completed,
     locked,
     isPremium,
+    badge,
   } = challenge;
 
   const handleCardClick = () => {
     if (locked) return;
-    setShowDetails(!showDetails);
+    handleFlip();
   };
 
   return (
     <div
-      className={`relative h-full w-full max-w-sm transition-transform duration-300 ease-in-out hover:-translate-y-1 ${locked ? 'opacity-80' : ''} last:mx-auto last:sm:col-start-1 last:sm:col-end-3 last:lg:col-start-auto last:lg:col-end-auto`}
+      className={`relative h-[474px] w-full max-w-sm transition-transform duration-300 ease-in-out perspective-midrange hover:-translate-y-1 ${locked ? 'opacity-80' : ''} last:mx-auto last:sm:col-start-1 last:sm:col-end-3 last:lg:col-start-auto last:lg:col-end-auto`}
     >
-      <div className="h-full overflow-hidden rounded-xl bg-white shadow-md transition-all hover:shadow-lg">
-        {!showDetails ? (
-          // Front Side
+      <div
+        ref={root}
+        className="relative h-full w-full transition-transform duration-800 ease-in-out transform-3d"
+      >
+        {/* Front Side */}
+        <div
+          className={`absolute h-full w-full rotate-y-0 overflow-hidden rounded-xl bg-white shadow-md transition-all backface-hidden hover:shadow-lg ${showDetails ? 'z-0' : 'z-1'}`}
+        >
           <div className="flex h-full flex-col">
             <div className="relative h-52 overflow-hidden">
               <Image
@@ -77,7 +69,7 @@ export default function ChallengeCard({ challenge }: ChallengeCardProps) {
                 <h3 className="font-primary text-primary mb-2 text-xl">
                   {title}
                 </h3>
-                <p className="line-clamp-3 overflow-hidden text-sm text-gray-600">
+                <p className="line-clamp-4 overflow-hidden text-sm text-gray-600">
                   {description}
                 </p>
               </div>
@@ -95,29 +87,32 @@ export default function ChallengeCard({ challenge }: ChallengeCardProps) {
               </div>
             </div>
 
-            {!locked && (
-              <div className="px-4 pb-4">
-                <button
-                  onClick={handleCardClick}
-                  className="border-primary text-primary hover:bg-primary/5 w-full cursor-pointer rounded-lg border px-4 py-2 text-sm font-medium active:scale-95"
-                >
-                  View Details
-                </button>
-              </div>
-            )}
+            <div className="px-4 pb-4">
+              <button
+                onClick={handleCardClick}
+                disabled={isFlipping}
+                className="border-primary text-primary hover:bg-primary/5 w-full cursor-pointer rounded-lg border px-4 py-2 text-sm font-medium active:scale-95 disabled:cursor-not-allowed"
+              >
+                View Details
+              </button>
+            </div>
           </div>
-        ) : (
-          // Details View
+        </div>
+
+        {/* Back Side (Details View) */}
+        <div
+          className={`absolute h-full w-full rotate-y-180 overflow-hidden rounded-xl bg-white shadow-md transition-all backface-hidden hover:shadow-lg ${showDetails ? 'z-0' : 'z-1'}`}
+        >
           <div className="flex h-full flex-col p-5">
             <div className="flex-1">
               <h3 className="font-primary text-primary mb-4 text-2xl">
                 {title}
               </h3>
-              <p className="mb-6 text-gray-600">{description}</p>
+              <p className="mb-6 line-clamp-5 text-gray-600">{description}</p>
 
               <div className="mb-4">
                 <h4 className="font-bold text-gray-700">What to expect:</h4>
-                <ul className="mt-2 space-y-2 text-sm text-gray-600">
+                <ul className="my-2 space-y-2 text-sm text-gray-600">
                   <li className="flex items-center gap-2">
                     <span className="bg-primary inline-block h-1 w-1 rounded-full"></span>
                     Intimate moments together
@@ -131,22 +126,35 @@ export default function ChallengeCard({ challenge }: ChallengeCardProps) {
                     Surprising revelations
                   </li>
                 </ul>
+
+                {/* TODO: Build badge system */}
+                {badge && (
+                  <div className="flex flex-col items-center justify-center gap-2 py-2">
+                    <p className="text-md font-bold text-green-600">
+                      {badge?.name}
+                    </p>
+                    <span className="rounded-full bg-blue-400 p-2">
+                      {badge?.image}
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
 
             <div className="flex gap-3">
               <button
                 onClick={handleCardClick}
-                className="border-primary text-primary hover:bg-primary/5 flex-1 cursor-pointer rounded-full border font-bold active:scale-95"
+                disabled={isFlipping}
+                className="border-primary text-primary hover:bg-primary/5 flex-1 cursor-pointer rounded-full border font-bold active:scale-95 disabled:cursor-not-allowed"
               >
                 Back
               </button>
-              <button className="bg-primary hover:bg-primary-dark flex-1 cursor-pointer rounded-full font-bold text-white transition hover:-translate-y-1 active:scale-95">
+              <button className="bg-primary hover:bg-primary-dark flex-1 cursor-pointer rounded-full font-bold text-white transition active:scale-95">
                 Select
               </button>
             </div>
           </div>
-        )}
+        </div>
       </div>
 
       {/* Premium lock overlay */}
@@ -158,7 +166,7 @@ export default function ChallengeCard({ challenge }: ChallengeCardProps) {
             Upgrade to unlock this and other premium challenges
           </p>
           <button className="bg-primary hover:bg-primary-dark mt-4 cursor-pointer rounded-full px-4 py-2 text-sm font-bold transition-transform hover:-translate-y-1 active:scale-95">
-            Upgrade Now
+            Upgrade Today
           </button>
         </div>
       )}

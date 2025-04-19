@@ -1,48 +1,38 @@
-import ChallengeCard, { Challenge } from './ChallengeCard';
+import ChallengeCard from './ChallengeCard';
 import {
   HeartIcon,
   ClockIcon,
   MapPinIcon,
-  UtensilsIcon,
   ShoppingBagIcon,
   CarIcon,
+  AwardIcon,
 } from '@/components/Icons';
+
+interface Tag {
+  icon: React.ReactNode;
+  label: string;
+}
+
+export interface Challenge {
+  id: number;
+  title: string;
+  description: string;
+  tags: Tag[];
+  spice?: '🌶️' | '🌶️🌶️' | '🌶️🌶️🌶️';
+  image: string;
+  completed?: boolean;
+  locked?: boolean;
+  isPremium?: boolean;
+  badge?: {
+    name: string;
+    image: React.ReactNode;
+  };
+}
 
 export default function ChallengeCollection() {
   const challenges: Challenge[] = [
     {
       id: 1,
-      title: 'Midnight Whispers',
-      description:
-        'The darkness hides your secrets as you take turns sharing desires that have never left your lips before. What will you discover about each other when inhibitions fade away?',
-      tags: [
-        { icon: <MapPinIcon />, label: 'Indoor' },
-        { icon: <ClockIcon />, label: '2-3 Hours' },
-        { icon: <HeartIcon />, label: 'Low Cost' },
-      ],
-      spice: '🌶️',
-      image: '/date-placeholder.png?height=400&width=300',
-      completed: true,
-      locked: false,
-    },
-    {
-      id: 2,
-      title: 'Taste of Desire',
-      description:
-        "One sense heightened, others teased. When you can't see what's coming next, every touch, taste, and whisper becomes an adventure that leaves you wanting more...",
-      tags: [
-        { icon: <MapPinIcon />, label: 'Indoor' },
-        { icon: <ClockIcon />, label: '1-2 Hours' },
-        { icon: <UtensilsIcon />, label: 'Food' },
-        { icon: <ShoppingBagIcon />, label: 'Supplies Needed' },
-      ],
-      spice: '🌶️🌶️',
-      image: '/date-placeholder.png?height=400&width=300',
-      isPremium: true,
-      locked: true,
-    },
-    {
-      id: 3,
       title: 'Sunset Adventure',
       description:
         "The day's final light guides you to a secret destination. Pack a blanket and follow the map to where the horizon meets your wildest dreams...",
@@ -52,12 +42,73 @@ export default function ChallengeCollection() {
         { icon: <CarIcon />, label: 'Transportation' },
         { icon: <HeartIcon />, label: 'Medium Cost' },
       ],
-      spice: '🌶️🌶️🌶️',
-      image: '/date-placeholder.png?height=400&width=300',
+      spice: '🌶️',
+      image: '/picnic.png?height=400&width=300',
+      completed: false,
+      locked: false,
+      isPremium: false,
+      badge: {
+        name: 'Adventurers',
+        image: <AwardIcon size={20} fill="currentColor" />,
+      },
+    },
+    {
+      id: 2,
+      title: 'Strategic Hearts',
+      description:
+        'Dim the lights, set out your favorite snacks, and prepare for a night of playful competition. Every move brings you closer, as strategy meets laughter in this intimate board game showdown...',
+      tags: [
+        { icon: <MapPinIcon />, label: 'Indoor' },
+        { icon: <ClockIcon />, label: '2-3 Hours' },
+        { icon: <HeartIcon />, label: 'Low Cost' },
+        { icon: <ShoppingBagIcon />, label: 'Supplies Needed' },
+      ],
+      spice: '🌶️',
+      image: '/board-game.png?height=400&width=300',
       completed: false,
       locked: true,
-      isPremium: true,
+      isPremium: false,
+      badge: {
+        name: 'Game Masters',
+        image: <AwardIcon size={20} fill="currentColor" />,
+      },
     },
+    {
+      id: 3,
+      title: 'Road Trip',
+      description:
+        'Pack your bags and hit the road for an unforgettable adventure. From scenic views to unexpected discoveries, this road trip promises a journey of fun and surprises...',
+      tags: [
+        { icon: <MapPinIcon />, label: 'Outdoor' },
+        { icon: <ClockIcon />, label: '3-4 Hours' },
+        { icon: <CarIcon />, label: 'Transportation' },
+        { icon: <HeartIcon />, label: 'Medium Cost' },
+      ],
+      spice: '🌶️',
+      image: '/road-trip.png?height=400&width=300',
+      completed: false,
+      locked: true,
+      isPremium: false,
+      badge: {
+        name: 'Road Warriors',
+        image: <AwardIcon size={20} fill="currentColor" />,
+      },
+    },
+    // {
+    //   id: 4,
+    //   title: 'Midnight Whispers',
+    //   description:
+    //     'The darkness hides your secrets as you take turns sharing desires that have never left your lips before. What will you discover about each other when inhibitions fade away?',
+    //   tags: [
+    //     { icon: <MapPinIcon />, label: 'Indoor' },
+    //     { icon: <ClockIcon />, label: '2-3 Hours' },
+    //     { icon: <HeartIcon />, label: 'Low Cost' },
+    //   ],
+    //   spice: '🌶️🌶️🌶️',
+    //   image: '/date-placeholder.png?height=400&width=300',
+    //   completed: true,
+    //   locked: true,
+    // },
   ];
 
   return (

@@ -29,7 +29,7 @@ export default function ChallengeHeading() {
           to experience with your significant other. These experiences are
           designed to bring you closer together.
         </p>
-        <p className="mb-4 font-bold text-gray-900">
+        <p className="text-primary-dark mb-4 animate-pulse font-bold">
           Which challenge will you choose?
         </p>
 

@@ -5,14 +5,14 @@ export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
     { text: 'Digital Relationship Footprint' },
     { text: 'Time in Love' },
     { text: 'Milestone Achievements w/ Highlight Journal' },
-    { text: '4 Couple Challenges' },
+    { text: '1 Monthly Couple Challenge' },
     { text: 'Ad-Supported Experience' },
   ];
 
   const premiumFeatures = [
     { text: 'Everything in Basic' },
     { text: 'Milestone Achievements w/ Photo Highlights' },
-    { text: '12 Curated Couple Challenges' },
+    { text: '3 Monthly Couple Challenges' },
     { text: 'Daily Relationship Insights' },
     { text: 'Ad-Free Experience' },
   ];

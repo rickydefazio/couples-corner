@@ -1,11 +1,15 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { animate, createScope } from 'animejs';
+import { animate, createScope, type Scope } from 'animejs';
 
-export function useCharAnimation() {
+interface UseCharAnimationReturn {
+  root: React.RefObject<HTMLDivElement | null>;
+}
+
+export function useCharAnimation(): UseCharAnimationReturn {
   const root = useRef<HTMLDivElement>(null);
-  const scope = useRef<ReturnType<typeof createScope> | null>(null);
+  const scope = useRef<Scope | null>(null);
 
   useEffect(() => {
     if (!root.current) return;
@@ -26,11 +30,7 @@ export function useCharAnimation() {
       });
     });
 
-    return () => {
-      if (scope.current) {
-        scope.current.revert();
-      }
-    };
+    return () => scope.current?.revert();
   }, []);
 
   return { root };
