@@ -16,6 +16,8 @@ export default function Pricing() {
       <PricingHeading />
       <BillingToggle isYearly={isYearly} setIsYearly={setIsYearly} />
       <PricingTierCards isYearly={isYearly} />
+
+      {/* TODO: Add social proof component here */}
       <FAQ />
       <TestimonialCarousel />
     </>
