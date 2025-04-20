@@ -8,7 +8,7 @@ export default function ChallengeHeading() {
   const { root } = useCharAnimation();
 
   return (
-    <section className="mb-6 overflow-hidden text-center">
+    <section className="mb-6 overflow-hidden p-4 text-center">
       <h1 className="font-primary text-primary mb-4 text-4xl leading-tight sm:text-5xl md:text-6xl">
         Couple&apos;s{' '}
         <span ref={root} className="inline-flex">

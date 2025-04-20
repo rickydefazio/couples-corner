@@ -30,7 +30,7 @@ export default function DesktopNavigation({
         <AuthButton
           isLoggedIn={isLoggedIn}
           onClick={onAuthClick}
-          className="border-primary text-primary hover:bg-neutral inline-flex h-9 w-26 items-center justify-center rounded-md border bg-white px-4 py-2 text-sm font-bold shadow-sm transition-all hover:animate-pulse"
+          className="border-primary text-primary inline-flex h-9 w-26 items-center justify-center rounded-md border bg-white px-4 py-2 text-sm font-bold shadow-sm transition-all hover:animate-pulse hover:bg-red-50"
         />
       </li>
     </ul>

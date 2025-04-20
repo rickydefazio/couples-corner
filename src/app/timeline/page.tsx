@@ -1,15 +1,15 @@
 import React from 'react';
 
 import AchievementSection from '@/components/Achievements/AchievementSection';
-import TimeTrackerCard from '@/components/LoveTrackerCard';
-
+import TimeTrackerCard from '@/components/TimeTrackerCard';
+import Divider from '@/components/Layout/Divider';
 export default function Timeline() {
   const startDate = '2022-07-30T00:00:00'; // Our First Date
-  // const startDate = '1987-09-26T00:00:00'; // My Parent's Anniversary
 
   return (
     <>
       <TimeTrackerCard startDate={startDate} />
+      <Divider />
       <AchievementSection startDate={startDate} />
     </>
   );

@@ -9,7 +9,6 @@ export default function AchievementBadge({
 }: AchievementBadgeProps) {
   return (
     <button
-      id={`achievement-${year}`}
       className={`border-primary relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-2 bg-gray-100 shadow-md transition-all ${
         unlocked
           ? 'border-primary scale-105 cursor-pointer border-3 bg-red-100/50 opacity-100 filter-none'

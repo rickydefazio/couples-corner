@@ -12,10 +12,7 @@ export default function TimeTracker({ startDate }: TimeTrackerProps) {
   if (!timeData) return null;
 
   return (
-    <div
-      id="output"
-      className="mx-4 my-4 flex flex-wrap justify-center gap-2 sm:gap-3 md:gap-4 xl:gap-2"
-    >
+    <div className="mx-4 my-4 flex flex-wrap justify-center gap-2 sm:gap-3 md:gap-4 xl:gap-2">
       <TimeBox value={timeData.years} label="Years" />
       <TimeBox value={timeData.months} label="Months" />
       <TimeBox value={timeData.days} label="Days" />

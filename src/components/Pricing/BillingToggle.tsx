@@ -15,7 +15,7 @@ export default function BillingToggle({
         className="relative mx-3 inline-flex h-6 w-12 cursor-pointer items-center rounded-full bg-gray-200"
       >
         <span
-          className={`inline-block h-4 w-4 transform rounded-full bg-white transition ${
+          className={`bg-primary border-primary-dark inline-block h-4 w-4 transform rounded-full border-1 transition ${
             isYearly ? 'translate-x-7' : 'translate-x-1'
           }`}
         ></span>
