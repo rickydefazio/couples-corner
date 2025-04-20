@@ -3,7 +3,7 @@
 import { useRef, useEffect } from 'react';
 import { animate, createScope, createSpring, type Scope } from 'animejs';
 import NavBar from '@/components/Navigation/NavBar';
-import Image from 'next/image';
+import Heart from '@/components/Heart';
 import Link from 'next/link';
 
 export default function Header() {
@@ -36,12 +36,7 @@ export default function Header() {
         <div className="font-primary text-primary flex items-center gap-1 sm:gap-2">
           <div ref={root} className="flex items-center">
             <span className="heart-logo inline-block text-xl sm:text-2xl">
-              <Image
-                src="/heart.svg"
-                alt="Couples Corner"
-                width={28}
-                height={28}
-              />
+              <Heart />
             </span>
           </div>
           <Link className="text-primary text-2xl lg:text-3xl" href="/">

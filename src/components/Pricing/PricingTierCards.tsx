@@ -2,18 +2,18 @@ import PricingTierCard from './PricingTierCard';
 
 export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
   const freeFeatures = [
-    { text: 'Digital Relationship Footprint' },
-    { text: 'Time in Love' },
-    { text: 'Milestone Achievements w/ Highlight Journal' },
+    { text: 'Digital Footprint' },
+    { text: 'Relationship Timeline' },
+    { text: 'Yearly Milestones with Highlight Journal' },
     { text: '1 Monthly Couple Challenge' },
     { text: 'Basic Experience with Occasional Ads' },
   ];
 
   const premiumFeatures = [
     { text: 'Everything in Basic' },
-    { text: 'Milestone Achievements w/ Photo Highlights' },
-    { text: '3 Monthly Couple Challenges' },
-    { text: 'Daily Relationship Insights' },
+    { text: 'Yearly Milestones with Photo Highlights' },
+    { text: '3 Monthly Couple Challenges w/ Badges' },
+    { text: 'Valuable Relationship Insights' },
     { text: 'Ad-Free Experience' },
   ];
 

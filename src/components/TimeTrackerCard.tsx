@@ -16,7 +16,7 @@ export default function TimeTrackerCard({ startDate }: { startDate: string }) {
       <div className="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-red-100/50"></div>
       <div className="absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-red-100/50"></div>
 
-      <div className="relative">
+      <div className="relative p-2">
         <TimeHeading />
 
         <TimeTracker startDate={startDate} />

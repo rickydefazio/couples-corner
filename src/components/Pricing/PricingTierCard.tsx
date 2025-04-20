@@ -51,14 +51,14 @@ export default function PricingTierCard({
           <>
             <span className="ml-1 text-sm text-gray-700">/month</span>
             {isYearly && (
-              <span className="ml-1 text-sm font-bold text-green-600">
+              <span className="ml-1.5 inline-block text-sm font-medium text-emerald-600">
                 ($47.99 billed annually)
               </span>
             )}
           </>
         )}
         {isPremium && (
-          <p className="mt-1 text-xs text-black opacity-80">
+          <p className="mt-1 text-xs text-black italic opacity-75">
             Less than the cost of a coffee date
           </p>
         )}

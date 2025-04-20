@@ -2,7 +2,7 @@ import Heart from '../Heart';
 
 export default function Divider() {
   return (
-    <div className="relative my-8">
+    <div className="relative my-12 py-6">
       <div aria-hidden="true" className="absolute inset-0 flex items-center">
         <div className="w-full border-t border-red-200" />
       </div>
