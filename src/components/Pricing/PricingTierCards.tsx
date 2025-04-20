@@ -6,13 +6,16 @@ export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
     { text: 'Relationship Timeline' },
     { text: 'Yearly Milestones with Highlight Journal' },
     { text: '1 Monthly Couple Challenge' },
+    { text: 'Challenge Badges' },
+    { text: 'Share Journey Directly to Social Media' },
     { text: 'Basic Experience with Occasional Ads' },
   ];
 
   const premiumFeatures = [
     { text: 'Everything in Basic' },
-    { text: 'Yearly Milestones with Photo Highlights' },
-    { text: '3 Monthly Couple Challenges w/ Badges' },
+    { text: 'Yearly Milestones with Photos Entries' },
+    { text: '3 Monthly Couple Challenges' },
+    { text: 'Exclusive Challenge Badges' },
     { text: 'Valuable Relationship Insights' },
     { text: 'Ad-Free Experience' },
   ];
