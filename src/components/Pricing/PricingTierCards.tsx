@@ -18,7 +18,7 @@ export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
   ];
 
   return (
-    <div className="flex flex-col items-center justify-center gap-8 p-2 md:flex-row">
+    <div className="flex flex-col items-center justify-center gap-8 p-2 md:flex-row md:items-stretch">
       <PricingTierCard
         title="Basic"
         price="Free"
