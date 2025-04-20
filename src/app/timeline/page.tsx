@@ -1,7 +1,7 @@
 import React from 'react';
 
 import AchievementSection from '@/components/Achievements/AchievementSection';
-import LoveTrackerCard from '@/components/LoveTrackerCard';
+import TimeTrackerCard from '@/components/LoveTrackerCard';
 
 export default function Timeline() {
   const startDate = '2022-07-30T00:00:00'; // Our First Date
@@ -9,7 +9,7 @@ export default function Timeline() {
 
   return (
     <>
-      <LoveTrackerCard startDate={startDate} />
+      <TimeTrackerCard startDate={startDate} />
       <AchievementSection startDate={startDate} />
     </>
   );

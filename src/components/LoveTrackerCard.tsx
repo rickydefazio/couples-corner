@@ -2,10 +2,10 @@
 
 import { useRef, useState } from 'react';
 import { useConfettiEffect } from '@/hooks/useConfettiEffect';
-import LoveHeading from './LoveHeading';
+import TimeHeading from './LoveHeading';
 import TimeTracker from './TimeTracker';
 
-export default function LoveTrackerCard({ startDate }: { startDate: string }) {
+export default function TimeTrackerCard({ startDate }: { startDate: string }) {
   const [isTriggered, setIsTriggered] = useState(false);
   const buttonRef = useRef(null);
 
@@ -17,7 +17,7 @@ export default function LoveTrackerCard({ startDate }: { startDate: string }) {
       <div className="absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-red-100/50"></div>
 
       <div className="relative">
-        <LoveHeading />
+        <TimeHeading />
 
         <TimeTracker startDate={startDate} />
 

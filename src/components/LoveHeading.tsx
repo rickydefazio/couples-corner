@@ -2,7 +2,7 @@ import React from 'react';
 
 import { useCharAnimation } from '@/hooks/useCharAnimation';
 
-export default function LoveHeading() {
+export default function TimeHeading() {
   const { root } = useCharAnimation();
 
   return (
