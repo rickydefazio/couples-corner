@@ -8,7 +8,7 @@ export default function ChallengeHeading() {
   const { root } = useCharAnimation();
 
   return (
-    <section className="overflow-hidden py-6 text-center">
+    <section className="mb-6 overflow-hidden text-center">
       <h1 className="font-primary text-primary mb-4 text-4xl leading-tight sm:text-5xl md:text-6xl">
         Couple&apos;s{' '}
         <span ref={root} className="inline-flex">
@@ -23,7 +23,7 @@ export default function ChallengeHeading() {
         Spice up your relationship with a monthly challenge!
       </p>
 
-      <div className="to-primary/10 mx-auto mb-16 max-w-3xl rounded-xl bg-gradient-to-br from-white p-6 text-center shadow-md">
+      <div className="to-primary/10 mx-auto max-w-3xl rounded-xl bg-gradient-to-br from-white p-6 text-center shadow-md">
         <p className="mb-4 text-gray-700">
           Each month, select <strong>one</strong> challenge that you&apos;d like
           to experience with your significant other. These experiences are

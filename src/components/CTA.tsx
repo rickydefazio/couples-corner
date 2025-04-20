@@ -10,7 +10,7 @@ export default function CTA({
   const sentences = description.split(/(?<=[.?!])\s+/);
 
   return (
-    <section className="border-primary to-primary/10 mt-16 rounded-xl bg-gradient-to-br from-white p-8 text-center shadow-md">
+    <section className="border-primary to-primary/10 my-6 rounded-xl bg-gradient-to-br from-white p-8 text-center shadow-md">
       <h3 className="font-primary text-primary mb-4 text-3xl">{title}</h3>
       <p className="mb-6 text-gray-500">
         {sentences.map((sentence, index) => (
