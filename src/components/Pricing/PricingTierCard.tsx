@@ -31,7 +31,7 @@ export default function PricingTierCard({
     >
       {isPremium && (
         <div className="bg-primary absolute -top-3 -right-2 rounded-full px-3 py-1 text-xs font-bold text-white shadow-md">
-          Most Popular
+          {isYearly ? 'Best Value' : 'Most Popular'}
         </div>
       )}
       <h3
