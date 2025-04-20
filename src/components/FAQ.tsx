@@ -28,7 +28,7 @@ export default function FAQ() {
   };
 
   return (
-    <div className="mx-auto mt-16 max-w-3xl">
+    <section className="mx-auto mt-16 max-w-3xl">
       <h2 className="font-primary text-primary mb-6 text-center text-3xl">
         Frequently Asked Questions
       </h2>
@@ -55,6 +55,6 @@ export default function FAQ() {
           </div>
         </div>
       ))}
-    </div>
+    </section>
   );
 }

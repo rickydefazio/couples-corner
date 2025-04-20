@@ -32,7 +32,7 @@ export default function Header() {
 
   return (
     <header className="w-full border-b border-slate-200 bg-white">
-      <div className="flex h-16 items-center justify-between px-4 md:mx-auto md:px-6 lg:container">
+      <section className="flex h-16 items-center justify-between px-4 md:mx-auto md:px-6 lg:container">
         <div className="font-primary text-primary flex items-center gap-1 sm:gap-2">
           <div ref={root} className="flex items-center">
             <span className="heart-logo inline-block text-xl sm:text-2xl">
@@ -50,7 +50,7 @@ export default function Header() {
         </div>
 
         <NavBar />
-      </div>
+      </section>
     </header>
   );
 }

@@ -44,7 +44,7 @@ export default function TestimonialCarousel() {
   const resumeAutoPlay = () => setAutoPlayEnabled(true);
 
   return (
-    <div className="relative mt-16">
+    <section className="relative mt-16">
       <div
         className="overflow-hidden"
         ref={emblaRef}
@@ -65,6 +65,6 @@ export default function TestimonialCarousel() {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

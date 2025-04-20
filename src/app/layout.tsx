@@ -41,9 +41,9 @@ export default function RootLayout({
         <main className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-white">
           <FloatingHearts />
 
-          <div className="container mx-auto max-w-5xl px-4 py-20">
+          <section className="container mx-auto max-w-5xl px-4 py-20">
             {children}
-          </div>
+          </section>
         </main>
 
         <Footer />

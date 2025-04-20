@@ -23,7 +23,7 @@ export default function ChallengeHeading() {
         Spice up your relationship with a monthly challenge!
       </p>
 
-      <div className="to-primary/10 mx-auto max-w-3xl rounded-xl bg-gradient-to-br from-white p-6 text-center shadow-md">
+      <section className="to-primary/10 mx-auto max-w-3xl rounded-xl bg-gradient-to-br from-white p-6 text-center shadow-md">
         <p className="mb-4 text-gray-700">
           Each month, select <strong>one</strong> challenge that you&apos;d like
           to experience with your significant other. These experiences are
@@ -41,7 +41,7 @@ export default function ChallengeHeading() {
             </span>
           </p>
         </div>
-      </div>
+      </section>
     </section>
   );
 }
