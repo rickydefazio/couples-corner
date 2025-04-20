@@ -1,6 +1,3 @@
-import { useConfettiEffect } from '@/hooks/useConfettiEffect';
-import React, { useRef, useState } from 'react';
-
 interface Feature {
   text: string;
 }
@@ -24,11 +21,6 @@ export default function PricingTierCard({
   buttonText,
   isPremium = false,
 }: PricingTierCardProps) {
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const [isTriggered, setIsTriggered] = useState(false);
-
-  useConfettiEffect(buttonRef, isTriggered);
-
   return (
     <div
       className={`flex flex-1 flex-col rounded-xl p-6 text-left shadow-md transition-all hover:shadow-lg ${
@@ -70,8 +62,6 @@ export default function PricingTierCard({
       </div>
 
       <button
-        ref={buttonRef}
-        onClick={() => setIsTriggered(true)}
         className={`mt-auto w-full cursor-pointer rounded-full px-4 py-2 font-bold transition-colors active:scale-95 ${
           isPremium
             ? 'bg-primary hover:bg-primary-dark animate-pulse text-white'
