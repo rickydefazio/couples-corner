@@ -18,7 +18,7 @@ export default function DesktopNavigation({
   onAuthClick,
 }: DesktopNavigationProps) {
   return (
-    <ul className="hidden items-center space-x-6 md:flex">
+    <ul className="hidden items-center space-x-6 lg:flex">
       {items.map((item) => (
         <li key={item.name}>
           <NavLink href={item.href} isActive={currentPath === item.href}>

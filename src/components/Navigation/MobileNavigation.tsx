@@ -25,13 +25,13 @@ export default function MobileNavigation({
     <>
       {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 md:hidden"
+          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
           onClick={onLinkClick}
           aria-hidden="true"
         />
       )}
       <div
-        className={`fixed top-0 right-0 z-50 h-full w-full bg-white transition-transform duration-300 ease-in-out sm:w-[60%] md:hidden ${
+        className={`fixed top-0 right-0 z-50 h-full w-full bg-white transition-transform duration-300 ease-in-out sm:w-[60%] lg:hidden ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
