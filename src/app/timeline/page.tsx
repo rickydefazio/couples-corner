@@ -1,6 +1,6 @@
 import React from 'react';
 
-import AchievementSection from '@/components/AchievementSection';
+import AchievementSection from '@/components/Achievements/AchievementSection';
 import LoveTrackerCard from '@/components/LoveTrackerCard';
 
 export default function Timeline() {
