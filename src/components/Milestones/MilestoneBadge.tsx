@@ -1,12 +1,12 @@
-interface AchievementBadgeProps {
+interface MilestoneBadgeProps {
   year: number;
   unlocked: boolean;
 }
 
-export default function AchievementBadge({
+export default function MilestoneBadge({
   year,
   unlocked,
-}: AchievementBadgeProps) {
+}: MilestoneBadgeProps) {
   return (
     <button
       className={`border-primary relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-2 bg-gray-100 shadow-md transition-all ${
@@ -15,7 +15,7 @@ export default function AchievementBadge({
           : 'cursor-not-allowed opacity-30 grayscale filter'
       } hover:-translate-y-1 hover:shadow-lg active:scale-100`}
       data-year={year}
-      aria-label={`${year} ${year === 1 ? 'Year' : 'Years'} Achievement ${unlocked ? 'Unlocked' : 'Locked'}`}
+      aria-label={`${year} ${year === 1 ? 'Year' : 'Years'} Milestone ${unlocked ? 'Unlocked' : 'Locked'}`}
       type="button"
     >
       <div className="flex h-full w-full flex-col items-center justify-center p-2 text-center">

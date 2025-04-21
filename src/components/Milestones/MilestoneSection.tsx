@@ -1,21 +1,17 @@
 'use client';
 
 import React from 'react';
-import AchievementBadge from './AchievementBadge';
-import { useAchievements } from '@/hooks/useAchievements';
+import MilestoneBadge from './MilestoneBadge';
+import { useMilestones } from '@/hooks/useMilestones';
 
-interface AchievementSectionProps {
+interface MilestoneSectionProps {
   startDate: string;
 }
 
-const achievementMilestones = new Array(50)
-  .fill(0)
-  .map((_, index) => index + 1);
+const milestones = new Array(50).fill(0).map((_, index) => index + 1);
 
-export default function AchievementSection({
-  startDate,
-}: AchievementSectionProps) {
-  const { completedYears } = useAchievements(startDate);
+export default function MilestoneSection({ startDate }: MilestoneSectionProps) {
+  const { completedYears } = useMilestones(startDate);
 
   return (
     <section className="mt-8 pt-6 sm:mt-10 sm:pt-8 md:mt-12">
@@ -42,9 +38,9 @@ export default function AchievementSection({
           </div>
         </div>
         <div className="flex flex-wrap justify-center gap-4">
-          {achievementMilestones.map((year, index) => (
+          {milestones.map((year, index) => (
             <div key={index} className="flex justify-center">
-              <AchievementBadge year={year} unlocked={year <= completedYears} />
+              <MilestoneBadge year={year} unlocked={year <= completedYears} />
             </div>
           ))}
         </div>

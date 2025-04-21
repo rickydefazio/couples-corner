@@ -9,9 +9,9 @@ A beautiful, interactive relationship app that celebrates your love journey with
 ### Currently Available
 
 - **Interactive Love Timer**: Track years, months, days, hours, minutes, and seconds since your relationship began
-- **Milestone Achievements**: Unlock special badges as your relationship reaches important yearly milestones (1-50 years)
+- **Milestones**: Unlock special badges as your relationship reaches important yearly milestones (1-50 years)
 - **Beautiful Animations**: Enjoy floating hearts, animated text effects, and a visually appealing interface
-- **Celebration Effects**: Experience confetti animations when unlocking new achievements
+- **Celebration Effects**: Experience confetti animations for various events
 - **Responsive Design**: Works beautifully on both desktop and mobile devices
 - **Monthly Challenges**: Access relationship-strengthening activities designed for couples
 
@@ -27,14 +27,14 @@ A beautiful, interactive relationship app that celebrates your love journey with
 
 - Digital Relationship Footprint
 - Time in Love Tracker
-- Milestone Achievements with Highlight Journal
+- Milestones with Highlight Journal
 - 1 Monthly Couple Challenge
 - Ad-Supported Experience
 
 ### Premium
 
 - Everything in Basic
-- Milestone Achievements with Photo Highlights
+- Milestones with Photo Highlights
 - 3 Monthly Couple Challenges
 - Daily Relationship Insights
 - Ad-Free Experience

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import AchievementSection from '@/components/Achievements/AchievementSection';
+import MilestoneSection from '@/components/Milestones/MilestoneSection';
 import TimeTrackerCard from '@/components/TimeTrackerCard';
 import Divider from '@/components/Layout/Divider';
 export default function Timeline() {
@@ -10,7 +10,7 @@ export default function Timeline() {
     <>
       <TimeTrackerCard startDate={startDate} />
       <Divider />
-      <AchievementSection startDate={startDate} />
+      <MilestoneSection startDate={startDate} />
     </>
   );
 }
