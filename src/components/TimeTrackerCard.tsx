@@ -29,7 +29,7 @@ export default function TimeTrackerCard({ startDate }: { startDate: string }) {
             }}
             className="bg-primary hover:bg-primary-dark inline-flex h-10 cursor-pointer items-center justify-center rounded-md px-4 py-2 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg active:scale-95"
           >
-            Share Our Love Story
+            Share Your Love Story
           </button>
         </div>
       </div>
