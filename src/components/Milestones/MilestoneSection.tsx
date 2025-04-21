@@ -16,12 +16,12 @@ export default function MilestoneSection({ startDate }: MilestoneSectionProps) {
   return (
     <section className="mt-8 pt-6 sm:mt-10 sm:pt-8 md:mt-12">
       <h2 className="font-primary text-primary mb-4 text-center text-4xl leading-normal sm:text-5xl md:mb-6">
-        Our Love Journey
+        Your Love Journey
       </h2>
 
       <section>
         <p className="mb-8 px-2 text-center text-gray-500 italic sm:mb-10 sm:text-lg lg:mb-12">
-          &quot;Beautiful memories we&apos;ve shared together&quot;
+          &quot;Beautiful memories you&apos;ve shared together&quot;
         </p>
 
         <div className="mb-16 p-4">

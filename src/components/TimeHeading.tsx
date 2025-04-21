@@ -18,7 +18,7 @@ export default function TimeHeading() {
         </span>
       </h1>
       <p className="mb-6 px-2 text-lg text-gray-500 italic sm:mb-8 sm:text-xl">
-        &quot;Every moment with you is worth celebrating&quot;
+        &quot;Every moment together is worth celebrating&quot;
       </p>
     </section>
   );

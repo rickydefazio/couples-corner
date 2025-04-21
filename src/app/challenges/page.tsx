@@ -11,6 +11,8 @@ export default function ChallengePage() {
       <ChallengeCollection />
 
       <Divider />
+
+      {/* Premium members should see Relationship Insights */}
       <CTA
         title="Did you know..."
         description={`Premium challenges include a 🌶️ meter! Add to the adventures with fun, new, and suggestive challenges.`}
