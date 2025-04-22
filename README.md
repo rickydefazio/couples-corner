@@ -25,18 +25,21 @@ A beautiful, interactive relationship app that celebrates your love journey with
 
 ### Basic (Free)
 
-- Digital Relationship Footprint
-- Time in Love Tracker
-- Milestones with Highlight Journal
+- Digital Footprint
+- Relationship Timeline
+- Yearly Milestones with Highlight Journal
 - 1 Monthly Couple Challenge
-- Ad-Supported Experience
+- Challenge Badges
+- Share Journey Directly to Social Media
+- Basic Experience with Occasional Ads
 
 ### Premium
 
 - Everything in Basic
-- Milestones with Photo Highlights
+- Yearly Milestones with Photos Entries
 - 3 Monthly Couple Challenges
-- Daily Relationship Insights
+- Exclusive Challenge Badges
+- Valuable Relationship Insights
 - Ad-Free Experience
 
 ## 🚀 Getting Started
@@ -85,12 +88,12 @@ A beautiful, interactive relationship app that celebrates your love journey with
 - [React 19](https://react.dev/) - UI library
 - [TypeScript](https://www.typescriptlang.org/) - Type-safe JavaScript
 - [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
-- [Anime.js](https://animejs.com/) - JavaScript animation library
+- [Framer Motion](https://www.framer.com/motion/) - React animation library
+- [lucide-react](https://github.com/lucide-icons/lucide/tree/main/packages/lucide-react) - Icon library
 - [Canvas Confetti](https://www.npmjs.com/package/canvas-confetti) - Celebration effects
 - [Embla Carousel](https://www.embla-carousel.com/) - Carousel/slider component
 
 ### Coming Integrations
 
-- [Clerk](https://clerk.com/) - Authentication and user management
-- [Supabase](https://supabase.com/) - Database and backend services
+- [Appwrite](https://appwrite.io/) - Authentication, user management, database, and backend services
 - [Stripe](https://stripe.com/) - Payment processing

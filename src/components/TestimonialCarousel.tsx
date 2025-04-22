@@ -17,6 +17,11 @@ export default function TestimonialCarousel() {
         'The couple challenges have brought so much joy to our relationship.',
       author: 'Paul & Isabelle',
     },
+    {
+      quote:
+        'We love the monthly challenges! They keep us connected and bring a lot of laughs.',
+      author: 'Renee & Chris',
+    },
   ];
 
   const AUTOPLAY_INTERVAL = 6000;
