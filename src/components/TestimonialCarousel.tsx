@@ -4,6 +4,9 @@ import { useEffect, useCallback, useState } from 'react';
 type Testimonial = {
   quote: string;
   author: string;
+  isPremiumMember: boolean;
+  rating: number; // Out of 5
+  yearsTogether: number;
 };
 
 export default function TestimonialCarousel() {
@@ -11,16 +14,25 @@ export default function TestimonialCarousel() {
     {
       quote: 'Premium tier has been a relationship game-changer for us!',
       author: 'Riccardo & Asmara',
+      isPremiumMember: true,
+      rating: 5,
+      yearsTogether: 3,
     },
     {
       quote:
         'The couple challenges have brought so much joy to our relationship.',
       author: 'Paul & Isabelle',
+      isPremiumMember: true,
+      rating: 4,
+      yearsTogether: 2,
     },
     {
       quote:
         'We love the monthly challenges! They keep us connected and bring a lot of laughs.',
       author: 'Renee & Chris',
+      isPremiumMember: true,
+      rating: 5,
+      yearsTogether: 5,
     },
   ];
 
@@ -48,6 +60,18 @@ export default function TestimonialCarousel() {
   const pauseAutoPlay = () => setAutoPlayEnabled(false);
   const resumeAutoPlay = () => setAutoPlayEnabled(true);
 
+  const renderStars = (rating: number) => {
+    return (
+      <div className="flex justify-center">
+        {[...Array(5)].map((_, i) => (
+          <span key={i} className="text-yellow-400">
+            {i < rating ? '★' : '☆'}
+          </span>
+        ))}
+      </div>
+    );
+  };
+
   return (
     <section className="relative mt-16">
       <div
@@ -60,11 +84,22 @@ export default function TestimonialCarousel() {
           {testimonials.map((testimonial, index) => (
             <div
               key={index}
-              className="flex min-h-[160px] min-w-full flex-col justify-center rounded-full bg-gray-50 p-6 text-center text-gray-700 italic opacity-80 transition-opacity duration-500"
+              className="flex min-h-[240px] min-w-full flex-col justify-center rounded-full bg-gray-50 p-6 text-center text-gray-700 opacity-80 transition-opacity duration-500"
             >
-              <p className="text-lg">&quot;{testimonial.quote}&quot;</p>
+              {renderStars(testimonial.rating)}
+              <p className="mt-3 italic">&quot;{testimonial.quote}&quot;</p>
               <div className="text-primary mt-2 font-medium">
                 - {testimonial.author}
+              </div>
+              <div className="mt-3 flex justify-center space-x-3">
+                <span className="rounded-full bg-pink-100 px-3 py-1 text-xs text-pink-800">
+                  {testimonial.yearsTogether} years together
+                </span>
+                {testimonial.isPremiumMember && (
+                  <span className="rounded-full bg-purple-100 px-3 py-1 text-xs text-purple-800">
+                    Verified Premium Member
+                  </span>
+                )}
               </div>
             </div>
           ))}

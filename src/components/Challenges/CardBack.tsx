@@ -1,7 +1,8 @@
 import React from 'react';
+import { motion, Variants } from 'framer-motion';
 import { type Challenge } from '@/components/Challenges/ChallengeCollection';
-import BadgeDisplay from "@/components/Challenges/BadgeDisplay";
-import ExpectationsList from "@/components/Challenges/ExpectationList";
+import BadgeDisplay from '@/components/Challenges/BadgeDisplay';
+import ExpectationsList from '@/components/Challenges/ExpectationList';
 
 interface CardBackProps {
   challenge: Challenge;
@@ -18,33 +19,94 @@ export default function CardBack({
 }: CardBackProps) {
   const { title, description, badge, expectations } = challenge;
 
+  // Define variants for the animations
+  const containerVariants: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        delay: 0.3,
+        when: 'beforeChildren',
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
+  const titleVariants: Variants = {
+    hidden: { x: 20, opacity: 0 },
+    visible: {
+      x: 0,
+      opacity: 1,
+      transition: {
+        type: 'spring',
+        stiffness: 100,
+      },
+    },
+  };
+
+  const itemVariants: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+    },
+  };
+
   return (
-    <div
-      className={`absolute h-full w-full rotate-y-180 overflow-hidden rounded-xl bg-white shadow-md transition-all backface-hidden hover:shadow-lg ${showDetails ? 'z-0' : 'z-1'}`}
+    <motion.div
+      className={`absolute h-full w-full overflow-hidden rounded-xl bg-white shadow-md backface-hidden hover:shadow-lg ${showDetails ? 'z-0' : 'z-1'}`}
+      initial={{ rotateY: 180 }}
     >
-      <div className="flex h-full flex-col p-5">
+      <motion.div
+        className="flex h-full flex-col p-5"
+        variants={containerVariants}
+        initial="hidden"
+        animate={showDetails ? 'visible' : 'hidden'}
+      >
         <div className="flex flex-1 flex-col">
-          <h3 className="font-primary text-primary mb-4 text-2xl">{title}</h3>
-          <p className="mb-6 line-clamp-5 text-gray-600">{description}</p>
+          <motion.h3
+            className="font-primary text-primary mb-4 text-2xl"
+            variants={titleVariants}
+          >
+            {title}
+          </motion.h3>
 
-          <ExpectationsList expectations={expectations} />
+          <motion.p
+            className="mb-6 line-clamp-5 text-gray-600"
+            variants={itemVariants}
+          >
+            {description}
+          </motion.p>
 
-          {badge && <BadgeDisplay badge={badge} />}
+          <motion.div variants={itemVariants}>
+            <ExpectationsList expectations={expectations} />
+          </motion.div>
+
+          {badge && (
+            <motion.div className="my-auto pb-2" variants={itemVariants}>
+              <BadgeDisplay badge={badge} />
+            </motion.div>
+          )}
         </div>
 
-        <div className="flex gap-3">
-          <button
+        <motion.div className="flex gap-3" variants={itemVariants}>
+          <motion.button
             onClick={onCardClick}
             disabled={isFlipping}
-            className="border-primary text-primary hover:bg-primary/5 flex-1 cursor-pointer rounded-full border font-bold active:scale-95 disabled:cursor-not-allowed"
+            className="border-primary text-primary hover:bg-primary/5 flex-1 cursor-pointer rounded-full border font-bold disabled:cursor-not-allowed"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.95 }}
           >
             Back
-          </button>
-          <button className="bg-primary hover:bg-primary-dark flex-1 cursor-pointer rounded-full font-bold text-white transition active:scale-95">
+          </motion.button>
+          <motion.button
+            className="bg-primary hover:bg-primary-dark flex-1 cursor-pointer rounded-full font-bold text-white transition"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.95 }}
+          >
             Select
-          </button>
-        </div>
-      </div>
-    </div>
+          </motion.button>
+        </motion.div>
+      </motion.div>
+    </motion.div>
   );
 }

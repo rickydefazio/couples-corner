@@ -35,7 +35,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${montserrat.variable} ${pacifico.variable}`}>
-      <body className="font-secondary overflow-x-hidden antialiased">
+      <body
+        className="font-secondary overflow-x-hidden antialiased"
+        suppressHydrationWarning
+      >
         <Header />
 
         <main className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-white">

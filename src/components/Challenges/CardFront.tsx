@@ -1,9 +1,9 @@
 import React from 'react';
 import Image from 'next/image';
-
+import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { Challenge } from '@/components/Challenges/ChallengeCollection';
-import TagList from "@/components/Challenges/TagList";
+import TagList from '@/components/Challenges/TagList';
 
 interface CardFrontProps {
   challenge: Challenge;
@@ -22,8 +22,9 @@ export default function CardFront({
     challenge;
 
   return (
-    <div
-      className={`absolute h-full w-full rotate-y-0 overflow-hidden rounded-xl bg-white shadow-md transition-all backface-hidden hover:shadow-lg ${showDetails ? 'z-0' : 'z-1'}`}
+    <motion.div
+      className={`absolute h-full w-full overflow-hidden rounded-xl bg-white shadow-md backface-hidden hover:shadow-lg ${showDetails ? 'z-0' : 'z-1'}`}
+      initial={{ rotateY: 0 }}
     >
       <div className="flex h-full flex-col">
         <div className="relative h-52 overflow-hidden">
@@ -35,19 +36,38 @@ export default function CardFront({
           />
 
           {isPremium && (
-            <div className="absolute top-3 right-3 px-3 py-1 text-xs">
+            <motion.div
+              className="absolute top-3 right-3 px-3 py-1 text-xs"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+            >
               {spice}
-            </div>
+            </motion.div>
           )}
 
           {completed && (
-            <div className="bg-primary absolute top-3 left-3 rounded-full p-1.5 text-white shadow-md">
+            <motion.div
+              className="bg-primary absolute top-3 left-3 rounded-full p-1.5 text-white shadow-md"
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{
+                type: 'spring',
+                stiffness: 260,
+                damping: 20,
+              }}
+            >
               <Check size={16} />
-            </div>
+            </motion.div>
           )}
         </div>
 
-        <div className="flex flex-1 flex-col justify-between p-4">
+        <motion.div
+          className="flex flex-1 flex-col justify-between p-4"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.1 }}
+        >
           <div>
             <h3 className="font-primary text-primary mb-2 text-xl">{title}</h3>
             <p className="line-clamp-4 overflow-hidden text-sm text-gray-600">
@@ -56,18 +76,20 @@ export default function CardFront({
           </div>
 
           <TagList tags={tags} />
-        </div>
+        </motion.div>
 
         <div className="px-4 pb-4">
-          <button
+          <motion.button
             onClick={onCardClick}
             disabled={isFlipping}
-            className="border-primary text-primary hover:bg-primary/5 w-full cursor-pointer rounded-lg border px-4 py-2 text-sm font-bold active:scale-95 disabled:cursor-not-allowed"
+            className="border-primary text-primary hover:bg-primary/5 w-full cursor-pointer rounded-lg border px-4 py-2 text-sm font-bold disabled:cursor-not-allowed"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.95 }}
           >
             View Details
-          </button>
+          </motion.button>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

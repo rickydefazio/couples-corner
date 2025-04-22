@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export default function FAQ() {
   const faqItems = [
@@ -28,33 +29,61 @@ export default function FAQ() {
   };
 
   return (
-    <section className="mx-auto mt-16 max-w-3xl">
-      <h2 className="font-primary text-primary mb-6 text-center text-3xl">
+    <motion.section
+      className="mx-auto mt-16 max-w-3xl"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+    >
+      <motion.h2
+        className="font-primary text-primary mb-6 text-center text-3xl"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.2, duration: 0.4 }}
+      >
         Frequently Asked Questions
-      </h2>
+      </motion.h2>
 
       {faqItems.map((faq, index) => (
-        <div key={index} className="mb-4 border-b border-gray-200 pb-4">
-          <button
+        <motion.div
+          key={index}
+          className="mb-4 border-b border-gray-200 pb-4"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 * index, duration: 0.4 }}
+        >
+          <motion.button
             className="flex w-full cursor-pointer items-center justify-between rounded-full px-4 py-2 text-left transition-all hover:bg-gray-50"
             onClick={() => toggleFAQ(index)}
+            whileHover={{ scale: 1.01 }}
+            whileTap={{ scale: 0.99 }}
           >
             <h3 className="text-lg font-medium text-gray-700">
               {faq.question}
             </h3>
-            <span className="text-primary text-2xl">
+            <motion.span
+              className="text-primary text-2xl"
+              animate={{ rotate: openFaqIndex === index ? 180 : 0 }}
+              transition={{ duration: 0.3 }}
+            >
               {openFaqIndex === index ? '−' : '+'}
-            </span>
-          </button>
-          <div
-            className={`mt-2 text-gray-700 ${
-              openFaqIndex === index ? 'block' : 'hidden'
-            }`}
-          >
-            <p>{faq.answer}</p>
-          </div>
-        </div>
+            </motion.span>
+          </motion.button>
+          <AnimatePresence>
+            {openFaqIndex === index && (
+              <motion.div
+                className="mt-2 overflow-hidden text-gray-700"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.3, ease: 'easeInOut' }}
+              >
+                <p>{faq.answer}</p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
       ))}
-    </section>
+    </motion.section>
   );
 }
