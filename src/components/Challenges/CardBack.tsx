@@ -1,7 +1,7 @@
 import React from 'react';
 import { type Challenge } from '@/components/Challenges/ChallengeCollection';
-import BadgeDisplay from './BadgeDisplay';
-import ExpectationsList from './ExpectationList';
+import BadgeDisplay from "@/components/Challenges/BadgeDisplay";
+import ExpectationsList from "@/components/Challenges/ExpectationList";
 
 interface CardBackProps {
   challenge: Challenge;

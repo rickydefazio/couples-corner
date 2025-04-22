@@ -2,14 +2,26 @@
 
 import { useRef, useState } from 'react';
 import { useConfettiEffect } from '@/hooks/useConfettiEffect';
-import TimeHeading from './TimeHeading';
-import TimeBoxContainer from './TimeBoxContainer';
+import TimeHeading from "@/components/TimeTracker/TimeHeading";
+import TimeBoxContainer from "@/components/TimeTracker/TimeBoxContainer";
+import Modal from "@/components/Modal";
 
 export default function TimeTracker({ startDate }: { startDate: string }) {
   const [isTriggered, setIsTriggered] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const buttonRef = useRef(null);
 
   useConfettiEffect(buttonRef, isTriggered);
+
+  const handleOpenModal = () => {
+    setIsTriggered(true);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setIsTriggered(false);
+  };
 
   return (
     <div className="relative mb-14 overflow-hidden rounded-3xl bg-gradient-to-br from-white to-red-50 p-8 shadow-lg sm:mb-16 md:mb-18 md:p-12 lg:mb-20 xl:mb-22">
@@ -24,15 +36,26 @@ export default function TimeTracker({ startDate }: { startDate: string }) {
         <div className="mt-8 flex justify-center">
           <button
             ref={buttonRef}
-            onClick={() => {
-              setIsTriggered(true);
-            }}
+            onClick={handleOpenModal}
             className="bg-primary hover:bg-primary-dark inline-flex h-10 cursor-pointer items-center justify-center rounded-md px-4 py-2 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg active:scale-95"
           >
             Share Your Love Story
           </button>
         </div>
       </div>
+
+      <Modal
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        title="Share Your Love Story"
+      >
+        <div className="space-y-4 py-2">
+          <p className="text-gray-700 dark:text-gray-300">
+            Share the love story with friends and family!
+          </p>
+          {/* Add your share functionality here */}
+        </div>
+      </Modal>
     </div>
   );
 }

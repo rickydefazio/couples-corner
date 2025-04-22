@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import MilestoneBadge from './MilestoneBadge';
+import MilestoneBadge from "@/components/Milestones/MilestoneBadge";
 import { useMilestones } from '@/hooks/useMilestones';
 import { useJournal } from '@/hooks/useJournal';
 import Journal from '@/components/Journal';

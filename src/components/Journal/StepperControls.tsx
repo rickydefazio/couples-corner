@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { type StepperControlsProps } from './types';
+import { type StepperControlsProps } from "@/components/Journal/types";
 
 export const StepperControls = ({
   step,

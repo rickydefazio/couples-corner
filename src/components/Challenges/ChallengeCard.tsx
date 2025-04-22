@@ -3,9 +3,9 @@
 import React from 'react';
 import { Challenge } from '@/components/Challenges/ChallengeCollection';
 import { useCardFlip } from '@/hooks/useCardFlip';
-import CardFront from './CardFront';
-import CardBack from './CardBack';
-import PremiumOverlay from './PremiumOverlay';
+import CardFront from "@/components/Challenges/CardFront";
+import CardBack from "@/components/Challenges/CardBack";
+import PremiumOverlay from "@/components/Challenges/PremiumOverlay";
 
 interface ChallengeCardProps {
   challenge: Challenge;

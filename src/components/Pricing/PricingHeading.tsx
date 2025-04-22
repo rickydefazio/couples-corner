@@ -1,5 +1,5 @@
 import React from 'react';
-import AnimatedText from '../AnimatedText';
+import AnimatedText from "@/components/AnimatedText";
 
 export default function PricingHeading() {
   return (

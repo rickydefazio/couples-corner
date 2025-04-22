@@ -1,5 +1,5 @@
 import React from 'react';
-import TimeBox from './TimeBox';
+import TimeBox from "@/components/TimeTracker/TimeBox";
 import { useTimeTracking } from '@/hooks/useTimeTracking';
 
 interface TimeTrackerProps {

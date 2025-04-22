@@ -1,5 +1,5 @@
 import { Variants } from 'framer-motion';
-import { DirectionType } from './types';
+import { DirectionType } from "@/components/Journal/types";
 
 export const animations = {
   overlay: {

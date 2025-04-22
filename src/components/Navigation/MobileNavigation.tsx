@@ -1,5 +1,5 @@
-import AuthButton from './AuthButton';
-import NavLink from './NavLink';
+import AuthButton from "@/components/Navigation/AuthButton";
+import NavLink from "@/components/Navigation/NavLink";
 
 type MobileNavigationProps = {
   items: {

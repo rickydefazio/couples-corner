@@ -3,7 +3,7 @@ import Image from 'next/image';
 
 import { Check } from 'lucide-react';
 import { Challenge } from '@/components/Challenges/ChallengeCollection';
-import TagList from './TagList';
+import TagList from "@/components/Challenges/TagList";
 
 interface CardFrontProps {
   challenge: Challenge;

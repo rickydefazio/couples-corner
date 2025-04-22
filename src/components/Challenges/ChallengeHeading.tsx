@@ -1,6 +1,6 @@
 'use client';
 
-import AnimatedText from '../AnimatedText';
+import AnimatedText from "@/components/AnimatedText";
 
 export default function ChallengeHeading() {
   const daysUntilNextChallenge = 10; // TODO: Get this from the database

@@ -1,4 +1,4 @@
-import ChallengeCard from './ChallengeCard';
+import ChallengeCard from "@/components/Challenges/ChallengeCard";
 
 import { Heart, Clock, MapPin, ShoppingBag, Award, Car } from 'lucide-react';
 

@@ -1,8 +1,8 @@
 import { Pencil, Check } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { type SummaryViewProps } from './types';
-import { PROMPT_LABELS } from './constants';
-import { animations } from './animations';
+import { type SummaryViewProps } from "@/components/Journal/types";
+import { PROMPT_LABELS } from "@/components/Journal/constants";
+import { animations } from "@/components/Journal/animations";
 
 export const SummaryView = ({
   answers,

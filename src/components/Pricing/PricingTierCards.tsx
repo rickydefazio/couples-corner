@@ -1,4 +1,4 @@
-import PricingTierCard from './PricingTierCard';
+import PricingTierCard from "@/components/Pricing/PricingTierCard";
 
 export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
   const freeFeatures = [

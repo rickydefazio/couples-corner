@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import Heart from './Heart';
+import Heart from "@/components/Heart";
 
 export default function HeartbeatAnimation() {
   return (

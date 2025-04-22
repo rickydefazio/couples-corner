@@ -1,5 +1,5 @@
 import { BookOpen, X } from 'lucide-react';
-import { type ModalHeaderProps } from './types';
+import { type ModalHeaderProps } from "@/components/Journal/types";
 
 export const ModalHeader = ({ year, onClose }: ModalHeaderProps) => (
   <div className="bg-primary flex items-center justify-between p-5 shadow-sm">
