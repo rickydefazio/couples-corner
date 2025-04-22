@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
-import { CheckIcon } from '@/components/Icons';
+
+import { Check } from 'lucide-react';
 import { Challenge } from '@/components/Challenges/ChallengeCollection';
 import TagList from './TagList';
 
@@ -41,7 +42,7 @@ export default function CardFront({
 
           {completed && (
             <div className="bg-primary absolute top-3 left-3 rounded-full p-1.5 text-white shadow-md">
-              <CheckIcon size={16} />
+              <Check size={16} />
             </div>
           )}
         </div>

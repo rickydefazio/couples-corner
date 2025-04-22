@@ -1,10 +1,10 @@
 import React from 'react';
-import { LockIcon } from '@/components/Icons';
+import { Lock } from 'lucide-react';
 
 export default function PremiumOverlay() {
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center rounded-xl bg-slate-900/50 p-6 text-center text-white backdrop-blur-sm">
-      <LockIcon size={32} />
+      <Lock size={32} />
       <h4 className="mt-2 text-lg font-bold">Premium Challenge</h4>
       <p className="mt-1 text-sm text-white/80">
         Upgrade to unlock this and other premium challenges

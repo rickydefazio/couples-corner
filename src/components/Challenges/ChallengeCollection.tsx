@@ -1,12 +1,6 @@
 import ChallengeCard from './ChallengeCard';
-import {
-  HeartIcon,
-  ClockIcon,
-  MapPinIcon,
-  ShoppingBagIcon,
-  CarIcon,
-  AwardIcon,
-} from '@/components/Icons';
+
+import { Heart, Clock, MapPin, ShoppingBag, Award, Car } from 'lucide-react';
 
 interface Tag {
   icon: React.ReactNode;
@@ -38,19 +32,19 @@ export default function ChallengeCollection() {
       description:
         "The day's final light guides you to a secret destination. Pack a blanket and follow the map to where the horizon meets your wildest dreams...",
       tags: [
-        { icon: <MapPinIcon />, label: 'Outdoor' },
-        { icon: <ClockIcon />, label: '3-4 Hours' },
-        { icon: <CarIcon />, label: 'Transportation' },
-        { icon: <HeartIcon />, label: 'Medium Cost' },
+        { icon: <MapPin size={16} />, label: 'Outdoor' },
+        { icon: <Clock size={16} />, label: '3-4 Hours' },
+        { icon: <Car size={16} />, label: 'Transportation' },
+        { icon: <Heart size={16} />, label: 'Medium Cost' },
       ],
       spice: '🌶️',
       image: '/picnic.png?height=400&width=300',
-      completed: false,
+      completed: true,
       locked: false,
       isPremium: false,
       badge: {
         name: 'Adventurers',
-        image: <AwardIcon size={20} fill="currentColor" />,
+        image: <Award size={20} fill="currentColor" />,
       },
       expectations: [
         'Intimate moments together',
@@ -64,10 +58,10 @@ export default function ChallengeCollection() {
       description:
         'Dim the lights, set out your favorite snacks, and prepare for a night of playful competition. Every move brings you closer, as strategy meets laughter in this intimate board game showdown...',
       tags: [
-        { icon: <MapPinIcon />, label: 'Indoor' },
-        { icon: <ClockIcon />, label: '2-3 Hours' },
-        { icon: <HeartIcon />, label: 'Low Cost' },
-        { icon: <ShoppingBagIcon />, label: 'Supplies Needed' },
+        { icon: <MapPin size={16} />, label: 'Indoor' },
+        { icon: <Clock size={16} />, label: '2-3 Hours' },
+        { icon: <Heart size={16} />, label: 'Low Cost' },
+        { icon: <ShoppingBag size={16} />, label: 'Supplies Needed' },
       ],
       spice: '🌶️',
       image: '/board-game.png?height=400&width=300',
@@ -76,7 +70,7 @@ export default function ChallengeCollection() {
       isPremium: true,
       badge: {
         name: 'Game Masters',
-        image: <AwardIcon size={20} fill="currentColor" />,
+        image: <Award size={20} fill="currentColor" />,
       },
       expectations: [
         'Intimate moments together',
@@ -90,10 +84,10 @@ export default function ChallengeCollection() {
       description:
         'Pack your bags and hit the road for an unforgettable adventure. From scenic views to unexpected discoveries, this road trip promises a journey of fun and surprises...',
       tags: [
-        { icon: <MapPinIcon />, label: 'Outdoor' },
-        { icon: <ClockIcon />, label: '3-4 Hours' },
-        { icon: <CarIcon />, label: 'Transportation' },
-        { icon: <HeartIcon />, label: 'Medium Cost' },
+        { icon: <MapPin size={16} />, label: 'Outdoor' },
+        { icon: <Clock size={16} />, label: '3-4 Hours' },
+        { icon: <Car size={16} />, label: 'Transportation' },
+        { icon: <Heart size={16} />, label: 'Medium Cost' },
       ],
       spice: '🌶️',
       image: '/road-trip.png?height=400&width=300',
@@ -102,7 +96,7 @@ export default function ChallengeCollection() {
       isPremium: true,
       badge: {
         name: 'Road Warriors',
-        image: <AwardIcon size={20} fill="currentColor" />,
+        image: <Award size={20} fill="currentColor" />,
       },
       expectations: [
         'Intimate moments together',
@@ -116,9 +110,9 @@ export default function ChallengeCollection() {
     //   description:
     //     'The darkness hides your secrets as you take turns sharing desires that have never left your lips before. What will you discover about each other when inhibitions fade away?',
     //   tags: [
-    //     { icon: <MapPinIcon />, label: 'Indoor' },
-    //     { icon: <ClockIcon />, label: '2-3 Hours' },
-    //     { icon: <HeartIcon />, label: 'Low Cost' },
+    //     { icon: <MapPin size={16} />, label: 'Indoor' },
+    //     { icon: <Clock size={16} />, label: '2-3 Hours' },
+    //     { icon: <Heart size={16} />, label: 'Low Cost' },
     //   ],
     //   spice: '🌶️🌶️🌶️',
     //   image: '/date-placeholder.png?height=400&width=300',

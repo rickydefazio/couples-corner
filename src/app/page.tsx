@@ -4,7 +4,8 @@ import { useRef, useState } from 'react';
 import Link from 'next/link';
 
 import { useConfettiEffect } from '@/hooks/useConfettiEffect';
-import { ClockIcon, AwardIcon, TrophyIcon } from '@/components/Icons';
+
+import { Clock, Trophy, Award } from 'lucide-react';
 
 import Divider from '@/components/Layout/Divider';
 import TestimonialCarousel from '@/components/TestimonialCarousel';
@@ -173,7 +174,7 @@ export default function Home() {
           {/* Feature 1 */}
           <div className="to-primary/5 flex flex-col rounded-xl bg-gradient-to-br from-white p-6 shadow-md transition-all hover:-translate-y-1 hover:shadow-lg">
             <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-50">
-              <ClockIcon size={32} color="#e74c3c" />
+              <Clock size={32} color="#e74c3c" />
             </div>
             <h3 className="mb-3 text-xl font-bold">Time Together Tracker</h3>
             <p className="text-gray-600">
@@ -186,7 +187,7 @@ export default function Home() {
           {/* Feature 2 */}
           <div className="to-primary/5 flex flex-col rounded-xl bg-gradient-to-br from-white p-6 shadow-md transition-all hover:-translate-y-1 hover:shadow-lg">
             <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-50">
-              <TrophyIcon size={32} color="#e74c3c" />
+              <Trophy size={32} color="#e74c3c" />
             </div>
             <h3 className="mb-3 text-xl font-bold">Relationship Milestones</h3>
             <p className="text-gray-600">
@@ -199,7 +200,7 @@ export default function Home() {
           {/* Feature 3 */}
           <div className="to-primary/5 flex flex-col rounded-xl bg-gradient-to-br from-white p-6 shadow-md transition-all hover:-translate-y-1 hover:shadow-lg">
             <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-50">
-              <AwardIcon size={32} color="#e74c3c" />
+              <Award size={32} color="#e74c3c" />
             </div>
             <h3 className="mb-3 text-xl font-bold">Couple Challenges</h3>
             <p className="text-gray-600">
