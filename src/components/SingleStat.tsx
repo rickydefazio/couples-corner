@@ -1,0 +1,60 @@
+import CountUp from '@/components/CountUp';
+import { motion } from 'framer-motion';
+import React from 'react';
+
+interface StatProps {
+  value: number;
+  label: string;
+  icon: React.ReactNode;
+  index: number;
+}
+
+const SingleStat = ({ value, label, icon, index }: StatProps) => {
+  return (
+    <motion.div
+      className="flex flex-1 flex-col items-center rounded-lg bg-white p-6 text-center shadow-lg hover:shadow-xl"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        duration: 0.5,
+      }}
+      whileHover={{
+        y: -5,
+        transition: { duration: 0.1 },
+      }}
+    >
+      <motion.div
+        className="to-primary/10 mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-white text-gray-700"
+        whileHover={{
+          scale: 1.1,
+          rotate: 5,
+          backgroundColor: 'rgba(220, 38, 38, 0.2)',
+        }}
+      >
+        {icon}
+      </motion.div>
+      <motion.h3
+        className="text-primary font-primary text-4xl font-bold"
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{
+          delay: index * 0.1 + 0.2,
+          type: 'spring',
+          stiffness: 100,
+        }}
+      >
+        <CountUp value={value} />
+      </motion.h3>
+      <motion.p
+        className="font-secondary mt-2 text-gray-500"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: index * 0.1 + 0.3 }}
+      >
+        {label}
+      </motion.p>
+    </motion.div>
+  );
+};
+
+export default SingleStat;

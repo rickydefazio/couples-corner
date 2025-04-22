@@ -84,7 +84,7 @@ export default function TestimonialCarousel() {
           {testimonials.map((testimonial, index) => (
             <div
               key={index}
-              className="flex min-h-[240px] min-w-full flex-col justify-center rounded-full bg-gray-50 p-6 text-center text-gray-700 opacity-80 transition-opacity duration-500"
+              className="flex min-h-[240px] min-w-full flex-col justify-center rounded-full bg-gray-100 p-6 text-center text-gray-700 opacity-80 transition-opacity duration-500"
             >
               {renderStars(testimonial.rating)}
               <p className="mt-3 italic">&quot;{testimonial.quote}&quot;</p>
