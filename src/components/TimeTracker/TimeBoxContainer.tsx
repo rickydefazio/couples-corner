@@ -1,13 +1,13 @@
 import React from 'react';
 import TimeBox from './TimeBox';
-import { useTimeTracker } from '@/hooks/useTimeTracker';
+import { useTimeTracking } from '@/hooks/useTimeTracking';
 
 interface TimeTrackerProps {
   startDate: string;
 }
 
-export default function TimeTracker({ startDate }: TimeTrackerProps) {
-  const { timeData } = useTimeTracker(startDate);
+export default function TimeBoxContainer({ startDate }: TimeTrackerProps) {
+  const { timeData } = useTimeTracking(startDate);
 
   if (!timeData) return null;
 

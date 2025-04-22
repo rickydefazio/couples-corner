@@ -3,6 +3,8 @@
 import React from 'react';
 import MilestoneBadge from './MilestoneBadge';
 import { useMilestones } from '@/hooks/useMilestones';
+import { useJournal } from '@/hooks/useJournal';
+import Journal from '@/components/Journal';
 
 interface MilestoneSectionProps {
   startDate: string;
@@ -12,6 +14,11 @@ const milestones = new Array(50).fill(0).map((_, index) => index + 1);
 
 export default function MilestoneSection({ startDate }: MilestoneSectionProps) {
   const { completedYears } = useMilestones(startDate);
+  const { isOpen, selectedYear, openJournal, closeJournal } = useJournal();
+
+  const handleMilestoneClick = (year: number) => {
+    openJournal(year);
+  };
 
   return (
     <section className="mt-8 pt-6 sm:mt-10 sm:pt-8 md:mt-12">
@@ -40,11 +47,21 @@ export default function MilestoneSection({ startDate }: MilestoneSectionProps) {
         <div className="flex flex-wrap justify-center gap-4">
           {milestones.map((year, index) => (
             <div key={index} className="flex justify-center">
-              <MilestoneBadge year={year} unlocked={year <= completedYears} />
+              <MilestoneBadge
+                year={year}
+                unlocked={year <= completedYears}
+                onClick={handleMilestoneClick}
+              />
             </div>
           ))}
         </div>
       </section>
+
+      <Journal
+        isOpen={isOpen}
+        selectedYear={selectedYear}
+        onClose={closeJournal}
+      />
     </section>
   );
 }

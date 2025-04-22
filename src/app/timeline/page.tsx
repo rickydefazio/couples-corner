@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 import MilestoneSection from '@/components/Milestones/MilestoneSection';
-import TimeTrackerCard from '@/components/TimeTrackerCard';
+import TimeTracker from '@/components/TimeTracker';
 import Divider from '@/components/Layout/Divider';
 
 export default function Timeline() {
@@ -16,7 +16,7 @@ export default function Timeline() {
 
   return (
     <>
-      <TimeTrackerCard startDate={startDate} />
+      <TimeTracker startDate={startDate} />
       <Divider />
       <MilestoneSection startDate={startDate} />
     </>

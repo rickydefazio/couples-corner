@@ -1,0 +1,125 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { type JournalProps } from './types';
+import { PROMPTS, START_YEAR } from './constants';
+import { animations } from './animations';
+import { ModalHeader } from './ModalHeader';
+import { PromptStepper } from './PromptStepper';
+import { SummaryView } from './SummaryView';
+
+export default function Journal({
+  isOpen = false,
+  selectedYear = null,
+  onClose,
+}: JournalProps) {
+  const [open, setOpen] = useState(isOpen);
+  const [answers, setAnswers] = useState<string[]>([]);
+  const [year, setYear] = useState<number>(selectedYear || START_YEAR);
+  const [step, setStep] = useState(0);
+  const [completed, setCompleted] = useState(false);
+  const [direction, setDirection] = useState<'next' | 'prev'>('next');
+
+  // Update local state when props change
+  useEffect(() => {
+    setOpen(isOpen);
+    if (isOpen) {
+      setAnswers(Array(PROMPTS.length).fill(''));
+      setCompleted(false);
+      setStep(0);
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (selectedYear) {
+      setYear(selectedYear);
+    }
+  }, [selectedYear]);
+
+  // Event handlers
+  const closeJournal = () => {
+    setOpen(false);
+    onClose?.();
+  };
+
+  const handleAnswer = (val: string) => {
+    setAnswers((prev) => {
+      const copy = [...prev];
+      copy[step] = val;
+      return copy;
+    });
+  };
+
+  const handleNext = () => {
+    if (step === PROMPTS.length - 1) {
+      setCompleted(true);
+    } else {
+      setDirection('next');
+      setStep((s) => s + 1);
+    }
+  };
+
+  const handleBack = () => {
+    if (step > 0) {
+      setDirection('prev');
+      setStep((s) => s - 1);
+    }
+  };
+
+  const handleEdit = () => {
+    setCompleted(false);
+  };
+
+  if (!open) return null;
+
+  return (
+    <AnimatePresence mode="wait">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-0">
+        {/* Overlay */}
+        <motion.div
+          className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+          onClick={closeJournal}
+          variants={animations.overlay}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+        />
+
+        {/* Journal modal */}
+        <motion.div
+          className="relative h-9/12 w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+          variants={animations.modal}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+        >
+          <ModalHeader year={year} onClose={closeJournal} />
+
+          <div className="flex h-9/12 flex-col justify-center overflow-hidden p-4 sm:p-6">
+            <AnimatePresence mode="wait">
+              {!completed ? (
+                <PromptStepper
+                  step={step}
+                  direction={direction}
+                  answers={answers}
+                  year={year}
+                  onAnswer={handleAnswer}
+                  onNext={handleNext}
+                  onBack={handleBack}
+                />
+              ) : (
+                <SummaryView
+                  answers={answers}
+                  year={year}
+                  onEdit={handleEdit}
+                  onClose={closeJournal}
+                />
+              )}
+            </AnimatePresence>
+          </div>
+        </motion.div>
+      </div>
+    </AnimatePresence>
+  );
+}

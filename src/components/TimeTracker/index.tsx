@@ -3,9 +3,9 @@
 import { useRef, useState } from 'react';
 import { useConfettiEffect } from '@/hooks/useConfettiEffect';
 import TimeHeading from './TimeHeading';
-import TimeTracker from './TimeTracker';
+import TimeBoxContainer from './TimeBoxContainer';
 
-export default function TimeTrackerCard({ startDate }: { startDate: string }) {
+export default function TimeTracker({ startDate }: { startDate: string }) {
   const [isTriggered, setIsTriggered] = useState(false);
   const buttonRef = useRef(null);
 
@@ -19,7 +19,7 @@ export default function TimeTrackerCard({ startDate }: { startDate: string }) {
       <div className="relative p-2">
         <TimeHeading />
 
-        <TimeTracker startDate={startDate} />
+        <TimeBoxContainer startDate={startDate} />
 
         <div className="mt-6 flex justify-center">
           <button

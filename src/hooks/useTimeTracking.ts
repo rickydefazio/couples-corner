@@ -11,7 +11,7 @@ interface TimeData {
   seconds: number;
 }
 
-export function useTimeTracker(startDateStr: string) {
+export function useTimeTracking(startDateStr: string) {
   const [timeData, setTimeData] = useState<TimeData | null>(null);
 
   const startDate = useMemo(() => new Date(startDateStr), [startDateStr]);
@@ -27,7 +27,7 @@ export function useTimeTracker(startDateStr: string) {
         days: 0,
         hours: 0,
         minutes: 0,
-        seconds: 0
+        seconds: 0,
       });
       return;
     }

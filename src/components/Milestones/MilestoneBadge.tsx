@@ -1,14 +1,17 @@
 interface MilestoneBadgeProps {
   year: number;
   unlocked: boolean;
+  onClick?: (year: number) => void;
 }
 
 export default function MilestoneBadge({
   year,
   unlocked,
+  onClick,
 }: MilestoneBadgeProps) {
   return (
     <button
+      onClick={() => unlocked && onClick?.(year)}
       className={`border-primary relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-2 bg-gray-100 shadow-md transition-all ${
         unlocked
           ? 'border-primary scale-105 cursor-pointer border-3 bg-red-100/50 opacity-100 filter-none'
@@ -17,6 +20,7 @@ export default function MilestoneBadge({
       data-year={year}
       aria-label={`${year} ${year === 1 ? 'Year' : 'Years'} Milestone ${unlocked ? 'Unlocked' : 'Locked'}`}
       type="button"
+      disabled={!unlocked}
     >
       <div className="flex h-full w-full flex-col items-center justify-center p-2 text-center">
         <div

@@ -1,23 +1,14 @@
 'use client';
 
-import { useCharAnimation } from '@/hooks/useCharAnimation';
+import AnimatedText from '../AnimatedText';
 
 export default function ChallengeHeading() {
   const daysUntilNextChallenge = 10; // TODO: Get this from the database
 
-  const { root } = useCharAnimation();
-
   return (
     <section className="mb-6 overflow-hidden p-4 text-center">
       <h1 className="font-primary text-primary mb-4 text-4xl leading-tight sm:text-5xl md:text-6xl">
-        Couple&apos;s{' '}
-        <span ref={root} className="inline-flex">
-          {'Challenges'.split('').map((char, index) => (
-            <span key={index} className="char inline-block">
-              {char}
-            </span>
-          ))}
-        </span>
+        <AnimatedText text="Couple's Challenges" />
       </h1>
       <p className="mx-auto my-10 max-w-2xl text-lg text-gray-500 italic md:text-xl">
         Spice up your relationship with a monthly challenge!
