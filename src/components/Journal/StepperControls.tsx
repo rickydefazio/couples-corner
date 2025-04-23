@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { type StepperControlsProps } from "@/components/Journal/types";
+import { type StepperControlsProps } from '@/components/Journal/types';
 
 export const StepperControls = ({
   step,
@@ -9,7 +9,7 @@ export const StepperControls = ({
   onBack,
   onNext,
 }: StepperControlsProps) => (
-  <div className="mt-5 flex items-center justify-between">
+  <div className="absolute right-6 bottom-6 left-6 mt-5 flex items-center justify-between">
     <button
       className={`font-secondary flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-4 py-2 text-gray-600 transition hover:bg-gray-50 disabled:opacity-50 ${
         step === 0 ? 'cursor-not-allowed' : 'cursor-pointer'

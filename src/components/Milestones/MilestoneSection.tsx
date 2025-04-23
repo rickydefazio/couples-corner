@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import MilestoneBadge from "@/components/Milestones/MilestoneBadge";
+import MilestoneBadge from '@/components/Milestones/MilestoneBadge';
 import { useMilestones } from '@/hooks/useMilestones';
 import { useJournal } from '@/hooks/useJournal';
 import Journal from '@/components/Journal';
@@ -13,6 +13,7 @@ interface MilestoneSectionProps {
 const milestones = new Array(50).fill(0).map((_, index) => index + 1);
 
 export default function MilestoneSection({ startDate }: MilestoneSectionProps) {
+  const hasEntry = Math.random() > 0.5; // TODO: Pull from DB
   const { completedYears } = useMilestones(startDate);
   const { isOpen, selectedYear, openJournal, closeJournal } = useJournal();
 
@@ -50,6 +51,7 @@ export default function MilestoneSection({ startDate }: MilestoneSectionProps) {
               <MilestoneBadge
                 year={year}
                 unlocked={year <= completedYears}
+                hasEntry={hasEntry}
                 onClick={handleMilestoneClick}
               />
             </div>

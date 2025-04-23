@@ -3,17 +3,16 @@ import { NotebookPen } from 'lucide-react';
 interface MilestoneBadgeProps {
   year: number;
   unlocked: boolean;
+  hasEntry: boolean;
   onClick?: (year: number) => void;
 }
 
 export default function MilestoneBadge({
   year,
   unlocked,
+  hasEntry,
   onClick,
 }: MilestoneBadgeProps) {
-  // Temporary constant to simulate badge with entry
-  const hasEntry = true;
-
   return (
     <button
       onClick={() => unlocked && onClick?.(year)}
