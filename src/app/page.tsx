@@ -2,7 +2,8 @@
 
 import { useRef, useState } from 'react';
 import Link from 'next/link';
-
+import Image from 'next/image';
+import { motion } from 'framer-motion';
 import { useConfettiEffect } from '@/hooks/useConfettiEffect';
 
 import { Clock, Trophy, Award } from 'lucide-react';
@@ -26,10 +27,31 @@ export default function Home() {
     <>
       {/* Hero Section */}
       <section className="overflow-hidden py-8 text-center">
-        <h1 className="font-primary text-primary mb-4 text-4xl leading-tight sm:text-5xl md:text-6xl">
-          <AnimatedText text="Cherish Every Moment Together" />
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+        >
+          <Image
+            src="/heart-logo.png"
+            alt="Couples Corner Logo"
+            width={100}
+            height={100}
+            className="mx-auto"
+          />
+        </motion.div>
+
+        <h1 className="font-primary text-primary mb-4 text-5xl leading-tight sm:text-6xl md:text-7xl">
+          <AnimatedText text="Couples Corner" />
         </h1>
-        <p className="mx-auto my-10 max-w-2xl text-lg text-gray-500 md:text-xl">
+
+        <h2 className="font-secondary text-primary mb-4 text-3xl leading-tight sm:text-4xl md:text-5xl">
+          <AnimatedText
+            text="Turning Moments Into Memories"
+            animationVariant="typing"
+          />
+        </h2>
+        <p className="mx-auto my-8 max-w-2xl text-lg text-gray-500 md:text-xl">
           Track your love journey, celebrate milestones, and strengthen your
           relationship with thoughtful challenges designed just for couples.
         </p>

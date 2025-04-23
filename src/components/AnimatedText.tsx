@@ -5,7 +5,13 @@ import { motion } from 'framer-motion';
 
 interface AnimatedTextProps {
   text: string;
-  animationVariant?: 'fadeUp' | 'slideIn' | 'bounce' | 'wave' | 'popScale';
+  animationVariant?:
+    | 'fadeUp'
+    | 'slideIn'
+    | 'bounce'
+    | 'wave'
+    | 'popScale'
+    | 'typing';
 }
 
 export default function AnimatedText({
@@ -71,7 +77,7 @@ export default function AnimatedText({
       }),
     },
     popScale: {
-      // hidden: { opacity: 0, scale: 0.5, rotate: 0 },
+      hidden: { opacity: 0, scale: 0.5, rotate: 0 },
       visible: (i: number) => ({
         opacity: 1,
         scale: [0.5, 1.2, 1],
@@ -79,15 +85,30 @@ export default function AnimatedText({
         transition: {
           delay: i * 0.06,
           duration: 0.8,
-          times: [0, 0.6, 1],
+          times: [0, 1],
           ease: 'easeOut',
+        },
+      }),
+    },
+    typing: {
+      hidden: { opacity: 0 },
+      visible: (i: number) => ({
+        opacity: 1,
+        transition: {
+          delay: 0.8 + i * 0.08,
+          duration: 0.1,
+          ease: 'linear',
         },
       }),
     },
   };
 
   return (
-    <motion.div animate="visible" className="flex flex-wrap justify-center">
+    <motion.div
+      animate="visible"
+      initial="hidden"
+      className="flex flex-wrap justify-center"
+    >
       {words.map((word, wordIndex) => (
         <div key={wordIndex} className="mr-4 inline-block">
           {word.split('').map((letter, letterIndex) => {
@@ -98,7 +119,7 @@ export default function AnimatedText({
                 key={`${wordIndex}-${letterIndex}`}
                 custom={index}
                 variants={animations[animationVariant]}
-                className="inline-block"
+                className={`${animationVariant !== 'typing' && 'inline-block'}`}
               >
                 {letter}
               </motion.span>
