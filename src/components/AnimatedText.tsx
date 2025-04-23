@@ -95,7 +95,7 @@ export default function AnimatedText({
       visible: (i: number) => ({
         opacity: 1,
         transition: {
-          delay: 0.8 + i * 0.08,
+          delay: 0.8 + i * 0.06,
           duration: 0.1,
           ease: 'linear',
         },
