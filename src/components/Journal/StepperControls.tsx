@@ -28,15 +28,9 @@ export const StepperControls = ({
           className="block h-2.5 w-2.5 rounded-full"
           animate={{
             scale: idx === step ? 1 : 0.8,
-            backgroundColor: idx <= step ? 'var(--primary-color)' : '#FECACA',
+            backgroundColor: idx <= step ? '#E74C3C' : '#FECACA',
           }}
           transition={{ duration: 0.3, ease: 'easeOut' }}
-          style={
-            {
-              '--primary-color': '#E74C3C',
-              '--primary-light-color': '#FECACA',
-            } as React.CSSProperties
-          }
           aria-label={idx === step ? 'Current step' : undefined}
         />
       ))}
