@@ -32,13 +32,15 @@ export default function FAQ() {
     <motion.section
       className="mx-auto mt-16 max-w-3xl"
       initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.8 }}
       transition={{ duration: 0.5 }}
     >
       <motion.h2
         className="font-primary text-primary mb-6 text-center text-3xl"
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.8 }}
         transition={{ delay: 0.2, duration: 0.4 }}
       >
         Frequently Asked Questions
@@ -49,7 +51,8 @@ export default function FAQ() {
           key={index}
           className="mb-4 border-b border-gray-200 pb-4"
           initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.8 }}
           transition={{ delay: 0.1 * index, duration: 0.4 }}
         >
           <motion.button

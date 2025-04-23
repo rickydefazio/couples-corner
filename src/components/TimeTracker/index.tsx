@@ -2,9 +2,10 @@
 
 import { useRef, useState } from 'react';
 import { useConfettiEffect } from '@/hooks/useConfettiEffect';
-import TimeHeading from "@/components/TimeTracker/TimeHeading";
-import TimeBoxContainer from "@/components/TimeTracker/TimeBoxContainer";
-import Modal from "@/components/Modal";
+import TimeHeading from '@/components/TimeTracker/TimeHeading';
+import TimeBoxContainer from '@/components/TimeTracker/TimeBoxContainer';
+import Modal from '@/components/Modal';
+import { motion } from 'framer-motion';
 
 export default function TimeTracker({ startDate }: { startDate: string }) {
   const [isTriggered, setIsTriggered] = useState(false);
@@ -28,12 +29,17 @@ export default function TimeTracker({ startDate }: { startDate: string }) {
       <div className="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-red-100/50"></div>
       <div className="absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-red-100/50"></div>
 
-      <div className="relative p-2">
+      <div className="relative flex flex-col items-center justify-center p-2">
         <TimeHeading />
 
         <TimeBoxContainer startDate={startDate} />
 
-        <div className="mt-8 flex justify-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.5 }}
+          className="mt-8"
+        >
           <button
             ref={buttonRef}
             onClick={handleOpenModal}
@@ -41,7 +47,7 @@ export default function TimeTracker({ startDate }: { startDate: string }) {
           >
             Share Your Love Story
           </button>
-        </div>
+        </motion.div>
       </div>
 
       <Modal
@@ -50,9 +56,14 @@ export default function TimeTracker({ startDate }: { startDate: string }) {
         title="Share Your Love Story"
       >
         <div className="space-y-4 py-2">
-          <p className="text-gray-700 dark:text-gray-300">
+          <motion.p
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.5 }}
+            className="text-gray-700 dark:text-gray-300"
+          >
             Share the love story with friends and family!
-          </p>
+          </motion.p>
           {/* Add your share functionality here */}
         </div>
       </Modal>

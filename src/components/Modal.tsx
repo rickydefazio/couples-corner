@@ -87,13 +87,18 @@ export default function Modal({
           >
             <div className="mb-4 flex items-center justify-between">
               {title && (
-                <h2 className="font-primary text-xl font-semibold text-gray-900 dark:text-white">
+                <motion.h2
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5, delay: 0.5 }}
+                  className="font-primary text-xl font-semibold text-gray-900 dark:text-white"
+                >
                   {title}
-                </h2>
+                </motion.h2>
               )}
               <button
                 onClick={onClose}
-                className="hover:text-primary focus:ring-primary/50 absolute top-4 right-4 rounded-full p-1 text-gray-500 hover:bg-red-50 focus:ring-2 focus:outline-none"
+                className="hover:text-primary focus:ring-primary/50 absolute top-4 right-4 cursor-pointer rounded-full p-1 text-gray-500 hover:bg-red-50 focus:ring-2 focus:outline-none"
                 aria-label="Close modal"
               >
                 <X size={20} />

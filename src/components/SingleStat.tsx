@@ -14,7 +14,8 @@ const SingleStat = ({ value, label, icon, index }: StatProps) => {
     <motion.div
       className="flex flex-1 flex-col items-center rounded-lg bg-white p-6 text-center shadow-lg hover:shadow-xl"
       initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.5 }}
       transition={{
         duration: 0.5,
       }}
@@ -36,7 +37,8 @@ const SingleStat = ({ value, label, icon, index }: StatProps) => {
       <motion.h3
         className="text-primary font-primary text-4xl font-bold"
         initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true }}
         transition={{
           delay: index * 0.1 + 0.2,
           type: 'spring',
@@ -48,7 +50,8 @@ const SingleStat = ({ value, label, icon, index }: StatProps) => {
       <motion.p
         className="font-secondary mt-2 text-gray-500"
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
         transition={{ delay: index * 0.1 + 0.3 }}
       >
         {label}

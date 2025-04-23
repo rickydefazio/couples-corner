@@ -11,7 +11,7 @@ import Divider from '@/components/Layout/Divider';
 import Stats from '@/components/Stats';
 
 export default function Pricing() {
-  const [isYearly, setIsYearly] = useState(false);
+  const [isYearly, setIsYearly] = useState(true);
 
   return (
     <>

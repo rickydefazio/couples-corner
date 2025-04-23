@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+
 interface Feature {
   text: string;
 }
@@ -10,6 +12,7 @@ interface PricingTierCardProps {
   buttonText: string;
   isPremium?: boolean;
   isYearly?: boolean;
+  index?: number;
 }
 
 export default function PricingTierCard({
@@ -20,28 +23,52 @@ export default function PricingTierCard({
   buttonText,
   isPremium = false,
   isYearly = false,
+  index = 0,
 }: PricingTierCardProps) {
   return (
-    <div
-      className={`relative flex max-w-[473px] flex-1 flex-col rounded-xl p-6 text-left shadow-md transition-all duration-300 hover:shadow-lg md:p-8 ${
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.5, delay: index * 0.1 }}
+      whileHover={{ y: -5 }}
+      className={`relative flex max-w-[473px] flex-1 flex-col rounded-xl p-6 text-left shadow-md md:p-8 ${
         isPremium
           ? 'border-primary to-primary/10 border-2 bg-gradient-to-br from-white'
           : 'border border-gray-200 hover:border-gray-300'
       } `}
     >
       {isPremium && (
-        <div className="bg-primary absolute -top-3 -right-2 rounded-full px-3 py-1 text-xs font-bold text-white shadow-md">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{
+            delay: 0.3,
+            duration: 0.4,
+            type: 'spring',
+            stiffness: 200,
+          }}
+          className="bg-primary absolute -top-3 -right-2 rounded-full px-3 py-1 text-xs font-bold text-white shadow-md"
+        >
           {isYearly ? 'Best Value' : 'Most Popular'}
-        </div>
+        </motion.div>
       )}
-      <h3
+      <motion.h3
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.3, delay: 0.1 }}
         className={`mb-3 text-2xl font-bold ${
           isPremium ? 'text-primary font-secondary' : 'text-gray-800'
         }`}
       >
         {title}
-      </h3>
-      <div className="mb-3">
+      </motion.h3>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.3, delay: 0.2 }}
+        className="mb-3"
+      >
         <span
           className={`text-3xl font-bold ${isPremium ? 'text-primary' : 'text-gray-800'}`}
         >
@@ -62,31 +89,52 @@ export default function PricingTierCard({
             Less than the cost of a coffee date
           </p>
         )}
-      </div>
-      <p className="mb-6 font-medium text-gray-700">{description}</p>
+      </motion.div>
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.3, delay: 0.3 }}
+        className="mb-6 font-medium text-gray-700"
+      >
+        {description}
+      </motion.p>
 
       <div className="mb-8 flex-grow">
         <ul className="space-y-3">
-          {features.map((feature, index) => (
-            <li key={index} className="flex items-start gap-3">
+          {features.map((feature, idx) => (
+            <motion.li
+              key={idx}
+              className="flex items-start gap-3"
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{
+                duration: 0.3,
+                delay: 0.4 + idx * 0.1,
+              }}
+            >
               <span className="text-primary flex h-[1lh] items-center">
                 <span className="text-xs">❤️</span>
               </span>
               <span className="text-gray-700">{feature.text}</span>
-            </li>
+            </motion.li>
           ))}
         </ul>
       </div>
 
-      <button
-        className={`mt-auto w-full cursor-pointer rounded-full px-4 py-3 font-bold transition-all duration-200 hover:scale-[1.01] active:scale-95 ${
+      <motion.button
+        whileHover={{ scale: 1.03 }}
+        whileTap={{ scale: 0.97 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.3, delay: 0.7 }}
+        className={`mt-auto w-full cursor-pointer rounded-full px-4 py-3 font-bold ${
           isPremium
             ? 'bg-primary hover:bg-primary-dark text-white shadow-sm'
             : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
         } `}
       >
         {buttonText}
-      </button>
-    </div>
+      </motion.button>
+    </motion.div>
   );
 }

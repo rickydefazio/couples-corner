@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
-import Heart from "@/components/Heart";
+import Heart from '@/components/Heart';
 
 export default function HeartbeatAnimation() {
   return (
     <motion.span
       className="inline-block text-xl sm:text-2xl"
-      animate={{
+      whileInView={{
         scale: [1, 1.25, 1.1, 1.3, 1],
       }}
       transition={{

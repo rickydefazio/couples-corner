@@ -105,9 +105,9 @@ export default function AnimatedText({
 
   return (
     <motion.div
-      animate="visible"
       initial="hidden"
       className="flex flex-wrap justify-center"
+      animate="visible"
     >
       {words.map((word, wordIndex) => (
         <div key={wordIndex} className="mr-4 inline-block">

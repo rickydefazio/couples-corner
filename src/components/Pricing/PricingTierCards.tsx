@@ -1,14 +1,15 @@
-import PricingTierCard from "@/components/Pricing/PricingTierCard";
+import { motion } from 'framer-motion';
+import PricingTierCard from '@/components/Pricing/PricingTierCard';
 
 export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
+  // TODO: Pull features from backend
   const freeFeatures = [
     { text: 'Digital Footprint' },
     { text: 'Relationship Timeline' },
     { text: 'Yearly Milestones with Highlight Journal' },
-    { text: '1 Monthly Couple Challenge' },
-    { text: 'Challenge Badges' },
+    { text: 'Couple Challenge Starter Pack' },
     { text: 'Share Journey Directly to Social Media' },
-    { text: 'Basic Experience with Occasional Ads' },
+    { text: 'Valuable Relationship Insights' },
   ];
 
   const premiumFeatures = [
@@ -16,12 +17,29 @@ export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
     { text: 'Yearly Milestones with Photos Entries' },
     { text: '3 Monthly Couple Challenges' },
     { text: 'Exclusive Challenge Badges' },
-    { text: 'Valuable Relationship Insights' },
     { text: 'Ad-Free Experience' },
+    { text: 'Early Access to New Features' },
   ];
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2,
+        delayChildren: 0.3,
+      },
+    },
+  };
+
   return (
-    <div className="flex flex-col items-center justify-center gap-8 p-2 md:flex-row md:items-stretch">
+    <motion.div
+      className="flex flex-col items-center justify-center gap-8 p-2 sm:p-4 md:flex-row md:items-stretch"
+      variants={containerVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.1 }}
+    >
       <PricingTierCard
         title="Basic"
         price="Free"
@@ -30,9 +48,11 @@ export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
         buttonText="Get Started"
         isPremium={false}
         isYearly={isYearly}
+        index={0}
       />
 
       <PricingTierCard
+        key={`premium-${isYearly ? 'yearly' : 'monthly'}`}
         title="Premium"
         price={isYearly ? '$3.99' : '$4.99'}
         description="Everything you need to enrich your relationship!"
@@ -40,7 +60,8 @@ export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
         buttonText={isYearly ? 'Subscribe Yearly' : 'Subscribe Monthly'}
         isPremium={true}
         isYearly={isYearly}
+        index={1}
       />
-    </div>
+    </motion.div>
   );
 }

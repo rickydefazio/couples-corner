@@ -1,9 +1,16 @@
-import { useState, useEffect } from 'react';
+'use client';
+
+import { useState, useEffect, useRef } from 'react';
+import { useInView } from 'framer-motion';
 
 const CountUp = ({ value }: { value: number }) => {
   const [count, setCount] = useState(0);
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, amount: 0.8 });
 
   useEffect(() => {
+    if (!isInView) return;
+
     const duration = 2000;
     const frameDuration = 1000 / 60; // 60fps
     const totalFrames = Math.round(duration / frameDuration);
@@ -24,12 +31,12 @@ const CountUp = ({ value }: { value: number }) => {
     }, frameDuration);
 
     return () => clearInterval(counter);
-  }, [value]);
+  }, [value, isInView]);
 
   // Easing function for smoother animation
   const easeOutQuad = (t: number) => t * (2 - t);
 
-  return <>{count.toLocaleString()}</>;
+  return <span ref={ref}>{count.toLocaleString()}</span>;
 };
 
 export default CountUp;

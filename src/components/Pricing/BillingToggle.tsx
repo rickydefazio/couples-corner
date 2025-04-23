@@ -6,7 +6,7 @@ export default function BillingToggle({
   setIsYearly: (isYearly: boolean) => void;
 }) {
   return (
-    <div className="mb-10 flex items-center justify-center">
+    <div className="flex items-center justify-center py-10">
       <span className={!isYearly ? 'text-primary font-bold' : 'text-gray-700'}>
         Monthly
       </span>
