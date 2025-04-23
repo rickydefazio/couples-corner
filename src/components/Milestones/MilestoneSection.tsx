@@ -5,12 +5,29 @@ import MilestoneBadge from '@/components/Milestones/MilestoneBadge';
 import { useMilestones } from '@/hooks/useMilestones';
 import { useJournal } from '@/hooks/useJournal';
 import Journal from '@/components/Journal';
+import { motion } from 'framer-motion';
 
 interface MilestoneSectionProps {
   startDate: string;
 }
 
 const milestones = new Array(50).fill(0).map((_, index) => index + 1);
+
+// Animation variants
+const fadeIn = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0 },
+};
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.05,
+    },
+  },
+};
 
 export default function MilestoneSection({ startDate }: MilestoneSectionProps) {
   const hasEntry = Math.random() > 0.5; // TODO: Pull from DB
@@ -23,17 +40,38 @@ export default function MilestoneSection({ startDate }: MilestoneSectionProps) {
 
   return (
     <section className="mt-8 pt-6 sm:mt-10 sm:pt-8 md:mt-12">
-      <h2 className="font-primary text-primary mb-4 text-center text-4xl leading-normal sm:text-5xl md:mb-6">
+      <motion.h2
+        initial="hidden"
+        animate="visible"
+        variants={fadeIn}
+        transition={{ duration: 0.6 }}
+        className="font-primary text-primary mb-4 text-center text-4xl leading-normal sm:text-5xl md:mb-6"
+      >
         Your Love Journey
-      </h2>
+      </motion.h2>
 
       <section>
-        <p className="mb-8 px-2 text-center text-gray-500 italic sm:mb-10 sm:text-lg lg:mb-12">
+        <motion.p
+          initial="hidden"
+          animate="visible"
+          variants={fadeIn}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mb-8 px-2 text-center text-gray-500 italic sm:mb-10 sm:text-lg lg:mb-12"
+        >
           &quot;Beautiful memories you&apos;ve shared together&quot;
-        </p>
+        </motion.p>
 
-        <div className="mb-16 p-4">
-          <div className="to-primary/10 mx-auto max-w-3xl rounded-xl bg-gradient-to-br from-white p-6 text-center shadow-lg">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="mb-16 p-4"
+        >
+          <motion.div
+            whileHover={{ scale: 1.02 }}
+            transition={{ type: 'spring', stiffness: 300 }}
+            className="to-primary/10 mx-auto max-w-3xl rounded-xl bg-gradient-to-br from-white p-6 text-center shadow-lg"
+          >
             <p className="mb-4 text-gray-700">
               <span className="font-bold">A lifetime in love</span> is a
               collection of ordinary days made extraordinary by the person we
@@ -43,20 +81,30 @@ export default function MilestoneSection({ startDate }: MilestoneSectionProps) {
               Forever begins with a single moment —{' '}
               <span className="italic">capture it.</span>
             </p>
-          </div>
-        </div>
-        <div className="flex flex-wrap justify-center gap-4">
+          </motion.div>
+        </motion.div>
+
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="flex flex-wrap justify-center gap-4"
+        >
           {milestones.map((year, index) => (
-            <div key={index} className="flex justify-center">
+            <motion.div
+              key={index}
+              variants={fadeIn}
+              className="flex justify-center"
+            >
               <MilestoneBadge
                 year={year}
                 unlocked={year <= completedYears}
                 hasEntry={hasEntry}
                 onClick={handleMilestoneClick}
               />
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </section>
 
       <Journal

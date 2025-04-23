@@ -39,26 +39,45 @@ export default function Hero() {
           animationVariant="typing"
         />
       </h2>
-      <p className="mx-auto my-8 max-w-2xl text-lg text-gray-500 md:text-xl">
+      <motion.p
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.5 }}
+        className="mx-auto max-w-2xl py-8 text-lg text-gray-500 md:text-xl"
+      >
         Track your love journey, celebrate milestones, and strengthen your
         relationship with thoughtful challenges designed just for couples.
-      </p>
+      </motion.p>
 
       <div className="my-8 flex flex-col justify-center gap-4 sm:flex-row">
-        <Link
-          ref={buttonRef}
-          onClick={() => setIsTriggered(true)}
-          href="/pricing"
-          className="bg-primary hover:bg-primary-dark mx-auto w-full max-w-xs cursor-pointer rounded-full px-8 py-3 font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl active:scale-95 sm:mx-0"
+        <motion.div
+          initial={{ opacity: 0, x: -40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, delay: 1 }}
         >
-          Start Your Love Story
-        </Link>
-        <Link
-          href="#features"
-          className="border-primary text-primary hover:bg-primary/5 mx-auto w-full max-w-xs cursor-pointer rounded-full border px-8 py-3 font-bold shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl active:scale-95 sm:mx-0"
+          <Link
+            ref={buttonRef}
+            onClick={() => setIsTriggered(true)}
+            href="/pricing"
+            className="bg-primary hover:bg-primary-dark mx-auto w-full max-w-xs cursor-pointer rounded-full px-8 py-3 font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl active:scale-95 sm:mx-0"
+          >
+            Start Your Love Story
+          </Link>
+        </motion.div>
+
+        {/* Fade link in from the right */}
+        <motion.div
+          initial={{ opacity: 0, x: 40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, delay: 1 }}
         >
-          See How It Works
-        </Link>
+          <Link
+            href="#features"
+            className="border-primary text-primary hover:bg-primary/5 mx-auto w-full max-w-xs cursor-pointer rounded-full border px-8 py-3 font-bold shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl active:scale-95 sm:mx-0"
+          >
+            See How It Works
+          </Link>
+        </motion.div>
       </div>
     </section>
   );
