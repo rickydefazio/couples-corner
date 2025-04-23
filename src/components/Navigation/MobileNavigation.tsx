@@ -1,5 +1,5 @@
-import AuthButton from "@/components/Navigation/AuthButton";
-import NavLink from "@/components/Navigation/NavLink";
+import AuthButton from '@/components/Navigation/AuthButton';
+import NavLink from '@/components/Navigation/NavLink';
 
 type MobileNavigationProps = {
   items: {
@@ -31,12 +31,12 @@ export default function MobileNavigation({
         />
       )}
       <div
-        className={`fixed top-0 right-0 z-50 h-full w-full bg-white transition-transform duration-300 ease-in-out sm:w-[60%] lg:hidden ${
+        className={`fixed top-0 right-0 z-50 h-full w-full bg-white transition-transform duration-300 ease-in-out sm:w-[60%] lg:hidden pointer-coarse:landscape:w-full ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         <div className="flex h-full flex-col p-8 pt-16">
-          <ul className="flex flex-1 flex-col items-center justify-center space-y-6">
+          <ul className="flex flex-1 flex-col items-center justify-center space-y-6 pointer-coarse:landscape:flex-row pointer-coarse:landscape:flex-wrap pointer-coarse:landscape:space-y-0 pointer-coarse:landscape:space-x-6">
             {items.map((item) => (
               <li key={item.name}>
                 <NavLink
@@ -49,7 +49,7 @@ export default function MobileNavigation({
                 </NavLink>
               </li>
             ))}
-            <li>
+            <li className="pointer-coarse:landscape:w-full pointer-coarse:landscape:text-center">
               <AuthButton
                 isLoggedIn={isLoggedIn}
                 onClick={() => {

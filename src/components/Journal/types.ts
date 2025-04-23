@@ -30,7 +30,6 @@ export interface StepperControlsProps {
 }
 
 export interface SummaryViewProps {
-  answers: string[];
   year: number;
   onEdit: () => void;
   onClose: () => void;

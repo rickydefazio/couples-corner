@@ -88,7 +88,7 @@ export default function Journal({
 
         {/* Journal modal */}
         <motion.div
-          className="relative h-9/12 w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+          className="relative h-auto w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-2xl sm:max-h-[85vh]"
           variants={animations.modal}
           initial="hidden"
           animate="visible"
@@ -96,7 +96,7 @@ export default function Journal({
         >
           <ModalHeader year={year} onClose={closeJournal} />
 
-          <div className="flex h-9/12 flex-col justify-center overflow-hidden p-4 sm:p-6">
+          <div className="flex h-full flex-col p-3 sm:p-6 pointer-coarse:pointer-coarse:landscape:px-3 pointer-coarse:pointer-coarse:landscape:py-1">
             <AnimatePresence mode="wait">
               {!completed ? (
                 <PromptStepper
@@ -110,7 +110,6 @@ export default function Journal({
                 />
               ) : (
                 <SummaryView
-                  answers={answers}
                   year={year}
                   onEdit={handleEdit}
                   onClose={closeJournal}

@@ -9,15 +9,15 @@ export const StepperControls = ({
   onBack,
   onNext,
 }: StepperControlsProps) => (
-  <div className="absolute right-6 bottom-6 left-6 mt-5 flex items-center justify-between">
+  <div className="sticky right-0 bottom-0 left-0 flex items-center justify-between bg-white py-3">
     <button
-      className={`font-secondary flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-4 py-2 text-gray-600 transition hover:bg-gray-50 disabled:opacity-50 ${
+      className={`font-secondary flex transform items-center gap-1 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm text-gray-600 transition hover:bg-gray-50 disabled:opacity-50 sm:text-base pointer-coarse:landscape:text-xs ${
         step === 0 ? 'cursor-not-allowed' : 'cursor-pointer'
       }`}
       onClick={onBack}
       disabled={step === 0}
     >
-      <ArrowLeft size={16} />
+      <ArrowLeft size={14} />
       Back
     </button>
 
@@ -28,10 +28,7 @@ export const StepperControls = ({
           className="block h-2.5 w-2.5 rounded-full"
           animate={{
             scale: idx === step ? 1 : 0.8,
-            backgroundColor:
-              idx <= step
-                ? 'var(--primary-color, #E74C3C)'
-                : 'var(--primary-light-color, #FECACA)',
+            backgroundColor: idx <= step ? 'var(--primary-color)' : '#FECACA',
           }}
           transition={{ duration: 0.3, ease: 'easeOut' }}
           style={
@@ -46,7 +43,7 @@ export const StepperControls = ({
     </div>
 
     <button
-      className={`font-secondary flex transform items-center gap-1 rounded-lg px-4 py-2 transition ${
+      className={`font-secondary flex transform items-center gap-1 rounded-lg px-4 py-2 text-sm transition sm:text-base pointer-coarse:landscape:text-xs ${
         !canProgress
           ? 'cursor-not-allowed bg-red-100 text-gray-400'
           : 'bg-primary hover:bg-primary-dark cursor-pointer text-white hover:scale-105 active:scale-95'
