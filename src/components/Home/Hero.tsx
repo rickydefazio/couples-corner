@@ -27,11 +27,6 @@ export default function Hero() {
               y: 0,
               transition: { duration: 0.4 },
             },
-            exit: {
-              opacity: 0,
-              y: -20,
-              transition: { duration: 0.3, ease: 'easeOut' },
-            },
           }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
           className="pb-3 md:pb-4"
@@ -68,11 +63,6 @@ export default function Hero() {
             transition: {
               duration: 0.4,
             },
-          },
-          exit: {
-            opacity: 0,
-            y: 20,
-            transition: { duration: 0.3, ease: 'easeOut' },
           },
         }}
         transition={{ duration: 0.5, delay: 0.3 }}

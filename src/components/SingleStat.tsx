@@ -14,21 +14,8 @@ const SingleStat = ({ value, label, icon, index }: StatProps) => {
   return (
     <motion.div
       className="flex flex-1 flex-col items-center rounded-lg bg-white p-6 text-center shadow-lg hover:shadow-xl"
-      variants={{
-        hidden: { opacity: 0, y: 20 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.4, ease: 'easeOut' },
-        },
-        exit: {
-          opacity: 0,
-          y: 20,
-          transition: { duration: 0.3, ease: 'easeOut' },
-        },
-      }}
-      initial="hidden"
-      whileInView="visible"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.5 }}
       transition={{
         duration: 0.4,

@@ -35,13 +35,6 @@ export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
             staggerChildren: 0.05,
           },
         },
-        exit: {
-          opacity: 0,
-          transition: {
-            duration: 0.3,
-            ease: 'easeOut',
-          },
-        },
       }}
       initial="hidden"
       whileInView="visible"
@@ -57,7 +50,6 @@ export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
         isYearly={isYearly}
         index={0}
       />
-
       <PricingTierCard
         key={`premium-${isYearly ? 'yearly' : 'monthly'}`}
         title="Premium"

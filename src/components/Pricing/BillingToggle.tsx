@@ -19,11 +19,6 @@ export default function BillingToggle({
             duration: 0.4,
           },
         },
-        exit: {
-          opacity: 0,
-          y: 20,
-          transition: { duration: 0.3, ease: 'easeOut' },
-        },
       }}
       initial="hidden"
       whileInView="visible"
