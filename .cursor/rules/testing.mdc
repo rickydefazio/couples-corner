@@ -1,0 +1,11 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+# Testing & Quality Assurance
+- Write unit tests for critical date calculation functions
+- Test responsive layouts across different device sizes
+- Ensure proper error handling for edge cases
+- Validate milestone calculations
+- Test premium feature access control
