@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 
 import Heart from '@/components/Heart';
-import { EASE, DURATION } from '@/utils/animation';
+import { DURATION } from '@/utils/animation';
 
 export default function HeartbeatAnimation() {
   return (
@@ -12,7 +12,7 @@ export default function HeartbeatAnimation() {
       }}
       transition={{
         duration: DURATION.VERY_SLOW,
-        ease: EASE.IN_OUT,
+        ease: 'easeInOut',
         repeat: Infinity,
         repeatDelay: 0.5,
       }}

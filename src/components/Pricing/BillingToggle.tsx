@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 
-import { variants, DURATION, EASE, VIEWPORT, DELAY } from '@/utils/animation';
+import { DELAY, variants, VIEWPORT } from '@/utils/animation';
 
 export default function BillingToggle({
   isYearly,
@@ -17,8 +17,8 @@ export default function BillingToggle({
       whileInView="visible"
       viewport={VIEWPORT.ONCE_HALF}
       transition={{
-        duration: DURATION.DEFAULT,
-        ease: EASE.OUT,
+        duration: 0.4,
+        ease: 'easeOut',
       }}
     >
       <motion.span
@@ -27,8 +27,8 @@ export default function BillingToggle({
           scale: !isYearly ? [1, 1.1, 1] : 1,
         }}
         transition={{
-          duration: DURATION.DEFAULT,
-          ease: EASE.IN_OUT,
+          duration: 0.4,
+          ease: 'easeInOut',
         }}
       >
         Monthly
@@ -60,8 +60,8 @@ export default function BillingToggle({
           scale: isYearly ? [1, 1.1, 1] : 1,
         }}
         transition={{
-          duration: DURATION.DEFAULT,
-          ease: EASE.IN_OUT,
+          duration: 0.4,
+          ease: 'easeInOut',
         }}
       >
         Yearly{' '}
@@ -77,8 +77,8 @@ export default function BillingToggle({
           transition={
             isYearly
               ? {
-                  duration: DURATION.DEFAULT,
-                  ease: EASE.IN_OUT,
+                  duration: 0.4,
+                  ease: 'easeInOut',
                   delay: DELAY.SMALL,
                 }
               : {}

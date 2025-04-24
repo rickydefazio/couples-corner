@@ -2,13 +2,7 @@ import { motion } from 'framer-motion';
 import React from 'react';
 
 import CountUp from '@/components/CountUp';
-import {
-  variants,
-  DURATION,
-  DELAY,
-  interactions,
-  VIEWPORT,
-} from '@/utils/animation';
+import { DELAY, interactions, variants, VIEWPORT } from '@/utils/animation';
 
 interface StatProps {
   value: number;
@@ -26,7 +20,7 @@ const SingleStat = ({ value, label, icon, index }: StatProps) => {
       whileInView="visible"
       viewport={VIEWPORT.ONCE_HALF}
       transition={{
-        duration: DURATION.DEFAULT,
+        duration: 0.4,
         delay: index * DELAY.SMALL,
       }}
       whileHover={interactions.cardHover}

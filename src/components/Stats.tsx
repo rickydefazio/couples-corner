@@ -1,8 +1,7 @@
 import { motion } from 'framer-motion';
-import { Heart, Calendar, Award, Clock } from 'lucide-react';
-import React from 'react';
+import { Award, Calendar, Clock, Heart } from 'lucide-react';
 
-import { variants, DURATION, DELAY, VIEWPORT } from '@/utils/animation';
+import { DELAY, variants, VIEWPORT } from '@/utils/animation';
 
 import SingleStat from './SingleStat';
 
@@ -38,7 +37,7 @@ const Stats = () => {
       initial="hidden"
       whileInView="visible"
       viewport={VIEWPORT.ONCE_HALF}
-      transition={{ duration: DURATION.DEFAULT }}
+      transition={{ duration: 0.4 }}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -47,7 +46,7 @@ const Stats = () => {
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT.ONCE_HALF}
-          transition={{ duration: DURATION.DEFAULT, delay: DELAY.SMALL }}
+          transition={{ duration: 0.4, delay: DELAY.SMALL }}
         >
           {stats.map((stat, index) => (
             <SingleStat

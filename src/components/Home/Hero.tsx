@@ -3,17 +3,11 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState, useRef } from 'react';
+import { useRef, useState } from 'react';
 
 import AnimatedText from '@/components/AnimatedText';
 import { useConfettiEffect } from '@/hooks/useConfettiEffect';
-import {
-  DURATION,
-  DELAY,
-  EASE,
-  variants,
-  interactions,
-} from '@/utils/animation';
+import { DELAY, DURATION, variants } from '@/utils/animation';
 
 export default function Hero() {
   const buttonRef = useRef<HTMLAnchorElement>(null);
@@ -28,7 +22,7 @@ export default function Hero() {
           initial="hidden"
           animate="visible"
           variants={variants.fadeInDown}
-          transition={{ duration: DURATION.VERY_SLOW, ease: EASE.OUT }}
+          transition={{ duration: DURATION.VERY_SLOW, ease: 'easeOut' }}
           className="pb-3 md:pb-4"
         >
           <Image
@@ -56,7 +50,7 @@ export default function Hero() {
         initial="hidden"
         animate="visible"
         variants={variants.fadeInUp}
-        transition={{ duration: DURATION.SLOW, delay: DELAY.LARGE }}
+        transition={{ duration: 0.5, delay: DELAY.LARGE }}
         className="mx-auto max-w-2xl pb-8 text-lg text-gray-500 sm:pb-10 md:text-xl"
       >
         Track your love journey, celebrate milestones, and strengthen your
@@ -67,7 +61,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: DURATION.SLOW, delay: DELAY.EXTRA_LARGE }}
+          transition={{ duration: 0.5, delay: DELAY.EXTRA_LARGE }}
           className="py-2 sm:py-0"
         >
           <Link
@@ -84,7 +78,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: DURATION.SLOW, delay: DELAY.EXTRA_LARGE }}
+          transition={{ duration: 0.5, delay: DELAY.EXTRA_LARGE }}
           className="py-2 sm:py-0"
         >
           <Link

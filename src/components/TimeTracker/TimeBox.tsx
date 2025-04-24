@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
-import React from 'react';
 
-import { DURATION, DELAY } from '@/utils/animation';
+import { DELAY } from '@/utils/animation';
 
 interface TimeBoxProps {
   value: number | undefined;
@@ -29,7 +28,7 @@ export default function TimeBox({ value, label, index = 0 }: TimeBoxProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
-        duration: DURATION.DEFAULT,
+        duration: 0.4,
         delay: index * DELAY.SMALL,
         ease: 'easeOut',
       }}

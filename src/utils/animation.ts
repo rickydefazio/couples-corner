@@ -38,12 +38,12 @@ export const variants = {
     visible: {
       opacity: 1,
       transition: {
-        duration: DURATION.DEFAULT,
+        duration: 0.4,
       },
     },
     exit: {
       opacity: 0,
-      transition: { duration: DURATION.MEDIUM, ease: EASE.OUT },
+      transition: { duration: 0.3, ease: 'easeOut' },
     },
   },
   fadeInUp: {
@@ -52,13 +52,13 @@ export const variants = {
       opacity: 1,
       y: 0,
       transition: {
-        duration: DURATION.DEFAULT,
+        duration: 0.4,
       },
     },
     exit: {
       opacity: 0,
       y: 20,
-      transition: { duration: DURATION.MEDIUM, ease: EASE.OUT },
+      transition: { duration: 0.3, ease: 'easeOut' },
     },
   },
   fadeInDown: {
@@ -66,12 +66,12 @@ export const variants = {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: DURATION.DEFAULT },
+      transition: { duration: 0.4 },
     },
     exit: {
       opacity: 0,
       y: -20,
-      transition: { duration: DURATION.MEDIUM, ease: EASE.OUT },
+      transition: { duration: 0.3, ease: 'easeOut' },
     },
   },
   scaleIn: {
@@ -88,7 +88,7 @@ export const variants = {
     exit: {
       opacity: 0,
       scale: 0.95,
-      transition: { duration: DURATION.MEDIUM, ease: EASE.OUT },
+      transition: { duration: 0.3, ease: 'easeOut' },
     },
   },
   container: {
@@ -96,16 +96,16 @@ export const variants = {
     visible: {
       opacity: 1,
       transition: {
-        duration: DURATION.DEFAULT,
-        ease: EASE.OUT,
-        staggerChildren: STAGGER.MEDIUM,
+        duration: 0.4,
+        ease: 'easeOut',
+        staggerChildren: 0.05,
       },
     },
     exit: {
       opacity: 0,
       transition: {
-        duration: DURATION.MEDIUM,
-        ease: EASE.OUT,
+        duration: 0.3,
+        ease: 'easeOut',
       },
     },
   },
@@ -114,23 +114,23 @@ export const variants = {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: DURATION.DEFAULT, ease: EASE.OUT },
+      transition: { duration: 0.4, ease: 'easeOut' },
     },
     exit: {
       opacity: 0,
       y: 20,
-      transition: { duration: DURATION.MEDIUM, ease: EASE.OUT },
+      transition: { duration: 0.3, ease: 'easeOut' },
     },
   },
   overlay: {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { duration: DURATION.DEFAULT, ease: EASE.OUT },
+      transition: { duration: 0.4, ease: 'easeOut' },
     },
     exit: {
       opacity: 0,
-      transition: { duration: DURATION.MEDIUM, ease: EASE.OUT },
+      transition: { duration: 0.3, ease: 'easeOut' },
     },
   },
 };
