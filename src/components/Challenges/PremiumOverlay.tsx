@@ -23,16 +23,16 @@ export default function PremiumOverlay() {
     show: {
       y: 0,
       opacity: 1,
-      transition: { type: 'spring' },
     },
   };
 
   return (
     <motion.div
-      className="absolute inset-0 flex flex-col items-center justify-center rounded-xl bg-slate-900/50 p-6 text-center text-white backdrop-blur-sm"
+      className="absolute inset-0 flex flex-col items-center justify-center rounded-xl bg-slate-900/50 p-6 text-center text-white shadow-md backdrop-blur-sm hover:shadow-xl"
       variants={container}
       initial="hidden"
-      animate="show"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.5 }}
     >
       <motion.div variants={item}>
         <Lock size={32} />
