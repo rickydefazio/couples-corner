@@ -23,7 +23,7 @@ export default function ChallengeCard({ challenge }: ChallengeCardProps) {
 
   return (
     <motion.div
-      className={`relative h-[474px] w-full max-w-sm rounded-xl shadow-md perspective-midrange ${locked ? 'opacity-80' : ''} last:mx-auto last:sm:col-start-1 last:sm:col-end-3 last:lg:col-start-auto last:lg:col-end-auto`}
+      className={`relative h-[474px] w-full max-w-sm rounded-xl perspective-midrange ${locked ? 'opacity-80' : ''} last:mx-auto last:sm:col-start-1 last:sm:col-end-3 last:lg:col-start-auto last:lg:col-end-auto`}
       variants={{
         hidden: {
           opacity: 0,
@@ -39,7 +39,6 @@ export default function ChallengeCard({ challenge }: ChallengeCardProps) {
         },
       }}
       initial="hidden"
-      whileInView="visible"
       viewport={{ once: true, amount: 0.5 }}
       whileHover={{ y: -4 }}
       transition={{ duration: 0.3, ease: 'easeInOut' }}

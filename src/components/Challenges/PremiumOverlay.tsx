@@ -28,7 +28,7 @@ export default function PremiumOverlay() {
 
   return (
     <motion.div
-      className="absolute inset-0 flex flex-col items-center justify-center rounded-xl bg-slate-900/50 p-6 text-center text-white shadow-md backdrop-blur-sm hover:shadow-xl"
+      className="absolute inset-0 flex flex-col items-center justify-center rounded-xl bg-gray-800/50 p-6 text-center text-white shadow-md backdrop-blur-sm hover:shadow-lg"
       variants={container}
       initial="hidden"
       whileInView="show"
