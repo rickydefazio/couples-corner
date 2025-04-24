@@ -1,12 +1,12 @@
 'use client';
 
-import React from 'react';
 import { motion } from 'framer-motion';
-import { Challenge } from '@/components/Challenges/ChallengeCollection';
-import { useCardFlip } from '@/hooks/useCardFlip';
-import CardFront from '@/components/Challenges/CardFront';
+
 import CardBack from '@/components/Challenges/CardBack';
+import CardFront from '@/components/Challenges/CardFront';
+import { Challenge } from '@/components/Challenges/ChallengeCollection';
 import PremiumOverlay from '@/components/Challenges/PremiumOverlay';
+import { useCardFlip } from '@/hooks/useCardFlip';
 
 interface ChallengeCardProps {
   challenge: Challenge;

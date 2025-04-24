@@ -1,11 +1,19 @@
 'use client';
 
-import AnimatedText from '@/components/AnimatedText';
-import { useConfettiEffect } from '@/hooks/useConfettiEffect';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { useState, useRef } from 'react';
 import Link from 'next/link';
+import { useState, useRef } from 'react';
+
+import AnimatedText from '@/components/AnimatedText';
+import { useConfettiEffect } from '@/hooks/useConfettiEffect';
+import {
+  DURATION,
+  DELAY,
+  EASE,
+  variants,
+  interactions,
+} from '@/utils/animation';
 
 export default function Hero() {
   const buttonRef = useRef<HTMLAnchorElement>(null);
@@ -17,9 +25,10 @@ export default function Hero() {
     <section className="overflow-hidden py-12 text-center md:py-16">
       <div className="flex flex-col items-center pb-4 sm:pb-6">
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
+          initial="hidden"
+          animate="visible"
+          variants={variants.fadeInDown}
+          transition={{ duration: DURATION.VERY_SLOW, ease: EASE.OUT }}
           className="pb-3 md:pb-4"
         >
           <Image
@@ -44,9 +53,10 @@ export default function Hero() {
         />
       </h2>
       <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.5 }}
+        initial="hidden"
+        animate="visible"
+        variants={variants.fadeInUp}
+        transition={{ duration: DURATION.SLOW, delay: DELAY.LARGE }}
         className="mx-auto max-w-2xl pb-8 text-lg text-gray-500 sm:pb-10 md:text-xl"
       >
         Track your love journey, celebrate milestones, and strengthen your
@@ -57,14 +67,14 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.8 }}
+          transition={{ duration: DURATION.SLOW, delay: DELAY.EXTRA_LARGE }}
           className="py-2 sm:py-0"
         >
           <Link
             ref={buttonRef}
             onClick={() => setIsTriggered(true)}
             href="/pricing"
-            className="bg-primary hover:bg-primary-dark focus:ring-primary mx-auto flex h-full w-full max-w-xs items-center justify-center rounded-full px-8 py-3 font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:scale-105 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:mx-0"
+            className="bg-primary hover:bg-primary-dark focus:ring-primary mx-auto flex h-full w-full max-w-xs items-center justify-center rounded-full px-8 py-3 font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:mx-0"
             aria-label="Start your love story and view pricing"
           >
             Start Your Love Story
@@ -74,12 +84,12 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.8 }}
+          transition={{ duration: DURATION.SLOW, delay: DELAY.EXTRA_LARGE }}
           className="py-2 sm:py-0"
         >
           <Link
             href="#features"
-            className="border-primary text-primary hover:bg-primary/5 focus:ring-primary mx-auto flex w-full max-w-xs items-center justify-center rounded-full border px-8 py-3 font-bold shadow-lg transition-all hover:-translate-y-1 hover:scale-105 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:mx-0"
+            className="border-primary text-primary hover:bg-primary/5 focus:ring-primary mx-auto flex w-full max-w-xs items-center justify-center rounded-full border px-8 py-3 font-bold shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:mx-0"
             aria-label="See how Couples Corner works"
           >
             See How It Works

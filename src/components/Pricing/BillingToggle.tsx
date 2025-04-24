@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+
 import { variants, DURATION, EASE, VIEWPORT, DELAY } from '@/utils/animation';
 
 export default function BillingToggle({

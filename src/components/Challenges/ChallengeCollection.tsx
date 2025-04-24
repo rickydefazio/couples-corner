@@ -1,6 +1,6 @@
-import ChallengeCard from "@/components/Challenges/ChallengeCard";
+import { Award, Car, Clock, Heart, MapPin, ShoppingBag } from 'lucide-react';
 
-import { Heart, Clock, MapPin, ShoppingBag, Award, Car } from 'lucide-react';
+import ChallengeCard from '@/components/Challenges/ChallengeCard';
 
 interface Tag {
   icon: React.ReactNode;

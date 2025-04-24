@@ -1,8 +1,9 @@
 'use client';
 
 import useEmblaCarousel from 'embla-carousel-react';
-import { useEffect, useCallback, useState } from 'react';
 import { motion } from 'framer-motion';
+import { useEffect, useCallback, useState } from 'react';
+
 import { DURATION, DELAY, EASE } from '@/utils/animation';
 
 type Testimonial = {

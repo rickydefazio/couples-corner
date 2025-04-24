@@ -1,8 +1,9 @@
 'use client';
 
-import NavBar from '@/components/Navigation/NavBar';
 import Link from 'next/link';
-import HeartbeatAnimation from "@/components/HeartbeatAnimation";
+
+import HeartbeatAnimation from '@/components/HeartbeatAnimation';
+import NavBar from '@/components/Navigation/NavBar';
 
 export default function Header() {
   return (

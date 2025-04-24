@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
+import React, { useEffect, useRef, useCallback } from 'react';
+
 import { variants } from '@/utils/animation';
 
 type ModalProps = {
@@ -35,7 +36,7 @@ export default function Modal({
         onClose();
       }
     },
-    [onClose],
+    [onClose]
   );
 
   // Manage body scroll lock and keyboard events

@@ -1,11 +1,12 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { useConfettiEffect } from '@/hooks/useConfettiEffect';
-import TimeHeading from '@/components/TimeTracker/TimeHeading';
-import TimeBoxContainer from '@/components/TimeTracker/TimeBoxContainer';
-import Modal from '@/components/Modal';
 import { motion } from 'framer-motion';
+import { useRef, useState } from 'react';
+
+import Modal from '@/components/Modal';
+import TimeBoxContainer from '@/components/TimeTracker/TimeBoxContainer';
+import TimeHeading from '@/components/TimeTracker/TimeHeading';
+import { useConfettiEffect } from '@/hooks/useConfettiEffect';
 
 export default function TimeTracker({ startDate }: { startDate: string }) {
   const [isTriggered, setIsTriggered] = useState(false);

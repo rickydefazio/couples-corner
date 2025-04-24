@@ -16,6 +16,7 @@ export const DELAY = {
   SMALL: 0.1,
   MEDIUM: 0.2,
   LARGE: 0.3,
+  EXTRA_LARGE: 0.5,
 };
 
 export const STAGGER = {
@@ -134,17 +135,23 @@ export const variants = {
   },
 };
 
-// Common viewport options for animation triggers
 export const VIEWPORT = {
   ONCE: { once: true },
   ONCE_HALF: { once: true, amount: 0.5 },
   ONCE_FULL: { once: true, amount: 1 },
 };
 
-// Common hover and tap animations
 export const interactions = {
   buttonTap: { scale: 0.97 },
   buttonHover: { scale: 1.03 },
   iconHover: { scale: 1.1, rotate: 5 },
   cardHover: { y: -5 },
+  springHover: {
+    scale: 1.02,
+    transition: {
+      type: 'spring',
+      stiffness: 80,
+      damping: 10,
+    },
+  },
 };

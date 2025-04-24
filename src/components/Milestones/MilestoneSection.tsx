@@ -1,33 +1,19 @@
 'use client';
 
-import React from 'react';
-import MilestoneBadge from '@/components/Milestones/MilestoneBadge';
-import { useMilestones } from '@/hooks/useMilestones';
-import { useJournal } from '@/hooks/useJournal';
-import Journal from '@/components/Journal';
 import { motion } from 'framer-motion';
+import React from 'react';
+
+import Journal from '@/components/Journal';
+import MilestoneBadge from '@/components/Milestones/MilestoneBadge';
+import { useJournal } from '@/hooks/useJournal';
+import { useMilestones } from '@/hooks/useMilestones';
+import { DELAY, variants, VIEWPORT, interactions } from '@/utils/animation';
 
 interface MilestoneSectionProps {
   startDate: string;
 }
 
 const milestones = new Array(50).fill(0).map((_, index) => index + 1);
-
-// Animation variants
-const fadeIn = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-};
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.05,
-    },
-  },
-};
 
 export default function MilestoneSection({ startDate }: MilestoneSectionProps) {
   const hasEntry = Math.random() > 0.5; // TODO: Pull from DB
@@ -43,9 +29,8 @@ export default function MilestoneSection({ startDate }: MilestoneSectionProps) {
       <motion.h2
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.5 }}
-        variants={fadeIn}
-        transition={{ duration: 0.6 }}
+        viewport={VIEWPORT.ONCE_HALF}
+        variants={variants.fadeInUp}
         className="font-primary text-primary mb-4 text-center text-4xl leading-normal sm:text-5xl md:mb-6"
       >
         Your Love Journey
@@ -55,24 +40,24 @@ export default function MilestoneSection({ startDate }: MilestoneSectionProps) {
         <motion.p
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.5 }}
-          variants={fadeIn}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          viewport={VIEWPORT.ONCE_HALF}
+          variants={variants.fadeInUp}
+          transition={{ delay: DELAY.MEDIUM }}
           className="mb-8 px-2 text-center text-gray-500 italic sm:mb-10 sm:text-lg lg:mb-12"
         >
           &quot;Beautiful memories you&apos;ve shared together&quot;
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT.ONCE_HALF}
+          variants={variants.scaleIn}
+          transition={{ delay: DELAY.LARGE }}
           className="mb-16 p-4"
         >
           <motion.div
-            whileHover={{ scale: 1.02 }}
-            transition={{ type: 'spring', stiffness: 300 }}
+            whileHover={interactions.springHover}
             className="to-primary/10 mx-auto max-w-3xl rounded-xl bg-gradient-to-br from-white p-6 text-center shadow-lg"
           >
             <p className="mb-4 text-gray-700">
@@ -88,16 +73,16 @@ export default function MilestoneSection({ startDate }: MilestoneSectionProps) {
         </motion.div>
 
         <motion.div
-          variants={containerVariants}
+          variants={variants.container}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={VIEWPORT.ONCE}
           className="flex flex-wrap justify-center gap-4"
         >
           {milestones.map((year, index) => (
             <motion.div
               key={index}
-              variants={fadeIn}
+              variants={variants.item}
               className="flex justify-center"
             >
               <MilestoneBadge

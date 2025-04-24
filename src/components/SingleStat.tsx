@@ -1,6 +1,7 @@
-import CountUp from '@/components/CountUp';
 import { motion } from 'framer-motion';
 import React from 'react';
+
+import CountUp from '@/components/CountUp';
 import {
   variants,
   DURATION,

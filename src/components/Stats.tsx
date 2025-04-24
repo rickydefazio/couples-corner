@@ -1,8 +1,10 @@
-import { Heart, Calendar, Award, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Heart, Calendar, Award, Clock } from 'lucide-react';
 import React from 'react';
-import SingleStat from './SingleStat';
+
 import { variants, DURATION, DELAY, VIEWPORT } from '@/utils/animation';
+
+import SingleStat from './SingleStat';
 
 const Stats = () => {
   // TODO: Pull values from the database

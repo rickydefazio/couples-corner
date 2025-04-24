@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, RefObject, useRef } from 'react';
 import confetti from 'canvas-confetti';
+import { useEffect, RefObject, useRef } from 'react';
 
 type ConfettiOptions = {
   particleCount?: number;
@@ -17,7 +17,7 @@ type ConfettiOptions = {
 export function useConfettiEffect(
   buttonRef: RefObject<HTMLElement | null>,
   isTriggered: boolean,
-  options: ConfettiOptions = {},
+  options: ConfettiOptions = {}
 ) {
   const prevTriggeredRef = useRef(false);
 

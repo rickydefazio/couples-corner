@@ -1,7 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
+
 import { DURATION, DELAY, STAGGER } from '@/utils/animation';
 
 export default function CTA({

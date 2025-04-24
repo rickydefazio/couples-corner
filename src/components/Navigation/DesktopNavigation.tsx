@@ -1,5 +1,5 @@
-import AuthButton from "@/components/Navigation/AuthButton";
-import NavLink from "@/components/Navigation/NavLink";
+import AuthButton from '@/components/Navigation/AuthButton';
+import NavLink from '@/components/Navigation/NavLink';
 
 type DesktopNavigationProps = {
   items: {

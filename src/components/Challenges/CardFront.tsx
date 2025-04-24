@@ -1,7 +1,7 @@
-import React from 'react';
-import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
+import Image from 'next/image';
+
 import { Challenge } from '@/components/Challenges/ChallengeCollection';
 import TagList from '@/components/Challenges/TagList';
 

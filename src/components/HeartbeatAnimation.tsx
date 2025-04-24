@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
+
 import Heart from '@/components/Heart';
-import { EASE } from '@/utils/animation';
-import { DURATION } from '@/utils/animation';
+import { EASE, DURATION } from '@/utils/animation';
 
 export default function HeartbeatAnimation() {
   return (

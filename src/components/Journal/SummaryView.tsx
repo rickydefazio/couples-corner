@@ -1,7 +1,8 @@
-import { Pencil, Check } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { type SummaryViewProps } from '@/components/Journal/types';
+import { Pencil, Check } from 'lucide-react';
+
 import { animations } from '@/components/Journal/animations';
+import { type SummaryViewProps } from '@/components/Journal/types';
 
 export const SummaryView = ({ year, onEdit, onClose }: SummaryViewProps) => (
   <motion.div

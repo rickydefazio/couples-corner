@@ -1,4 +1,4 @@
-import Heart from "@/components/Heart";
+import Heart from '@/components/Heart';
 
 export default function Divider() {
   return (

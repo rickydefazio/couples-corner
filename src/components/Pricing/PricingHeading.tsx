@@ -1,6 +1,7 @@
-import React from 'react';
-import AnimatedText from '@/components/AnimatedText';
 import { motion } from 'framer-motion';
+import React from 'react';
+
+import AnimatedText from '@/components/AnimatedText';
 import { variants, DURATION, DELAY } from '@/utils/animation';
 
 export default function PricingHeading() {

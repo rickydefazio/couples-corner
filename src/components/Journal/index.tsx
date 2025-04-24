@@ -1,13 +1,14 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { type JournalProps } from '@/components/Journal/types';
-import { PROMPTS, START_YEAR } from '@/components/Journal/constants';
+import { useState, useEffect, useCallback, useRef } from 'react';
+
 import { animations } from '@/components/Journal/animations';
+import { PROMPTS, START_YEAR } from '@/components/Journal/constants';
 import { ModalHeader } from '@/components/Journal/ModalHeader';
 import { PromptStepper } from '@/components/Journal/PromptStepper';
 import { SummaryView } from '@/components/Journal/SummaryView';
+import { type JournalProps } from '@/components/Journal/types';
 
 export default function Journal({
   isOpen = false,

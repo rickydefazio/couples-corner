@@ -1,7 +1,8 @@
 'use client';
 
-import React from 'react';
 import { motion } from 'framer-motion';
+import React from 'react';
+
 import { DURATION, STAGGER, EASE } from '@/utils/animation';
 
 interface AnimatedTextProps {

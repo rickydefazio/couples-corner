@@ -1,15 +1,13 @@
-import React from 'react';
-
 import { Metadata } from 'next/types';
 
-export const metadata: Metadata = {
-  title: 'Your Timeline | Couples Corner',
-  description: 'Track your love story together, one milestone at a time.',
-};
-
+import Divider from '@/components/Layout/Divider';
 import MilestoneSection from '@/components/Milestones/MilestoneSection';
 import TimeTracker from '@/components/TimeTracker';
-import Divider from '@/components/Layout/Divider';
+
+export const metadata: Metadata = {
+  title: 'Timeline | Couples Corner',
+  description: 'Track your love story together, one milestone at a time.',
+};
 
 export default function Timeline() {
   const startDate = '2022-07-30T00:00:00';

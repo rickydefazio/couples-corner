@@ -1,7 +1,7 @@
-import React from 'react';
 import { motion, Variants } from 'framer-motion';
-import { type Challenge } from '@/components/Challenges/ChallengeCollection';
+
 import BadgeDisplay from '@/components/Challenges/BadgeDisplay';
+import { type Challenge } from '@/components/Challenges/ChallengeCollection';
 import ExpectationsList from '@/components/Challenges/ExpectationList';
 
 interface CardBackProps {

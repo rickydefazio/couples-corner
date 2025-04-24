@@ -1,4 +1,5 @@
 import { BookOpen, X } from 'lucide-react';
+
 import { type ModalHeaderProps } from '@/components/Journal/types';
 
 export const ModalHeader = ({ year, onClose }: ModalHeaderProps) => (

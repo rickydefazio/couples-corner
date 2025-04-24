@@ -1,9 +1,10 @@
-import { Calendar, Quote } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { type PromptStepperProps } from '@/components/Journal/types';
-import { PROMPTS, RESEARCH } from '@/components/Journal/constants';
+import { Calendar, Quote } from 'lucide-react';
+
 import { animations } from '@/components/Journal/animations';
+import { PROMPTS, RESEARCH } from '@/components/Journal/constants';
 import { StepperControls } from '@/components/Journal/StepperControls';
+import { type PromptStepperProps } from '@/components/Journal/types';
 
 export const PromptStepper = ({
   step,

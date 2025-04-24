@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+
 import PricingTierCard from '@/components/Pricing/PricingTierCard';
 import { variants, VIEWPORT } from '@/utils/animation';
 

@@ -1,7 +1,8 @@
 'use client';
 
-import AnimatedText from '@/components/AnimatedText';
 import { motion } from 'framer-motion';
+
+import AnimatedText from '@/components/AnimatedText';
 
 export default function ChallengeHeading() {
   const daysUntilNextChallenge = 10; // TODO: Get this from the database

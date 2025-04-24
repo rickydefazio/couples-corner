@@ -1,6 +1,6 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { Lock } from 'lucide-react';
+import React from 'react';
 
 export default function PremiumOverlay() {
   const container = {

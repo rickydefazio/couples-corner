@@ -1,12 +1,11 @@
+import { Clock, Trophy, Award } from 'lucide-react';
 import Link from 'next/link';
 
-import { Clock, Trophy, Award } from 'lucide-react';
-
+import ChallengeCollection from '@/components/Challenges/ChallengeCollection';
+import Hero from '@/components/Home/Hero';
 import Divider from '@/components/Layout/Divider';
 import TestimonialCarousel from '@/components/TestimonialCarousel';
-import ChallengeCollection from '@/components/Challenges/ChallengeCollection';
 import TimeBoxContainer from '@/components/TimeTracker/TimeBoxContainer';
-import Hero from '@/components/Home/Hero';
 
 export default function Home() {
   // Date for the TimeTrackerCard example
