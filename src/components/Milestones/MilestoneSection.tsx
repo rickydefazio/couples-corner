@@ -42,7 +42,8 @@ export default function MilestoneSection({ startDate }: MilestoneSectionProps) {
     <section className="mt-8 pt-6 sm:mt-10 sm:pt-8 md:mt-12">
       <motion.h2
         initial="hidden"
-        animate="visible"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.5 }}
         variants={fadeIn}
         transition={{ duration: 0.6 }}
         className="font-primary text-primary mb-4 text-center text-4xl leading-normal sm:text-5xl md:mb-6"
@@ -53,7 +54,8 @@ export default function MilestoneSection({ startDate }: MilestoneSectionProps) {
       <section>
         <motion.p
           initial="hidden"
-          animate="visible"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.5 }}
           variants={fadeIn}
           transition={{ duration: 0.6, delay: 0.2 }}
           className="mb-8 px-2 text-center text-gray-500 italic sm:mb-10 sm:text-lg lg:mb-12"
@@ -63,7 +65,8 @@ export default function MilestoneSection({ startDate }: MilestoneSectionProps) {
 
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.5, delay: 0.3 }}
           className="mb-16 p-4"
         >
@@ -87,7 +90,8 @@ export default function MilestoneSection({ startDate }: MilestoneSectionProps) {
         <motion.div
           variants={containerVariants}
           initial="hidden"
-          animate="visible"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
           className="flex flex-wrap justify-center gap-4"
         >
           {milestones.map((year, index) => (

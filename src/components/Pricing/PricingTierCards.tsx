@@ -38,7 +38,7 @@ export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: 0.2 }}
     >
       <PricingTierCard
         title="Basic"

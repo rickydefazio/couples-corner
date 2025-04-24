@@ -1,5 +1,4 @@
-import { Variants } from 'framer-motion';
-import { DirectionType } from "@/components/Journal/types";
+import { DirectionType } from '@/components/Journal/types';
 
 export const animations = {
   overlay: {
@@ -12,7 +11,7 @@ export const animations = {
       opacity: 0,
       transition: { duration: 0.3, ease: 'easeOut' },
     },
-  } as Variants,
+  },
 
   modal: {
     hidden: { opacity: 0, scale: 0.95 },
@@ -30,7 +29,7 @@ export const animations = {
       scale: 0.95,
       transition: { duration: 0.3, ease: 'easeOut' },
     },
-  } as Variants,
+  },
 
   container: {
     hidden: { opacity: 0 },
@@ -49,7 +48,7 @@ export const animations = {
         ease: 'easeOut',
       },
     },
-  } as Variants,
+  },
 
   prompt: {
     hidden: (d: DirectionType) => ({
@@ -66,7 +65,7 @@ export const animations = {
       x: d === 'next' ? -10 : 10,
       transition: { duration: 0.2, ease: 'easeOut' },
     }),
-  } as Variants,
+  },
 
   item: {
     hidden: { opacity: 0, y: 20 },
@@ -75,7 +74,7 @@ export const animations = {
       y: 0,
       transition: { duration: 0.5, ease: 'easeOut' },
     },
-  } as Variants,
+  },
 
   title: {
     hidden: { opacity: 0, y: -10 },
@@ -88,7 +87,7 @@ export const animations = {
         delay: 0.2,
       },
     },
-  } as Variants,
+  },
 
   action: {
     hidden: { opacity: 0, y: 10 },
@@ -97,7 +96,7 @@ export const animations = {
       y: 0,
       transition: { duration: 0.5, ease: 'easeOut', delay: 0.3 },
     },
-  } as Variants,
+  },
 
   footer: {
     hidden: { opacity: 0, y: 10 },
@@ -106,5 +105,5 @@ export const animations = {
       y: 0,
       transition: { duration: 0.5, ease: 'easeOut', delay: 0.4 },
     },
-  } as Variants,
+  },
 };
