@@ -28,10 +28,9 @@ A beautiful, interactive relationship app that celebrates your love journey with
 - Digital Footprint
 - Relationship Timeline
 - Yearly Milestones with Highlight Journal
-- 1 Monthly Couple Challenge
-- Challenge Badges
+- Couple Challenge Starter Pack
 - Share Journey Directly to Social Media
-- Basic Experience with Occasional Ads
+- Valuable Relationship Insights
 
 ### Premium
 
@@ -39,8 +38,8 @@ A beautiful, interactive relationship app that celebrates your love journey with
 - Yearly Milestones with Photos Entries
 - 3 Monthly Couple Challenges
 - Exclusive Challenge Badges
-- Valuable Relationship Insights
 - Ad-Free Experience
+- Early Access to New Features
 
 ## 🚀 Getting Started
 
