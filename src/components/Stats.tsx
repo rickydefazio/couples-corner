@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Award, Calendar, Clock, Heart } from 'lucide-react';
 
-import { DELAY, variants, VIEWPORT } from '@/utils/animation';
+import { variants, VIEWPORT } from '@/utils/animation';
 
 import SingleStat from './SingleStat';
 
@@ -46,7 +46,7 @@ const Stats = () => {
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT.ONCE_HALF}
-          transition={{ duration: 0.4, delay: DELAY.SMALL }}
+          transition={{ duration: 0.4, delay: 0.1 }}
         >
           {stats.map((stat, index) => (
             <SingleStat

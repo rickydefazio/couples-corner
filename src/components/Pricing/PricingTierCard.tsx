@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 
-import { DELAY, interactions, variants, VIEWPORT } from '@/utils/animation';
+import { interactions, variants, VIEWPORT } from '@/utils/animation';
 
 interface Feature {
   text: string;
@@ -33,7 +33,7 @@ export default function PricingTierCard({
       initial="hidden"
       whileInView="visible"
       viewport={VIEWPORT.ONCE_HALF}
-      transition={{ duration: 0.4, delay: index * DELAY.SMALL }}
+      transition={{ duration: 0.4, delay: index * 0.1 }}
       whileHover={interactions.cardHover}
       className={`relative flex max-w-[473px] flex-1 flex-col rounded-xl p-6 text-left shadow-md md:p-8 ${
         isPremium
@@ -46,7 +46,7 @@ export default function PricingTierCard({
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{
-            delay: DELAY.SMALL,
+            delay: 0.1,
             duration: 0.4,
             type: 'spring',
             stiffness: 200,
@@ -59,7 +59,7 @@ export default function PricingTierCard({
       <motion.h3
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.3, delay: DELAY.TINY }}
+        transition={{ duration: 0.3, delay: 0.05 }}
         className={`mb-3 text-2xl font-bold ${
           isPremium ? 'text-primary font-secondary' : 'text-gray-800'
         }`}
@@ -69,7 +69,7 @@ export default function PricingTierCard({
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.3, delay: DELAY.SMALL }}
+        transition={{ duration: 0.3, delay: 0.1 }}
         className="mb-3"
       >
         <span
@@ -96,7 +96,7 @@ export default function PricingTierCard({
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.3, delay: DELAY.MEDIUM }}
+        transition={{ duration: 0.3, delay: 0.2 }}
         className="mb-6 font-medium text-gray-700"
       >
         {description}
@@ -112,7 +112,7 @@ export default function PricingTierCard({
               animate={{ opacity: 1, x: 0 }}
               transition={{
                 duration: 0.3,
-                delay: DELAY.MEDIUM + idx * DELAY.TINY,
+                delay: 0.2 + idx * 0.05,
               }}
             >
               <span className="text-primary flex h-[1lh] items-center">
@@ -129,7 +129,7 @@ export default function PricingTierCard({
         whileTap={interactions.buttonTap}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.3, delay: DELAY.LARGE }}
+        transition={{ duration: 0.3, delay: 0.3 }}
         className={`mt-auto w-full cursor-pointer rounded-full px-4 py-3 font-bold ${
           isPremium
             ? 'bg-primary hover:bg-primary-dark text-white shadow-sm'

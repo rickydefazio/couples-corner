@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import React from 'react';
 
 import CountUp from '@/components/CountUp';
-import { DELAY, interactions, variants, VIEWPORT } from '@/utils/animation';
+import { interactions, variants, VIEWPORT } from '@/utils/animation';
 
 interface StatProps {
   value: number;
@@ -21,7 +21,7 @@ const SingleStat = ({ value, label, icon, index }: StatProps) => {
       viewport={VIEWPORT.ONCE_HALF}
       transition={{
         duration: 0.4,
-        delay: index * DELAY.SMALL,
+        delay: index * 0.1,
       }}
       whileHover={interactions.cardHover}
     >
@@ -37,7 +37,7 @@ const SingleStat = ({ value, label, icon, index }: StatProps) => {
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={VIEWPORT.ONCE}
         transition={{
-          delay: index * DELAY.SMALL + DELAY.SMALL,
+          delay: index * 0.1 + 0.1,
           type: 'spring',
           stiffness: 100,
         }}
@@ -49,7 +49,7 @@ const SingleStat = ({ value, label, icon, index }: StatProps) => {
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={VIEWPORT.ONCE}
-        transition={{ delay: index * DELAY.SMALL + DELAY.MEDIUM }}
+        transition={{ delay: index * 0.1 + 0.2 }}
       >
         {label}
       </motion.p>

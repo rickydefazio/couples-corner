@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 
-import { DELAY, variants, VIEWPORT } from '@/utils/animation';
+import { variants, VIEWPORT } from '@/utils/animation';
 
 export default function BillingToggle({
   isYearly,
@@ -79,7 +79,7 @@ export default function BillingToggle({
               ? {
                   duration: 0.4,
                   ease: 'easeInOut',
-                  delay: DELAY.SMALL,
+                  delay: 0.1,
                 }
               : {}
           }

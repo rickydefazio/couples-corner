@@ -4,8 +4,6 @@ import useEmblaCarousel from 'embla-carousel-react';
 import { motion } from 'framer-motion';
 import { useCallback, useEffect, useState } from 'react';
 
-import { DELAY } from '@/utils/animation';
-
 type Testimonial = {
   quote: string;
   author: string;
@@ -119,7 +117,7 @@ export default function TestimonialCarousel() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{
-                  delay: DELAY.MEDIUM,
+                  delay: 0.2,
                   duration: 0.3,
                   willChange: 'auto',
                 }}
@@ -132,7 +130,7 @@ export default function TestimonialCarousel() {
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{
-                  delay: DELAY.LARGE,
+                  delay: 0.3,
                   duration: 0.4,
                 }}
               >
@@ -144,7 +142,7 @@ export default function TestimonialCarousel() {
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{
-                  delay: DELAY.LARGE + DELAY.SMALL,
+                  delay: 0.3 + 0.1,
                   duration: 0.4,
                 }}
               >
@@ -156,7 +154,7 @@ export default function TestimonialCarousel() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{
-                  delay: DELAY.LARGE + DELAY.MEDIUM,
+                  delay: 0.3 + 0.2,
                   duration: 0.4,
                 }}
               >

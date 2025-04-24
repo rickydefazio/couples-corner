@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 
 import AnimatedText from '@/components/AnimatedText';
-import { DELAY, variants } from '@/utils/animation';
+import { variants } from '@/utils/animation';
 
 export default function PricingHeading() {
   return (
@@ -13,7 +13,7 @@ export default function PricingHeading() {
         variants={variants.fadeInUp}
         initial="hidden"
         animate="visible"
-        transition={{ duration: 0.4, delay: DELAY.MEDIUM }}
+        transition={{ duration: 0.4, delay: 0.2 }}
         className="py-4 text-xl text-gray-500 italic"
       >
         &quot;Invest in your relationship journey&quot;

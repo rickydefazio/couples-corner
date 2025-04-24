@@ -1,13 +1,12 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import React from 'react';
 
 import Journal from '@/components/Journal';
 import MilestoneBadge from '@/components/Milestones/MilestoneBadge';
 import { useJournal } from '@/hooks/useJournal';
 import { useMilestones } from '@/hooks/useMilestones';
-import { DELAY, variants, VIEWPORT, interactions } from '@/utils/animation';
+import { interactions, variants, VIEWPORT } from '@/utils/animation';
 
 interface MilestoneSectionProps {
   startDate: string;
@@ -42,7 +41,7 @@ export default function MilestoneSection({ startDate }: MilestoneSectionProps) {
           whileInView="visible"
           viewport={VIEWPORT.ONCE_HALF}
           variants={variants.fadeInUp}
-          transition={{ delay: DELAY.MEDIUM }}
+          transition={{ delay: 0.2 }}
           className="mb-8 px-2 text-center text-gray-500 italic sm:mb-10 sm:text-lg lg:mb-12"
         >
           &quot;Beautiful memories you&apos;ve shared together&quot;
@@ -53,7 +52,7 @@ export default function MilestoneSection({ startDate }: MilestoneSectionProps) {
           whileInView="visible"
           viewport={VIEWPORT.ONCE_HALF}
           variants={variants.scaleIn}
-          transition={{ delay: DELAY.LARGE }}
+          transition={{ delay: 0.3 }}
           className="mb-16 p-4"
         >
           <motion.div

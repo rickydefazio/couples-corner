@@ -3,8 +3,6 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 
-import { DELAY } from '@/utils/animation';
-
 export default function CTA({
   title,
   description,
@@ -27,7 +25,7 @@ export default function CTA({
       <motion.h3
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.3, delay: DELAY.SMALL }}
+        transition={{ duration: 0.3, delay: 0.1 }}
         className="font-primary text-primary mb-4 text-3xl"
       >
         {title}
@@ -35,7 +33,7 @@ export default function CTA({
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.3, delay: DELAY.MEDIUM }}
+        transition={{ duration: 0.3, delay: 0.2 }}
         className="mb-6 text-gray-500"
       >
         {sentences.map((sentence, index) => (
@@ -45,7 +43,7 @@ export default function CTA({
             animate={{ opacity: 1, x: 0 }}
             transition={{
               duration: 0.3,
-              delay: DELAY.LARGE + index * 0.05,
+              delay: 0.3 + index * 0.05,
               // Optimize by reducing GPU load
               willChange: index === 0 ? 'auto' : 'opacity',
             }}
@@ -59,7 +57,7 @@ export default function CTA({
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3, delay: DELAY.LARGE }}
+        transition={{ duration: 0.3, delay: 0.3 }}
       >
         <Link
           href="/pricing"

@@ -1,5 +1,4 @@
 import { DirectionType } from '@/components/Journal/types';
-import { DELAY } from '@/utils/animation';
 
 export const animations = {
   overlay: {
@@ -85,7 +84,7 @@ export const animations = {
       transition: {
         duration: 0.4,
         ease: 'easeOut',
-        delay: DELAY.MEDIUM,
+        delay: 0.2,
       },
     },
   },
@@ -98,7 +97,7 @@ export const animations = {
       transition: {
         duration: 0.4,
         ease: 'easeOut',
-        delay: DELAY.MEDIUM,
+        delay: 0.2,
       },
     },
   },
@@ -111,7 +110,7 @@ export const animations = {
       transition: {
         duration: 0.4,
         ease: 'easeOut',
-        delay: DELAY.LARGE,
+        delay: 0.3,
       },
     },
   },
