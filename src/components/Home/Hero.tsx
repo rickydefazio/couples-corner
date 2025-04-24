@@ -1,19 +1,12 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState, useRef } from 'react';
+import { useRef, useState } from 'react';
 
 import AnimatedText from '@/components/AnimatedText';
 import { useConfettiEffect } from '@/hooks/useConfettiEffect';
-import {
-  DURATION,
-  DELAY,
-  EASE,
-  variants,
-  interactions,
-} from '@/utils/animation';
 
 export default function Hero() {
   const buttonRef = useRef<HTMLAnchorElement>(null);
@@ -27,8 +20,15 @@ export default function Hero() {
         <motion.div
           initial="hidden"
           animate="visible"
-          variants={variants.fadeInDown}
-          transition={{ duration: DURATION.VERY_SLOW, ease: EASE.OUT }}
+          variants={{
+            hidden: { opacity: 0, y: -20 },
+            visible: {
+              opacity: 1,
+              y: 0,
+              transition: { duration: 0.4 },
+            },
+          }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
           className="pb-3 md:pb-4"
         >
           <Image
@@ -55,8 +55,17 @@ export default function Hero() {
       <motion.p
         initial="hidden"
         animate="visible"
-        variants={variants.fadeInUp}
-        transition={{ duration: DURATION.SLOW, delay: DELAY.LARGE }}
+        variants={{
+          hidden: { opacity: 0, y: 20 },
+          visible: {
+            opacity: 1,
+            y: 0,
+            transition: {
+              duration: 0.4,
+            },
+          },
+        }}
+        transition={{ duration: 0.5, delay: 0.3 }}
         className="mx-auto max-w-2xl pb-8 text-lg text-gray-500 sm:pb-10 md:text-xl"
       >
         Track your love journey, celebrate milestones, and strengthen your
@@ -67,7 +76,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: DURATION.SLOW, delay: DELAY.EXTRA_LARGE }}
+          transition={{ duration: 0.5, delay: 0.5 }}
           className="py-2 sm:py-0"
         >
           <Link
@@ -84,7 +93,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: DURATION.SLOW, delay: DELAY.EXTRA_LARGE }}
+          transition={{ duration: 0.5, delay: 0.5 }}
           className="py-2 sm:py-0"
         >
           <Link

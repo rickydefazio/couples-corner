@@ -1,9 +1,7 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import Link from 'next/link';
-
-import { DURATION, DELAY, STAGGER } from '@/utils/animation';
 
 export default function CTA({
   title,
@@ -21,13 +19,13 @@ export default function CTA({
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.5 }}
-      transition={{ duration: DURATION.DEFAULT }}
+      transition={{ duration: 0.4 }}
       className="border-primary to-primary/10 my-6 rounded-xl bg-gradient-to-br from-white p-8 text-center shadow-md"
     >
       <motion.h3
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: DURATION.MEDIUM, delay: DELAY.SMALL }}
+        transition={{ duration: 0.3, delay: 0.1 }}
         className="font-primary text-primary mb-4 text-3xl"
       >
         {title}
@@ -35,7 +33,7 @@ export default function CTA({
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: DURATION.MEDIUM, delay: DELAY.MEDIUM }}
+        transition={{ duration: 0.3, delay: 0.2 }}
         className="mb-6 text-gray-500"
       >
         {sentences.map((sentence, index) => (
@@ -44,8 +42,8 @@ export default function CTA({
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{
-              duration: DURATION.MEDIUM,
-              delay: DELAY.LARGE + index * STAGGER.MEDIUM,
+              duration: 0.3,
+              delay: 0.3 + index * 0.05,
               // Optimize by reducing GPU load
               willChange: index === 0 ? 'auto' : 'opacity',
             }}
@@ -59,7 +57,7 @@ export default function CTA({
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: DURATION.MEDIUM, delay: DELAY.LARGE }}
+        transition={{ duration: 0.3, delay: 0.3 }}
       >
         <Link
           href="/pricing"
@@ -68,7 +66,7 @@ export default function CTA({
           <motion.span
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            transition={{ duration: DURATION.FAST }}
+            transition={{ duration: 0.2 }}
             className="inline-block"
           >
             {buttonText}

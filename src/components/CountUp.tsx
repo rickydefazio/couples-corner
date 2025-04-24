@@ -1,7 +1,7 @@
 'use client';
 
-import { useInView } from 'framer-motion';
-import { useState, useEffect, useRef } from 'react';
+import { useInView } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
 
 const CountUp = ({ value }: { value: number }) => {
   const [count, setCount] = useState(0);

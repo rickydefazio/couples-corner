@@ -1,8 +1,6 @@
-import { motion } from 'framer-motion';
-import React from 'react';
+import { motion } from 'motion/react';
 
 import AnimatedText from '@/components/AnimatedText';
-import { variants, DURATION, DELAY } from '@/utils/animation';
 
 export default function PricingHeading() {
   return (
@@ -11,10 +9,19 @@ export default function PricingHeading() {
         <AnimatedText text="Choose Your Love Plan" />
       </h1>
       <motion.p
-        variants={variants.fadeInUp}
+        variants={{
+          hidden: { opacity: 0, y: 20 },
+          visible: {
+            opacity: 1,
+            y: 0,
+            transition: {
+              duration: 0.4,
+            },
+          },
+        }}
         initial="hidden"
         animate="visible"
-        transition={{ duration: DURATION.DEFAULT, delay: DELAY.MEDIUM }}
+        transition={{ duration: 0.4, delay: 0.2 }}
         className="py-4 text-xl text-gray-500 italic"
       >
         &quot;Invest in your relationship journey&quot;

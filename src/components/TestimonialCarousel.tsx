@@ -1,10 +1,8 @@
 'use client';
 
 import useEmblaCarousel from 'embla-carousel-react';
-import { motion } from 'framer-motion';
-import { useEffect, useCallback, useState } from 'react';
-
-import { DURATION, DELAY, EASE } from '@/utils/animation';
+import { motion } from 'motion/react';
+import { useCallback, useEffect, useState } from 'react';
 
 type Testimonial = {
   quote: string;
@@ -84,8 +82,8 @@ export default function TestimonialCarousel() {
       scale: 1,
       opacity: 1,
       transition: {
-        duration: DURATION.DEFAULT,
-        ease: EASE.IN_OUT,
+        duration: 0.4,
+        ease: 'easeInOut',
       },
     },
   };
@@ -96,7 +94,7 @@ export default function TestimonialCarousel() {
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.5 }}
-      transition={{ duration: DURATION.SLOW }}
+      transition={{ duration: 0.5 }}
     >
       <div
         className="overflow-hidden"
@@ -119,8 +117,8 @@ export default function TestimonialCarousel() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{
-                  delay: DELAY.MEDIUM,
-                  duration: DURATION.MEDIUM,
+                  delay: 0.2,
+                  duration: 0.3,
                   willChange: 'auto',
                 }}
               >
@@ -132,8 +130,8 @@ export default function TestimonialCarousel() {
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{
-                  delay: DELAY.LARGE,
-                  duration: DURATION.DEFAULT,
+                  delay: 0.3,
+                  duration: 0.4,
                 }}
               >
                 &quot;{testimonial.quote}&quot;
@@ -144,8 +142,8 @@ export default function TestimonialCarousel() {
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{
-                  delay: DELAY.LARGE + DELAY.SMALL,
-                  duration: DURATION.DEFAULT,
+                  delay: 0.3 + 0.1,
+                  duration: 0.4,
                 }}
               >
                 - {testimonial.author}
@@ -156,14 +154,14 @@ export default function TestimonialCarousel() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{
-                  delay: DELAY.LARGE + DELAY.MEDIUM,
-                  duration: DURATION.DEFAULT,
+                  delay: 0.3 + 0.2,
+                  duration: 0.4,
                 }}
               >
                 <motion.span
                   className="rounded-full bg-pink-100 px-3 py-1 text-xs text-pink-800"
                   whileHover={{ scale: 1.05 }}
-                  transition={{ duration: DURATION.FAST }}
+                  transition={{ duration: 0.2 }}
                 >
                   {testimonial.yearsTogether} years together
                 </motion.span>
@@ -171,7 +169,7 @@ export default function TestimonialCarousel() {
                   <motion.span
                     className="rounded-full bg-purple-100 px-3 py-1 text-xs text-purple-800"
                     whileHover={{ scale: 1.05 }}
-                    transition={{ duration: DURATION.FAST }}
+                    transition={{ duration: 0.2 }}
                   >
                     Verified Premium Member
                   </motion.span>

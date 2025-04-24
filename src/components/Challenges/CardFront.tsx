@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
+import { motion } from 'motion/react';
 import Image from 'next/image';
 
 import { Challenge } from '@/components/Challenges/ChallengeCollection';
@@ -21,13 +21,44 @@ export default function CardFront({
   const { title, description, tags, spice, image, completed, isPremium } =
     challenge;
 
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 10 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.3,
+        ease: [0.4, 0, 0.2, 1],
+      },
+    },
+  };
+
   return (
     <motion.div
       className={`absolute h-full w-full overflow-hidden rounded-xl bg-white shadow-md backface-hidden hover:shadow-lg ${showDetails ? 'z-0' : 'z-1'}`}
       initial={{ rotateY: 0 }}
     >
-      <div className="flex h-full flex-col">
-        <div className="relative h-52 overflow-hidden">
+      <motion.div
+        className="flex h-full flex-col"
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.5 }}
+      >
+        <motion.div
+          className="relative h-52 overflow-hidden"
+          variants={itemVariants}
+        >
           <Image
             src={image}
             alt={title}
@@ -40,9 +71,7 @@ export default function CardFront({
           {isPremium && (
             <motion.div
               className="absolute top-3 right-3 px-3 py-1 text-xs"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
+              variants={itemVariants}
             >
               {spice}
             </motion.div>
@@ -51,36 +80,38 @@ export default function CardFront({
           {completed && (
             <motion.div
               className="bg-primary absolute top-3 left-3 rounded-full p-1.5 text-white shadow-md"
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{
-                type: 'spring',
-                stiffness: 260,
-                damping: 20,
-              }}
+              variants={itemVariants}
             >
               <Check size={16} />
             </motion.div>
           )}
-        </div>
+        </motion.div>
 
         <motion.div
           className="flex flex-1 flex-col justify-between p-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.1 }}
+          variants={itemVariants}
         >
           <div>
-            <h3 className="font-primary text-primary mb-2 text-xl">{title}</h3>
-            <p className="line-clamp-4 overflow-hidden text-sm text-gray-600">
+            <motion.h3
+              className="font-primary text-primary mb-2 text-xl"
+              variants={itemVariants}
+            >
+              {title}
+            </motion.h3>
+            <motion.p
+              className="line-clamp-4 overflow-hidden text-sm text-gray-600"
+              variants={itemVariants}
+            >
               {description}
-            </p>
+            </motion.p>
           </div>
 
-          <TagList tags={tags} />
+          <motion.div variants={itemVariants}>
+            <TagList tags={tags} />
+          </motion.div>
         </motion.div>
 
-        <div className="px-4 pb-4">
+        <motion.div className="px-4 pb-4" variants={itemVariants}>
           <motion.button
             onClick={onCardClick}
             disabled={isFlipping}
@@ -90,8 +121,8 @@ export default function CardFront({
           >
             View Details
           </motion.button>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </motion.div>
   );
 }

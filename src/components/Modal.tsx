@@ -1,10 +1,8 @@
 'use client';
 
-import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
-import React, { useEffect, useRef, useCallback } from 'react';
-
-import { variants } from '@/utils/animation';
+import { AnimatePresence, motion } from 'motion/react';
+import React, { useCallback, useEffect, useRef } from 'react';
 
 type ModalProps = {
   isOpen: boolean;
@@ -61,13 +59,54 @@ export default function Modal({
     }
   }, [isOpen, handleKeyDown]);
 
+  const modalVariants = {
+    overlay: {
+      hidden: { opacity: 0 },
+      visible: {
+        opacity: 1,
+        transition: { duration: 0.4, ease: 'easeOut' },
+      },
+      exit: {
+        opacity: 0,
+        transition: { duration: 0.3, ease: 'easeOut' },
+      },
+    },
+    scaleIn: {
+      hidden: { opacity: 0, scale: 0.95 },
+      visible: {
+        opacity: 1,
+        scale: 1,
+        transition: {
+          type: 'spring',
+          stiffness: 80,
+          damping: 10,
+        },
+      },
+      exit: {
+        opacity: 0,
+        scale: 0.95,
+        transition: { duration: 0.3, ease: 'easeOut' },
+      },
+    },
+  };
+
   return (
     <AnimatePresence>
       {isOpen && (
         <motion.div
           ref={overlayRef}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
-          variants={variants.overlay}
+          variants={{
+            hidden: { opacity: 0 },
+            visible: {
+              opacity: 1,
+              transition: { duration: 0.4, ease: 'easeOut' },
+            },
+            exit: {
+              opacity: 0,
+              transition: { duration: 0.3, ease: 'easeOut' },
+            },
+          }}
           initial="hidden"
           animate="visible"
           exit="exit"
@@ -75,7 +114,7 @@ export default function Modal({
         >
           <motion.div
             className="relative w-full max-w-md rounded-lg bg-white p-6 shadow-lg dark:bg-gray-800"
-            variants={variants.scaleIn}
+            variants={modalVariants.scaleIn}
             initial="hidden"
             animate="visible"
             exit="exit"
@@ -87,7 +126,19 @@ export default function Modal({
             <div className="mb-4 flex items-center justify-between">
               {title && (
                 <motion.h2
-                  variants={variants.fadeInDown}
+                  variants={{
+                    hidden: { opacity: 0, y: -20 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.4 },
+                    },
+                    exit: {
+                      opacity: 0,
+                      y: -20,
+                      transition: { duration: 0.3, ease: 'easeOut' },
+                    },
+                  }}
                   initial="hidden"
                   animate="visible"
                   className="font-primary text-xl font-semibold text-gray-900 dark:text-white"

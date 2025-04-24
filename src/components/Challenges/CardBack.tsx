@@ -1,4 +1,4 @@
-import { motion, Variants } from 'framer-motion';
+import { motion, Variants } from 'motion/react';
 
 import BadgeDisplay from '@/components/Challenges/BadgeDisplay';
 import { type Challenge } from '@/components/Challenges/ChallengeCollection';
@@ -60,7 +60,8 @@ export default function CardBack({
         className="flex h-full flex-col p-5"
         variants={containerVariants}
         initial="hidden"
-        animate={showDetails ? 'visible' : 'hidden'}
+        whileInView={showDetails ? 'visible' : 'hidden'}
+        viewport={{ once: true, amount: 0.5 }}
       >
         <div className="flex flex-1 flex-col">
           <motion.h3

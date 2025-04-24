@@ -1,14 +1,7 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import React from 'react';
 
 import CountUp from '@/components/CountUp';
-import {
-  variants,
-  DURATION,
-  DELAY,
-  interactions,
-  VIEWPORT,
-} from '@/utils/animation';
 
 interface StatProps {
   value: number;
@@ -21,19 +14,18 @@ const SingleStat = ({ value, label, icon, index }: StatProps) => {
   return (
     <motion.div
       className="flex flex-1 flex-col items-center rounded-lg bg-white p-6 text-center shadow-lg hover:shadow-xl"
-      variants={variants.item}
-      initial="hidden"
-      whileInView="visible"
-      viewport={VIEWPORT.ONCE_HALF}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.5 }}
       transition={{
-        duration: DURATION.DEFAULT,
-        delay: index * DELAY.SMALL,
+        duration: 0.4,
+        delay: index * 0.1,
       }}
-      whileHover={interactions.cardHover}
+      whileHover={{ y: -5 }}
     >
       <motion.div
         className="to-primary/10 mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-white text-gray-700"
-        whileHover={interactions.iconHover}
+        whileHover={{ scale: 1.1, rotate: 5 }}
       >
         {icon}
       </motion.div>
@@ -41,9 +33,9 @@ const SingleStat = ({ value, label, icon, index }: StatProps) => {
         className="text-primary font-primary text-4xl font-bold"
         initial={{ opacity: 0, scale: 0.8 }}
         whileInView={{ opacity: 1, scale: 1 }}
-        viewport={VIEWPORT.ONCE}
+        viewport={{ once: true }}
         transition={{
-          delay: index * DELAY.SMALL + DELAY.SMALL,
+          delay: index * 0.1 + 0.1,
           type: 'spring',
           stiffness: 100,
         }}
@@ -54,8 +46,8 @@ const SingleStat = ({ value, label, icon, index }: StatProps) => {
         className="font-secondary mt-2 text-gray-500"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
-        viewport={VIEWPORT.ONCE}
-        transition={{ delay: index * DELAY.SMALL + DELAY.MEDIUM }}
+        viewport={{ once: true }}
+        transition={{ delay: index * 0.1 + 0.2 }}
       >
         {label}
       </motion.p>

@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
-import { Pencil, Check } from 'lucide-react';
+import { Check, Pencil } from 'lucide-react';
+import { motion } from 'motion/react';
 
 import { animations } from '@/components/Journal/animations';
 import { type SummaryViewProps } from '@/components/Journal/types';

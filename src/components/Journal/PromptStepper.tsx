@@ -1,5 +1,5 @@
-import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, Quote } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 
 import { animations } from '@/components/Journal/animations';
 import { PROMPTS, RESEARCH } from '@/components/Journal/constants';
