@@ -60,7 +60,8 @@ export default function CardBack({
         className="flex h-full flex-col p-5"
         variants={containerVariants}
         initial="hidden"
-        animate={showDetails ? 'visible' : 'hidden'}
+        whileInView={showDetails ? 'visible' : 'hidden'}
+        viewport={{ once: true, amount: 0.5 }}
       >
         <div className="flex flex-1 flex-col">
           <motion.h3
