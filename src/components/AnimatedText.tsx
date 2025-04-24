@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import { DURATION, STAGGER, EASE } from '@/utils/animation';
 
 interface AnimatedTextProps {
   text: string;
@@ -30,9 +31,9 @@ export default function AnimatedText({
         opacity: 1,
         y: 0,
         transition: {
-          delay: i * 0.05,
-          duration: 0.5,
-          ease: [0.2, 0.65, 0.3, 0.9],
+          delay: i * STAGGER.MEDIUM,
+          duration: DURATION.DEFAULT,
+          ease: EASE.DEFAULT,
         },
       }),
     },
@@ -42,9 +43,9 @@ export default function AnimatedText({
         opacity: 1,
         x: 0,
         transition: {
-          delay: i * 0.03,
-          duration: 0.4,
-          ease: [0.2, 0.65, 0.3, 0.9],
+          delay: i * STAGGER.FAST,
+          duration: DURATION.MEDIUM,
+          ease: EASE.DEFAULT,
         },
       }),
     },
@@ -55,8 +56,8 @@ export default function AnimatedText({
         y: 0,
         rotate: 0,
         transition: {
-          delay: i * 0.04,
-          duration: 0.6,
+          delay: i * STAGGER.MEDIUM,
+          duration: DURATION.SLOW,
           type: 'spring',
           stiffness: 150,
           damping: 10,
@@ -69,9 +70,9 @@ export default function AnimatedText({
         opacity: 1,
         y: [0, -15, 0],
         transition: {
-          delay: i * 0.05,
-          duration: 0.6,
-          ease: 'easeInOut',
+          delay: i * STAGGER.MEDIUM,
+          duration: DURATION.SLOW,
+          ease: EASE.IN_OUT,
           times: [0, 0.6, 1],
         },
       }),
@@ -83,10 +84,12 @@ export default function AnimatedText({
         scale: [0.5, 1.2, 1],
         rotate: [0, -5, 5, 0],
         transition: {
-          delay: i * 0.06,
-          duration: 0.8,
+          delay: i * STAGGER.SLOW,
+          duration: DURATION.SLOW,
           times: [0, 1],
-          ease: 'easeOut',
+          ease: EASE.OUT,
+          // Optimize performance for complex animations
+          willChange: 'auto',
         },
       }),
     },
@@ -95,8 +98,8 @@ export default function AnimatedText({
       visible: (i: number) => ({
         opacity: 1,
         transition: {
-          delay: 0.8 + i * 0.06,
-          duration: 0.1,
+          delay: DURATION.SLOW + i * STAGGER.MEDIUM,
+          duration: DURATION.FAST,
           ease: 'linear',
         },
       }),

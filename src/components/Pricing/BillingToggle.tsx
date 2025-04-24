@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { variants, DURATION, EASE, VIEWPORT, DELAY } from '@/utils/animation';
 
 export default function BillingToggle({
   isYearly,
@@ -10,12 +11,13 @@ export default function BillingToggle({
   return (
     <motion.div
       className="flex items-center justify-center py-10"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.5 }}
+      variants={variants.fadeInUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={VIEWPORT.ONCE_HALF}
       transition={{
-        duration: 0.5,
-        ease: 'easeOut',
+        duration: DURATION.DEFAULT,
+        ease: EASE.OUT,
       }}
     >
       <motion.span
@@ -24,8 +26,8 @@ export default function BillingToggle({
           scale: !isYearly ? [1, 1.1, 1] : 1,
         }}
         transition={{
-          duration: 0.4,
-          ease: 'easeInOut',
+          duration: DURATION.DEFAULT,
+          ease: EASE.IN_OUT,
         }}
       >
         Monthly
@@ -57,8 +59,8 @@ export default function BillingToggle({
           scale: isYearly ? [1, 1.1, 1] : 1,
         }}
         transition={{
-          duration: 0.4,
-          ease: 'easeInOut',
+          duration: DURATION.DEFAULT,
+          ease: EASE.IN_OUT,
         }}
       >
         Yearly{' '}
@@ -74,9 +76,9 @@ export default function BillingToggle({
           transition={
             isYearly
               ? {
-                  duration: 0.5,
-                  ease: 'easeInOut',
-                  delay: 0.2,
+                  duration: DURATION.DEFAULT,
+                  ease: EASE.IN_OUT,
+                  delay: DELAY.SMALL,
                 }
               : {}
           }

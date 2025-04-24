@@ -2,6 +2,7 @@ import { Heart, Calendar, Award, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
 import React from 'react';
 import SingleStat from './SingleStat';
+import { variants, DURATION, DELAY, VIEWPORT } from '@/utils/animation';
 
 const Stats = () => {
   // TODO: Pull values from the database
@@ -31,18 +32,20 @@ const Stats = () => {
   return (
     <motion.section
       className="py-8"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, amount: 0.5 }}
-      transition={{ duration: 0.6 }}
+      variants={variants.fadeIn}
+      initial="hidden"
+      whileInView="visible"
+      viewport={VIEWPORT.ONCE_HALF}
+      transition={{ duration: DURATION.DEFAULT }}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           className="mt-10 flex flex-wrap justify-center gap-4"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          variants={variants.container}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT.ONCE_HALF}
+          transition={{ duration: DURATION.DEFAULT, delay: DELAY.SMALL }}
         >
           {stats.map((stat, index) => (
             <SingleStat

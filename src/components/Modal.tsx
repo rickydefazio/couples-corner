@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
+import { variants } from '@/utils/animation';
 
 type ModalProps = {
   isOpen: boolean;
@@ -65,21 +66,18 @@ export default function Modal({
         <motion.div
           ref={overlayRef}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          variants={variants.overlay}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
           onClick={handleOverlayClick}
         >
           <motion.div
             className="relative w-full max-w-md rounded-lg bg-white p-6 shadow-lg dark:bg-gray-800"
-            initial={{ scale: 0.9, opacity: 0, y: 20 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.9, opacity: 0, y: 20 }}
-            transition={{
-              type: 'spring',
-              damping: 25,
-              stiffness: 300,
-            }}
+            variants={variants.scaleIn}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
             style={{
               boxShadow: '0 10px 25px rgba(231, 76, 60, 0.15)',
             }}
@@ -88,9 +86,9 @@ export default function Modal({
             <div className="mb-4 flex items-center justify-between">
               {title && (
                 <motion.h2
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: 0.5 }}
+                  variants={variants.fadeInDown}
+                  initial="hidden"
+                  animate="visible"
                   className="font-primary text-xl font-semibold text-gray-900 dark:text-white"
                 >
                   {title}

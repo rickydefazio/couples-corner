@@ -3,6 +3,7 @@
 import useEmblaCarousel from 'embla-carousel-react';
 import { useEffect, useCallback, useState } from 'react';
 import { motion } from 'framer-motion';
+import { DURATION, DELAY, EASE } from '@/utils/animation';
 
 type Testimonial = {
   quote: string;
@@ -75,13 +76,26 @@ export default function TestimonialCarousel() {
     );
   };
 
+  // Optimization: Precompute the testimonial animations for better performance
+  const testimonialVariants = {
+    hidden: { scale: 0.96, opacity: 0.7 },
+    visible: {
+      scale: 1,
+      opacity: 1,
+      transition: {
+        duration: DURATION.DEFAULT,
+        ease: EASE.IN_OUT,
+      },
+    },
+  };
+
   return (
     <motion.section
       className="relative mt-16"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.5 }}
-      transition={{ duration: 0.6 }}
+      transition={{ duration: DURATION.SLOW }}
     >
       <div
         className="overflow-hidden"
@@ -94,48 +108,61 @@ export default function TestimonialCarousel() {
             <motion.div
               key={index}
               className="flex min-h-[240px] min-w-full flex-col justify-center rounded-full bg-gray-100 p-6 text-center text-gray-700 opacity-80 transition-opacity duration-500"
-              initial={{ scale: 0.96, opacity: 0.7 }}
-              animate={{
-                scale: 1,
-                opacity: 1,
-              }}
-              transition={{
-                duration: 0.4,
-                ease: 'easeInOut',
-              }}
+              variants={testimonialVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.5 }}
             >
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.3 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{
+                  delay: DELAY.MEDIUM,
+                  duration: DURATION.MEDIUM,
+                  willChange: 'auto',
+                }}
               >
                 {renderStars(testimonial.rating)}
               </motion.div>
               <motion.p
                 className="mt-3 italic"
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.3, duration: 0.4 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{
+                  delay: DELAY.LARGE,
+                  duration: DURATION.DEFAULT,
+                }}
               >
                 &quot;{testimonial.quote}&quot;
               </motion.p>
               <motion.div
                 className="text-primary mt-2 font-medium"
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4, duration: 0.4 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{
+                  delay: DELAY.LARGE + DELAY.SMALL,
+                  duration: DURATION.DEFAULT,
+                }}
               >
                 - {testimonial.author}
               </motion.div>
               <motion.div
                 className="mt-3 flex justify-center space-x-3"
                 initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5, duration: 0.4 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{
+                  delay: DELAY.LARGE + DELAY.MEDIUM,
+                  duration: DURATION.DEFAULT,
+                }}
               >
                 <motion.span
                   className="rounded-full bg-pink-100 px-3 py-1 text-xs text-pink-800"
                   whileHover={{ scale: 1.05 }}
+                  transition={{ duration: DURATION.FAST }}
                 >
                   {testimonial.yearsTogether} years together
                 </motion.span>
@@ -143,6 +170,7 @@ export default function TestimonialCarousel() {
                   <motion.span
                     className="rounded-full bg-purple-100 px-3 py-1 text-xs text-purple-800"
                     whileHover={{ scale: 1.05 }}
+                    transition={{ duration: DURATION.FAST }}
                   >
                     Verified Premium Member
                   </motion.span>

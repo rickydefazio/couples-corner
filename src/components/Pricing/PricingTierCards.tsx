@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import PricingTierCard from '@/components/Pricing/PricingTierCard';
+import { variants, VIEWPORT } from '@/utils/animation';
 
 export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
   // TODO: Pull features from backend
@@ -21,24 +22,13 @@ export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
     { text: 'Early Access to New Features' },
   ];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3,
-      },
-    },
-  };
-
   return (
     <motion.div
       className="flex flex-col items-center justify-center gap-8 p-2 sm:p-4 md:flex-row md:items-stretch"
-      variants={containerVariants}
+      variants={variants.container}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={VIEWPORT.ONCE_HALF}
     >
       <PricingTierCard
         title="Basic"

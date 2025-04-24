@@ -1,20 +1,20 @@
 import { motion } from 'framer-motion';
 import Heart from '@/components/Heart';
+import { EASE } from '@/utils/animation';
+import { DURATION } from '@/utils/animation';
 
 export default function HeartbeatAnimation() {
   return (
     <motion.span
       className="inline-block text-xl sm:text-2xl"
       whileInView={{
-        scale: [1, 1.25, 1.1, 1.3, 1],
+        scale: [1, 1.2, 1, 1.2, 1],
       }}
       transition={{
-        duration: 1.4,
-        times: [0, 0.14, 0.28, 0.42, 1],
-        ease: ['easeIn', 'easeOut', 'easeIn', 'easeInOut'],
+        duration: DURATION.VERY_SLOW,
+        ease: EASE.IN_OUT,
         repeat: Infinity,
-        repeatDelay: 0.7,
-        type: 'tween',
+        repeatDelay: 0.5,
       }}
     >
       <Heart />

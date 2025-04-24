@@ -1,15 +1,16 @@
 import { DirectionType } from '@/components/Journal/types';
+import { DURATION, DELAY, STAGGER, EASE } from '@/utils/animation';
 
 export const animations = {
   overlay: {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { duration: 0.4, ease: 'easeOut' },
+      transition: { duration: DURATION.DEFAULT, ease: EASE.OUT },
     },
     exit: {
       opacity: 0,
-      transition: { duration: 0.3, ease: 'easeOut' },
+      transition: { duration: DURATION.MEDIUM, ease: EASE.OUT },
     },
   },
 
@@ -27,7 +28,7 @@ export const animations = {
     exit: {
       opacity: 0,
       scale: 0.95,
-      transition: { duration: 0.3, ease: 'easeOut' },
+      transition: { duration: DURATION.MEDIUM, ease: EASE.OUT },
     },
   },
 
@@ -36,16 +37,16 @@ export const animations = {
     visible: {
       opacity: 1,
       transition: {
-        duration: 0.4,
-        ease: 'easeOut',
-        staggerChildren: 0.1,
+        duration: DURATION.DEFAULT,
+        ease: EASE.OUT,
+        staggerChildren: STAGGER.MEDIUM,
       },
     },
     exit: {
       opacity: 0,
       transition: {
-        duration: 0.3,
-        ease: 'easeOut',
+        duration: DURATION.MEDIUM,
+        ease: EASE.OUT,
       },
     },
   },
@@ -58,12 +59,12 @@ export const animations = {
     visible: {
       opacity: 1,
       x: 0,
-      transition: { duration: 0.3, ease: 'easeOut' },
+      transition: { duration: DURATION.MEDIUM, ease: EASE.OUT },
     },
     exit: (d: DirectionType) => ({
       opacity: 0,
       x: d === 'next' ? -10 : 10,
-      transition: { duration: 0.2, ease: 'easeOut' },
+      transition: { duration: DURATION.FAST, ease: EASE.OUT },
     }),
   },
 
@@ -72,7 +73,7 @@ export const animations = {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.5, ease: 'easeOut' },
+      transition: { duration: DURATION.DEFAULT, ease: EASE.OUT },
     },
   },
 
@@ -82,9 +83,9 @@ export const animations = {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.5,
-        ease: 'easeOut',
-        delay: 0.2,
+        duration: DURATION.DEFAULT,
+        ease: EASE.OUT,
+        delay: DELAY.MEDIUM,
       },
     },
   },
@@ -94,7 +95,11 @@ export const animations = {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.5, ease: 'easeOut', delay: 0.3 },
+      transition: {
+        duration: DURATION.DEFAULT,
+        ease: EASE.OUT,
+        delay: DELAY.MEDIUM,
+      },
     },
   },
 
@@ -103,7 +108,11 @@ export const animations = {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.5, ease: 'easeOut', delay: 0.4 },
+      transition: {
+        duration: DURATION.DEFAULT,
+        ease: EASE.OUT,
+        delay: DELAY.LARGE,
+      },
     },
   },
 };
