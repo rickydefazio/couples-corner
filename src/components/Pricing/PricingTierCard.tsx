@@ -1,6 +1,4 @@
-import { motion } from 'framer-motion';
-
-import { interactions, variants, VIEWPORT } from '@/utils/animation';
+import { motion } from 'motion/react';
 
 interface Feature {
   text: string;
@@ -29,12 +27,26 @@ export default function PricingTierCard({
 }: PricingTierCardProps) {
   return (
     <motion.div
-      variants={variants.fadeInUp}
+      variants={{
+        hidden: { opacity: 0, y: 20 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: {
+            duration: 0.4,
+          },
+        },
+        exit: {
+          opacity: 0,
+          y: 20,
+          transition: { duration: 0.3, ease: 'easeOut' },
+        },
+      }}
       initial="hidden"
       whileInView="visible"
-      viewport={VIEWPORT.ONCE_HALF}
+      viewport={{ once: true, amount: 0.5 }}
       transition={{ duration: 0.4, delay: index * 0.1 }}
-      whileHover={interactions.cardHover}
+      whileHover={{ y: -5 }}
       className={`relative flex max-w-[473px] flex-1 flex-col rounded-xl p-6 text-left shadow-md md:p-8 ${
         isPremium
           ? 'border-primary to-primary/10 border-2 bg-gradient-to-br from-white'
@@ -125,8 +137,8 @@ export default function PricingTierCard({
       </div>
 
       <motion.button
-        whileHover={interactions.buttonHover}
-        whileTap={interactions.buttonTap}
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.3, delay: 0.3 }}

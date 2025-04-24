@@ -1,6 +1,4 @@
-import { motion } from 'framer-motion';
-
-import { variants, VIEWPORT } from '@/utils/animation';
+import { motion } from 'motion/react';
 
 export default function BillingToggle({
   isYearly,
@@ -12,10 +10,24 @@ export default function BillingToggle({
   return (
     <motion.div
       className="flex items-center justify-center py-10"
-      variants={variants.fadeInUp}
+      variants={{
+        hidden: { opacity: 0, y: 20 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: {
+            duration: 0.4,
+          },
+        },
+        exit: {
+          opacity: 0,
+          y: 20,
+          transition: { duration: 0.3, ease: 'easeOut' },
+        },
+      }}
       initial="hidden"
       whileInView="visible"
-      viewport={VIEWPORT.ONCE_HALF}
+      viewport={{ once: true, amount: 0.5 }}
       transition={{
         duration: 0.4,
         ease: 'easeOut',

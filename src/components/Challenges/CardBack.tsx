@@ -1,4 +1,4 @@
-import { motion, Variants } from 'framer-motion';
+import { motion, Variants } from 'motion/react';
 
 import BadgeDisplay from '@/components/Challenges/BadgeDisplay';
 import { type Challenge } from '@/components/Challenges/ChallengeCollection';

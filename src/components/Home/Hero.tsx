@@ -1,13 +1,12 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 
 import AnimatedText from '@/components/AnimatedText';
 import { useConfettiEffect } from '@/hooks/useConfettiEffect';
-import { variants } from '@/utils/animation';
 
 export default function Hero() {
   const buttonRef = useRef<HTMLAnchorElement>(null);
@@ -21,7 +20,19 @@ export default function Hero() {
         <motion.div
           initial="hidden"
           animate="visible"
-          variants={variants.fadeInDown}
+          variants={{
+            hidden: { opacity: 0, y: -20 },
+            visible: {
+              opacity: 1,
+              y: 0,
+              transition: { duration: 0.4 },
+            },
+            exit: {
+              opacity: 0,
+              y: -20,
+              transition: { duration: 0.3, ease: 'easeOut' },
+            },
+          }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
           className="pb-3 md:pb-4"
         >
@@ -49,7 +60,21 @@ export default function Hero() {
       <motion.p
         initial="hidden"
         animate="visible"
-        variants={variants.fadeInUp}
+        variants={{
+          hidden: { opacity: 0, y: 20 },
+          visible: {
+            opacity: 1,
+            y: 0,
+            transition: {
+              duration: 0.4,
+            },
+          },
+          exit: {
+            opacity: 0,
+            y: 20,
+            transition: { duration: 0.3, ease: 'easeOut' },
+          },
+        }}
         transition={{ duration: 0.5, delay: 0.3 }}
         className="mx-auto max-w-2xl pb-8 text-lg text-gray-500 sm:pb-10 md:text-xl"
       >

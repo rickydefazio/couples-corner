@@ -1,7 +1,5 @@
-import { motion } from 'framer-motion';
 import { Award, Calendar, Clock, Heart } from 'lucide-react';
-
-import { variants, VIEWPORT } from '@/utils/animation';
+import { motion } from 'motion/react';
 
 import SingleStat from './SingleStat';
 
@@ -33,19 +31,48 @@ const Stats = () => {
   return (
     <motion.section
       className="py-8"
-      variants={variants.fadeIn}
+      variants={{
+        hidden: { opacity: 0 },
+        visible: {
+          opacity: 1,
+          transition: {
+            duration: 0.4,
+          },
+        },
+        exit: {
+          opacity: 0,
+          transition: { duration: 0.3, ease: 'easeOut' },
+        },
+      }}
       initial="hidden"
       whileInView="visible"
-      viewport={VIEWPORT.ONCE_HALF}
+      viewport={{ once: true, amount: 0.5 }}
       transition={{ duration: 0.4 }}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           className="mt-10 flex flex-wrap justify-center gap-4"
-          variants={variants.container}
+          variants={{
+            hidden: { opacity: 0 },
+            visible: {
+              opacity: 1,
+              transition: {
+                duration: 0.4,
+                ease: 'easeOut',
+                staggerChildren: 0.05,
+              },
+            },
+            exit: {
+              opacity: 0,
+              transition: {
+                duration: 0.3,
+                ease: 'easeOut',
+              },
+            },
+          }}
           initial="hidden"
           whileInView="visible"
-          viewport={VIEWPORT.ONCE_HALF}
+          viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.4, delay: 0.1 }}
         >
           {stats.map((stat, index) => (
