@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function Timeline() {
-  const startDate = '2022-07-30T00:00:00';
+  const startDate = '2022-07-30';
 
   return (
     <>

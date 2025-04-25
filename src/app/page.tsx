@@ -9,7 +9,7 @@ import TimeBoxContainer from '@/components/time-tracker/TimeBoxContainer';
 
 export default function Home() {
   // Date for the TimeTrackerCard example
-  const exampleStartDate = '2022-04-15T00:00:00';
+  const exampleStartDate = '2022-04-15';
 
   return (
     <>

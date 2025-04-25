@@ -15,10 +15,13 @@ export const PromptStepper = ({
   onNext,
   onBack,
 }: PromptStepperProps) => {
-  const handleNextOnKeyUp = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === 'Enter' && !e.shiftKey && answers[step]?.trim() !== '') {
+  const handleNextOnKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter') {
       e.preventDefault();
-      onNext();
+
+      if (answers[step]?.trim() !== '') {
+        onNext();
+      }
     }
   };
 
@@ -55,7 +58,7 @@ export const PromptStepper = ({
           <textarea
             value={answers[step] || ''}
             onChange={(e) => onAnswer(e.target.value)}
-            onKeyUp={handleNextOnKeyUp}
+            onKeyDown={handleNextOnKeyDown}
             placeholder="Write your answer here..."
             className="focus:border-primary font-secondary mb-3 min-h-[120px] resize-none rounded-xl border border-red-100 bg-red-50 p-3 text-sm leading-relaxed text-gray-700 shadow-inner transition-all outline-none placeholder:text-gray-400 sm:min-h-[150px] sm:p-4 sm:text-base pointer-coarse:landscape:min-h-[100px] pointer-coarse:landscape:p-2 pointer-coarse:landscape:text-xs"
             autoFocus

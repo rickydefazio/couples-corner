@@ -4,8 +4,6 @@ globs:
 alwaysApply: false
 ---
 # Testing & Quality Assurance
-- Write unit tests for critical date calculation functions
+- Use Vitest and React Testing Library for all unit and functional testing
 - Test responsive layouts across different device sizes
 - Ensure proper error handling for edge cases
-- Validate milestone calculations
-- Test premium feature access control
