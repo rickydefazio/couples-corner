@@ -1,29 +1,22 @@
 import { Award, Clock, Trophy } from 'lucide-react';
+import Link from 'next/link';
 
-import ChallengeCollection from '@/components/challenges/ChallengeCollection';
 import Hero from '@/components/home/Hero';
 import Divider from '@/components/layout/Divider';
 import PricingContainer from '@/components/pricing/PricingContainer';
 import TestimonialCarousel from '@/components/TestimonialCarousel';
-import TimeTrackerCard from '@/components/time-tracker/TimeTrackerCard';
-import Link from 'next/link';
 
 export default function Home() {
-  // Date for the TimeTrackerCard example
-  const exampleStartDate = '2010-01-01';
-
   return (
     <>
       <Hero />
 
       <Divider />
 
-      <TimeTrackerCard />
-
-      <Divider />
+      {/* TODO: Create a DEMO GIF for the various features */}
 
       {/* Value Proposition Section */}
-      <section id="value-proposition" className="bg-red-50/30 py-16">
+      <section id="value-proposition" className="py-16">
         <div className="container mx-auto px-4">
           <h2 className="font-primary text-primary mb-12 text-center text-3xl md:text-4xl">
             Transform Your Relationship
@@ -54,6 +47,55 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* How It Works Section */}
+      <section id="how-it-works" className="py-16">
+        <div className="container mx-auto max-w-5xl px-4">
+          <h2 className="font-primary text-primary mb-12 text-center text-3xl md:text-4xl">
+            How It Works
+          </h2>
+
+          <div className="grid gap-8 md:grid-cols-3">
+            {/* Step 1 */}
+            <div className="flex flex-col items-center text-center">
+              <div className="bg-primary mb-6 flex h-16 w-16 items-center justify-center rounded-full text-2xl font-bold text-white">
+                1
+              </div>
+              <h3 className="mb-4 text-xl font-bold">Enter Your Anniversary</h3>
+              <p className="text-gray-600">
+                Input the date you and your partner became official to start
+                tracking your journey together.
+              </p>
+            </div>
+
+            {/* Step 2 */}
+            <div className="flex flex-col items-center text-center">
+              <div className="bg-primary mb-6 flex h-16 w-16 items-center justify-center rounded-full text-2xl font-bold text-white">
+                2
+              </div>
+              <h3 className="mb-4 text-xl font-bold">Track Your Journey</h3>
+              <p className="text-gray-600">
+                Watch as your relationship timer counts every second of your
+                love story and unlock milestone achievements.
+              </p>
+            </div>
+
+            {/* Step 3 */}
+            <div className="flex flex-col items-center text-center">
+              <div className="bg-primary mb-6 flex h-16 w-16 items-center justify-center rounded-full text-2xl font-bold text-white">
+                3
+              </div>
+              <h3 className="mb-4 text-xl font-bold">Complete Challenges</h3>
+              <p className="text-gray-600">
+                Take on monthly relationship challenges designed to create
+                cherished memories and strengthen your bond.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Divider />
 
       {/* Features Section */}
       <section id="features" className="mb-24 py-16">
@@ -105,72 +147,6 @@ export default function Home() {
 
       <Divider />
 
-      {/* How It Works Section */}
-      <section id="how-it-works" className="bg-red-50/30 py-16">
-        <div className="container mx-auto max-w-5xl px-4">
-          <h2 className="font-primary text-primary mb-12 text-center text-3xl md:text-4xl">
-            How It Works
-          </h2>
-
-          <div className="grid gap-8 md:grid-cols-3">
-            {/* Step 1 */}
-            <div className="flex flex-col items-center text-center">
-              <div className="bg-primary mb-6 flex h-16 w-16 items-center justify-center rounded-full text-2xl font-bold text-white">
-                1
-              </div>
-              <h3 className="mb-4 text-xl font-bold">Enter Your Anniversary</h3>
-              <p className="text-gray-600">
-                Input the date you and your partner became official to start
-                tracking your journey together.
-              </p>
-            </div>
-
-            {/* Step 2 */}
-            <div className="flex flex-col items-center text-center">
-              <div className="bg-primary mb-6 flex h-16 w-16 items-center justify-center rounded-full text-2xl font-bold text-white">
-                2
-              </div>
-              <h3 className="mb-4 text-xl font-bold">Track Your Journey</h3>
-              <p className="text-gray-600">
-                Watch as your relationship timer counts every second of your
-                love story and unlock milestone achievements.
-              </p>
-            </div>
-
-            {/* Step 3 */}
-            <div className="flex flex-col items-center text-center">
-              <div className="bg-primary mb-6 flex h-16 w-16 items-center justify-center rounded-full text-2xl font-bold text-white">
-                3
-              </div>
-              <h3 className="mb-4 text-xl font-bold">Complete Challenges</h3>
-              <p className="text-gray-600">
-                Take on monthly relationship challenges designed to create
-                cherished memories and strengthen your bond.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Challenge Preview Section */}
-      <section id="challenge-preview" className="py-16">
-        <div className="container mx-auto px-4">
-          <h2 className="font-primary text-primary mb-2 text-center text-3xl md:text-4xl">
-            Experience Our Couple Challenges
-          </h2>
-          <p className="mx-auto mb-12 max-w-2xl text-center text-gray-500">
-            Preview a selection of our relationship-building activities designed
-            to bring you closer
-          </p>
-
-          <div className="mx-auto max-w-6xl">
-            <ChallengeCollection />
-          </div>
-        </div>
-      </section>
-
-      <Divider />
-
       {/* Testimonials Section */}
       <section id="testimonials" className="py-16">
         <div className="container mx-auto px-4">
@@ -188,6 +164,8 @@ export default function Home() {
 
       {/* Pricing Preview Section */}
       <PricingContainer />
+
+      <Divider />
 
       {/* Final CTA Section */}
       <section className="py-16">

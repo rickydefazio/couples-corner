@@ -1,6 +1,7 @@
 'use client';
 
 import useEmblaCarousel from 'embla-carousel-react';
+import { Star, StarHalf } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useCallback, useEffect, useState } from 'react';
 
@@ -23,21 +24,25 @@ export default function TestimonialCarousel() {
     },
     {
       quote:
-        'The couple challenges have brought so much joy to our relationship.',
+        'We love the monthly challenges! They keep us connected and bring a lot of laughs.',
       author: 'Paul & Isabelle',
       isPremiumMember: true,
-      rating: 4,
-      yearsTogether: 2,
+      rating: 4.5,
+      yearsTogether: 7,
     },
     {
       quote:
-        'We love the monthly challenges! They keep us connected and bring a lot of laughs.',
+        'The couple challenges have brought so much joy to our relationship.',
       author: 'Renee & Chris',
       isPremiumMember: true,
       rating: 5,
       yearsTogether: 5,
     },
   ];
+
+  const displayedTestimonials = testimonials.filter(
+    (testimonial) => testimonial.rating >= 4
+  );
 
   const AUTOPLAY_INTERVAL = 6000;
   const [autoPlayEnabled, setAutoPlayEnabled] = useState(true);
@@ -66,11 +71,19 @@ export default function TestimonialCarousel() {
   const renderStars = (rating: number) => {
     return (
       <div className="flex justify-center">
-        {[...Array(5)].map((_, i) => (
-          <span key={i} className="text-yellow-400">
-            {i < rating ? '★' : '☆'}
-          </span>
-        ))}
+        {[...Array(5)].map((_, i) => {
+          const starValue = i + 1;
+
+          return (
+            <span key={i} className="text-yellow-400">
+              {starValue <= rating ? (
+                <Star size={16} fill="currentColor" />
+              ) : starValue - 0.5 <= rating ? (
+                <StarHalf size={16} fill="currentColor" />
+              ) : null}
+            </span>
+          );
+        })}
       </div>
     );
   };
@@ -103,10 +116,10 @@ export default function TestimonialCarousel() {
         onMouseLeave={resumeAutoPlay}
       >
         <div className="flex">
-          {testimonials.map((testimonial, index) => (
+          {displayedTestimonials.map((testimonial, index) => (
             <motion.div
               key={index}
-              className="flex min-h-[240px] min-w-full flex-col justify-center rounded-full bg-gray-100 p-6 text-center text-gray-700 opacity-80 transition-opacity duration-500"
+              className="flex min-h-[240px] min-w-full cursor-grab flex-col justify-center rounded-full bg-gray-100 p-6 text-center text-gray-700 opacity-80 transition-opacity duration-500 active:cursor-grabbing"
               variants={testimonialVariants}
               initial="hidden"
               whileInView="visible"
