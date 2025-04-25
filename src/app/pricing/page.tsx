@@ -1,23 +1,22 @@
-'use client';
-import { useState } from 'react';
+import { Metadata } from 'next';
 
 import FAQ from '@/components/FAQ';
 import Divider from '@/components/layout/Divider';
-import BillingToggle from '@/components/pricing/BillingToggle';
+import PricingContainer from '@/components/pricing/PricingContainer';
 import PricingHeading from '@/components/pricing/PricingHeading';
-import PricingTierCards from '@/components/pricing/PricingTierCards';
 import Stats from '@/components/Stats';
 import TestimonialCarousel from '@/components/TestimonialCarousel';
 
-// TODO: Add metadata
-export default function Pricing() {
-  const [isYearly, setIsYearly] = useState(true);
+export const metadata: Metadata = {
+  title: 'Pricing | Couples Corner',
+  description: 'Pricing for Couples Corner',
+};
 
+export default function Pricing() {
   return (
     <>
       <PricingHeading />
-      <BillingToggle isYearly={isYearly} setIsYearly={setIsYearly} />
-      <PricingTierCards isYearly={isYearly} />
+      <PricingContainer />
       <Stats />
       <TestimonialCarousel />
       <Divider />

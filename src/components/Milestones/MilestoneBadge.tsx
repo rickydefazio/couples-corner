@@ -19,7 +19,7 @@ export default function MilestoneBadge({
       className={`border-primary group relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-2 bg-gray-100 shadow-md transition-all ${
         unlocked
           ? 'border-primary scale-105 cursor-pointer border-3 bg-red-100/50 opacity-100 filter-none'
-          : 'cursor-not-allowed opacity-30 grayscale filter'
+          : 'animate-pulse cursor-not-allowed opacity-30 grayscale filter'
       } hover:-translate-y-1 hover:shadow-lg active:scale-100`}
       data-year={year}
       aria-label={`${year} ${year === 1 ? 'Year' : 'Years'} Milestone ${unlocked ? 'Unlocked' : 'Locked'}`}
@@ -35,6 +35,11 @@ export default function MilestoneBadge({
       {unlocked && (
         <span className="absolute inset-0 z-10 hidden items-center justify-center bg-white/80 group-hover:flex">
           <NotebookPen size={24} className="text-primary" />
+        </span>
+      )}
+      {!unlocked && (
+        <span className="absolute inset-0 z-10 hidden items-center justify-center bg-white/80 group-hover:flex">
+          Coming Soon
         </span>
       )}
       <div className="flex h-full w-full flex-col items-center justify-center p-2 text-center transition-opacity group-hover:opacity-40">

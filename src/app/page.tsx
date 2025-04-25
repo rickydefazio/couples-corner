@@ -1,11 +1,12 @@
 import { Award, Clock, Trophy } from 'lucide-react';
-import Link from 'next/link';
 
 import ChallengeCollection from '@/components/challenges/ChallengeCollection';
 import Hero from '@/components/home/Hero';
 import Divider from '@/components/layout/Divider';
+import PricingContainer from '@/components/pricing/PricingContainer';
 import TestimonialCarousel from '@/components/TestimonialCarousel';
 import TimeTrackerCard from '@/components/time-tracker/TimeTrackerCard';
+import Link from 'next/link';
 
 export default function Home() {
   // Date for the TimeTrackerCard example
@@ -102,6 +103,8 @@ export default function Home() {
         </div>
       </section>
 
+      <Divider />
+
       {/* How It Works Section */}
       <section id="how-it-works" className="bg-red-50/30 py-16">
         <div className="container mx-auto max-w-5xl px-4">
@@ -163,15 +166,6 @@ export default function Home() {
           <div className="mx-auto max-w-6xl">
             <ChallengeCollection />
           </div>
-
-          <div className="mt-8 text-center">
-            <Link
-              href="/challenges"
-              className="border-primary text-primary hover:bg-primary/5 inline-block rounded-full border px-8 py-3 font-bold shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl active:scale-95"
-            >
-              Explore All Challenges
-            </Link>
-          </div>
         </div>
       </section>
 
@@ -193,107 +187,7 @@ export default function Home() {
       <Divider />
 
       {/* Pricing Preview Section */}
-      <section id="pricing-preview" className="bg-red-50/30 py-16">
-        <div className="container mx-auto px-4">
-          <h2 className="font-primary text-primary mb-8 text-center text-3xl md:text-4xl">
-            Simple Pricing, Priceless Memories
-          </h2>
-
-          <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2">
-            {/* Free Tier */}
-            <div className="flex flex-col rounded-xl bg-white p-8 shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl">
-              <h3 className="mb-2 text-center text-2xl font-bold">Basic</h3>
-              <p className="mb-6 text-center text-gray-500">
-                Perfect for starting your journey
-              </p>
-              <div className="mb-6 text-center">
-                <span className="text-4xl font-bold">Free</span>
-                <span className="text-gray-500"> forever</span>
-              </div>
-
-              <ul className="mb-8 space-y-3">
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">✓</span>
-                  <span>Digital Relationship Footprint</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">✓</span>
-                  <span>Time in Love Tracker</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">✓</span>
-                  <span>Milestones with Highlight Journal</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">✓</span>
-                  <span>1 Monthly Couple Challenge</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">✓</span>
-                  <span>Ad-Supported Experience</span>
-                </li>
-              </ul>
-
-              <Link
-                href="/pricing"
-                className="text-primary border-primary hover:bg-primary/5 mt-auto rounded-full border px-6 py-3 text-center font-bold transition-all hover:-translate-y-1"
-              >
-                Get Started Free
-              </Link>
-            </div>
-
-            {/* Premium Tier */}
-            <div className="relative flex flex-col rounded-xl bg-white p-8 shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl">
-              <div className="bg-primary absolute -top-4 left-1/2 -translate-x-1/2 rounded-full px-4 py-1 text-sm font-bold text-white">
-                MOST POPULAR
-              </div>
-
-              <h3 className="mb-2 text-center text-2xl font-bold">Premium</h3>
-              <p className="mb-6 text-center text-gray-500">
-                For couples who want it all
-              </p>
-              <div className="mb-6 text-center">
-                <span className="text-4xl font-bold">$4.99</span>
-                <span className="text-gray-500"> /month</span>
-              </div>
-
-              <ul className="mb-8 space-y-3">
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">✓</span>
-                  <span>Everything in Basic</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">✓</span>
-                  <span>Milestones with Photo Highlights</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">✓</span>
-                  <span>3 Monthly Couple Challenges</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">✓</span>
-                  <span>Daily Relationship Insights</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">✓</span>
-                  <span>Ad-Free Experience</span>
-                </li>
-              </ul>
-
-              <Link
-                href="/pricing"
-                className="bg-primary hover:bg-primary-dark mt-auto rounded-full px-6 py-3 text-center font-bold text-white transition-all hover:-translate-y-1"
-              >
-                Upgrade to Premium
-              </Link>
-            </div>
-          </div>
-
-          <p className="mt-8 text-center text-gray-500">
-            All plans come with a 14-day satisfaction guarantee
-          </p>
-        </div>
-      </section>
+      <PricingContainer />
 
       {/* Final CTA Section */}
       <section className="py-16">
@@ -306,30 +200,13 @@ export default function Home() {
             every day with Couples Corner.
           </p>
 
-          <div className="rounded-xl bg-white p-8 shadow-lg">
-            <div className="mb-6">
-              <label className="mb-2 block text-left text-gray-700">
-                When did your relationship begin?
-              </label>
-              <input
-                type="date"
-                className="w-full rounded-md border border-gray-300 p-3"
-                placeholder="MM/DD/YYYY"
-                aria-label="Anniversary date"
-              />
-            </div>
-
-            <button
-              className="bg-primary hover:bg-primary-dark w-full rounded-full px-6 py-3 font-bold text-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl"
-              aria-label="Start your journey"
-            >
-              Start Your Journey
-            </button>
-
-            <p className="mt-4 text-sm text-gray-500">
-              No credit card required to start. Begin your journey today!
-            </p>
-          </div>
+          <Link
+            className="bg-primary hover:bg-primary-dark w-full rounded-full px-6 py-3 font-bold text-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl"
+            aria-label="Start your journey"
+            href="/pricing"
+          >
+            Start Your Journey
+          </Link>
         </div>
       </section>
     </>

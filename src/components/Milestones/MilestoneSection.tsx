@@ -7,10 +7,12 @@ import MilestoneBadge from '@/components/milestones/MilestoneBadge';
 import { useRelationship } from '@/contexts/RelationshipContext';
 import { useJournal } from '@/hooks/useJournal';
 
-const milestones = new Array(50).fill(0).map((_, index) => index + 1);
-
 export default function MilestoneSection() {
   const { completedYears } = useRelationship();
+
+  const milestones = new Array(completedYears + 1)
+    .fill(0)
+    .map((_, index) => index + 1);
 
   const { isOpen, selectedYear, openJournal, closeJournal } = useJournal();
 

@@ -1,8 +1,16 @@
+'use client';
+
 import Heart from '@/components/Heart';
+import { motion } from 'motion/react';
 
 export default function Divider() {
   return (
-    <div className="relative my-12 py-6">
+    <motion.div
+      className="relative my-12 py-6"
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+    >
       <div
         aria-hidden="true"
         className="absolute inset-0 flex items-center justify-center"
@@ -14,6 +22,6 @@ export default function Divider() {
           <Heart />
         </span>
       </div>
-    </div>
+    </motion.div>
   );
 }

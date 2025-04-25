@@ -1,3 +1,5 @@
+'use client';
+
 import { Award, Calendar, Clock, Heart } from 'lucide-react';
 import { motion } from 'motion/react';
 
