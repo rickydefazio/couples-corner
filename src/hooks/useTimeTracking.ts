@@ -26,7 +26,7 @@ export function useTimeTracking(startDateStr: string) {
   const [timeData, setTimeData] = useState<TimeData | null>(null);
 
   // Parse the date only once and memoize
-  const startDate = useRef<Date>(new Date(startDateStr));
+  const startDate = useRef<Date>(startOfDay(parseISO(startDateStr)));
 
   // Store interval references
   const secondsIntervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -66,11 +66,11 @@ export function useTimeTracking(startDateStr: string) {
   }, []);
 
   useEffect(() => {
-    // Reset refs when startDateStr changes
-    startDate.current = parseISO(startDateStr);
+    // Parse and set date to start of day when startDateStr changes
+    const parsedDate = parseISO(startDateStr);
 
     // Validate the start date
-    if (!isValid(startDate.current)) {
+    if (!isValid(parsedDate)) {
       console.error(
         'Invalid start date provided to useTimeTracking:',
         startDateStr
@@ -78,14 +78,8 @@ export function useTimeTracking(startDateStr: string) {
       return;
     }
 
-    // Ensure start date has time set to midnight if not already
-    if (
-      startDate.current.getHours() !== 0 ||
-      startDate.current.getMinutes() !== 0 ||
-      startDate.current.getSeconds() !== 0
-    ) {
-      startDate.current = startOfDay(startDate.current);
-    }
+    // Always ensure we're using start of day (00:00:00)
+    startDate.current = startOfDay(parsedDate);
 
     // Initial calculation
     updateTimeData();
