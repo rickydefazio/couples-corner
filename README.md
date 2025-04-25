@@ -87,7 +87,7 @@ A beautiful, interactive relationship app that celebrates your love journey with
 - [React 19](https://react.dev/) - UI library
 - [TypeScript](https://www.typescriptlang.org/) - Type-safe JavaScript
 - [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
-- [Framer Motion](https://www.framer.com/motion/) - React animation library
+- [Motion](https://motion.dev/) - React animation library
 - [lucide-react](https://github.com/lucide-icons/lucide/tree/main/packages/lucide-react) - Icon library
 - [Canvas Confetti](https://www.npmjs.com/package/canvas-confetti) - Celebration effects
 - [Embla Carousel](https://www.embla-carousel.com/) - Carousel/slider component
