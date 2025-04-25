@@ -10,9 +10,7 @@
     "lint": "next lint",
     "lint:fix": "next lint --fix",
     "format:prettier": "prettier --write .",
-    "format:check": "prettier --check .",
-    "format:imports": "eslint \"src/**/*.{js,jsx,ts,tsx}\" --fix",
-    "format": "pnpm format:imports || true && pnpm format:prettier"
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "canvas-confetti": "^1.9.3",
@@ -30,6 +28,8 @@
     "@types/node": "^20.17.30",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
+    "@typescript-eslint/eslint-plugin": "^8.31.0",
+    "@typescript-eslint/parser": "^8.31.0",
     "eslint": "^9.25.1",
     "eslint-config-next": "15.2.4",
     "eslint-config-prettier": "^10.1.2",

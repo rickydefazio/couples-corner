@@ -1,4 +1,4 @@
-import { DirectionType } from '@/components/Journal/types';
+import { DirectionType } from '@/components/journal/types';
 
 export const animations = {
   overlay: {

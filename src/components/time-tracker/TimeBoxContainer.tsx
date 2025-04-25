@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react';
 
-import TimeBox from '@/components/TimeTracker/TimeBox';
+import TimeBox from '@/components/time-tracker/TimeBox';
 import { useTimeTracking } from '@/hooks/useTimeTracking';
 
 interface TimeTrackerProps {

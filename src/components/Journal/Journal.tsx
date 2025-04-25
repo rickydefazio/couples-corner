@@ -3,12 +3,12 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { animations } from '@/components/Journal/animations';
-import { PROMPTS, START_YEAR } from '@/components/Journal/constants';
-import { ModalHeader } from '@/components/Journal/ModalHeader';
-import { PromptStepper } from '@/components/Journal/PromptStepper';
-import { SummaryView } from '@/components/Journal/SummaryView';
-import { type JournalProps } from '@/components/Journal/types';
+import { animations } from '@/components/journal/animations';
+import { PROMPTS, START_YEAR } from '@/components/journal/constants';
+import { ModalHeader } from '@/components/journal/ModalHeader';
+import { PromptStepper } from '@/components/journal/PromptStepper';
+import { SummaryView } from '@/components/journal/SummaryView';
+import { type JournalProps } from '@/components/journal/types';
 
 export default function Journal({
   isOpen = false,

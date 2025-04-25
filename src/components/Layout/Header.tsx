@@ -3,7 +3,7 @@
 import Link from 'next/link';
 
 import HeartbeatAnimation from '@/components/HeartbeatAnimation';
-import NavBar from '@/components/Navigation/NavBar';
+import NavBar from '@/components/navigation/NavBar';
 
 export default function Header() {
   return (

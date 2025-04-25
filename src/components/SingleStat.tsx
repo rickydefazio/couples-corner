@@ -13,7 +13,7 @@ interface StatProps {
 const SingleStat = ({ value, label, icon, index }: StatProps) => {
   return (
     <motion.div
-      className="flex flex-1 flex-col items-center rounded-lg bg-white p-6 text-center shadow-lg hover:shadow-xl"
+      className="flex min-w-[140px] flex-1 flex-col items-center rounded-lg bg-white p-6 text-center shadow-lg hover:shadow-xl"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.5 }}

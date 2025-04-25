@@ -3,7 +3,7 @@
 import { Award, Car, Clock, Heart, MapPin, ShoppingBag } from 'lucide-react';
 import { motion } from 'motion/react';
 
-import ChallengeCard from '@/components/Challenges/ChallengeCard';
+import ChallengeCard from '@/components/challenges/ChallengeCard';
 
 interface Tag {
   icon: React.ReactNode;

@@ -1,8 +1,8 @@
 import { motion, Variants } from 'motion/react';
 
-import BadgeDisplay from '@/components/Challenges/BadgeDisplay';
-import { type Challenge } from '@/components/Challenges/ChallengeCollection';
-import ExpectationsList from '@/components/Challenges/ExpectationList';
+import BadgeDisplay from '@/components/challenges/BadgeDisplay';
+import { type Challenge } from '@/components/challenges/ChallengeCollection';
+import ExpectationsList from '@/components/challenges/ExpectationList';
 
 interface CardBackProps {
   challenge: Challenge;

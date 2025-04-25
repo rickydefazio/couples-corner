@@ -1,9 +1,9 @@
 import { usePathname } from 'next/navigation';
-import React, { useState } from 'react';
+import { useState } from 'react';
 
-import DesktopNavigation from '@/components/Navigation/DesktopNavigation';
-import HamburgerButton from '@/components/Navigation/HamburgerButton';
-import MobileNavigation from '@/components/Navigation/MobileNavigation';
+import DesktopNavigation from '@/components/navigation/DesktopNavigation';
+import HamburgerButton from '@/components/navigation/HamburgerButton';
+import MobileNavigation from '@/components/navigation/MobileNavigation';
 import useScrollLock from '@/hooks/useScrollLock';
 
 const navigationItems = [

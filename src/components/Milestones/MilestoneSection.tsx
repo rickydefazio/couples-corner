@@ -2,8 +2,8 @@
 
 import { AnimatePresence, motion } from 'motion/react';
 
-import Journal from '@/components/Journal';
-import MilestoneBadge from '@/components/Milestones/MilestoneBadge';
+import Journal from '@/components/journal/Journal';
+import MilestoneBadge from '@/components/milestones/MilestoneBadge';
 import { useJournal } from '@/hooks/useJournal';
 import { useMilestones } from '@/hooks/useMilestones';
 

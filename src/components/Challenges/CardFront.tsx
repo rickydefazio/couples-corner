@@ -2,8 +2,8 @@ import { Check } from 'lucide-react';
 import { motion } from 'motion/react';
 import Image from 'next/image';
 
-import { Challenge } from '@/components/Challenges/ChallengeCollection';
-import TagList from '@/components/Challenges/TagList';
+import { Challenge } from '@/components/challenges/ChallengeCollection';
+import TagList from '@/components/challenges/TagList';
 
 interface CardFrontProps {
   challenge: Challenge;

@@ -4,8 +4,8 @@ import { motion } from 'motion/react';
 import { useRef, useState } from 'react';
 
 import Modal from '@/components/Modal';
-import TimeBoxContainer from '@/components/TimeTracker/TimeBoxContainer';
-import TimeHeading from '@/components/TimeTracker/TimeHeading';
+import TimeBoxContainer from '@/components/time-tracker/TimeBoxContainer';
+import TimeHeading from '@/components/time-tracker/TimeHeading';
 import { useConfettiEffect } from '@/hooks/useConfettiEffect';
 
 export default function TimeTracker({ startDate }: { startDate: string }) {

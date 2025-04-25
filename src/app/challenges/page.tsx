@@ -1,9 +1,9 @@
 import { Metadata } from 'next/types';
 
-import ChallengeCollection from '@/components/Challenges/ChallengeCollection';
-import ChallengeHeading from '@/components/Challenges/ChallengeHeading';
+import ChallengeCollection from '@/components/challenges/ChallengeCollection';
+import ChallengeHeading from '@/components/challenges/ChallengeHeading';
 import CTA from '@/components/CTA';
-import Divider from '@/components/Layout/Divider';
+import Divider from '@/components/layout/Divider';
 
 export const metadata: Metadata = {
   title: 'Challenges | Couples Corner',

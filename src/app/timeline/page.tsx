@@ -1,8 +1,8 @@
 import { Metadata } from 'next/types';
 
-import Divider from '@/components/Layout/Divider';
-import MilestoneSection from '@/components/Milestones/MilestoneSection';
-import TimeTracker from '@/components/TimeTracker';
+import Divider from '@/components/layout/Divider';
+import MilestoneSection from '@/components/milestones/MilestoneSection';
+import TimeTracker from '@/components/time-tracker/TimeTracker';
 
 export const metadata: Metadata = {
   title: 'Timeline | Couples Corner',

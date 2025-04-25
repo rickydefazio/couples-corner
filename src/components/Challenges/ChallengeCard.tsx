@@ -2,10 +2,10 @@
 
 import { motion } from 'motion/react';
 
-import CardBack from '@/components/Challenges/CardBack';
-import CardFront from '@/components/Challenges/CardFront';
-import { Challenge } from '@/components/Challenges/ChallengeCollection';
-import PremiumOverlay from '@/components/Challenges/PremiumOverlay';
+import CardBack from '@/components/challenges/CardBack';
+import CardFront from '@/components/challenges/CardFront';
+import { Challenge } from '@/components/challenges/ChallengeCollection';
+import PremiumOverlay from '@/components/challenges/PremiumOverlay';
 import { useCardFlip } from '@/hooks/useCardFlip';
 
 interface ChallengeCardProps {

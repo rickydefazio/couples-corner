@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 
-import PricingTierCard from '@/components/Pricing/PricingTierCard';
+import PricingTierCard from '@/components/pricing/PricingTierCard';
 
 export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
   // TODO: Pull features from backend
