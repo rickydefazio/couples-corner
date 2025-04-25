@@ -28,7 +28,7 @@ export default function TestimonialCarousel() {
       author: 'Paul & Isabelle',
       isPremiumMember: true,
       rating: 4.5,
-      yearsTogether: 7,
+      yearsTogether: 10,
     },
     {
       quote:
