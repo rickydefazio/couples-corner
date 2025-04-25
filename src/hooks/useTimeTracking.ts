@@ -13,7 +13,7 @@ import {
 } from 'date-fns';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-interface TimeData {
+interface DateTimeData {
   years: number;
   months: number;
   days: number;
@@ -22,7 +22,20 @@ interface TimeData {
   seconds: number;
 }
 
+interface DateData {
+  years: number;
+  months: number;
+  days: number;
+}
+
+interface TimeData {
+  hours: number;
+  minutes: number;
+  seconds: number;
+}
+
 export function useTimeTracking(startDateStr: string) {
+  const [dateData, setDateData] = useState<DateData | null>(null);
   const [timeData, setTimeData] = useState<TimeData | null>(null);
 
   // Parse the date only once and memoize
@@ -32,8 +45,8 @@ export function useTimeTracking(startDateStr: string) {
   const secondsIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const midnightTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Memoize the updateTimeData function to prevent unnecessary recalculations
-  const updateTimeData = useCallback(() => {
+  // Memoize the date components calculation (years, months, days)
+  const updateDateData = useCallback(() => {
     const now = new Date();
 
     // Get full years difference
@@ -49,11 +62,17 @@ export function useTimeTracking(startDateStr: string) {
     afterMonths.setMonth(afterMonths.getMonth() + months);
     const days = differenceInDays(now, afterMonths);
 
-    // Calculate time from start of today
+    setDateData({ years, months, days });
+  }, []);
+
+  // Memoize the time components calculation (hours, minutes, seconds)
+  const updateTimeData = useCallback(() => {
+    const now = new Date();
     const todayStart = startOfDay(now);
 
     // Direct calculation of hours, minutes, seconds within the current day
     const hours = differenceInHours(now, todayStart);
+
     const hoursStart = new Date(now);
     hoursStart.setMinutes(0, 0, 0);
     const minutes = differenceInMinutes(now, hoursStart);
@@ -62,7 +81,7 @@ export function useTimeTracking(startDateStr: string) {
     minutesStart.setSeconds(0, 0);
     const seconds = differenceInSeconds(now, minutesStart);
 
-    setTimeData({ years, months, days, hours, minutes, seconds });
+    setTimeData({ hours, minutes, seconds });
   }, []);
 
   useEffect(() => {
@@ -81,14 +100,15 @@ export function useTimeTracking(startDateStr: string) {
     // Always ensure we're using start of day (00:00:00)
     startDate.current = startOfDay(parsedDate);
 
-    // Initial calculation
+    // Initial calculations
+    updateDateData();
     updateTimeData();
 
     // Clean up previous intervals if they exist
     if (secondsIntervalRef.current) clearInterval(secondsIntervalRef.current);
     if (midnightTimeoutRef.current) clearTimeout(midnightTimeoutRef.current);
 
-    // Update every second for real-time tracking
+    // Update time components every second for real-time tracking
     secondsIntervalRef.current = setInterval(updateTimeData, 1000);
 
     // Schedule update at midnight for date changes
@@ -100,7 +120,9 @@ export function useTimeTracking(startDateStr: string) {
       const msTillMidnight = tomorrow.getTime() - now.getTime();
 
       midnightTimeoutRef.current = setTimeout(() => {
-        // Update at midnight
+        // Update date components at midnight
+        updateDateData();
+        // Also update time components
         updateTimeData();
 
         // Recursively setup for the next midnight
@@ -115,7 +137,11 @@ export function useTimeTracking(startDateStr: string) {
       if (secondsIntervalRef.current) clearInterval(secondsIntervalRef.current);
       if (midnightTimeoutRef.current) clearTimeout(midnightTimeoutRef.current);
     };
-  }, [startDateStr, updateTimeData]);
+  }, [startDateStr, updateDateData, updateTimeData]);
 
-  return { timeData };
+  // Combine the date and time components for the return value
+  const dateTimeData: DateTimeData | null =
+    dateData && timeData ? { ...dateData, ...timeData } : null;
+
+  return { dateTimeData };
 }

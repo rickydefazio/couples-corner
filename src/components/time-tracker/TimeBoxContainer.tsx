@@ -10,15 +10,15 @@ interface TimeTrackerProps {
 }
 
 export default function TimeBoxContainer({ startDate }: TimeTrackerProps) {
-  const { timeData } = useTimeTracking(startDate);
+  const { dateTimeData } = useTimeTracking(startDate);
 
   const timeBoxes = [
-    { value: timeData?.years, label: 'Years' },
-    { value: timeData?.months, label: 'Months' },
-    { value: timeData?.days, label: 'Days' },
-    { value: timeData?.hours, label: 'Hours' },
-    { value: timeData?.minutes, label: 'Minutes' },
-    { value: timeData?.seconds, label: 'Seconds' },
+    { value: dateTimeData?.years, label: 'Years' },
+    { value: dateTimeData?.months, label: 'Months' },
+    { value: dateTimeData?.days, label: 'Days' },
+    { value: dateTimeData?.hours, label: 'Hours' },
+    { value: dateTimeData?.minutes, label: 'Minutes' },
+    { value: dateTimeData?.seconds, label: 'Seconds' },
   ];
 
   return (
