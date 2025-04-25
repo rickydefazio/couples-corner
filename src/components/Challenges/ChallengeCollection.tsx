@@ -1,6 +1,14 @@
 'use client';
 
-import { Award, Car, Clock, Heart, MapPin, ShoppingBag } from 'lucide-react';
+import {
+  Award,
+  Car,
+  Clock,
+  Heart,
+  MapPin,
+  MapPlus,
+  ShoppingBag,
+} from 'lucide-react';
 import { motion } from 'motion/react';
 
 import ChallengeCard from '@/components/challenges/ChallengeCard';
@@ -47,7 +55,7 @@ export default function ChallengeCollection() {
       isPremium: false,
       badge: {
         name: 'Adventurers',
-        image: <Award size={20} fill="currentColor" />,
+        image: <MapPlus size={24} />,
       },
       expectations: [
         'Intimate moments together',

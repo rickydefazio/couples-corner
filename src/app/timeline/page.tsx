@@ -2,7 +2,7 @@ import { Metadata } from 'next/types';
 
 import Divider from '@/components/layout/Divider';
 import MilestoneSection from '@/components/milestones/MilestoneSection';
-import TimeTracker from '@/components/time-tracker/TimeTracker';
+import TimeTrackerCard from '@/components/time-tracker/TimeTrackerCard';
 
 export const metadata: Metadata = {
   title: 'Timeline | Couples Corner',
@@ -10,13 +10,11 @@ export const metadata: Metadata = {
 };
 
 export default function Timeline() {
-  const startDate = '2022-07-30'; // Your Anniversary Date
-
   return (
     <>
-      <TimeTracker startDate={startDate} />
+      <TimeTrackerCard />
       <Divider />
-      <MilestoneSection startDate={startDate} />
+      <MilestoneSection />
     </>
   );
 }

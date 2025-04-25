@@ -41,6 +41,13 @@ export default function CardFront({
         ease: [0.4, 0, 0.2, 1],
       },
     },
+    hover: {
+      scale: 1.02,
+      transition: {
+        duration: 0.3,
+        ease: [0.4, 0, 0.2, 1],
+      },
+    },
   };
 
   return (

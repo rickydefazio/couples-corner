@@ -1,5 +1,5 @@
+import { motion } from 'motion/react';
 import React from 'react';
-
 interface Tag {
   icon: React.ReactNode;
   label: string;
@@ -10,16 +10,30 @@ interface TagListProps {
 }
 
 export default function TagList({ tags }: TagListProps) {
+  const tagVariants = {
+    initial: { scale: 1 },
+    hover: {
+      scale: 1.1,
+      transition: {
+        duration: 0.2,
+        ease: [0.4, 0, 0.2, 1],
+      },
+    },
+  };
+
   return (
     <div className="mt-4 flex flex-wrap gap-2">
       {tags.map((tag, index) => (
-        <div
+        <motion.div
+          variants={tagVariants}
           key={index}
-          className="flex items-center gap-1 rounded-full bg-slate-100 px-2 py-1 text-xs text-gray-600"
+          className="flex cursor-default items-center gap-1 rounded-full bg-slate-100 px-2 py-1 text-xs text-gray-600"
+          whileHover="hover"
+          initial="initial"
         >
           {tag.icon}
           <span>{tag.label}</span>
-        </div>
+        </motion.div>
       ))}
     </div>
   );

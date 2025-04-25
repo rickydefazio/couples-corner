@@ -5,7 +5,7 @@ import ChallengeCollection from '@/components/challenges/ChallengeCollection';
 import Hero from '@/components/home/Hero';
 import Divider from '@/components/layout/Divider';
 import TestimonialCarousel from '@/components/TestimonialCarousel';
-import TimeBoxContainer from '@/components/time-tracker/TimeBoxContainer';
+import TimeTrackerCard from '@/components/time-tracker/TimeTrackerCard';
 
 export default function Home() {
   // Date for the TimeTrackerCard example
@@ -17,42 +17,7 @@ export default function Home() {
 
       <Divider />
 
-      {/* TimeTracker Demo Section */}
-      <section className="py-16">
-        <div className="container mx-auto px-4">
-          <h2 className="font-primary text-primary mb-12 text-center text-3xl md:text-4xl">
-            Watch Your Love Story Unfold
-          </h2>
-          <div className="mx-auto max-w-4xl">
-            <div className="relative mb-14 overflow-hidden rounded-3xl bg-gradient-to-br from-white to-red-50 p-8 shadow-lg sm:mb-16 md:mb-18 md:p-12 lg:mb-20 xl:mb-22">
-              <div className="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-red-100/50"></div>
-              <div className="absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-red-100/50"></div>
-
-              <div className="relative p-2">
-                <section className="text-center">
-                  <h2 className="font-primary text-primary mb-2 text-5xl leading-normal font-medium sm:text-6xl lg:text-7xl">
-                    Time in Love
-                  </h2>
-                  <p className="mb-6 px-2 text-lg text-gray-500 italic sm:mb-8 sm:text-xl">
-                    &quot;Every moment together is worth celebrating&quot;
-                  </p>
-                </section>
-
-                <TimeBoxContainer startDate={exampleStartDate} />
-
-                <div className="mt-6 flex justify-center">
-                  <button className="bg-primary hover:bg-primary-dark inline-flex h-10 cursor-pointer items-center justify-center rounded-md px-4 py-2 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg active:scale-95">
-                    Share Our Love Story
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p className="mt-6 text-center text-gray-600">
-            Experience the joy of tracking every precious second together
-          </p>
-        </div>
-      </section>
+      <TimeTrackerCard />
 
       <Divider />
 
@@ -65,36 +30,18 @@ export default function Home() {
 
           <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
             <div className="flex flex-col items-center rounded-xl bg-white p-8 shadow-md">
-              <h3 className="mb-4 text-2xl font-bold">For New Couples</h3>
+              <h3 className="mb-4 text-center text-2xl font-bold">
+                For New Couples
+              </h3>
               <p className="mb-4 text-center text-gray-600">
                 Start your journey right and build lasting memories from the
                 very beginning. Document your firsts and celebrate every new
                 milestone together.
               </p>
-              <ul className="mt-4 space-y-3">
-                <li className="flex items-center gap-2">
-                  <span className="bg-primary flex h-6 w-6 items-center justify-center rounded-full text-white">
-                    ✓
-                  </span>
-                  <span>Create stronger bonds early</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="bg-primary flex h-6 w-6 items-center justify-center rounded-full text-white">
-                    ✓
-                  </span>
-                  <span>Establish healthy relationship rituals</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="bg-primary flex h-6 w-6 items-center justify-center rounded-full text-white">
-                    ✓
-                  </span>
-                  <span>Build a foundation of mindfulness together</span>
-                </li>
-              </ul>
             </div>
 
             <div className="flex flex-col items-center rounded-xl bg-white p-8 shadow-md">
-              <h3 className="mb-4 text-2xl font-bold">
+              <h3 className="mb-4 text-center text-2xl font-bold">
                 For Established Couples
               </h3>
               <p className="mb-4 text-center text-gray-600">
@@ -102,26 +49,6 @@ export default function Home() {
                 relationship. Reflect on your journey and create new adventures
                 together.
               </p>
-              <ul className="mt-4 space-y-3">
-                <li className="flex items-center gap-2">
-                  <span className="bg-primary flex h-6 w-6 items-center justify-center rounded-full text-white">
-                    ✓
-                  </span>
-                  <span>Celebrate your relationship history</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="bg-primary flex h-6 w-6 items-center justify-center rounded-full text-white">
-                    ✓
-                  </span>
-                  <span>Bring back the excitement and romance</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="bg-primary flex h-6 w-6 items-center justify-center rounded-full text-white">
-                    ✓
-                  </span>
-                  <span>Grow together through shared experiences</span>
-                </li>
-              </ul>
             </div>
           </div>
         </div>

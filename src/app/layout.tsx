@@ -5,6 +5,7 @@ import './globals.css';
 import FloatingHearts from '@/components/layout/FloatingHearts';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
+import { RelationshipProvider } from '@/contexts/RelationshipContext';
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -46,7 +47,7 @@ export default function RootLayout({
           <FloatingHearts />
 
           <section className="container mx-auto max-w-5xl px-4 py-20">
-            {children}
+            <RelationshipProvider>{children}</RelationshipProvider>
           </section>
         </main>
 

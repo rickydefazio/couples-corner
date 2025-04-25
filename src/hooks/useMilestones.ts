@@ -1,29 +1,26 @@
 'use client';
 
-import { useState, useCallback, useMemo, useEffect } from 'react';
+import { differenceInYears, isValid, parseISO } from 'date-fns';
+import { useEffect, useState } from 'react';
 
 export function useMilestones(startDateStr: string) {
   const [completedYears, setCompletedYears] = useState(0);
 
-  const startDate = useMemo(() => new Date(startDateStr), [startDateStr]);
-
-  const updateMilestones = useCallback(() => {
-    const now = new Date();
-    const millisecondsPassed = now.getTime() - startDate.getTime();
-    const daysPassed = millisecondsPassed / (1000 * 60 * 60 * 24);
-    const yearsPassed = daysPassed / 365.25;
-    setCompletedYears(Math.floor(yearsPassed));
-  }, [startDate]);
-
+  // Calculate milestone data only on initial render and when startDateStr changes
   useEffect(() => {
-    updateMilestones();
+    const startDate = parseISO(startDateStr);
 
-    const interval = setInterval(() => {
-      updateMilestones();
-    }, 1000);
+    if (!isValid(startDate)) {
+      console.error(
+        'Invalid start date provided to useMilestones:',
+        startDateStr
+      );
+      return;
+    }
 
-    return () => clearInterval(interval);
-  }, [updateMilestones]);
+    const years = differenceInYears(new Date(), startDate);
+    setCompletedYears(years);
+  }, [startDateStr]);
 
   return { completedYears };
 }

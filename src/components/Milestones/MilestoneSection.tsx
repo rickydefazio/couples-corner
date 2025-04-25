@@ -4,17 +4,14 @@ import { AnimatePresence, motion } from 'motion/react';
 
 import Journal from '@/components/journal/Journal';
 import MilestoneBadge from '@/components/milestones/MilestoneBadge';
+import { useRelationship } from '@/contexts/RelationshipContext';
 import { useJournal } from '@/hooks/useJournal';
-import { useMilestones } from '@/hooks/useMilestones';
-
-interface MilestoneSectionProps {
-  startDate: string;
-}
 
 const milestones = new Array(50).fill(0).map((_, index) => index + 1);
 
-export default function MilestoneSection({ startDate }: MilestoneSectionProps) {
-  const { completedYears } = useMilestones(startDate);
+export default function MilestoneSection() {
+  const { completedYears } = useRelationship();
+
   const { isOpen, selectedYear, openJournal, closeJournal } = useJournal();
 
   const handleMilestoneClick = (year: number) => {

@@ -5,7 +5,7 @@ import Heart from '@/components/Heart';
 export default function HeartbeatAnimation() {
   return (
     <motion.span
-      className="inline-block text-xl sm:text-2xl"
+      className="inline-block cursor-grab text-xl active:cursor-grabbing sm:text-2xl"
       whileInView={{
         scale: [1, 1.2, 1, 1.2, 1],
       }}
@@ -15,6 +15,14 @@ export default function HeartbeatAnimation() {
         repeat: Infinity,
         repeatDelay: 0.5,
       }}
+      drag
+      dragConstraints={{
+        left: 0,
+        right: 0,
+        top: 0,
+        bottom: 0,
+      }}
+      dragElastic={1}
     >
       <Heart />
     </motion.span>
