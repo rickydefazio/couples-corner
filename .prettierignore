@@ -1,0 +1,66 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+.yarn/
+
+# Package managers
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lockb
+
+# Build outputs
+.next/
+out/
+build/
+dist/
+
+# Cache and logs
+.cache/
+.vercel/
+.turbo
+.eslintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment and config
+.env
+.env.*
+!.env.example
+.npmrc
+
+# IDEs and editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Files that shouldn't be formatted
+*.md
+*.mdx
+*.svg
+*.ico
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.eot
+*.otf
+*.ttf
+*.woff
+*.woff2
+*.pdf
+
+# Generated content
+public/
