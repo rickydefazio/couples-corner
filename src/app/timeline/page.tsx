@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function Timeline() {
-  const startDate = '2022-07-30';
+  const startDate = '2022-07-30'; // Your Anniversary Date
 
   return (
     <>

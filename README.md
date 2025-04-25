@@ -68,7 +68,7 @@ A beautiful, interactive relationship app that celebrates your love journey with
 
    ```tsx
    export default function Timeline() {
-     const startDate = '2022-07-30T00:00:00'; // Your First Date
+     const startDate = '2022-07-30'; // Your Anniversary Date
      // ...
    }
    ```
@@ -91,6 +91,7 @@ A beautiful, interactive relationship app that celebrates your love journey with
 - [lucide-react](https://github.com/lucide-icons/lucide/tree/main/packages/lucide-react) - Icon library
 - [Canvas Confetti](https://www.npmjs.com/package/canvas-confetti) - Celebration effects
 - [Embla Carousel](https://www.embla-carousel.com/) - Carousel/slider component
+- [Vitest](https://vitest.dev/) - Testing framework
 
 ### Coming Integrations
 
