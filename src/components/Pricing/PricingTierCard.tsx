@@ -135,8 +135,7 @@ export default function PricingTierCard({
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.3, delay: 0.3 }}
+        animate={{ opacity: 1, transition: { duration: 0.3, delay: 0.3 } }}
         className={`mt-auto w-full cursor-pointer rounded-full px-4 py-3 font-bold ${
           isPremium
             ? 'bg-primary hover:bg-primary-dark text-white shadow-sm'

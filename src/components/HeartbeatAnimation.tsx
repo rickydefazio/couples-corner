@@ -5,8 +5,8 @@ import Heart from '@/components/Heart';
 export default function HeartbeatAnimation() {
   return (
     <motion.span
-      className="inline-block cursor-grab text-xl active:cursor-grabbing sm:text-2xl"
-      whileInView={{
+      className="z-50 inline-block cursor-grab text-xl active:cursor-grabbing sm:text-2xl"
+      animate={{
         scale: [1, 1.2, 1, 1.2, 1],
       }}
       transition={{

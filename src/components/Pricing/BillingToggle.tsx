@@ -23,8 +23,7 @@ export default function BillingToggle({
         },
       }}
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.5 }}
+      animate="visible"
       transition={{
         duration: 0.4,
         ease: 'easeOut',

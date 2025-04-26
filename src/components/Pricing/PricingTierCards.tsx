@@ -39,8 +39,7 @@ export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
         },
       }}
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.5 }}
+      animate="visible"
     >
       <PricingTierCard
         title="First Spark"

@@ -59,8 +59,7 @@ export default function CardFront({
         className="flex h-full flex-col"
         variants={containerVariants}
         initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.5 }}
+        animate="visible"
       >
         <motion.div
           className="relative h-52 overflow-hidden"
