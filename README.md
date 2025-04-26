@@ -23,23 +23,23 @@ A beautiful, interactive relationship app that celebrates your love journey with
 
 ## 💎 Pricing Plans
 
-### Basic (Free)
+### First Spark (Free)
 
-- Digital Footprint
-- Relationship Timeline
-- Yearly Milestones with Highlight Journal
-- Couple Challenge Starter Pack
-- Share Journey Directly to Social Media
-- Valuable Relationship Insights
+- Complete Digital Relationship Footprint
+- Interactive Relationship Timeline
+- Yearly Milestone Celebrations with Journal
+- Starter Pack of Engaging Couple Challenges
+- One-Click Social Media Sharing
+- Personalized Relationship Insights
 
-### Premium
+### Eternal Flame (Premium)
 
-- Everything in Basic
-- Yearly Milestones with Photos Entries
-- 3 Monthly Couple Challenges
-- Exclusive Challenge Badges
-- Ad-Free Experience
-- Early Access to New Features
+- All First Spark Features Included
+- Enhanced Milestones with Photo Memories
+- New Couple Challenges Available Monthly
+- Collectible Achievement Badges
+- 100% Ad-Free Experience
+- Priority Access to All New Features
 
 ## 🚀 Getting Started
 
