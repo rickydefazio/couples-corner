@@ -1,5 +1,6 @@
 'use client';
 
+import { differenceInDays, isBefore } from 'date-fns';
 import { AnimatePresence, motion } from 'motion/react';
 
 import Journal from '@/components/journal/Journal';
@@ -8,7 +9,7 @@ import { useRelationship } from '@/contexts/RelationshipContext';
 import { useJournal } from '@/hooks/useJournal';
 
 export default function MilestoneSection() {
-  const { completedYears } = useRelationship();
+  const { completedYears, startDate } = useRelationship();
 
   const milestones = new Array(completedYears + 1)
     .fill(0)
@@ -20,6 +21,33 @@ export default function MilestoneSection() {
     openJournal(year);
   };
 
+  const getDaysUntilNextMilestone = () => {
+    const today = new Date();
+    const relationshipStartDate = new Date(startDate);
+
+    const anniversaryMonth = relationshipStartDate.getMonth();
+    const anniversaryDay = relationshipStartDate.getDate();
+
+    let nextAnniversary = new Date(
+      today.getFullYear(),
+      anniversaryMonth,
+      anniversaryDay
+    );
+
+    // If this year's anniversary has already passed, set to next year
+    if (isBefore(nextAnniversary, today)) {
+      nextAnniversary = new Date(
+        today.getFullYear() + 1,
+        anniversaryMonth,
+        anniversaryDay
+      );
+    }
+
+    return differenceInDays(nextAnniversary, today);
+  };
+
+  const daysUntilNextMilestone = getDaysUntilNextMilestone();
+
   return (
     <section className="mt-8 pt-6 sm:mt-10 sm:pt-8 md:mt-12">
       <AnimatePresence>
@@ -28,7 +56,7 @@ export default function MilestoneSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="font-primary text-primary mb-4 text-center text-4xl leading-normal sm:text-5xl md:mb-6"
+          className="font-primary text-primary py-2 text-center text-4xl leading-normal sm:text-5xl"
         >
           Your Love Journey
         </motion.h2>
@@ -38,36 +66,53 @@ export default function MilestoneSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.2 }}
-          className="mb-8 px-2 text-center text-gray-500 italic sm:mb-10 sm:text-lg lg:mb-12"
+          className="px-2 py-4 text-center text-gray-500 italic sm:text-lg"
         >
-          &quot;Beautiful memories you&apos;ve shared together&quot;
+          Every year together tells a unique story worth treasuring.{' '}
         </motion.p>
 
-        <motion.div
-          key="milestone-description"
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{
-            duration: 0.4,
-            delay: 0.3,
-            type: 'spring',
-            stiffness: 80,
-            damping: 10,
-          }}
-          className="mb-16 p-4"
+        <motion.section
+          key="milestone-info-box"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="to-primary/10 mx-auto mb-4 max-w-3xl rounded-xl bg-gradient-to-br from-white p-6 text-center shadow-md sm:mb-6 md:mb-8 lg:mb-10"
         >
-          <div className="to-primary/10 mx-auto max-w-3xl rounded-xl bg-gradient-to-br from-white p-6 text-center shadow-lg">
-            <p className="mb-4 text-gray-700">
-              <span className="font-bold">A lifetime in love</span> is a
-              collection of ordinary days made extraordinary by the person we
-              choose to share them with.
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3, delay: 0.4 }}
+            className="mb-4 text-gray-700"
+          >
+            Select any <span className="font-bold">unlocked</span> milestone to
+            view special moments or add new highlights from that year of your
+            journey together.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{
+              duration: 0.5,
+              delay: 0.8,
+              type: 'spring',
+              stiffness: 200,
+            }}
+            className="bg-primary/10 mx-auto flex max-w-md items-center justify-center rounded-full p-4"
+          >
+            <p className="text-sm font-bold text-gray-700">
+              Your next milestone unlocks in:{' '}
+              <motion.span
+                className="text-primary font-bold"
+                whileHover={{ scale: 1.1 }}
+                transition={{ type: 'spring', stiffness: 300 }}
+              >
+                {daysUntilNextMilestone} days
+              </motion.span>
             </p>
-            <p className="text-primary-dark mb-4 font-bold">
-              Forever begins with a single moment —{' '}
-              <span className="italic">capture it.</span>
-            </p>
-          </div>
-        </motion.div>
+          </motion.div>
+        </motion.section>
 
         <motion.div
           initial={{ opacity: 0 }}
@@ -76,7 +121,7 @@ export default function MilestoneSection() {
             duration: 0.4,
             staggerChildren: 0.05,
           }}
-          className="flex flex-wrap justify-center gap-4"
+          className="flex flex-wrap justify-center gap-4 py-4"
         >
           {milestones.map((year, index) => (
             <motion.div
