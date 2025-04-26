@@ -95,5 +95,5 @@ A beautiful, interactive relationship app that celebrates your love journey with
 
 ### Coming Integrations
 
-- [TBD] Authentication, user management, database, and backend services
+- [Supabase](https://supabase.com/) - Authentication, user management, database, and backend services
 - [Stripe](https://stripe.com/) - Payment processing
