@@ -47,7 +47,10 @@ export default function RootLayout({
           <FloatingHearts />
 
           <section className="container mx-auto max-w-5xl px-4 py-20">
-            <RelationshipProvider>{children}</RelationshipProvider>
+            {/* TODO: get start date from DB */}
+            <RelationshipProvider initialStartDate="2022-07-30">
+              {children}
+            </RelationshipProvider>
           </section>
         </main>
 

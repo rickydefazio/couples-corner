@@ -1,44 +1,28 @@
 'use client';
 
-import { useMilestones } from '@/hooks/useMilestones';
-import { useTimeTracking } from '@/hooks/useTimeTracking';
-import { createContext, ReactNode, useContext, useState } from 'react';
+import { createContext, ReactNode, useContext } from 'react';
 
-interface DateTimeData {
-  years: number;
-  months: number;
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-}
+import { useMilestones } from '@/hooks/useMilestones';
 
 interface RelationshipContextType {
-  startDate: string;
-  setStartDate: (date: string) => void;
   completedYears: number;
-  dateTimeData: DateTimeData | null;
+  startDate: string;
 }
 
 const RelationshipContext = createContext<RelationshipContextType | null>(null);
 
 export function RelationshipProvider({
   children,
-  initialStartDate = '2022-07-30', // TODO: Remove this once we have a DB integration
+  initialStartDate,
 }: {
   children: ReactNode;
-  initialStartDate?: string;
+  initialStartDate: string;
 }) {
-  // TODO: Initial start date should be fetched from the DB
-  const [startDate, setStartDate] = useState(initialStartDate);
-  const { completedYears } = useMilestones(startDate);
-  const { dateTimeData } = useTimeTracking(startDate);
+  const { completedYears } = useMilestones(initialStartDate);
 
   const value = {
-    startDate,
-    setStartDate,
     completedYears,
-    dateTimeData,
+    startDate: initialStartDate,
   };
 
   return (

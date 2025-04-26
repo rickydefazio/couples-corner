@@ -11,6 +11,8 @@ export default function PricingHeading() {
         <AnimatedText text="Choose Your Love Plan" />
       </h1>
       <motion.p
+        initial="hidden"
+        animate="visible"
         variants={{
           hidden: { opacity: 0, y: 20 },
           visible: {
@@ -21,12 +23,12 @@ export default function PricingHeading() {
             },
           },
         }}
-        initial="hidden"
-        animate="visible"
-        transition={{ duration: 0.4, delay: 0.2 }}
-        className="py-4 text-xl text-gray-500 italic"
+        transition={{ duration: 0.5, delay: 0.3 }}
+        className="mx-auto max-w-2xl py-4 text-lg text-gray-500 sm:pb-6 md:text-xl"
       >
-        &quot;Invest in your relationship journey&quot;
+        Invest in your relationship journey, celebrate milestones, and
+        strengthen your relationship with thoughtful challenges designed just
+        for couples.
       </motion.p>
     </div>
   );

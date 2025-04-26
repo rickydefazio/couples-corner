@@ -1,6 +1,7 @@
-import { useTimeTracking } from '@/hooks/useTimeTracking';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { useTimeTracking } from '@/hooks/useTimeTracking';
 
 describe('useTimeTracking', () => {
   // Mock console.error to avoid polluting test output

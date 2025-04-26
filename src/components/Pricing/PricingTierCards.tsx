@@ -5,23 +5,23 @@ import { motion } from 'motion/react';
 import PricingTierCard from '@/components/pricing/PricingTierCard';
 
 export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
-  // TODO: Pull features from backend
+  // TODO: Should these be pulled from the backend?
   const freeFeatures = [
-    { text: 'Digital Footprint' },
-    { text: 'Relationship Timeline' },
+    { text: 'Complete Digital Relationship Footprint' },
+    { text: 'Interactive Relationship Timeline' },
     { text: 'Yearly Milestones with Highlight Journal' },
     { text: 'Couple Challenge Starter Pack' },
-    { text: 'Share Journey Directly to Social Media' },
-    { text: 'Valuable Relationship Insights' },
+    { text: 'One-Click Social Media Sharing' },
+    { text: 'Personalized Relationship Insights' },
   ];
 
   const premiumFeatures = [
-    { text: 'Everything in Basic' },
-    { text: 'Yearly Milestones with Photos Entries' },
-    { text: '3 Monthly Couple Challenges' },
-    { text: 'Exclusive Challenge Badges' },
-    { text: 'Ad-Free Experience' },
-    { text: 'Early Access to New Features' },
+    { text: 'Everything in First Spark' },
+    { text: 'Enhanced Milestones with Photo Memories' },
+    { text: 'New Couple Challenges Available Monthly' },
+    { text: 'Collectible Achievement Badges' },
+    { text: '100% Ad-Free Experience' },
+    { text: 'Priority Access to All New Features' },
   ];
 
   return (
@@ -43,7 +43,7 @@ export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
       viewport={{ once: true, amount: 0.5 }}
     >
       <PricingTierCard
-        title="Basic"
+        title="First Spark"
         price="Free"
         description="Start your relationship journey with the basics!"
         features={freeFeatures}
@@ -54,7 +54,7 @@ export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
       />
       <PricingTierCard
         key={`premium-${isYearly ? 'yearly' : 'monthly'}`}
-        title="Premium"
+        title="Eternal Flame"
         price={isYearly ? '$3.99' : '$4.99'}
         description="Everything you need to enrich your relationship!"
         features={premiumFeatures}

@@ -6,17 +6,9 @@ import { useRef, useState } from 'react';
 import Modal from '@/components/Modal';
 import TimeBoxContainer from '@/components/time-tracker/TimeBoxContainer';
 import TimeHeading from '@/components/time-tracker/TimeHeading';
-import { useRelationship } from '@/contexts/RelationshipContext';
 import { useConfettiEffect } from '@/hooks/useConfettiEffect';
 
-interface TimeTrackerCardProps {
-  startDate?: string;
-}
-
 export default function TimeTrackerCard() {
-  // Use the context if no prop is provided
-  const { startDate } = useRelationship();
-
   const [isTriggered, setIsTriggered] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const buttonRef = useRef(null);
@@ -41,7 +33,7 @@ export default function TimeTrackerCard() {
       <div className="relative flex flex-col items-center justify-center p-2">
         <TimeHeading />
 
-        <TimeBoxContainer startDate={startDate} />
+        <TimeBoxContainer />
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

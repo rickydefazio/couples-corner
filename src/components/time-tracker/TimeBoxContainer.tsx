@@ -3,13 +3,11 @@
 import { motion } from 'motion/react';
 
 import TimeBox from '@/components/time-tracker/TimeBox';
+import { useRelationship } from '@/contexts/RelationshipContext';
 import { useTimeTracking } from '@/hooks/useTimeTracking';
 
-interface TimeTrackerProps {
-  startDate: string;
-}
-
-export default function TimeBoxContainer({ startDate }: TimeTrackerProps) {
+export default function TimeBoxContainer() {
+  const { startDate } = useRelationship();
   const { dateTimeData } = useTimeTracking(startDate);
 
   const timeBoxes = [
