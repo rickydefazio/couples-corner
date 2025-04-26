@@ -109,22 +109,14 @@ export default function MilestoneSection() {
         </motion.div>
       </motion.section>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{
-          duration: 0.4,
-          staggerChildren: 0.05,
-        }}
-        className="flex flex-wrap justify-center gap-4 py-4"
-      >
+      <div className="flex flex-wrap justify-center gap-4 py-4">
         {milestones.map((year, index) => (
           <motion.div
             key={index}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.3, delay: index * 0.02 }}
+            transition={{ duration: 0.3, delay: index * 0.1 }}
             className="flex justify-center"
           >
             <MilestoneBadge
@@ -135,7 +127,7 @@ export default function MilestoneSection() {
             />
           </motion.div>
         ))}
-      </motion.div>
+      </div>
 
       <Journal
         isOpen={isOpen}
