@@ -1,3 +1,5 @@
+'use client';
+
 import { motion } from 'motion/react';
 
 import Heart from '@/components/Heart';
@@ -5,7 +7,7 @@ import Heart from '@/components/Heart';
 export default function HeartbeatAnimation() {
   return (
     <motion.span
-      className="z-50 inline-block cursor-grab text-xl active:cursor-grabbing sm:text-2xl"
+      className="z-10 inline-block cursor-grab text-xl active:cursor-grabbing sm:text-2xl"
       animate={{
         scale: [1, 1.2, 1, 1.2, 1],
       }}
