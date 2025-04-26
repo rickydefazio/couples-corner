@@ -54,7 +54,7 @@ export default function BillingToggle({
         <motion.span
           className="bg-primary border-primary-dark inline-block h-4 w-4 rounded-full border shadow-sm"
           animate={{
-            x: isYearly ? 24 : 4,
+            x: isYearly ? 28 : 4,
           }}
           transition={{
             type: 'spring',
