@@ -6,7 +6,6 @@ import {
   UserButton,
 } from '@clerk/nextjs';
 
-// TODO: add a prop for the desktop or mobile navigation
 export default function AuthButtons({ isMobile }: { isMobile?: boolean }) {
   return (
     <div className={`flex items-center gap-2 ${isMobile ? 'flex-col' : ''}`}>
