@@ -1,38 +1,30 @@
-import AuthButton from '@/components/navigation/AuthButton';
+'use client';
+
+import AuthButtons from '@/components/navigation/AuthButtons';
 import NavLink from '@/components/navigation/NavLink';
+import { usePathname } from 'next/navigation';
 
 type DesktopNavigationProps = {
   items: {
     name: string;
     href: string;
   }[];
-  currentPath: string;
-  isLoggedIn: boolean;
-  onAuthClick: () => void;
 };
 
-export default function DesktopNavigation({
-  items,
-  currentPath,
-  isLoggedIn,
-  onAuthClick,
-}: DesktopNavigationProps) {
+export default function DesktopNavigation({ items }: DesktopNavigationProps) {
+  const pathname = usePathname();
+
   return (
     <ul className="hidden items-center space-x-6 lg:flex">
       {items.map((item) => (
         <li key={item.name}>
-          <NavLink href={item.href} isActive={currentPath === item.href}>
+          <NavLink href={item.href} isActive={pathname === item.href}>
             {item.name}
           </NavLink>
         </li>
       ))}
-      <li>
-        <AuthButton
-          isLoggedIn={isLoggedIn}
-          onClick={onAuthClick}
-          className="border-primary text-primary inline-flex h-9 w-26 items-center justify-center rounded-md border bg-white px-4 py-2 text-sm font-bold shadow-sm transition-all hover:animate-pulse hover:bg-red-50"
-        />
-      </li>
+
+      <AuthButtons />
     </ul>
   );
 }

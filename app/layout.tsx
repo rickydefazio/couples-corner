@@ -1,13 +1,11 @@
-import type { Metadata } from 'next';
-import { Montserrat, Pacifico } from 'next/font/google';
-import './globals.css';
-
 import FloatingHearts from '@/components/layout/FloatingHearts';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import { RelationshipProvider } from '@/contexts/RelationshipContext';
-
 import { ClerkProvider } from '@clerk/nextjs';
+import type { Metadata } from 'next';
+import { Montserrat, Pacifico } from 'next/font/google';
+import './globals.css';
 
 const montserrat = Montserrat({
   subsets: ['latin'],

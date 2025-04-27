@@ -1,38 +1,44 @@
-import AuthButton from '@/components/navigation/AuthButton';
+'use client';
+
+import AuthButtons from '@/components/navigation/AuthButtons';
+import HamburgerButton from '@/components/navigation/HamburgerButton';
 import NavLink from '@/components/navigation/NavLink';
+import useScrollLock from '@/hooks/useScrollLock';
+import { usePathname } from 'next/navigation';
+import { useState } from 'react';
 
 type MobileNavigationProps = {
   items: {
     name: string;
     href: string;
   }[];
-  currentPath: string;
-  isOpen: boolean;
-  isLoggedIn: boolean;
-  onAuthClick: () => void;
-  onLinkClick: () => void;
 };
 
-export default function MobileNavigation({
-  items,
-  currentPath,
-  isOpen,
-  isLoggedIn,
-  onAuthClick,
-  onLinkClick,
-}: MobileNavigationProps) {
+export default function MobileNavigation({ items }: MobileNavigationProps) {
+  const pathname = usePathname();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen);
+  };
+
+  useScrollLock(isMenuOpen);
+
   return (
     <>
-      {isOpen && (
+      <HamburgerButton isOpen={isMenuOpen} onClick={toggleMenu} />
+
+      {isMenuOpen && (
         <div
           className="fixed inset-0 z-40 bg-black/50 lg:hidden"
-          onClick={onLinkClick}
+          onClick={toggleMenu}
           aria-hidden="true"
         />
       )}
+
       <div
         className={`fixed top-0 right-0 z-50 h-full w-full bg-white transition-transform duration-300 ease-in-out sm:w-[60%] lg:hidden pointer-coarse:landscape:w-full ${
-          isOpen ? 'translate-x-0' : 'translate-x-full'
+          isMenuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         <div className="flex h-full flex-col p-8 pt-16">
@@ -41,24 +47,15 @@ export default function MobileNavigation({
               <li key={item.name}>
                 <NavLink
                   href={item.href}
-                  isActive={currentPath === item.href}
-                  onClick={onLinkClick}
+                  isActive={pathname === item.href}
+                  onClick={toggleMenu}
                   className="text-xl"
                 >
                   {item.name}
                 </NavLink>
               </li>
             ))}
-            <li className="pointer-coarse:landscape:w-full pointer-coarse:landscape:text-center">
-              <AuthButton
-                isLoggedIn={isLoggedIn}
-                onClick={() => {
-                  onAuthClick();
-                  onLinkClick();
-                }}
-                className="bg-primary hover:bg-primary-dark w-auto rounded-full px-6 py-3 text-xl font-bold text-white shadow-md"
-              />
-            </li>
+            <AuthButtons isMobile />
           </ul>
         </div>
       </div>
