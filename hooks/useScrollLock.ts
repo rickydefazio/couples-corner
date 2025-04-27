@@ -1,17 +1,23 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 export default function useScrollLock(isLocked: boolean) {
+  const previousBodyOverflowRef = useRef<string>('');
+
   useEffect(() => {
     if (isLocked) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+      // Save current body overflow style
+      const originalOverflow = window.getComputedStyle(document.body).overflow;
+      previousBodyOverflowRef.current = originalOverflow;
 
-    return () => {
-      document.body.style.overflow = '';
-    };
+      // Apply scroll lock
+      document.body.style.overflow = 'hidden';
+
+      return () => {
+        // Restore original overflow
+        document.body.style.overflow = previousBodyOverflowRef.current;
+      };
+    }
   }, [isLocked]);
 }

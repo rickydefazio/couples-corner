@@ -1,5 +1,6 @@
 'use client';
 
+import useScrollLock from '@/hooks/useScrollLock';
 import { AnimatePresence, motion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
@@ -22,7 +23,6 @@ export default function Journal({
   const [completed, setCompleted] = useState(false);
   const [direction, setDirection] = useState<'next' | 'prev'>('next');
   const overlayRef = useRef<HTMLDivElement>(null);
-  const previousBodyOverflowRef = useRef<string>('');
 
   // Update local state when props change
   useEffect(() => {
@@ -40,26 +40,12 @@ export default function Journal({
     }
   }, [selectedYear]);
 
-  useEffect(() => {
-    if (open) {
-      // Save current body overflow style
-      const originalOverflow = window.getComputedStyle(document.body).overflow;
-      previousBodyOverflowRef.current = originalOverflow;
-
-      // Apply scroll lock
-      document.body.style.overflow = 'hidden';
-
-      return () => {
-        // Restore original overflow
-        document.body.style.overflow = previousBodyOverflowRef.current;
-      };
-    }
-  }, [open]);
-
   const closeJournal = useCallback(() => {
     setOpen(false);
     onClose?.();
   }, [onClose]);
+
+  useScrollLock(open);
 
   const handleAnswer = (val: string) => {
     setAnswers((prev) => {

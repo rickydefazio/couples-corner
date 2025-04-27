@@ -1,5 +1,6 @@
 'use client';
 
+import useScrollLock from '@/hooks/useScrollLock';
 import { X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import React, { useCallback, useEffect, useRef } from 'react';
@@ -18,7 +19,8 @@ export default function Modal({
   title,
 }: ModalProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
-  const previousBodyOverflowRef = useRef<string>('');
+
+  useScrollLock(isOpen);
 
   // Handle click outside modal content
   const handleOverlayClick = (e: React.MouseEvent) => {
@@ -37,25 +39,11 @@ export default function Modal({
     [onClose]
   );
 
-  // Manage body scroll lock and keyboard events
   useEffect(() => {
     if (isOpen) {
-      // Save current body overflow style
-      const originalOverflow = window.getComputedStyle(document.body).overflow;
-      previousBodyOverflowRef.current = originalOverflow;
+      document.addEventListener('keydown', handleKeyDown);
 
-      // Apply scroll lock with style update via React ref
-      document.body.style.overflow = 'hidden';
-
-      // Add event listener for escape key
-      window.addEventListener('keydown', handleKeyDown);
-
-      // Cleanup function that runs when component unmounts or when isOpen changes
-      return () => {
-        // Restore original overflow
-        document.body.style.overflow = previousBodyOverflowRef.current;
-        window.removeEventListener('keydown', handleKeyDown);
-      };
+      return () => document.removeEventListener('keydown', handleKeyDown);
     }
   }, [isOpen, handleKeyDown]);
 
