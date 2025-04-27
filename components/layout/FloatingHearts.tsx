@@ -1,5 +1,3 @@
-import React from 'react';
-
 export default function FloatingHearts() {
   return (
     <div className="pointer-events-none absolute h-full w-full overflow-hidden opacity-10">

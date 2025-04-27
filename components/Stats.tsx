@@ -3,7 +3,7 @@
 import { Award, Calendar, Clock, Heart } from 'lucide-react';
 import { motion } from 'motion/react';
 
-import SingleStat from "@/components/SingleStat";
+import SingleStat from '@/components/SingleStat';
 
 const Stats = () => {
   // TODO: Pull values from the database

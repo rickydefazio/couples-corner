@@ -1,5 +1,10 @@
-'use client';
-
+import {
+  SignedIn,
+  SignedOut,
+  SignInButton,
+  SignUpButton,
+  UserButton,
+} from '@clerk/nextjs';
 import Link from 'next/link';
 
 import HeartbeatAnimation from '@/components/HeartbeatAnimation';
@@ -17,6 +22,14 @@ export default function Header() {
             Couples Corner
           </Link>
         </div>
+
+        <SignedOut>
+          <SignInButton />
+          <SignUpButton />
+        </SignedOut>
+        <SignedIn>
+          <UserButton />
+        </SignedIn>
 
         <NavBar />
       </section>

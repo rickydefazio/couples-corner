@@ -7,6 +7,8 @@ import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import { RelationshipProvider } from '@/contexts/RelationshipContext';
 
+import { ClerkProvider } from '@clerk/nextjs';
+
 const montserrat = Montserrat({
   subsets: ['latin'],
   weight: ['400', '700'],
@@ -36,26 +38,28 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${pacifico.variable}`}>
-      <body
-        className="font-secondary overflow-x-hidden antialiased"
-        suppressHydrationWarning
-      >
-        <Header />
+    <ClerkProvider>
+      <html lang="en" className={`${montserrat.variable} ${pacifico.variable}`}>
+        <body
+          className="font-secondary overflow-x-hidden antialiased"
+          suppressHydrationWarning
+        >
+          <Header />
 
-        <main className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-white">
-          <FloatingHearts />
+          <main className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-white">
+            <FloatingHearts />
 
-          <section className="container mx-auto max-w-5xl px-4 py-20">
-            {/* TODO: get start date from DB */}
-            <RelationshipProvider initialStartDate="2022-07-30">
-              {children}
-            </RelationshipProvider>
-          </section>
-        </main>
+            <section className="container mx-auto max-w-5xl px-4 py-20">
+              {/* TODO: get start date from DB */}
+              <RelationshipProvider initialStartDate="2022-07-30">
+                {children}
+              </RelationshipProvider>
+            </section>
+          </main>
 
-        <Footer />
-      </body>
-    </html>
+          <Footer />
+        </body>
+      </html>
+    </ClerkProvider>
   );
 }

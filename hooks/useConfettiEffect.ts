@@ -1,7 +1,7 @@
 'use client';
 
 import confetti from 'canvas-confetti';
-import { useEffect, RefObject, useRef } from 'react';
+import { RefObject, useEffect, useRef } from 'react';
 
 type ConfettiOptions = {
   particleCount?: number;

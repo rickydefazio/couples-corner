@@ -1,7 +1,8 @@
 'use client';
 
-import Heart from '@/components/Heart';
 import { motion } from 'motion/react';
+
+import Heart from '@/components/Heart';
 
 export default function Divider() {
   return (
