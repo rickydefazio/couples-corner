@@ -40,7 +40,6 @@ export default function MobileNavigation({ items }: MobileNavigationProps) {
       <FocusTrap
         active={isMenuOpen}
         focusTrapOptions={{
-          allowOutsideClick: true,
           clickOutsideDeactivates: true,
           onDeactivate: () => setIsMenuOpen(false),
         }}
