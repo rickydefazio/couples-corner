@@ -10,6 +10,7 @@ import { ModalHeader } from '@/components/journal/ModalHeader';
 import { PromptStepper } from '@/components/journal/PromptStepper';
 import { SummaryView } from '@/components/journal/SummaryView';
 import { type JournalProps } from '@/components/journal/types';
+import { FocusTrap } from 'focus-trap-react';
 
 export default function Journal({
   isOpen = false,
@@ -75,23 +76,6 @@ export default function Journal({
     setCompleted(false);
   };
 
-  const handleOverlayClick = (e: React.MouseEvent) => {
-    if (e.target === overlayRef.current) {
-      closeJournal();
-    }
-  };
-
-  useEffect(() => {
-    const handleEscKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && open) {
-        closeJournal();
-      }
-    };
-
-    window.addEventListener('keydown', handleEscKey);
-    return () => window.removeEventListener('keydown', handleEscKey);
-  }, [closeJournal, open]);
-
   return (
     <AnimatePresence mode="wait">
       {open && (
@@ -100,7 +84,6 @@ export default function Journal({
           <motion.div
             ref={overlayRef}
             className="absolute inset-0 bg-black/40 backdrop-blur-sm"
-            onClick={handleOverlayClick}
             variants={animations.overlay}
             initial="hidden"
             animate="visible"
@@ -108,37 +91,51 @@ export default function Journal({
           />
 
           {/* Journal modal */}
-          <motion.div
-            className="relative h-auto w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-2xl sm:max-h-[85vh]"
-            variants={animations.modal}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
+          <FocusTrap
+            active={open}
+            focusTrapOptions={{
+              clickOutsideDeactivates: () => {
+                closeJournal();
+                return true;
+              },
+              escapeDeactivates: () => {
+                closeJournal();
+                return true;
+              },
+            }}
           >
-            <ModalHeader year={year} onClose={closeJournal} />
+            <motion.div
+              className="relative h-auto w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-2xl sm:max-h-[85vh]"
+              variants={animations.modal}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+            >
+              <ModalHeader year={year} onClose={closeJournal} />
 
-            <div className="flex h-full flex-col p-3 sm:p-6 pointer-coarse:pointer-coarse:landscape:px-3 pointer-coarse:pointer-coarse:landscape:py-1">
-              <AnimatePresence mode="wait">
-                {!completed ? (
-                  <PromptStepper
-                    step={step}
-                    direction={direction}
-                    answers={answers}
-                    year={year}
-                    onAnswer={handleAnswer}
-                    onNext={handleNext}
-                    onBack={handleBack}
-                  />
-                ) : (
-                  <SummaryView
-                    year={year}
-                    onEdit={handleEdit}
-                    onClose={closeJournal}
-                  />
-                )}
-              </AnimatePresence>
-            </div>
-          </motion.div>
+              <div className="flex h-full flex-col p-3 sm:p-6 pointer-coarse:pointer-coarse:landscape:px-3 pointer-coarse:pointer-coarse:landscape:py-1">
+                <AnimatePresence mode="wait">
+                  {!completed ? (
+                    <PromptStepper
+                      step={step}
+                      direction={direction}
+                      answers={answers}
+                      year={year}
+                      onAnswer={handleAnswer}
+                      onNext={handleNext}
+                      onBack={handleBack}
+                    />
+                  ) : (
+                    <SummaryView
+                      year={year}
+                      onEdit={handleEdit}
+                      onClose={closeJournal}
+                    />
+                  )}
+                </AnimatePresence>
+              </div>
+            </motion.div>
+          </FocusTrap>
         </div>
       )}
     </AnimatePresence>
