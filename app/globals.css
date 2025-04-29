@@ -7,6 +7,12 @@
   --font-secondary: 'Montserrat', sans-serif;
 }
 
+@layer base {
+  *:focus {
+    outline-color: var(--color-primary);
+  }
+}
+
 h1,
 h2 {
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);

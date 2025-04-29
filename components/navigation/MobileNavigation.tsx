@@ -1,6 +1,5 @@
 'use client';
 
-import AuthButtons from '@/components/navigation/AuthButtons';
 import HamburgerButton from '@/components/navigation/HamburgerButton';
 import NavLink from '@/components/navigation/NavLink';
 import useScrollLock from '@/hooks/useScrollLock';
@@ -13,9 +12,13 @@ type MobileNavigationProps = {
     name: string;
     href: string;
   }[];
+  authButtons: React.ReactNode;
 };
 
-export default function MobileNavigation({ items }: MobileNavigationProps) {
+export default function MobileNavigation({
+  items,
+  authButtons,
+}: MobileNavigationProps) {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -66,7 +69,8 @@ export default function MobileNavigation({ items }: MobileNavigationProps) {
                   </NavLink>
                 </li>
               ))}
-              <AuthButtons />
+
+              {authButtons}
             </ul>
           </div>
         </div>
