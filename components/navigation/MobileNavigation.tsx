@@ -28,6 +28,35 @@ export default function MobileNavigation({
 
   useScrollLock(isMenuOpen);
 
+  const renderLinks = () => {
+    return items.map((item) => {
+      if (item.protected) {
+        return (
+          <SignedIn key={`${item.name}-protected`}>
+            <NavLink
+              key={item.name}
+              href={item.href}
+              onClick={toggleMenu}
+              className="text-lg"
+            >
+              {item.name}
+            </NavLink>
+          </SignedIn>
+        );
+      }
+      return (
+        <NavLink
+          key={item.name}
+          href={item.href}
+          onClick={toggleMenu}
+          className="text-lg"
+        >
+          {item.name}
+        </NavLink>
+      );
+    });
+  };
+
   return (
     <>
       <HamburgerButton isOpen={isMenuOpen} onClick={toggleMenu} />
@@ -56,29 +85,10 @@ export default function MobileNavigation({
           }`}
         >
           <div className="flex h-full flex-col p-8 pt-16">
-            <ul className="flex flex-1 flex-col items-center justify-center space-y-6 pointer-coarse:landscape:flex-row pointer-coarse:landscape:flex-wrap pointer-coarse:landscape:space-y-0 pointer-coarse:landscape:space-x-6">
-              {items.map((item) => {
-                if (item.protected) {
-                  return (
-                    <SignedIn key={`${item.name}-protected`}>
-                      <li key={item.name}>
-                        <NavLink href={item.href} onClick={toggleMenu}>
-                          {item.name}
-                        </NavLink>
-                      </li>
-                    </SignedIn>
-                  );
-                }
-                return (
-                  <li key={item.name}>
-                    <NavLink href={item.href} onClick={toggleMenu}>
-                      {item.name}
-                    </NavLink>
-                  </li>
-                );
-              })}
+            <div className="flex flex-1 flex-col items-center justify-center space-y-6 pointer-coarse:landscape:flex-row pointer-coarse:landscape:flex-wrap pointer-coarse:landscape:space-y-0 pointer-coarse:landscape:space-x-6">
+              {renderLinks()}
               {authButtons}
-            </ul>
+            </div>
           </div>
         </div>
       </FocusTrap>

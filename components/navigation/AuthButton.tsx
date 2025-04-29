@@ -6,7 +6,7 @@ export default function AuthButton() {
       <SignedOut>
         <SignInButton>
           <button
-            className={`border-primary bg-primary hover:bg-primary-dark inline-flex h-9 w-26 cursor-pointer items-center justify-center rounded-md border text-sm font-bold text-white shadow-sm transition-colors active:scale-95`}
+            className={`border-primary bg-primary hover:bg-primary-dark inline-flex h-10 w-28 cursor-pointer items-center justify-center rounded-md border text-lg font-bold text-white shadow-sm transition-colors active:scale-95 lg:h-8 lg:w-24 lg:text-base`}
           >
             Sign In
           </button>
