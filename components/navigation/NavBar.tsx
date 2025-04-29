@@ -1,3 +1,4 @@
+import AuthButtons from '@/components/navigation/AuthButtons';
 import DesktopNavigation from '@/components/navigation/DesktopNavigation';
 import MobileNavigation from '@/components/navigation/MobileNavigation';
 
@@ -10,10 +11,12 @@ const navigationItems = [
 ];
 
 export default function NavBar() {
+  const authButtons = <AuthButtons />;
+
   return (
-    <nav className="z-10 flex items-center gap-6">
-      <DesktopNavigation items={navigationItems} />
-      <MobileNavigation items={navigationItems} />
+    <nav className="z-10 flex items-center">
+      <DesktopNavigation items={navigationItems} authButtons={authButtons} />
+      <MobileNavigation items={navigationItems} authButtons={authButtons} />
     </nav>
   );
 }

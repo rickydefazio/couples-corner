@@ -36,8 +36,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider>
-      <html lang="en" className={`${montserrat.variable} ${pacifico.variable}`}>
+    <html lang="en" className={`${montserrat.variable} ${pacifico.variable}`}>
+      <ClerkProvider>
         <body
           className="font-secondary overflow-x-hidden antialiased"
           suppressHydrationWarning
@@ -57,7 +57,7 @@ export default function RootLayout({
 
           <Footer />
         </body>
-      </html>
-    </ClerkProvider>
+      </ClerkProvider>
+    </html>
   );
 }

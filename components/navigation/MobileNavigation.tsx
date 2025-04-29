@@ -41,7 +41,10 @@ export default function MobileNavigation({ items }: MobileNavigationProps) {
         active={isMenuOpen}
         focusTrapOptions={{
           clickOutsideDeactivates: true,
-          onDeactivate: () => setIsMenuOpen(false),
+          escapeDeactivates: () => {
+            setIsMenuOpen(false);
+            return true;
+          },
         }}
       >
         <div
@@ -63,7 +66,7 @@ export default function MobileNavigation({ items }: MobileNavigationProps) {
                   </NavLink>
                 </li>
               ))}
-              <AuthButtons isMobile />
+              <AuthButtons />
             </ul>
           </div>
         </div>

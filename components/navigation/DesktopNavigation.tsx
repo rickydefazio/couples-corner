@@ -1,6 +1,5 @@
 'use client';
 
-import AuthButtons from '@/components/navigation/AuthButtons';
 import NavLink from '@/components/navigation/NavLink';
 import { usePathname } from 'next/navigation';
 
@@ -9,9 +8,13 @@ type DesktopNavigationProps = {
     name: string;
     href: string;
   }[];
+  authButtons: React.ReactNode;
 };
 
-export default function DesktopNavigation({ items }: DesktopNavigationProps) {
+export default function DesktopNavigation({
+  items,
+  authButtons,
+}: DesktopNavigationProps) {
   const pathname = usePathname();
 
   return (
@@ -23,8 +26,7 @@ export default function DesktopNavigation({ items }: DesktopNavigationProps) {
           </NavLink>
         </li>
       ))}
-
-      <AuthButtons />
+      {authButtons}
     </ul>
   );
 }

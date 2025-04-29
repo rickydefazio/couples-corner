@@ -1,6 +1,6 @@
 type HamburgerButtonProps = {
   isOpen: boolean;
-  onClick: () => void;
+  onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
 };
 
 export default function HamburgerButton({
@@ -9,8 +9,8 @@ export default function HamburgerButton({
 }: HamburgerButtonProps) {
   return (
     <button
-      onClick={onClick}
-      className="top-4 right-4 z-[60] flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full lg:hidden"
+      onClick={(e) => onClick(e)}
+      className="z-[60] flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full lg:hidden"
       aria-label={isOpen ? 'Close menu' : 'Open menu'}
       aria-expanded={isOpen}
     >
