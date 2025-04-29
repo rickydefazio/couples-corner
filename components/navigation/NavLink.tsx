@@ -4,7 +4,6 @@ type NavLinkProps = {
   href: string;
   isActive: boolean;
   onClick?: () => void;
-  className?: string;
   children: React.ReactNode;
 };
 
@@ -12,7 +11,6 @@ export default function NavLink({
   href,
   isActive,
   onClick,
-  className = '',
   children,
 }: NavLinkProps) {
   return (
@@ -20,7 +18,7 @@ export default function NavLink({
       href={href}
       className={`transition-colors ${
         isActive ? 'text-primary font-bold' : 'text-gray-700'
-      } hover:text-primary ${className}`}
+      } hover:text-primary`}
       onClick={onClick}
     >
       {children}
