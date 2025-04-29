@@ -3,14 +3,15 @@
 import HamburgerButton from '@/components/navigation/HamburgerButton';
 import NavLink from '@/components/navigation/NavLink';
 import useScrollLock from '@/hooks/useScrollLock';
+import { SignedIn } from '@clerk/nextjs';
 import { FocusTrap } from 'focus-trap-react';
-import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 
 type MobileNavigationProps = {
   items: {
     name: string;
     href: string;
+    protected?: boolean;
   }[];
   authButtons: React.ReactNode;
 };
@@ -19,7 +20,6 @@ export default function MobileNavigation({
   items,
   authButtons,
 }: MobileNavigationProps) {
-  const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleMenu = () => {
@@ -57,19 +57,26 @@ export default function MobileNavigation({
         >
           <div className="flex h-full flex-col p-8 pt-16">
             <ul className="flex flex-1 flex-col items-center justify-center space-y-6 pointer-coarse:landscape:flex-row pointer-coarse:landscape:flex-wrap pointer-coarse:landscape:space-y-0 pointer-coarse:landscape:space-x-6">
-              {items.map((item) => (
-                <li key={item.name}>
-                  <NavLink
-                    href={item.href}
-                    isActive={pathname === item.href}
-                    onClick={toggleMenu}
-                    className="text-xl"
-                  >
-                    {item.name}
-                  </NavLink>
-                </li>
-              ))}
-
+              {items.map((item) => {
+                if (item.protected) {
+                  return (
+                    <SignedIn key={`${item.name}-protected`}>
+                      <li key={item.name}>
+                        <NavLink href={item.href} onClick={toggleMenu}>
+                          {item.name}
+                        </NavLink>
+                      </li>
+                    </SignedIn>
+                  );
+                }
+                return (
+                  <li key={item.name}>
+                    <NavLink href={item.href} onClick={toggleMenu}>
+                      {item.name}
+                    </NavLink>
+                  </li>
+                );
+              })}
               {authButtons}
             </ul>
           </div>

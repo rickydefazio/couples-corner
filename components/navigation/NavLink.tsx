@@ -1,18 +1,18 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 type NavLinkProps = {
   href: string;
-  isActive: boolean;
   onClick?: () => void;
   children: React.ReactNode;
 };
 
-export default function NavLink({
-  href,
-  isActive,
-  onClick,
-  children,
-}: NavLinkProps) {
+export default function NavLink({ href, onClick, children }: NavLinkProps) {
+  const pathname = usePathname();
+  const isActive = pathname === href;
+
   return (
     <Link
       href={href}

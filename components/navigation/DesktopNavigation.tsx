@@ -1,12 +1,11 @@
-'use client';
-
 import NavLink from '@/components/navigation/NavLink';
-import { usePathname } from 'next/navigation';
+import { SignedIn } from '@clerk/nextjs';
 
 type DesktopNavigationProps = {
   items: {
     name: string;
     href: string;
+    protected?: boolean;
   }[];
   authButtons: React.ReactNode;
 };
@@ -15,18 +14,29 @@ export default function DesktopNavigation({
   items,
   authButtons,
 }: DesktopNavigationProps) {
-  const pathname = usePathname();
+  const renderLinks = () => {
+    return items.map((item) => {
+      if (item.protected) {
+        return (
+          <SignedIn key={`${item.name}-protected`}>
+            <NavLink key={item.name} href={item.href}>
+              {item.name}
+            </NavLink>
+          </SignedIn>
+        );
+      }
+      return (
+        <NavLink key={item.name} href={item.href}>
+          {item.name}
+        </NavLink>
+      );
+    });
+  };
 
   return (
-    <ul className="hidden items-center space-x-6 lg:flex">
-      {items.map((item) => (
-        <li key={item.name}>
-          <NavLink href={item.href} isActive={pathname === item.href}>
-            {item.name}
-          </NavLink>
-        </li>
-      ))}
+    <div className="hidden items-center space-x-6 lg:flex">
+      {renderLinks()}
       {authButtons}
-    </ul>
+    </div>
   );
 }
