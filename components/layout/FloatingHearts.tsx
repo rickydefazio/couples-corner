@@ -8,10 +8,10 @@ interface FloatingHeartsProps {
 }
 
 const FloatHearts: React.FC<FloatingHeartsProps> = ({
-  count = 8,
+  count = 12,
   className = '',
   minSize = 15,
-  maxSize = 40,
+  maxSize = 50,
 }) => {
   const hearts = [...Array(count)].map((_, i) => {
     const size = Math.floor(Math.random() * (maxSize - minSize)) + minSize;

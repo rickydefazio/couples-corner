@@ -15,7 +15,7 @@ export default function Hero() {
   useConfettiEffect(buttonRef, isTriggered);
 
   return (
-    <section className="overflow-hidden py-12 text-center md:py-16">
+    <section className="overflow-hidden py-18 text-center md:py-24 lg:py-30">
       <div className="flex flex-col items-center pb-4 sm:pb-6">
         <motion.div
           initial="hidden"
