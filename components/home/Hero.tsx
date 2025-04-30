@@ -46,7 +46,7 @@ export default function Hero() {
         </h1>
       </div>
 
-      <h2 className="font-secondary text-primary pb-4 text-3xl leading-tight sm:pb-6 sm:text-4xl lg:text-5xl">
+      <h2 className="font-secondary pb-4 text-3xl leading-tight text-gray-700 sm:pb-6 sm:text-4xl lg:text-5xl">
         <AnimatedText
           text="Turning Moments Into Memories"
           animationVariant="typing"
@@ -83,9 +83,9 @@ export default function Hero() {
             onClick={() => setIsTriggered(true)}
             href="/pricing"
             className="bg-primary hover:bg-primary-dark focus:ring-primary mx-auto flex h-full w-full max-w-xs items-center justify-center rounded-full px-8 py-3 font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:mx-0"
-            aria-label="Start your love story and view pricing"
+            aria-label="Get started and view pricing"
           >
-            Start Your Love Story
+            Get Started Together
           </Link>
         </motion.div>
 

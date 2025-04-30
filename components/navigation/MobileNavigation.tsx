@@ -3,9 +3,10 @@
 import HamburgerButton from '@/components/navigation/HamburgerButton';
 import NavLink from '@/components/navigation/NavLink';
 import useScrollLock from '@/hooks/useScrollLock';
-import { SignedIn } from '@clerk/nextjs';
+import { SignedIn, SignedOut } from '@clerk/nextjs';
 import { FocusTrap } from 'focus-trap-react';
-import { useState } from 'react';
+import { LockIcon } from 'lucide-react';
+import { Fragment, useState } from 'react';
 
 type MobileNavigationProps = {
   items: {
@@ -32,18 +33,32 @@ export default function MobileNavigation({
     return items.map((item) => {
       if (item.protected) {
         return (
-          <SignedIn key={`${item.name}-protected`}>
-            <NavLink
-              key={item.name}
-              href={item.href}
-              onClick={toggleMenu}
-              className="text-lg"
-            >
-              {item.name}
-            </NavLink>
-          </SignedIn>
+          <Fragment key={`${item.name}-protected`}>
+            <SignedIn>
+              <NavLink
+                key={item.name}
+                href={item.href}
+                onClick={toggleMenu}
+                className="text-lg"
+              >
+                {item.name}
+              </NavLink>
+            </SignedIn>
+            <SignedOut>
+              <NavLink
+                key={item.name}
+                href={item.href}
+                onClick={toggleMenu}
+                className="flex items-center text-lg"
+              >
+                {item.name}
+                <LockIcon className="ml-1 h-4 w-4" />
+              </NavLink>
+            </SignedOut>
+          </Fragment>
         );
       }
+
       return (
         <NavLink
           key={item.name}

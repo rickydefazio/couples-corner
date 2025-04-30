@@ -1,10 +1,13 @@
+import { SignedIn, SignedOut } from '@clerk/nextjs';
+import { LockIcon } from 'lucide-react';
 import Link from 'next/link';
+import { Fragment } from 'react';
 
 const navigation = {
   main: [
     { name: 'Home', href: '/' },
-    { name: 'Timeline', href: '/timeline' },
-    { name: 'Challenges', href: '/challenges' },
+    { name: 'Timeline', href: '/timeline', protected: true },
+    { name: 'Challenges', href: '/challenges', protected: true },
     { name: 'Pricing', href: '/pricing' },
     { name: 'Contact', href: '/contact' },
   ],
@@ -61,6 +64,45 @@ const navigation = {
 };
 
 export default function Footer() {
+  const renderLinks = () => {
+    return navigation.main.map((item) => {
+      if (item.protected) {
+        return (
+          <Fragment key={`${item.name}-protected`}>
+            <SignedOut>
+              <Link
+                key={item.name}
+                href={item.href}
+                className="hover:text-primary flex items-center text-gray-700"
+              >
+                {item.name}
+                <LockIcon className="ml-1 h-3 w-3" />
+              </Link>
+            </SignedOut>
+            <SignedIn>
+              <Link
+                key={item.name}
+                href={item.href}
+                className="hover:text-primary text-gray-700"
+              >
+                {item.name}
+              </Link>
+            </SignedIn>
+          </Fragment>
+        );
+      }
+      return (
+        <Link
+          key={item.name}
+          href={item.href}
+          className="hover:text-primary text-gray-700"
+        >
+          {item.name}
+        </Link>
+      );
+    });
+  };
+
   return (
     <footer className="border-t border-slate-200 bg-white">
       <section className="mx-auto max-w-7xl overflow-hidden px-6 pt-8 pb-4 lg:px-8">
@@ -68,15 +110,7 @@ export default function Footer() {
           aria-label="Footer"
           className="-mb-6 flex flex-wrap justify-center gap-x-12 gap-y-3 text-sm/6"
         >
-          {navigation.main.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className="hover:text-primary text-gray-700"
-            >
-              {item.name}
-            </Link>
-          ))}
+          {renderLinks()}
         </nav>
         <div className="mt-16 flex justify-center gap-x-10">
           {navigation.social.map((item) => (

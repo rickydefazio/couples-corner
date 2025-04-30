@@ -19,8 +19,13 @@ export default function Home() {
       <section id="value-proposition" className="py-16">
         <div className="container mx-auto px-4">
           <h2 className="font-primary text-primary mb-12 text-center text-3xl md:text-4xl">
-            Transform Your Relationship
+            Keep Your Love Story Alive
           </h2>
+
+          <p className="mb-8 text-center text-gray-600">
+            Our thoughtfully designed features help you document, celebrate, and
+            strengthen your relationship.
+          </p>
 
           <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
             <div className="flex flex-col items-center rounded-xl bg-white p-8 shadow-md">

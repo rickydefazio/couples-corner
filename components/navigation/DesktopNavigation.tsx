@@ -1,5 +1,7 @@
 import NavLink from '@/components/navigation/NavLink';
-import { SignedIn } from '@clerk/nextjs';
+import { SignedIn, SignedOut } from '@clerk/nextjs';
+import { LockIcon } from 'lucide-react';
+import { Fragment } from 'react';
 
 type DesktopNavigationProps = {
   items: {
@@ -18,11 +20,23 @@ export default function DesktopNavigation({
     return items.map((item) => {
       if (item.protected) {
         return (
-          <SignedIn key={`${item.name}-protected`}>
-            <NavLink key={item.name} href={item.href}>
-              {item.name}
-            </NavLink>
-          </SignedIn>
+          <Fragment key={`${item.name}-protected`}>
+            <SignedOut>
+              <NavLink
+                key={item.name}
+                href={item.href}
+                className="flex items-center"
+              >
+                {item.name}
+                <LockIcon className="ml-1 h-3 w-3" />
+              </NavLink>
+            </SignedOut>
+            <SignedIn>
+              <NavLink key={item.name} href={item.href}>
+                {item.name}
+              </NavLink>
+            </SignedIn>
+          </Fragment>
         );
       }
       return (
