@@ -64,7 +64,7 @@ const navigation = {
 };
 
 export default function Footer() {
-  const renderLinks = () => {
+  const renderNavLinks = () => {
     return navigation.main.map((item) => {
       if (item.protected) {
         return (
@@ -103,6 +103,18 @@ export default function Footer() {
     });
   };
 
+  const renderSocialLinks = () =>
+    navigation.social.map((item) => (
+      <a
+        key={item.name}
+        href={item.href}
+        className="hover:text-primary text-gray-700"
+      >
+        <span className="sr-only">{item.name}</span>
+        <item.icon aria-hidden="true" className="size-6" />
+      </a>
+    ));
+
   return (
     <footer className="border-t border-slate-200 bg-white">
       <section className="mx-auto max-w-7xl overflow-hidden px-6 pt-8 pb-4 lg:px-8">
@@ -110,19 +122,10 @@ export default function Footer() {
           aria-label="Footer"
           className="-mb-6 flex flex-wrap justify-center gap-x-12 gap-y-3 text-sm/6"
         >
-          {renderLinks()}
+          {renderNavLinks()}
         </nav>
         <div className="mt-16 flex justify-center gap-x-10">
-          {navigation.social.map((item) => (
-            <a
-              key={item.name}
-              href={item.href}
-              className="hover:text-primary text-gray-700"
-            >
-              <span className="sr-only">{item.name}</span>
-              <item.icon aria-hidden="true" className="size-6" />
-            </a>
-          ))}
+          {renderSocialLinks()}
         </div>
         <p className="mt-10 text-center text-sm/6 text-gray-700">
           &copy; 2025 Couples Corner, LLC. All rights reserved.
