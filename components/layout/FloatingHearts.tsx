@@ -41,7 +41,7 @@ const FloatHearts: React.FC<FloatingHeartsProps> = ({
 
   return (
     <div
-      className={`pointer-events-none absolute inset-0 h-full w-full overflow-hidden ${className}`}
+      className={`pointer-events-none inset-0 h-full w-full overflow-hidden ${className}`}
     >
       {hearts.map((heart) => (
         <div
