@@ -153,17 +153,8 @@ export default function Home() {
       <Divider />
 
       {/* Testimonials Section */}
-      <section id="testimonials" className="py-16">
-        <div className="container mx-auto px-4">
-          <h2 className="font-primary text-primary mb-12 text-center text-3xl md:text-4xl">
-            What Couples Say
-          </h2>
 
-          <div className="mx-auto max-w-5xl">
-            <TestimonialCarousel />
-          </div>
-        </div>
-      </section>
+      <TestimonialCarousel />
 
       <Divider />
 
