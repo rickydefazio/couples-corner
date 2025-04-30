@@ -75,7 +75,7 @@ export default function TestimonialCarousel() {
           const starValue = i + 1;
 
           return (
-            <span key={i} className="text-yellow-400">
+            <span key={i} className="text-primary">
               {starValue <= rating ? (
                 <Star size={16} fill="currentColor" />
               ) : starValue - 0.5 <= rating ? (
