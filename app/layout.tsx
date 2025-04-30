@@ -45,13 +45,13 @@ export default function RootLayout({
           <Header />
 
           <main className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-white">
-            <section className="container mx-auto max-w-5xl px-4 py-20">
+            <div className="container mx-auto my-auto max-w-5xl px-4 py-20">
               <FloatingHearts />
               {/* TODO: get start date from DB */}
               <RelationshipProvider initialStartDate="2022-07-30">
                 {children}
               </RelationshipProvider>
-            </section>
+            </div>
           </main>
 
           <Footer />

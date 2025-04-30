@@ -16,39 +16,37 @@ export default function Home() {
       {/* TODO: Create a DEMO GIF for the various features */}
 
       {/* Value Proposition Section */}
-      <section id="value-proposition" className="py-16">
-        <div className="container mx-auto px-4">
-          <h2 className="font-primary text-primary mb-12 text-center text-3xl md:text-4xl">
-            Keep Your Love Story Alive
-          </h2>
+      <section id="value-proposition">
+        <h2 className="font-primary text-primary mb-12 text-center text-3xl md:text-4xl">
+          Keep Your Love Story Alive
+        </h2>
 
-          <p className="mb-8 text-center text-gray-600">
-            Our thoughtfully designed features help you document, celebrate, and
-            strengthen your relationship.
-          </p>
+        <p className="mb-8 text-center text-gray-600">
+          Our thoughtfully designed features help you document, celebrate, and
+          strengthen your relationship.
+        </p>
 
-          <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
-            <div className="flex flex-col items-center rounded-xl bg-white p-8 shadow-md">
-              <h3 className="mb-4 text-center text-2xl font-bold">
-                For New Couples
-              </h3>
-              <p className="mb-4 text-center text-gray-600">
-                Start your journey right and build lasting memories from the
-                very beginning. Document your firsts and celebrate every new
-                milestone together.
-              </p>
-            </div>
+        <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
+          <div className="flex flex-col items-center rounded-xl bg-white p-8 shadow-md">
+            <h3 className="mb-4 text-center text-2xl font-bold">
+              For New Couples
+            </h3>
+            <p className="mb-4 text-center text-gray-600">
+              Start your journey right and build lasting memories from the very
+              beginning. Document your firsts and celebrate every new milestone
+              together.
+            </p>
+          </div>
 
-            <div className="flex flex-col items-center rounded-xl bg-white p-8 shadow-md">
-              <h3 className="mb-4 text-center text-2xl font-bold">
-                For Established Couples
-              </h3>
-              <p className="mb-4 text-center text-gray-600">
-                Reignite your connection and rediscover the joy in your
-                relationship. Reflect on your journey and create new adventures
-                together.
-              </p>
-            </div>
+          <div className="flex flex-col items-center rounded-xl bg-white p-8 shadow-md">
+            <h3 className="mb-4 text-center text-2xl font-bold">
+              For Established Couples
+            </h3>
+            <p className="mb-4 text-center text-gray-600">
+              Reignite your connection and rediscover the joy in your
+              relationship. Reflect on your journey and create new adventures
+              together.
+            </p>
           </div>
         </div>
       </section>

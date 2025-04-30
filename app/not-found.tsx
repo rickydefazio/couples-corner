@@ -1,0 +1,25 @@
+import Logo from '@/components/Logo';
+import Link from 'next/link';
+
+export default function NotFound() {
+  return (
+    <section className="flex flex-col items-center justify-center">
+      <Logo />
+
+      <h1 className="py-4 text-center text-5xl text-gray-900">
+        Page Not Found
+      </h1>
+      <h2 className="text-primary-dark text-lg font-bold">404</h2>
+      <p className="max-w-2/3 py-6 text-center text-xl text-gray-600">
+        It seems like the page you're looking for has wandered off on its own
+        love adventure.
+      </p>
+      <Link
+        href="/"
+        className="bg-primary hover:bg-primary-dark flex max-w-xs items-center justify-center rounded-full px-8 py-3 text-center font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:outline active:scale-95 sm:mx-0"
+      >
+        Return to Home
+      </Link>
+    </section>
+  );
+}

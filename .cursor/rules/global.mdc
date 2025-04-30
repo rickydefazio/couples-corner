@@ -49,3 +49,9 @@ alwaysApply: true
 # Documentation Requirements
 - Include setup instructions for new developers
 - Keep README updated with new features and changes
+
+# Security Considerations
+- Implement proper authentication flows
+- Secure API routes and endpoints
+- Protect user data and relationship information
+- Handle sensitive data appropriately

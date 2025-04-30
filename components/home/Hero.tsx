@@ -1,11 +1,11 @@
 'use client';
 
 import { motion } from 'motion/react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 
 import AnimatedText from '@/components/AnimatedText';
+import Logo from '@/components/Logo';
 import { useConfettiEffect } from '@/hooks/useConfettiEffect';
 
 export default function Hero() {
@@ -31,14 +31,7 @@ export default function Hero() {
           transition={{ duration: 0.8, ease: 'easeOut' }}
           className="pb-3 md:pb-4"
         >
-          <Image
-            src="/heart-logo.png"
-            alt="Couples Corner Logo"
-            width={100}
-            height={100}
-            priority
-            className="mx-auto h-auto w-auto"
-          />
+          <Logo />
         </motion.div>
 
         <h1 className="font-primary text-primary text-5xl leading-tight sm:text-6xl md:text-7xl">
