@@ -1,7 +1,7 @@
 import { Metadata } from 'next/types';
 
 import ChallengeCollection from '@/components/challenges/ChallengeCollection';
-import ChallengeHeading from '@/components/challenges/ChallengeHeading';
+import ChallengesHeading from '@/components/challenges/ChallengesHeading';
 import CTA from '@/components/CTA';
 import Divider from '@/components/layout/Divider';
 
@@ -10,10 +10,10 @@ export const metadata: Metadata = {
   description: 'Complete challenges that strengthen your relationship.',
 };
 
-export default function ChallengePage() {
+export default function ChallengesPage() {
   return (
     <>
-      <ChallengeHeading />
+      <ChallengesHeading />
       <Divider />
 
       <ChallengeCollection />

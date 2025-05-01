@@ -1,5 +1,4 @@
 import { SignedIn, SignedOut, SignInButton, UserButton } from '@clerk/nextjs';
-
 export default function AuthButton() {
   return (
     <div className="flex flex-col items-center gap-2 lg:flex-row">
@@ -13,7 +12,10 @@ export default function AuthButton() {
         </SignInButton>
       </SignedOut>
       <SignedIn>
+        {/* TODO: Need a way to create my own 'delete account' button instead of the default one */}
         <UserButton
+          userProfileMode="navigation"
+          userProfileUrl="/settings"
           fallback={
             <div className="h-7 w-7 animate-pulse rounded-full bg-gray-200" />
           }

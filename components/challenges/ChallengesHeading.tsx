@@ -5,7 +5,7 @@ import { motion } from 'motion/react';
 import AnimatedText from '@/components/AnimatedText';
 import ChallengeInfoBox from '@/components/challenges/ChallengeInfoBox';
 
-export default function ChallengeHeading() {
+export default function ChallengesHeading() {
   return (
     <motion.section
       initial={{ opacity: 0 }}

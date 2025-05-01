@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: 'Track your love story together, one milestone at a time.',
 };
 
-export default function Timeline() {
+export default function TimelinePage() {
   return (
     <>
       <TimeTrackerCard />

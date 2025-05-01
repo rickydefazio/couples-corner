@@ -1,7 +1,7 @@
 import Logo from '@/components/Logo';
 import Link from 'next/link';
 
-export default function NotFound() {
+export default function NotFoundPage() {
   return (
     <section className="flex flex-col items-center justify-center">
       <Logo />

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: 'Pricing for Couples Corner',
 };
 
-export default function Pricing() {
+export default function PricingPage() {
   return (
     <>
       <PricingHeading />
