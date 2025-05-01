@@ -7,7 +7,7 @@ interface FloatingHeartsProps {
   maxSize?: number;
 }
 
-const FloatHearts: React.FC<FloatingHeartsProps> = ({
+const FloatingHearts: React.FC<FloatingHeartsProps> = ({
   count = 12,
   className = '',
   minSize = 15,
@@ -41,7 +41,7 @@ const FloatHearts: React.FC<FloatingHeartsProps> = ({
 
   return (
     <div
-      className={`pointer-events-none inset-0 h-full w-full overflow-hidden ${className}`}
+      className={`pointer-events-none h-full w-full overflow-hidden ${className}`}
     >
       {hearts.map((heart) => (
         <div
@@ -75,4 +75,4 @@ const FloatHearts: React.FC<FloatingHeartsProps> = ({
   );
 };
 
-export default FloatHearts;
+export default FloatingHearts;
