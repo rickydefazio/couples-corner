@@ -14,18 +14,18 @@ const Stats = () => {
       icon: <Heart className="h-8 w-8" />,
     },
     {
-      value: 722,
-      label: 'Challenges Completed',
-      icon: <Award className="h-8 w-8" />,
-    },
-    {
       value: 3459,
       label: 'Milestones Celebrated',
       icon: <Calendar className="h-8 w-8" />,
     },
     {
+      value: 722,
+      label: 'Challenges Completed',
+      icon: <Award className="h-8 w-8" />,
+    },
+    {
       value: 4295,
-      label: 'Relationship Years Tracked',
+      label: 'Badges Earned',
       icon: <Clock className="h-8 w-8" />,
     },
   ];

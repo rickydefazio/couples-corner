@@ -56,7 +56,7 @@ export default function MilestoneSection() {
         transition={{ duration: 0.4 }}
         className="font-primary text-primary py-2 text-center text-4xl leading-normal sm:text-5xl"
       >
-        Your Love Journey
+        Your Journey Together
       </motion.h2>
 
       <motion.p

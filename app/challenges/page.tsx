@@ -23,7 +23,7 @@ export default function ChallengesPage() {
       {/* Premium members should see Relationship Insights */}
       <CTA
         title="Did you know..."
-        description={`Premium challenges include a 🌶️ meter! Add to the adventures with fun, new, and suggestive challenges.`}
+        description={`Premium challenges include an optional spicy twist! Add to the adventures with fun, new, and suggestive challenges.`}
         buttonText="Upgrade Today"
       />
     </>
