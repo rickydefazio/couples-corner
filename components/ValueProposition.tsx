@@ -29,7 +29,10 @@ export default function ValueProposition() {
         <div className="absolute top-1/2 left-1/2 h-[300px] w-[90%] max-w-3xl -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-red-100/90 via-red-100/60 to-red-100/30 opacity-60 blur-[80px]"></div>
 
         {/* Card 1 - New Couples */}
-        <div className="group flex flex-col items-center rounded-xl border border-pink-100 bg-white/90 p-8 shadow-lg backdrop-blur-sm hover:shadow-xl">
+        <motion.div
+          className="group flex flex-col items-center rounded-xl border border-pink-100 bg-white/90 p-8 shadow-lg backdrop-blur-sm hover:shadow-xl"
+          whileHover={{ y: -5 }}
+        >
           <motion.div
             className="to-primary/10 mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-white text-gray-700"
             whileHover={{ scale: 1.1, rotate: 5 }}
@@ -45,10 +48,13 @@ export default function ValueProposition() {
             lifetime. Create the foundation for a strong partnership from day
             one.
           </p>
-        </div>
+        </motion.div>
 
         {/* Card 2 - Established Relationships */}
-        <div className="group flex flex-col items-center rounded-xl border border-pink-100 bg-white/90 p-8 shadow-lg backdrop-blur-sm hover:shadow-xl">
+        <motion.div
+          className="group flex flex-col items-center rounded-xl border border-pink-100 bg-white/90 p-8 shadow-lg backdrop-blur-sm hover:shadow-xl"
+          whileHover={{ y: -5 }}
+        >
           <motion.div
             className="to-primary/10 mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-white text-gray-700"
             whileHover={{ scale: 1.1, rotate: 5 }}
@@ -64,10 +70,13 @@ export default function ValueProposition() {
             your journey together, and create fresh memories that deepen your
             bond.
           </p>
-        </div>
+        </motion.div>
 
         {/* Card 3 - Perfect Gift */}
-        <div className="group flex flex-col items-center rounded-xl border border-pink-100 bg-white/90 p-8 shadow-lg backdrop-blur-sm hover:shadow-xl">
+        <motion.div
+          className="group flex flex-col items-center rounded-xl border border-pink-100 bg-white/90 p-8 shadow-lg backdrop-blur-sm hover:shadow-xl"
+          whileHover={{ y: -5 }}
+        >
           <motion.div
             className="to-primary/10 mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-white text-gray-700"
             whileHover={{ scale: 1.1, rotate: 5 }}
@@ -83,7 +92,7 @@ export default function ValueProposition() {
             investment in a relationship that the special couple in your life
             will treasure.
           </p>
-        </div>
+        </motion.div>
       </div>
     </motion.section>
   );
