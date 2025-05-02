@@ -78,7 +78,7 @@ export default function MobileNavigation({
 
       {isMenuOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+          className="fixed inset-0 z-40 bg-black/50 xl:hidden"
           onClick={toggleMenu}
           aria-hidden="true"
         />
@@ -95,7 +95,7 @@ export default function MobileNavigation({
         }}
       >
         <div
-          className={`fixed top-0 right-0 z-50 h-full w-full bg-white transition-transform duration-300 ease-in-out sm:w-[60%] lg:hidden pointer-coarse:landscape:w-full ${
+          className={`fixed top-0 right-0 z-50 h-full w-full bg-white transition-transform duration-300 ease-in-out sm:w-[60%] xl:hidden pointer-coarse:landscape:w-full ${
             isMenuOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
         >

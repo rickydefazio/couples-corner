@@ -10,7 +10,7 @@ export default function HamburgerButton({
   return (
     <button
       onClick={(e) => onClick(e)}
-      className="z-[60] flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full lg:hidden"
+      className="z-[60] flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full xl:hidden"
       aria-label={isOpen ? 'Close menu' : 'Open menu'}
       aria-expanded={isOpen}
     >

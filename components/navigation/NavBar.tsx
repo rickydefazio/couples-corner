@@ -4,6 +4,7 @@ import MobileNavigation from '@/components/navigation/MobileNavigation';
 
 const navigationItems = [
   { name: 'Home', href: '/' },
+  { name: 'Dashboard', href: '/dashboard', protected: true },
   { name: 'Timeline', href: '/timeline', protected: true },
   { name: 'Challenges', href: '/challenges', protected: true },
   { name: 'Pricing', href: '/pricing' },

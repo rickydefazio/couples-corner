@@ -26,6 +26,7 @@ export default function ValueProposition() {
         unique relationship.
       </p>
       <div className="relative mx-auto grid max-w-6xl gap-8 sm:gap-8 md:grid-cols-3 md:gap-10">
+        {/* background glow */}
         <div className="absolute top-1/2 left-1/2 h-[300px] w-[90%] max-w-3xl -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-red-100/90 via-red-100/60 to-red-100/30 opacity-60 blur-[80px]"></div>
 
         {/* Card 1 - New Couples */}
