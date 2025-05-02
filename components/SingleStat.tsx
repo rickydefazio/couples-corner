@@ -43,7 +43,7 @@ const SingleStat = ({ value, label, icon, index }: StatProps) => {
         <CountUp value={value} />
       </motion.h3>
       <motion.p
-        className="font-secondary mt-2 text-gray-500"
+        className="mt-2 text-gray-500"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}

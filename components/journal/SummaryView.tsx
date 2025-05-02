@@ -47,14 +47,14 @@ export const SummaryView = ({ year, onEdit, onClose }: SummaryViewProps) => (
       className="mt-auto flex w-full justify-center gap-2 py-3"
     >
       <button
-        className="font-secondary flex cursor-pointer items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 transition hover:bg-gray-100"
+        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 transition hover:bg-gray-100"
         onClick={onEdit}
       >
         <Pencil size={16} />
         Edit
       </button>
       <button
-        className="bg-primary font-secondary hover:bg-primary-dark flex transform cursor-pointer items-center gap-1.5 rounded-lg px-4 py-2 text-white transition hover:scale-105 active:scale-95"
+        className="bg-primary hover:bg-primary-dark flex transform cursor-pointer items-center gap-1.5 rounded-lg px-4 py-2 text-white transition hover:scale-105 active:scale-95"
         onClick={onClose}
       >
         <Check size={16} />
@@ -64,7 +64,7 @@ export const SummaryView = ({ year, onEdit, onClose }: SummaryViewProps) => (
     {/* TODO: Pull year from DB */}
     <motion.div
       variants={animations.footer}
-      className="font-secondary mt-5 text-xs text-gray-500"
+      className="mt-5 text-xs text-gray-500"
     >
       Memory log for <span className="font-medium">2023</span>
     </motion.div>

@@ -68,7 +68,7 @@ export default function PricingTierCard({
         animate={{ opacity: 1 }}
         transition={{ duration: 0.3, delay: 0.05 }}
         className={`mb-3 text-2xl font-bold ${
-          isPremium ? 'text-primary font-secondary' : 'text-gray-800'
+          isPremium ? 'text-primary' : 'text-gray-800'
         }`}
       >
         {title}

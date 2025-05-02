@@ -39,7 +39,7 @@ export default function RootLayout({
     <html lang="en" className={`${montserrat.variable} ${pacifico.variable}`}>
       <ClerkProvider>
         <body
-          className="font-secondary overflow-x-hidden antialiased"
+          className="font-secondary overflow-x-hidden text-gray-900 antialiased"
           suppressHydrationWarning
         >
           <Header />

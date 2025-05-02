@@ -12,7 +12,7 @@ export const StepperControls = ({
 }: StepperControlsProps) => (
   <div className="sticky right-0 bottom-0 left-0 flex items-center justify-between bg-white py-3">
     <button
-      className={`font-secondary flex transform items-center gap-1 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm text-gray-600 transition hover:bg-gray-50 disabled:opacity-50 sm:text-base pointer-coarse:landscape:text-xs ${
+      className={`flex transform items-center gap-1 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm text-gray-600 transition hover:bg-gray-50 disabled:opacity-50 sm:text-base pointer-coarse:landscape:text-xs ${
         step === 0 ? 'cursor-not-allowed' : 'cursor-pointer'
       }`}
       onClick={onBack}
@@ -38,7 +38,7 @@ export const StepperControls = ({
     </div>
 
     <button
-      className={`font-secondary flex transform items-center gap-1 rounded-lg px-4 py-2 text-sm transition sm:text-base pointer-coarse:landscape:text-xs ${
+      className={`flex transform items-center gap-1 rounded-lg px-4 py-2 text-sm transition sm:text-base pointer-coarse:landscape:text-xs ${
         !canProgress
           ? 'cursor-not-allowed bg-red-100 text-gray-400'
           : 'bg-primary hover:bg-primary-dark cursor-pointer text-white hover:scale-105 active:scale-95'

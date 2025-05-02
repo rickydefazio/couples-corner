@@ -36,7 +36,7 @@ export const PromptStepper = ({
     >
       <div className="mb-3 flex items-center gap-2 pointer-coarse:landscape:mb-2">
         <Calendar className="text-primary" size={18} />
-        <div className="font-secondary text-xs text-gray-600 sm:text-sm">
+        <div className="text-xs text-gray-600 sm:text-sm">
           {/* TODO: Add year dynamically */}
           2023
         </div>
@@ -52,7 +52,7 @@ export const PromptStepper = ({
           animate="visible"
           exit="exit"
         >
-          <h3 className="font-secondary mb-3 text-base leading-relaxed font-medium text-gray-600 sm:text-xl pointer-coarse:landscape:text-sm">
+          <h3 className="mb-3 text-base leading-relaxed font-medium text-gray-600 sm:text-xl pointer-coarse:landscape:text-sm">
             {PROMPTS[step]}
           </h3>
           <textarea
@@ -60,10 +60,10 @@ export const PromptStepper = ({
             onChange={(e) => onAnswer(e.target.value)}
             onKeyDown={handleNextOnKeyDown}
             placeholder="Write your answer here..."
-            className="focus:border-primary font-secondary mb-3 min-h-[120px] resize-none rounded-xl border border-red-100 bg-red-50 p-3 text-sm leading-relaxed text-gray-700 shadow-inner transition-all outline-none placeholder:text-gray-400 sm:min-h-[150px] sm:p-4 sm:text-base pointer-coarse:landscape:min-h-[100px] pointer-coarse:landscape:p-2 pointer-coarse:landscape:text-xs"
+            className="focus:border-primary mb-3 min-h-[120px] resize-none rounded-xl border border-red-100 bg-red-50 p-3 text-sm leading-relaxed text-gray-700 shadow-inner transition-all outline-none placeholder:text-gray-400 sm:min-h-[150px] sm:p-4 sm:text-base pointer-coarse:landscape:min-h-[100px] pointer-coarse:landscape:p-2 pointer-coarse:landscape:text-xs"
             autoFocus
           />
-          <p className="font-secondary px-2 text-xs text-gray-500 sm:px-4 sm:text-sm md:px-6 pointer-coarse:landscape:text-xs">
+          <p className="px-2 text-xs text-gray-500 sm:px-4 sm:text-sm md:px-6 pointer-coarse:landscape:text-xs">
             <Quote className="mr-1 inline-block sm:mr-2" size={14} />
             {RESEARCH[step]}
           </p>

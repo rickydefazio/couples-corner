@@ -39,7 +39,7 @@ export default function Hero() {
         </h1>
       </div>
 
-      <h2 className="font-secondary pb-4 text-3xl leading-tight text-gray-700 sm:pb-6 sm:text-4xl lg:text-5xl">
+      <h2 className="pb-4 text-3xl leading-tight text-gray-700 sm:pb-6 sm:text-4xl lg:text-5xl">
         <AnimatedText
           text="Turning Moments Into Memories"
           animationVariant="typing"
