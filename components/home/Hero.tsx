@@ -88,7 +88,7 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.5 }}
         >
           <Link
-            href="#features"
+            href="#how-it-works"
             className="border-primary text-primary hover:bg-primary/5 focus:ring-primary mx-auto flex w-full max-w-xs items-center justify-center rounded-full border px-8 py-3 font-bold shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:mx-0"
             aria-label="See how Couples Corner works"
           >

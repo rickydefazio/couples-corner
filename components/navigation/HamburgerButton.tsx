@@ -1,3 +1,5 @@
+'use client';
+
 type HamburgerButtonProps = {
   isOpen: boolean;
   onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;

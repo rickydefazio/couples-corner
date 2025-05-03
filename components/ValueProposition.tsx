@@ -16,7 +16,7 @@ export default function ValueProposition() {
       transition={{ duration: 0.5, delay: 0.3 }}
       viewport={{ once: true, amount: 0.4 }}
     >
-      <h2 className="font-primary text-primary relative mb-12 text-center text-3xl md:text-4xl">
+      <h2 className="font-primary text-primary relative mb-8 text-center text-3xl md:text-4xl">
         The Perfect Match For Every Love Story
       </h2>
 
@@ -25,7 +25,7 @@ export default function ValueProposition() {
         of love, Couples Corner is designed to strengthen and celebrate your
         unique relationship.
       </p>
-      <div className="relative mx-auto grid max-w-6xl gap-8 sm:gap-8 md:grid-cols-3 md:gap-10">
+      <div className="relative mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
         {/* background glow */}
         <div className="absolute top-1/2 left-1/2 h-[300px] w-[90%] max-w-3xl -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-red-100/90 via-red-100/60 to-red-100/30 opacity-60 blur-[80px]"></div>
 

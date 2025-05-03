@@ -1,8 +1,18 @@
+'use client';
+
+import { motion } from 'motion/react';
 import Link from 'next/link';
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="py-16">
+    <motion.section
+      id="how-it-works"
+      className="py-16"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay: 0.3 }}
+      viewport={{ once: true, amount: 0.3 }}
+    >
       <div className="container mx-auto max-w-5xl px-4">
         <h2 className="font-primary text-primary mb-6 text-center text-3xl md:text-4xl">
           How It Works
@@ -53,13 +63,13 @@ export default function HowItWorks() {
 
         <div className="mt-12 flex justify-center">
           <Link
-            href="/signup"
+            href="/sign-up"
             className="bg-primary hover:bg-primary-dark rounded-full px-8 py-3 font-bold text-white shadow-md transition hover:-translate-y-1 hover:shadow-lg"
           >
             Get Started Now
           </Link>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

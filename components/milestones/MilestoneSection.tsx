@@ -63,7 +63,7 @@ export default function MilestoneSection() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.2 }}
-        className="px-2 py-4 text-center text-gray-500 italic sm:text-lg"
+        className="px-2 py-4 text-center text-gray-500 sm:text-lg"
       >
         Every year together tells a unique story worth treasuring.{' '}
       </motion.p>
