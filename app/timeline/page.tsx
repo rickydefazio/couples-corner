@@ -1,8 +1,8 @@
 'use client';
 
-import { Heart, Home, Utensils } from 'lucide-react';
+import { BookOpen, Heart, Home, Plane, Plus, X } from 'lucide-react';
 
-import { ChevronDown, ChevronUp, Plus, X } from 'lucide-react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 
@@ -13,15 +13,14 @@ export const defaultEvents: TimelineEvent[] = [
     title: 'First Date',
     description:
       'We met at Barnes and Noble. Exploring the store together until we found a cozy corner to sit and talk. We decided to go to a local ice rink. We skated and laughed, and we knew we had to see each other again.',
-    icon: <Utensils size={12} className="text-white" />,
+    icon: <BookOpen size={12} className="text-white" />,
   },
   {
     id: 'first-trip',
     date: '2022-09-08',
     title: 'First Vacation Together',
-    description:
-      'Our amazing weekend getaway to the coast. Building sandcastles and watching the sunset together.',
-    icon: <Home size={12} className="text-white" />,
+    description: 'Our trip to the waterpark. We had a great time together.',
+    icon: <Plane size={12} className="text-white" />,
   },
   {
     id: 'moved-in',
@@ -54,7 +53,7 @@ export default function TimelinePage() {
 
   // Sort events by date
   const sortedEvents = [...defaultEvents].sort(
-    (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   );
 
   const toggleEvent = (eventId: string) => {
@@ -87,6 +86,104 @@ export default function TimelinePage() {
         >
           Every special moment deserves to be remembered and celebrated.
         </motion.p>
+
+        <div className="my-10">
+          {!isFormOpen ? (
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setIsFormOpen(true)}
+              className="bg-primary hover:bg-primary-dark mx-auto flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-white shadow-md"
+            >
+              <Plus size={18} />
+              <span>Add Special Moment</span>
+            </motion.button>
+          ) : (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mx-auto max-w-md rounded-lg bg-white p-6 shadow-lg"
+            >
+              <div className="mb-4 flex items-center justify-between">
+                <h3 className="text-primary text-xl font-bold">
+                  Add New Moment
+                </h3>
+                <button
+                  onClick={() => setIsFormOpen(false)}
+                  className="hover:text-primary cursor-pointer text-gray-500 transition-colors"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+
+              <form>
+                <div className="mb-4">
+                  <label
+                    htmlFor="title"
+                    className="mb-1 block text-sm font-medium text-gray-700"
+                  >
+                    Title
+                  </label>
+                  <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    required
+                    className="focus:border-primary focus:ring-primary block w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none"
+                    placeholder="First Kiss, Anniversary, etc."
+                  />
+                </div>
+
+                <div className="mb-4">
+                  <label
+                    htmlFor="date"
+                    className="mb-1 block text-sm font-medium text-gray-700"
+                  >
+                    Date
+                  </label>
+                  <input
+                    type="date"
+                    id="date"
+                    name="date"
+                    required
+                    className="focus:border-primary focus:ring-primary block w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none"
+                  />
+                </div>
+
+                <div className="mb-4">
+                  <label
+                    htmlFor="description"
+                    className="mb-1 block text-sm font-medium text-gray-700"
+                  >
+                    Description
+                  </label>
+                  <textarea
+                    id="description"
+                    name="description"
+                    rows={3}
+                    className="focus:border-primary focus:ring-primary block w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none"
+                    placeholder="Share what made this moment special..."
+                  />
+                </div>
+
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    className="mr-2 cursor-pointer rounded-md border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-50"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="bg-primary hover:bg-primary-dark cursor-pointer rounded-md px-4 py-2 text-white"
+                  >
+                    Save Moment
+                  </button>
+                </div>
+              </form>
+            </motion.div>
+          )}
+        </div>
 
         <div className="relative mx-auto max-w-3xl">
           {/* Timeline Center Line */}
@@ -153,102 +250,6 @@ export default function TimelinePage() {
             </motion.div>
           ))}
         </div>
-      </div>
-
-      <div className="my-10">
-        {!isFormOpen ? (
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setIsFormOpen(true)}
-            className="bg-primary hover:bg-primary-dark mx-auto flex items-center gap-2 rounded-full px-4 py-2 text-white shadow-md"
-          >
-            <Plus size={18} />
-            <span>Add Special Moment</span>
-          </motion.button>
-        ) : (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mx-auto max-w-md rounded-lg bg-white p-6 shadow-lg"
-          >
-            <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-primary text-xl font-bold">Add New Moment</h3>
-              <button
-                onClick={() => setIsFormOpen(false)}
-                className="hover:text-primary text-gray-500 transition-colors"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            <form>
-              <div className="mb-4">
-                <label
-                  htmlFor="title"
-                  className="mb-1 block text-sm font-medium text-gray-700"
-                >
-                  Title
-                </label>
-                <input
-                  type="text"
-                  id="title"
-                  name="title"
-                  required
-                  className="focus:border-primary focus:ring-primary block w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none"
-                  placeholder="First Kiss, Anniversary, etc."
-                />
-              </div>
-
-              <div className="mb-4">
-                <label
-                  htmlFor="date"
-                  className="mb-1 block text-sm font-medium text-gray-700"
-                >
-                  Date
-                </label>
-                <input
-                  type="date"
-                  id="date"
-                  name="date"
-                  required
-                  className="focus:border-primary focus:ring-primary block w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none"
-                />
-              </div>
-
-              <div className="mb-4">
-                <label
-                  htmlFor="description"
-                  className="mb-1 block text-sm font-medium text-gray-700"
-                >
-                  Description
-                </label>
-                <textarea
-                  id="description"
-                  name="description"
-                  rows={3}
-                  className="focus:border-primary focus:ring-primary block w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none"
-                  placeholder="Share what made this moment special..."
-                />
-              </div>
-
-              <div className="flex justify-end">
-                <button
-                  type="button"
-                  className="mr-2 rounded-md border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-50"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="bg-primary hover:bg-primary-dark rounded-md px-4 py-2 text-white"
-                >
-                  Save Moment
-                </button>
-              </div>
-            </form>
-          </motion.div>
-        )}
       </div>
     </>
   );
