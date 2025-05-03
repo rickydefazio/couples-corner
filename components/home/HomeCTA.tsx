@@ -11,7 +11,7 @@ export default function HomeCTA() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.5 }}
       transition={{ duration: 0.5 }}
-      className="relative overflow-hidden px-4 py-16 sm:py-24 md:py-32"
+      className="relative overflow-hidden px-4 py-8 sm:py-12 md:py-16"
     >
       <div className="relative mx-auto max-w-4xl">
         <div className="to-primary/10 rounded-3xl bg-gradient-to-br from-white p-8 shadow-xl sm:p-12 md:p-16">
@@ -25,7 +25,7 @@ export default function HomeCTA() {
               }}
               whileHover={{ scale: 1.1, rotate: 5 }}
               viewport={{ once: true, amount: 0.5 }}
-              className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-red-50"
+              className="bg-primary/15 border-primary/50 mx-auto mb-6 flex h-18 w-18 items-center justify-center rounded-full border-1"
             >
               <HeartPulseIcon className="text-primary h-10 w-10" />
             </motion.div>
@@ -35,7 +35,7 @@ export default function HomeCTA() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
               viewport={{ once: true, amount: 0.5 }}
-              className="font-primary text-primary mb-4 text-3xl sm:text-4xl md:text-5xl"
+              className="font-primary text-primary mb-6 text-3xl sm:text-4xl md:text-5xl"
             >
               Start Your Love Journey Today
             </motion.h2>

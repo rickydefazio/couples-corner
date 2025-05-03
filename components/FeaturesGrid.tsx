@@ -1,9 +1,9 @@
 'use client';
 
 import {
-  Award,
   CalendarDays,
   Clock,
+  Lightbulb,
   NotebookPen,
   Swords,
   Users,
@@ -37,7 +37,7 @@ export default function FeaturesGrid() {
         'Create a digital memory bank of your relationship that you can look back on for years to come.',
     },
     {
-      icon: <Award className="text-primary h-6 w-6" />,
+      icon: <Lightbulb className="text-primary h-6 w-6" />,
       title: 'Relationship Insights',
       description:
         'Gain meaningful insights into your relationship patterns and growth over time.',
@@ -81,7 +81,7 @@ export default function FeaturesGrid() {
             whileHover={{ y: -5 }}
           >
             <motion.div
-              className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-50"
+              className="to-primary/10 mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-white shadow-md"
               whileHover={{ scale: 1.1, rotate: 5 }}
             >
               {feature.icon}

@@ -18,6 +18,26 @@ export default function FAQ() {
       question: 'Can I cancel my subscription at any time?',
       answer: 'Yes! You can cancel your Premium subscription at any time.',
     },
+    {
+      question: 'Is there a mobile app?',
+      answer:
+        'No, we are currently only available on desktop; however, the web application is fully responsive and works on all devices.',
+    },
+    {
+      question: 'Do you offer refunds?',
+      answer:
+        'No, unfortunately we do not offer refunds. However, you can cancel your subscription at any time.',
+    },
+    {
+      question: 'Do you offer any discounts?',
+      answer:
+        'Yes! We currently offer a 20% discount for the first year of a Premium subscription. This is automatically applied at checkout.',
+    },
+    {
+      question: 'How do I report a bug?',
+      answer:
+        'You can report bugs through the "Help" section in the app or by emailing support@example.com with details about the issue and steps to reproduce it.',
+    },
   ];
 
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);

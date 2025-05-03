@@ -26,7 +26,7 @@ export default function HowItWorks() {
         <div className="grid gap-8 md:grid-cols-3">
           {/* Step 1 */}
           <div className="flex flex-col items-center text-center">
-            <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-red-100 text-2xl font-bold text-red-500">
+            <div className="text-primary to-primary/10 mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-white text-2xl font-bold shadow-md">
               1
             </div>
             <h3 className="mb-4 text-xl font-bold">Create Your Account</h3>
@@ -38,7 +38,7 @@ export default function HowItWorks() {
 
           {/* Step 2 */}
           <div className="flex flex-col items-center text-center">
-            <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-red-100 text-2xl font-bold text-red-500">
+            <div className="text-primary to-primary/10 mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-white text-2xl font-bold shadow-md">
               2
             </div>
             <h3 className="mb-4 text-xl font-bold">Add Your Milestones</h3>
@@ -50,7 +50,7 @@ export default function HowItWorks() {
 
           {/* Step 3 */}
           <div className="flex flex-col items-center text-center">
-            <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-red-100 text-2xl font-bold text-red-500">
+            <div className="text-primary to-primary/10 border-primary/20 mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-white text-2xl font-bold shadow-md">
               3
             </div>
             <h3 className="mb-4 text-xl font-bold">Start Challenges</h3>

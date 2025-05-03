@@ -1,6 +1,6 @@
 'use client';
 
-import { Coffee, Gift, Heart, Home, Utensils } from 'lucide-react';
+import { Heart, Home, Utensils } from 'lucide-react';
 
 import { ChevronDown, ChevronUp, Plus, X } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -8,59 +8,28 @@ import { useState } from 'react';
 
 export const defaultEvents: TimelineEvent[] = [
   {
-    id: 'first-meet',
-    date: '2022-01-15', // Replace with actual dates
-    title: 'First Met',
-    description:
-      "The day our eyes met across the room at that coffee shop downtown. You were reading your favorite book, and I couldn't help but notice.",
-    icon: <Coffee size={12} className="text-white" />,
-  },
-  {
     id: 'first-date',
-    date: '2022-02-01',
+    date: '2022-07-30',
     title: 'First Date',
     description:
-      'Our first dinner at that little Italian place. We talked for hours and completely lost track of time.',
+      'We met at Barnes and Noble. Exploring the store together until we found a cozy corner to sit and talk. We decided to go to a local ice rink. We skated and laughed, and we knew we had to see each other again.',
     icon: <Utensils size={12} className="text-white" />,
   },
   {
-    id: 'official',
-    date: '2022-03-15',
-    title: 'Made It Official',
-    description:
-      "When we finally decided to make our relationship official. I've never been so sure about anything.",
-    icon: <Heart size={12} className="text-white" />,
-  },
-  {
     id: 'first-trip',
-    date: '2022-07-10',
+    date: '2022-09-08',
     title: 'First Vacation Together',
     description:
       'Our amazing weekend getaway to the coast. Building sandcastles and watching the sunset together.',
     icon: <Home size={12} className="text-white" />,
   },
   {
-    id: 'said-i-love-you',
-    date: '2022-08-25',
-    title: 'Said "I Love You"',
-    description:
-      "Under the stars at the park, the words finally came out. I'll never forget the look on your face.",
-    icon: <Heart size={12} className="text-white" />,
-  },
-  {
     id: 'moved-in',
-    date: '2023-05-10',
+    date: '2023-09-01',
     title: 'Moved In Together',
     description:
       'Combining our lives into one home. So many boxes, but worth every minute.',
     icon: <Home size={12} className="text-white" />,
-  },
-  {
-    id: 'proposal',
-    date: '2024-02-14',
-    title: 'The Proposal',
-    description: 'When I asked you to spend forever with me, and you said yes!',
-    icon: <Gift size={12} className="text-white" />,
   },
 ];
 

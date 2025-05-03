@@ -35,7 +35,7 @@ export default function ValueProposition() {
           whileHover={{ y: -5 }}
         >
           <motion.div
-            className="to-primary/10 mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-white text-gray-700"
+            className="to-primary/10 mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-white text-gray-700 shadow-md"
             whileHover={{ scale: 1.1, rotate: 5 }}
           >
             <Calendar size={32} className="text-primary" />
@@ -57,7 +57,7 @@ export default function ValueProposition() {
           whileHover={{ y: -5 }}
         >
           <motion.div
-            className="to-primary/10 mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-white text-gray-700"
+            className="to-primary/10 mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-white shadow-md"
             whileHover={{ scale: 1.1, rotate: 5 }}
           >
             <Heart size={32} className="text-primary" />
@@ -79,7 +79,7 @@ export default function ValueProposition() {
           whileHover={{ y: -5 }}
         >
           <motion.div
-            className="to-primary/10 mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-white text-gray-700"
+            className="to-primary/10 mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-white text-gray-700 shadow-md"
             whileHover={{ scale: 1.1, rotate: 5 }}
           >
             <Gift size={32} className="text-primary" />
