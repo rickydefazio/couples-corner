@@ -1,4 +1,4 @@
-import { DirectionType } from '@/components/journal/types';
+export type DirectionType = 'next' | 'prev';
 
 export const animations = {
   overlay: {

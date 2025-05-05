@@ -8,7 +8,7 @@ export default function FAQ() {
     {
       question: 'How do I switch between Free and Premium?',
       answer:
-        'You can upgrade or downgrade at any time from your account settings page.',
+        'You can upgrade or downgrade at any time from your account settings page, or by resubscribing to the plan you want from the pricing page.',
     },
     {
       question: 'What payment methods do you accept?',
@@ -24,19 +24,9 @@ export default function FAQ() {
         'No, we are currently only available on desktop; however, the web application is fully responsive and works on all devices.',
     },
     {
-      question: 'Do you offer refunds?',
-      answer:
-        'No, unfortunately we do not offer refunds. However, you can cancel your subscription at any time.',
-    },
-    {
       question: 'Do you offer any discounts?',
       answer:
         'Yes! We currently offer a 20% discount for the first year of a Premium subscription. This is automatically applied at checkout.',
-    },
-    {
-      question: 'How do I report a bug?',
-      answer:
-        'You can report bugs through the "Help" section in the app or by emailing support@example.com with details about the issue and steps to reproduce it.',
     },
   ];
 

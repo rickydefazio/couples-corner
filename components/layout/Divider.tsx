@@ -16,10 +16,10 @@ export default function Divider() {
         aria-hidden="true"
         className="absolute inset-0 flex items-center justify-center"
       >
-        <div className="w-11/12 border-t border-red-200" />
+        <div className="border-primary-lighter w-11/12 border-t" />
       </div>
       <div className="relative flex justify-center">
-        <span className="rounded-full border-1 border-red-200 bg-red-100 p-2">
+        <span className="border-primary-lighter bg-primary-lightest rounded-full border-1 p-2">
           <Heart />
         </span>
       </div>

@@ -34,12 +34,12 @@ export default function Hero() {
           <Logo />
         </motion.div>
 
-        <h1 className="font-primary text-primary text-5xl leading-tight sm:text-6xl md:text-7xl">
+        <h1 className="font-primary text-primary text-5xl leading-tight text-shadow-md sm:text-6xl md:text-7xl">
           <AnimatedText text="Couples Corner" />
         </h1>
       </div>
 
-      <h2 className="pb-4 text-3xl leading-tight text-gray-700 sm:pb-6 sm:text-4xl lg:text-5xl">
+      <h2 className="pb-4 text-3xl leading-tight text-gray-700 text-shadow-md sm:pb-6 sm:text-4xl lg:text-5xl">
         <AnimatedText
           text="Turning Moments Into Memories"
           animationVariant="typing"

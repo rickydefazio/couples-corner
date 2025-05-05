@@ -1,10 +1,19 @@
 import { Calendar, Quote } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 
-import { animations } from '@/components/journal/animations';
+import { animations, DirectionType } from '@/components/journal/animations';
 import { PROMPTS, RESEARCH } from '@/components/journal/constants';
 import { StepperControls } from '@/components/journal/StepperControls';
-import { type PromptStepperProps } from '@/components/journal/types';
+
+interface PromptStepperProps {
+  step: number;
+  direction: DirectionType;
+  answers: string[];
+  year: number;
+  onAnswer: (val: string) => void;
+  onNext: () => void;
+  onBack: () => void;
+}
 
 export const PromptStepper = ({
   step,

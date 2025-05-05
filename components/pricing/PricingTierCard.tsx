@@ -131,6 +131,7 @@ export default function PricingTierCard({
         </ul>
       </div>
 
+      {/* TODO: Should these link to sign-up page or the checkout? */}
       <motion.button
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}

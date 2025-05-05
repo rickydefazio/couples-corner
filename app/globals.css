@@ -2,20 +2,16 @@
 
 @theme {
   --color-primary: #e74c3c;
-  --color-primary-dark: #c0392b;
+  --color-primary-dark: color-mix(in srgb, var(--color-primary) 75%, black);
+  --color-primary-darker: color-mix(in srgb, var(--color-primary), black);
+  --color-primary-light: color-mix(in srgb, var(--color-primary) 75%, white);
+  --color-primary-lighter: color-mix(in srgb, var(--color-primary), white);
+  --color-primary-lightest: color-mix(in srgb, var(--color-primary) 25%, white);
+
   --font-primary: 'Pacifico', cursive;
   --font-secondary: 'Montserrat', sans-serif;
-  --animate-float: float 4s ease-in-out infinite;
 
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-20px);
-    }
-  }
+  --animate-float: float 4s ease-in-out infinite;
 }
 
 @layer base {
@@ -24,7 +20,12 @@
   }
 }
 
-h1,
-h2 {
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
 }

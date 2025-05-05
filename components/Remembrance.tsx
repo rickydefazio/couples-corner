@@ -35,7 +35,8 @@ const IconSelector: React.FC<{ type: string }> = ({ type }) => {
   }
 };
 
-export default function RememberWhen() {
+// TODO: Should this component appear on the dashboard, or should it be a modal that appears when the user logs into their account and they have a memory to remember?
+export default function Remembrance() {
   return (
     <motion.section
       initial={{ opacity: 0, y: 100 }}

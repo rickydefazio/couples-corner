@@ -2,7 +2,12 @@ import { Check, Pencil } from 'lucide-react';
 import { motion } from 'motion/react';
 
 import { animations } from '@/components/journal/animations';
-import { type SummaryViewProps } from '@/components/journal/types';
+
+interface SummaryViewProps {
+  year: number;
+  onEdit: () => void;
+  onClose: () => void;
+}
 
 export const SummaryView = ({ year, onEdit, onClose }: SummaryViewProps) => (
   <motion.div

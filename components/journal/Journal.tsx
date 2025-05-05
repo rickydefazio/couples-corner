@@ -9,8 +9,14 @@ import { PROMPTS, START_YEAR } from '@/components/journal/constants';
 import { ModalHeader } from '@/components/journal/ModalHeader';
 import { PromptStepper } from '@/components/journal/PromptStepper';
 import { SummaryView } from '@/components/journal/SummaryView';
-import { type JournalProps } from '@/components/journal/types';
+
 import { FocusTrap } from 'focus-trap-react';
+
+interface JournalProps {
+  isOpen?: boolean;
+  selectedYear?: number | null;
+  onClose?: () => void;
+}
 
 export default function Journal({
   isOpen = false,

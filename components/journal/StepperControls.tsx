@@ -1,7 +1,13 @@
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { motion } from 'motion/react';
 
-import { type StepperControlsProps } from '@/components/journal/types';
+interface StepperControlsProps {
+  step: number;
+  totalSteps: number;
+  canProgress: boolean;
+  onBack: () => void;
+  onNext: () => void;
+}
 
 export const StepperControls = ({
   step,

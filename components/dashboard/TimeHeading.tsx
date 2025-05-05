@@ -7,7 +7,7 @@ import AnimatedText from '@/components/AnimatedText';
 export default function TimeHeading() {
   return (
     <section className="text-center">
-      <h1 className="font-primary text-primary text-5xl leading-tight font-medium sm:text-6xl lg:text-7xl">
+      <h1 className="font-primary text-primary text-5xl leading-tight font-medium text-shadow-md sm:text-6xl lg:text-7xl">
         <AnimatedText text="Time in Love" />
       </h1>
       <motion.p

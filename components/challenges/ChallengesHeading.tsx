@@ -13,7 +13,7 @@ export default function ChallengesHeading() {
       transition={{ duration: 0.5 }}
       className="mb-6 overflow-hidden p-4 text-center"
     >
-      <h1 className="font-primary text-primary mb-4 text-4xl leading-tight sm:text-5xl md:text-6xl">
+      <h1 className="font-primary text-primary mb-4 text-4xl leading-tight text-shadow-md sm:text-5xl md:text-6xl">
         <AnimatedText text="Couple's Challenges" />
       </h1>
       <motion.p

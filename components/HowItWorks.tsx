@@ -14,7 +14,7 @@ export default function HowItWorks() {
       viewport={{ once: true, amount: 0.3 }}
     >
       <div className="container mx-auto max-w-5xl px-4">
-        <h2 className="font-primary text-primary mb-6 text-center text-3xl md:text-4xl">
+        <h2 className="font-primary text-primary mb-6 text-center text-3xl text-shadow-md md:text-4xl">
           How It Works
         </h2>
 

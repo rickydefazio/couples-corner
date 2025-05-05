@@ -25,7 +25,7 @@ export default function HomeCTA() {
               }}
               whileHover={{ scale: 1.1, rotate: 5 }}
               viewport={{ once: true, amount: 0.5 }}
-              className="bg-primary/15 border-primary/50 mx-auto mb-6 flex h-18 w-18 items-center justify-center rounded-full border-1"
+              className="bg-primary-lightest/70 border-primary-lighter mx-auto mb-6 flex h-18 w-18 items-center justify-center rounded-full border-1"
             >
               <HeartPulseIcon className="text-primary h-10 w-10" />
             </motion.div>

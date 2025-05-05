@@ -3,7 +3,7 @@ import { Metadata } from 'next/types';
 import TimeTrackerCard from '@/components/dashboard/TimeTrackerCard';
 import Divider from '@/components/layout/Divider';
 import MilestoneSection from '@/components/milestones/MilestoneSection';
-import RememberWhen from '@/components/RememberWhen';
+import Remembrance from '@/components/Remembrance';
 
 export const metadata: Metadata = {
   title: 'Dashboard | Couples Corner',
@@ -15,7 +15,7 @@ export default function DashboardPage() {
     <>
       <TimeTrackerCard />
       <Divider />
-      <RememberWhen />
+      <Remembrance />
       <Divider />
       <MilestoneSection />
     </>
