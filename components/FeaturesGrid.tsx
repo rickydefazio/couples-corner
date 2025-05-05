@@ -1,9 +1,9 @@
 'use client';
 
 import {
+  Bell,
   CalendarDays,
   Clock,
-  Lightbulb,
   NotebookPen,
   Swords,
   Users,
@@ -37,10 +37,10 @@ export default function FeaturesGrid() {
         'Create a digital memory bank of your relationship that you can look back on for years to come.',
     },
     {
-      icon: <Lightbulb className="text-primary h-6 w-6" />,
-      title: 'Relationship Insights',
+      icon: <Bell className="text-primary h-6 w-6" />,
+      title: 'Just-In-Time Reminders',
       description:
-        'Gain meaningful insights into your relationship patterns and growth over time.',
+        'Get timely reminders to celebrate your relationship milestones and stay connected.',
     },
     {
       icon: <Users className="text-primary h-6 w-6" />,
