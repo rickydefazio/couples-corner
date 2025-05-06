@@ -3,9 +3,9 @@
 import { motion } from 'motion/react';
 import { useRef, useState } from 'react';
 
-import Modal from '@/components/Modal';
 import TimeBoxContainer from '@/components/dashboard/TimeBoxContainer';
 import TimeHeading from '@/components/dashboard/TimeHeading';
+import Modal from '@/components/Modal';
 import { useConfettiEffect } from '@/hooks/useConfettiEffect';
 
 export default function TimeTrackerCard() {
@@ -26,29 +26,31 @@ export default function TimeTrackerCard() {
   };
 
   return (
-    <div className="relative mb-14 overflow-hidden rounded-3xl bg-gradient-to-br from-white to-red-50 p-8 shadow-lg sm:mb-16 md:mb-18 md:p-12 lg:mb-20 xl:mb-22">
-      <div className="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-red-100/50"></div>
-      <div className="absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-red-100/50"></div>
+    <>
+      <div className="relative mb-14 overflow-hidden rounded-3xl bg-gradient-to-br from-white to-red-50 p-8 shadow-lg sm:mb-16 md:mb-18 md:p-12 lg:mb-20 xl:mb-22">
+        <div className="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-red-100/50"></div>
+        <div className="absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-red-100/50"></div>
 
-      <div className="relative flex flex-col items-center justify-center p-2">
-        <TimeHeading />
+        <div className="relative flex flex-col items-center justify-center p-2">
+          <TimeHeading />
 
-        <TimeBoxContainer />
+          <TimeBoxContainer />
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          className="mt-8"
-        >
-          <button
-            ref={buttonRef}
-            onClick={handleOpenModal}
-            className="bg-primary hover:bg-primary-dark inline-flex h-10 cursor-pointer items-center justify-center rounded-md px-4 py-2 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg active:scale-95"
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.5 }}
+            className="mt-8"
           >
-            Share Your Love Story
-          </button>
-        </motion.div>
+            <button
+              ref={buttonRef}
+              onClick={handleOpenModal}
+              className="bg-primary hover:bg-primary-dark inline-flex h-10 cursor-pointer items-center justify-center rounded-md px-4 py-2 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg active:scale-95"
+            >
+              Share Your Love Story
+            </button>
+          </motion.div>
+        </div>
       </div>
 
       <Modal
@@ -58,6 +60,7 @@ export default function TimeTrackerCard() {
       >
         <div className="space-y-4 py-2">
           <motion.p
+            key="share-love-story"
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.5 }}
@@ -68,6 +71,6 @@ export default function TimeTrackerCard() {
           {/* Add your share functionality here */}
         </div>
       </Modal>
-    </div>
+    </>
   );
 }

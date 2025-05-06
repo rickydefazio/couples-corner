@@ -4,20 +4,20 @@ import Header from '@/components/layout/Header';
 import { RelationshipProvider } from '@/contexts/RelationshipContext';
 import { ClerkProvider } from '@clerk/nextjs';
 import type { Metadata } from 'next';
-import { Montserrat, Pacifico } from 'next/font/google';
+import { Pacifico, Poppins } from 'next/font/google';
 import './globals.css';
-
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-montserrat',
-  display: 'swap',
-});
 
 const pacifico = Pacifico({
   subsets: ['latin'],
   weight: '400',
   variable: '--font-pacifico',
+  display: 'swap',
+});
+
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-poppins',
   display: 'swap',
 });
 
@@ -36,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${pacifico.variable}`}>
+    <html lang="en" className={`${poppins.variable} ${pacifico.variable}`}>
       <ClerkProvider>
         <body
           className="font-secondary overflow-x-hidden text-gray-900 antialiased"
