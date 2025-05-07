@@ -14,6 +14,6 @@ export const AddEventButton = ({ onClick }: AddEventButtonProps) => (
     aria-label="Add new moment"
   >
     <Plus size={18} />
-    <span>Add Special Moment</span>
+    <span>Add Moment</span>
   </motion.button>
 );
