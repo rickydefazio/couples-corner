@@ -64,7 +64,7 @@ export default function TimeTrackerCard() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.5 }}
-            className="text-gray-700 dark:text-gray-300"
+            className="text-slate-700 dark:text-slate-300"
           >
             Share the love story with friends and family!
           </motion.p>

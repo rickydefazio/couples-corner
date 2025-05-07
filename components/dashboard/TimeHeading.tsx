@@ -14,7 +14,7 @@ export default function TimeHeading() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.5 }}
-        className="px-2 py-4 text-lg text-gray-500 italic sm:text-xl md:max-w-2xl"
+        className="px-2 py-4 text-lg text-slate-500 italic sm:text-xl md:max-w-2xl"
       >
         <span className="font-bold">A lifetime in love</span> is a collection of
         ordinary days made extraordinary by the person we choose to share them

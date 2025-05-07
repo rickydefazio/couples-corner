@@ -45,7 +45,7 @@ export default function PricingTierCard({
       className={`relative flex max-w-[473px] flex-1 flex-col rounded-xl p-6 text-left shadow-md md:p-8 ${
         isPremium
           ? 'border-primary to-primary/10 border-2 bg-gradient-to-br from-white'
-          : 'border border-gray-200 hover:border-gray-300'
+          : 'border border-slate-200 hover:border-slate-300'
       } `}
     >
       {isPremium && (
@@ -68,7 +68,7 @@ export default function PricingTierCard({
         animate={{ opacity: 1 }}
         transition={{ duration: 0.3, delay: 0.05 }}
         className={`mb-3 text-2xl font-bold ${
-          isPremium ? 'text-primary' : 'text-gray-800'
+          isPremium ? 'text-primary' : 'text-slate-800'
         }`}
       >
         {title}
@@ -80,13 +80,13 @@ export default function PricingTierCard({
         className="mb-3"
       >
         <span
-          className={`text-3xl font-bold ${isPremium ? 'text-primary' : 'text-gray-800'}`}
+          className={`text-3xl font-bold ${isPremium ? 'text-primary' : 'text-slate-800'}`}
         >
           {price}
         </span>
         {isPremium && (
           <>
-            <span className="ml-1 text-sm text-gray-700">/month</span>
+            <span className="ml-1 text-sm text-slate-700">/month</span>
             {isYearly && (
               <span className="ml-1.5 inline-block text-sm font-medium text-emerald-600">
                 ($47.99 billed annually)
@@ -104,7 +104,7 @@ export default function PricingTierCard({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.3, delay: 0.2 }}
-        className="mb-6 font-medium text-gray-700"
+        className="mb-6 font-medium text-slate-700"
       >
         {description}
       </motion.p>
@@ -125,7 +125,7 @@ export default function PricingTierCard({
               <span className="text-primary flex h-[1lh] items-center">
                 <span className="text-xs">❤️</span>
               </span>
-              <span className="text-gray-700">{feature.text}</span>
+              <span className="text-slate-700">{feature.text}</span>
             </motion.li>
           ))}
         </ul>
@@ -140,7 +140,7 @@ export default function PricingTierCard({
         className={`mt-auto w-full cursor-pointer rounded-full px-4 py-3 font-bold ${
           isPremium
             ? 'bg-primary hover:bg-primary-dark text-white shadow-sm'
-            : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+            : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
         } `}
       >
         {buttonText}

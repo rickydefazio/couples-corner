@@ -45,7 +45,7 @@ export default function HomeCTA() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.4 }}
               viewport={{ once: true, amount: 0.5 }}
-              className="mb-8 text-base text-gray-600 md:text-lg"
+              className="mb-8 text-base text-slate-600 md:text-lg"
             >
               Create lasting memories and strengthen your bond every day. Your
               relationship deserves a special place to grow and celebrate.
@@ -89,7 +89,7 @@ export default function HomeCTA() {
               whileInView={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.6 }}
               viewport={{ once: true }}
-              className="mt-6 text-sm text-gray-500"
+              className="mt-6 text-sm text-slate-500"
             >
               No credit card required for free plan • Setup takes less than 2
               minutes

@@ -105,7 +105,7 @@ export default function CardFront({
               {title}
             </motion.h3>
             <motion.p
-              className="line-clamp-4 overflow-hidden text-sm text-gray-600"
+              className="line-clamp-4 overflow-hidden text-sm text-slate-600"
               variants={itemVariants}
             >
               {description}

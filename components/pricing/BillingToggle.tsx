@@ -30,7 +30,7 @@ export default function BillingToggle({
       }}
     >
       <motion.span
-        className={!isYearly ? 'text-primary font-bold' : 'text-gray-700'}
+        className={!isYearly ? 'text-primary font-bold' : 'text-slate-700'}
         animate={{
           scale: !isYearly ? [1, 1.1, 1] : 1,
         }}
@@ -46,7 +46,7 @@ export default function BillingToggle({
         role="switch"
         aria-checked={isYearly}
         aria-label={`Switch to ${isYearly ? 'monthly' : 'yearly'} billing`}
-        className="relative mx-3 inline-flex h-6 w-12 cursor-pointer items-center rounded-full bg-gray-200 hover:bg-gray-300"
+        className="relative mx-3 inline-flex h-6 w-12 cursor-pointer items-center rounded-full bg-slate-200 hover:bg-slate-300"
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
       >
@@ -63,7 +63,7 @@ export default function BillingToggle({
         ></motion.span>
       </motion.button>
       <motion.span
-        className={isYearly ? 'text-primary font-bold' : 'text-gray-700'}
+        className={isYearly ? 'text-primary font-bold' : 'text-slate-700'}
         animate={{
           scale: isYearly ? [1, 1.1, 1] : 1,
         }}

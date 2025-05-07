@@ -66,7 +66,9 @@ export const TimelineEvent = ({ event, index }: TimelineEventProps) => {
               <ChevronDown size={16} className="text-primary" />
             )}
           </div>
-          <p className="mt-1 text-sm text-gray-500">{formatDate(event.date)}</p>
+          <p className="mt-1 text-sm text-slate-500">
+            {formatDate(event.date)}
+          </p>
         </div>
 
         {/* Expanded Content */}
@@ -77,9 +79,9 @@ export const TimelineEvent = ({ event, index }: TimelineEventProps) => {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3 }}
-              className="mt-3 border-t border-gray-100 pt-3"
+              className="mt-3 border-t border-slate-100 pt-3"
             >
-              <p className="text-gray-700">{event.description}</p>
+              <p className="text-slate-700">{event.description}</p>
             </motion.div>
           )}
         </AnimatePresence>

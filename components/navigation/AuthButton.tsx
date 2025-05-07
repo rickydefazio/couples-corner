@@ -14,7 +14,7 @@ export default function AuthButton() {
       <SignedIn>
         <UserButton
           fallback={
-            <div className="h-7 w-7 animate-pulse rounded-full bg-gray-200" />
+            <div className="h-7 w-7 animate-pulse rounded-full bg-slate-200" />
           }
         />
       </SignedIn>

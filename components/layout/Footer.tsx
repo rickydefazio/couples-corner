@@ -74,7 +74,7 @@ export default function Footer() {
               <Link
                 key={item.name}
                 href={item.href}
-                className="hover:text-primary flex items-center text-gray-700"
+                className="hover:text-primary flex items-center text-slate-700"
               >
                 {item.name}
                 <LockIcon className="ml-1 h-3 w-3" />
@@ -84,7 +84,7 @@ export default function Footer() {
               <Link
                 key={item.name}
                 href={item.href}
-                className="hover:text-primary text-gray-700"
+                className="hover:text-primary text-slate-700"
               >
                 {item.name}
               </Link>
@@ -96,7 +96,7 @@ export default function Footer() {
         <Link
           key={item.name}
           href={item.href}
-          className="hover:text-primary text-gray-700"
+          className="hover:text-primary text-slate-700"
         >
           {item.name}
         </Link>
@@ -109,7 +109,7 @@ export default function Footer() {
       <a
         key={item.name}
         href={item.href}
-        className="hover:text-primary text-gray-700"
+        className="hover:text-primary text-slate-700"
       >
         <span className="sr-only">{item.name}</span>
         <item.icon aria-hidden="true" className="size-6" />
@@ -128,7 +128,7 @@ export default function Footer() {
         <div className="mt-16 flex justify-center gap-x-10">
           {renderSocialLinks()}
         </div>
-        <p className="mt-10 text-center text-sm/6 text-gray-700">
+        <p className="mt-10 text-center text-sm/6 text-slate-700">
           &copy; 2025 Couples Corner, LLC. All rights reserved.
         </p>
       </section>

@@ -20,7 +20,7 @@ export default function ChallengesHeading() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.5 }}
-        className="mx-auto my-10 max-w-2xl text-lg text-gray-500 md:text-xl"
+        className="mx-auto my-10 max-w-2xl text-lg text-slate-500 md:text-xl"
       >
         Spice up your relationship with a monthly challenge!
       </motion.p>

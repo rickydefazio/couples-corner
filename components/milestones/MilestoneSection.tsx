@@ -63,7 +63,7 @@ export default function MilestoneSection() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.2 }}
-        className="px-2 py-4 text-center text-gray-500 sm:text-lg"
+        className="px-2 py-4 text-center text-slate-500 sm:text-lg"
       >
         Every year together tells a unique story worth treasuring.{' '}
       </motion.p>
@@ -78,7 +78,7 @@ export default function MilestoneSection() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.3, delay: 0.4 }}
-          className="mb-4 text-gray-700"
+          className="mb-4 text-slate-700"
         >
           Select any <span className="font-bold">unlocked</span> milestone to
           view special moments or add new highlights from that year of your
@@ -96,7 +96,7 @@ export default function MilestoneSection() {
           }}
           className="bg-primary/10 mx-auto flex max-w-md items-center justify-center rounded-full p-4"
         >
-          <p className="text-sm font-bold text-gray-700">
+          <p className="text-sm font-bold text-slate-700">
             Your next milestone unlocks in:{' '}
             <motion.span
               className="text-primary font-bold"

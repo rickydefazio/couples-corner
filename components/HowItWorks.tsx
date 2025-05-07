@@ -18,7 +18,7 @@ export default function HowItWorks() {
           How It Works
         </h2>
 
-        <p className="mx-auto mb-12 max-w-3xl text-center text-gray-600">
+        <p className="mx-auto mb-12 max-w-3xl text-center text-slate-600">
           Getting started with Couples Corner is easy. Follow these simple steps
           to begin your love journey.
         </p>
@@ -30,7 +30,7 @@ export default function HowItWorks() {
               1
             </div>
             <h3 className="mb-4 text-xl font-bold">Create Your Account</h3>
-            <p className="text-gray-600">
+            <p className="text-slate-600">
               Sign up for free and create your couple profile with basic
               information about your relationship.
             </p>
@@ -42,7 +42,7 @@ export default function HowItWorks() {
               2
             </div>
             <h3 className="mb-4 text-xl font-bold">Add Your Milestones</h3>
-            <p className="text-gray-600">
+            <p className="text-slate-600">
               Document your special moments, from your first date to your
               biggest achievements together.
             </p>
@@ -54,7 +54,7 @@ export default function HowItWorks() {
               3
             </div>
             <h3 className="mb-4 text-xl font-bold">Start Challenges</h3>
-            <p className="text-gray-600">
+            <p className="text-slate-600">
               Explore our relationship challenges designed to bring you closer
               and create new memories together.
             </p>

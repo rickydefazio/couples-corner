@@ -39,7 +39,7 @@ export default function Hero() {
         </h1>
       </div>
 
-      <h2 className="pb-4 text-3xl leading-tight text-gray-700 text-shadow-md sm:pb-6 sm:text-4xl lg:text-5xl">
+      <h2 className="pb-4 text-3xl leading-tight text-slate-700 text-shadow-md sm:pb-6 sm:text-4xl lg:text-5xl">
         <AnimatedText
           text="Turning Moments Into Memories"
           animationVariant="typing"
@@ -59,7 +59,7 @@ export default function Hero() {
           },
         }}
         transition={{ duration: 0.5, delay: 0.3 }}
-        className="mx-auto max-w-2xl pb-8 text-lg text-gray-500 sm:pb-10 md:text-xl"
+        className="mx-auto max-w-2xl pb-8 text-lg text-slate-500 sm:pb-10 md:text-xl"
       >
         Track your love journey, celebrate milestones, and strengthen your
         relationship with thoughtful challenges designed just for couples.

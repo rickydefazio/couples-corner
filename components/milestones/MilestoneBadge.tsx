@@ -16,10 +16,10 @@ export default function MilestoneBadge({
   return (
     <button
       onClick={() => unlocked && onClick?.(year)}
-      className={`group relative flex items-center justify-center overflow-hidden rounded-full border-2 ${unlocked ? 'border-primary' : 'border-gray-300'} h-20 w-20 bg-gray-100 shadow-md transition-all duration-300 md:h-24 md:w-24 ${
+      className={`group relative flex items-center justify-center overflow-hidden rounded-full border-2 ${unlocked ? 'border-primary' : 'border-slate-300'} h-20 w-20 shadow-md transition-all duration-300 md:h-24 md:w-24 ${
         unlocked
           ? 'cursor-pointer bg-red-100/50 opacity-100 filter-none hover:-translate-y-1 hover:shadow-lg active:scale-100'
-          : 'animate-pulse cursor-not-allowed opacity-30 grayscale filter'
+          : 'animate-pulse cursor-not-allowed bg-slate-100 opacity-30 grayscale filter'
       } `}
       data-year={year}
       aria-label={`${year} ${year === 1 ? 'Year' : 'Years'} Milestone ${unlocked ? 'Unlocked' : 'Locked'}`}

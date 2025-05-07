@@ -25,7 +25,7 @@ const FloatingHearts: React.FC<FloatingHeartsProps> = ({
       'text-primary',
       'text-primary-dark',
       'text-red-100',
-      'text-gray-400',
+      'text-slate-400',
     ][colorVariation];
 
     return {

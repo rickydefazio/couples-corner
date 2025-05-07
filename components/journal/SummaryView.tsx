@@ -54,7 +54,7 @@ export const SummaryView = ({ year, onEdit, onClose }: SummaryViewProps) => (
       className="mt-4 flex w-full justify-center gap-2 sm:mt-6"
     >
       <button
-        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 transition hover:bg-gray-100 sm:px-4 sm:py-2"
+        className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 transition hover:bg-slate-100 sm:px-4 sm:py-2"
         onClick={onEdit}
       >
         <Pencil size={16} />
@@ -70,7 +70,7 @@ export const SummaryView = ({ year, onEdit, onClose }: SummaryViewProps) => (
     </motion.div>
     <motion.div
       variants={animations.footer}
-      className="mt-3 text-xs text-gray-500 sm:mt-4"
+      className="mt-3 text-xs text-slate-500 sm:mt-4"
     >
       Memory log for <span className="font-medium">2023</span>
     </motion.div>

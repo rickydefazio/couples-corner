@@ -72,7 +72,7 @@ export default function CardBack({
           </motion.h3>
 
           <motion.p
-            className="mb-6 line-clamp-5 text-gray-600"
+            className="mb-6 line-clamp-5 text-slate-600"
             variants={itemVariants}
           >
             {description}

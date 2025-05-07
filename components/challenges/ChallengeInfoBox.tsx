@@ -14,7 +14,7 @@ export default function ChallengeInfoBox() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.3, delay: 0.4 }}
-        className="mb-4 text-gray-700"
+        className="mb-4 text-slate-700"
       >
         Each month, select <strong>one</strong> challenge that you&apos;d like
         to experience with your significant other. These experiences are
@@ -32,7 +32,7 @@ export default function ChallengeInfoBox() {
         }}
         className="bg-primary/10 mx-auto flex max-w-md items-center justify-center rounded-full p-4"
       >
-        <p className="text-sm font-bold text-gray-700">
+        <p className="text-sm font-bold text-slate-700">
           Your next challenge selection is available in:{' '}
           <motion.span
             className="text-primary font-bold"

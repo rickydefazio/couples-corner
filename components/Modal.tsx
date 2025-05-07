@@ -37,7 +37,7 @@ export default function Modal({
                 <DialogTitle className="font-primary text-primary text-2xl font-semibold dark:text-white">
                   {title}
                 </DialogTitle>
-                <div className="w-full border-t border-gray-200" />
+                <div className="w-full border-t border-slate-200" />
               </DialogHeader>
             </motion.div>
           ) : (

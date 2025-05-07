@@ -24,7 +24,7 @@ const SingleStat = ({ value, label, icon, index }: StatProps) => {
       whileHover={{ y: -5 }}
     >
       <motion.div
-        className="to-primary/10 mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-white text-gray-700"
+        className="to-primary/10 mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-white text-slate-700"
         whileHover={{ scale: 1.1, rotate: 5 }}
       >
         {icon}
@@ -43,7 +43,7 @@ const SingleStat = ({ value, label, icon, index }: StatProps) => {
         <CountUp value={value} />
       </motion.h3>
       <motion.p
-        className="mt-2 text-gray-500"
+        className="mt-2 text-slate-500"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}

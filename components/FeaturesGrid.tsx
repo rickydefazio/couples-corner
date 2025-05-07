@@ -65,7 +65,7 @@ export default function FeaturesGrid() {
         Spark Moments, Capture Forever
       </h2>
 
-      <p className="mx-auto mb-12 max-w-3xl text-center text-gray-600">
+      <p className="mx-auto mb-12 max-w-3xl text-center text-slate-600">
         From first kisses to inside jokes, our thoughtful features help you
         preserve what makes your relationship uniquely yours.
       </p>
@@ -89,7 +89,7 @@ export default function FeaturesGrid() {
             <h3 className="mb-3 text-center text-xl font-bold">
               {feature.title}
             </h3>
-            <p className="text-center text-gray-600">{feature.description}</p>
+            <p className="text-center text-slate-600">{feature.description}</p>
           </motion.div>
         ))}
       </div>

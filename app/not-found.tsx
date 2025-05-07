@@ -6,13 +6,13 @@ export default function NotFoundPage() {
     <section className="flex flex-col items-center justify-center">
       <Logo />
 
-      <h1 className="py-4 text-center text-5xl text-gray-900 text-shadow-md">
+      <h1 className="py-4 text-center text-5xl text-slate-900 text-shadow-md">
         Page Not Found
       </h1>
       <h2 className="text-primary-dark text-lg font-bold text-shadow-md">
         404
       </h2>
-      <p className="max-w-2/3 py-6 text-center text-xl text-gray-600">
+      <p className="max-w-2/3 py-6 text-center text-xl text-slate-600">
         It seems like the page you're looking for has wandered off on its own
         love adventure.
       </p>

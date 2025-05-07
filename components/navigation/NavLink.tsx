@@ -14,7 +14,7 @@ export default function NavLink({
   href,
   onClick,
   children,
-  className,
+  className = '',
 }: NavLinkProps) {
   const pathname = usePathname();
   const isActive = pathname === href;
@@ -23,7 +23,7 @@ export default function NavLink({
     <Link
       href={href}
       className={`transition-colors ${
-        isActive ? 'text-primary font-bold' : 'text-gray-700'
+        isActive ? 'text-primary font-bold' : 'text-slate-700'
       } hover:text-primary ${className}`}
       onClick={onClick}
     >

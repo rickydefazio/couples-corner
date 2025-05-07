@@ -39,12 +39,12 @@ export default function RootLayout({
     <html lang="en" className={`${poppins.variable} ${pacifico.variable}`}>
       <ClerkProvider>
         <body
-          className="font-secondary overflow-x-hidden text-gray-900 antialiased"
+          className="font-secondary overflow-x-hidden text-slate-900 antialiased"
           suppressHydrationWarning
         >
           <Header />
 
-          <main className="min-h-screen bg-gradient-to-b from-white via-gray-50 to-white">
+          <main className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-white">
             <div className="container mx-auto max-w-5xl px-4 py-20">
               <FloatingHearts />
               {/* TODO: get start date from DB */}

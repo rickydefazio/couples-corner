@@ -61,19 +61,19 @@ export default function FAQ() {
       {faqItems.map((faq, index) => (
         <motion.div
           key={index}
-          className="mb-4 border-b border-gray-200 pb-4"
+          className="mb-4 border-b border-slate-200 pb-4"
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ delay: 0.1 * index, duration: 0.4 }}
         >
           <motion.button
-            className="flex w-full cursor-pointer items-center justify-between rounded-full px-4 py-2 text-left transition-all hover:bg-gray-50"
+            className="flex w-full cursor-pointer items-center justify-between rounded-full px-4 py-2 text-left transition-all hover:bg-slate-50"
             onClick={() => toggleFAQ(index)}
             whileHover={{ scale: 1.01 }}
             whileTap={{ scale: 0.99 }}
           >
-            <h3 className="text-lg font-medium text-gray-700">
+            <h3 className="text-lg font-medium text-slate-700">
               {faq.question}
             </h3>
             <motion.span
@@ -87,7 +87,7 @@ export default function FAQ() {
           <AnimatePresence>
             {openFaqIndex === index && (
               <motion.div
-                className="mt-2 overflow-hidden text-gray-700"
+                className="mt-2 overflow-hidden text-slate-700"
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}

@@ -33,7 +33,7 @@ export default function CTA({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.3, delay: 0.2 }}
-        className="mb-6 text-gray-500"
+        className="mb-6 text-slate-500"
       >
         {sentences.map((sentence, index) => (
           <motion.span
