@@ -3,7 +3,7 @@ description:
 globs:
 alwaysApply: false
 ---
-# Testing & Quality Assurance
+# Testing
 - Use Vitest and React Testing Library for all unit and functional testing
-- Test responsive layouts across different device sizes
-- Ensure proper error handling for edge cases
+- Focus on testing core functionality
+- Cover edge cases that concern important business logic

@@ -6,52 +6,25 @@ alwaysApply: true
 # Core Development Principles
 - Prioritize maintainable, readable code over clever solutions
 - Explain your reasoning when making code suggestions so that I can learn from you
+- Always follow best practices from the languages and frameworks used
 
 # Code Style & Architecture
 - Use TypeScript with strict type checking and proper interfaces/types for all components and functions
 - Follow functional React component patterns with proper hook usage
 - Adhere to Next.js 15+ App Router conventions and best practices
 - Implement responsive mobile-first design using Tailwind CSS
-- Utilize Framer Motion for smooth, performant animations
+- Utilize Motion for smooth, performant animations
 - Follow atomic design principles for component organization
 
-# Performance & User Experience
-- Optimize animations and effects for smooth performance
-- Implement proper loading states and error boundaries
-- Ensure accurate time calculations for relationship milestones
-- Consider offline capabilities for core features
-- Optimize images and assets for fast loading
-- Implement proper SEO meta tags for public server-rendered pages
-
-# Feature Development Guidelines
-- Implement features incrementally with clear separation of concerns
-- Consider premium vs free tier implications in feature development
-- Add comprehensive TypeScript interfaces/types for all data structures
-- Include proper error handling for date calculations and user inputs
-- Implement proper state management for relationship data
-- Consider data persistence strategy
-
 # Component Development
-- Create reusable UI components for common elements (buttons, cards, etc.)
-- Implement proper loading and error states for async operations
 - Add ARIA labels and roles for accessibility
 - Use semantic HTML elements
 - Include proper prop validation with TypeScript
 - Add JSDoc comments for complex component logic
 
 # Animation Guidelines
-- Use Framer Motion for complex animations
-- Implement reduced motion preferences
+- Use Motion for complex animations
 - Ensure animations don't impact core functionality
 - Consider performance impact of concurrent animations
 - Use consistent animation timing and easing
 
-# Documentation Requirements
-- Include setup instructions for new developers
-- Keep README updated with new features and changes
-
-# Security Considerations
-- Implement proper authentication flows
-- Secure API routes and endpoints
-- Protect user data and relationship information
-- Handle sensitive data appropriately
