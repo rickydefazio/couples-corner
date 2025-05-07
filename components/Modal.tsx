@@ -8,7 +8,6 @@ import {
 } from '@/components/ui/dialog';
 import { AnimatePresence, motion } from 'motion/react';
 import React from 'react';
-
 type ModalProps = {
   isOpen: boolean;
   onClose: () => void;
@@ -23,32 +22,29 @@ export default function Modal({
   title,
 }: ModalProps) {
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+    <Dialog open={isOpen} onOpenChange={onClose}>
       <AnimatePresence>
-        {isOpen && (
-          <DialogContent onEscapeKeyDown={onClose} onInteractOutside={onClose}>
-            {title ? (
-              <motion.div
-                key={title}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 10 }}
-                transition={{ duration: 0.3, delay: 0.3 }}
-              >
-                <DialogHeader className="mb-4 flex items-center justify-between">
-                  <DialogTitle className="font-primary text-primary text-xl font-semibold dark:text-white">
-                    {title}
-                  </DialogTitle>
-                  <div className="w-full border-t border-gray-200" />
-                </DialogHeader>
-              </motion.div>
-            ) : (
-              <div className="mb-4" />
-            )}
-
-            {children}
-          </DialogContent>
-        )}
+        <DialogContent>
+          {title ? (
+            <motion.div
+              key={title}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 10 }}
+              transition={{ duration: 0.3, delay: 0.3 }}
+            >
+              <DialogHeader className="mb-4 flex items-center justify-between">
+                <DialogTitle className="font-primary text-primary text-2xl font-semibold dark:text-white">
+                  {title}
+                </DialogTitle>
+                <div className="w-full border-t border-gray-200" />
+              </DialogHeader>
+            </motion.div>
+          ) : (
+            <DialogTitle className="sr-only">Modal</DialogTitle>
+          )}
+          {children}
+        </DialogContent>
       </AnimatePresence>
     </Dialog>
   );

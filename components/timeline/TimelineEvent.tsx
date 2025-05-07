@@ -2,6 +2,7 @@
 
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { useState } from 'react';
 
 import { TimelineEventType } from '@/components/timeline/Timeline';
 import { formatDate, getCategoryIcon } from './utils';
@@ -9,17 +10,15 @@ import { formatDate, getCategoryIcon } from './utils';
 interface TimelineEventProps {
   event: TimelineEventType;
   index: number;
-  isExpanded: boolean;
-  toggleEvent: (id: string) => void;
 }
 
-export const TimelineEvent = ({
-  event,
-  index,
-  isExpanded,
-  toggleEvent,
-}: TimelineEventProps) => {
+export const TimelineEvent = ({ event, index }: TimelineEventProps) => {
+  const [isExpanded, setIsExpanded] = useState(false);
   const isEven = index % 2 === 0;
+
+  const toggleEvent = () => {
+    setIsExpanded(!isExpanded);
+  };
 
   return (
     <motion.div
@@ -46,14 +45,14 @@ export const TimelineEvent = ({
       >
         <div
           className="group cursor-pointer"
-          onClick={() => toggleEvent(event.id)}
+          onClick={toggleEvent}
           aria-expanded={isExpanded}
           role="button"
           tabIndex={0}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
-              toggleEvent(event.id);
+              toggleEvent();
             }
           }}
         >
