@@ -92,7 +92,7 @@ export default function Journal({
     >
       <DialogContent
         className="data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 h-auto max-w-3xl overflow-y-auto rounded-2xl border-none bg-white p-0 shadow-2xl duration-200 sm:max-h-[85vh] sm:max-w-3xl"
-        hideDefaultCloseButton={true}
+        hideCloseButton
       >
         {/* Custom Header */}
         <div className="bg-primary flex items-center justify-between p-3 shadow-sm sm:p-5 pointer-coarse:landscape:px-3 pointer-coarse:landscape:py-1">

@@ -1,11 +1,15 @@
 'use client';
 
-import HamburgerButton from '@/components/navigation/HamburgerButton';
 import NavLink from '@/components/navigation/NavLink';
-import useScrollLock from '@/hooks/useScrollLock';
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet';
 import { SignedIn, SignedOut } from '@clerk/nextjs';
-import { FocusTrap } from 'focus-trap-react';
-import { LockIcon } from 'lucide-react';
+import { LockIcon, MenuIcon } from 'lucide-react';
 import { Fragment, useState } from 'react';
 
 type MobileNavigationProps = {
@@ -21,13 +25,11 @@ export default function MobileNavigation({
   items,
   authButtons,
 }: MobileNavigationProps) {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
+  const closeMenu = () => {
+    setIsOpen(false);
   };
-
-  useScrollLock(isMenuOpen);
 
   const renderLinks = () => {
     return items.map((item) => {
@@ -38,7 +40,7 @@ export default function MobileNavigation({
               <NavLink
                 key={item.name}
                 href={item.href}
-                onClick={toggleMenu}
+                onClick={closeMenu}
                 className="text-lg"
               >
                 {item.name}
@@ -48,7 +50,7 @@ export default function MobileNavigation({
               <NavLink
                 key={item.name}
                 href={item.href}
-                onClick={toggleMenu}
+                onClick={closeMenu}
                 className="flex items-center text-lg"
               >
                 {item.name}
@@ -63,7 +65,7 @@ export default function MobileNavigation({
         <NavLink
           key={item.name}
           href={item.href}
-          onClick={toggleMenu}
+          onClick={closeMenu}
           className="text-lg"
         >
           {item.name}
@@ -74,39 +76,25 @@ export default function MobileNavigation({
 
   return (
     <>
-      <HamburgerButton isOpen={isMenuOpen} onClick={toggleMenu} />
-
-      {isMenuOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-black/50 xl:hidden"
-          onClick={toggleMenu}
-          aria-hidden="true"
-        />
-      )}
-
-      <FocusTrap
-        active={isMenuOpen}
-        focusTrapOptions={{
-          clickOutsideDeactivates: true,
-          escapeDeactivates: () => {
-            setIsMenuOpen(false);
-            return true;
-          },
-        }}
-      >
-        <div
-          className={`fixed top-0 right-0 z-50 h-full w-full bg-white transition-transform duration-300 ease-in-out sm:w-[60%] xl:hidden pointer-coarse:landscape:w-full ${
-            isMenuOpen ? 'translate-x-0' : 'translate-x-full'
-          }`}
+      <Sheet open={isOpen} onOpenChange={setIsOpen}>
+        <SheetTrigger className="cursor-pointer xl:hidden">
+          <MenuIcon className="text-accent-foreground h-8 w-8" />
+        </SheetTrigger>
+        <SheetContent
+          side="right"
+          className="w-full bg-white p-0 sm:w-[60%] pointer-coarse:landscape:w-full"
         >
+          <SheetHeader className="relative">
+            <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
+          </SheetHeader>
           <div className="flex h-full flex-col p-8 pt-16">
             <div className="flex flex-1 flex-col items-center justify-center space-y-6 pointer-coarse:landscape:flex-row pointer-coarse:landscape:flex-wrap pointer-coarse:landscape:space-y-0 pointer-coarse:landscape:space-x-6">
               {renderLinks()}
               {authButtons}
             </div>
           </div>
-        </div>
-      </FocusTrap>
+        </SheetContent>
+      </Sheet>
     </>
   );
 }
