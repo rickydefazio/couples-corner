@@ -11,7 +11,7 @@ export default function HowItWorks() {
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.3 }}
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: true }}
     >
       <div className="container mx-auto max-w-5xl px-4">
         <h2 className="font-primary text-primary mb-6 text-center text-3xl text-shadow-md md:text-4xl">

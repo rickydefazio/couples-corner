@@ -112,17 +112,12 @@ export default function Journal({
                 step={step}
                 direction={direction}
                 answers={answers}
-                year={year}
                 onAnswer={handleAnswer}
                 onNext={handleNext}
                 onBack={handleBack}
               />
             ) : (
-              <SummaryView
-                year={year}
-                onEdit={handleEdit}
-                onClose={closeJournal}
-              />
+              <SummaryView onEdit={handleEdit} onClose={closeJournal} />
             )}
           </AnimatePresence>
         </div>

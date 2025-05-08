@@ -9,7 +9,6 @@ interface PromptStepperProps {
   step: number;
   direction: DirectionType;
   answers: string[];
-  year: number;
   onAnswer: (val: string) => void;
   onNext: () => void;
   onBack: () => void;
@@ -19,7 +18,6 @@ export const PromptStepper = ({
   step,
   direction,
   answers,
-  year,
   onAnswer,
   onNext,
   onBack,

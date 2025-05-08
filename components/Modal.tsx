@@ -3,6 +3,7 @@
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
@@ -37,6 +38,7 @@ export default function Modal({
                 <DialogTitle className="font-primary text-primary text-2xl font-semibold dark:text-white">
                   {title}
                 </DialogTitle>
+                <DialogDescription className="sr-only">Modal</DialogDescription>
                 <div className="w-full border-t border-slate-200" />
               </DialogHeader>
             </motion.div>

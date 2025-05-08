@@ -4,12 +4,11 @@ import { motion } from 'motion/react';
 import { animations } from '@/components/journal/animations';
 
 interface SummaryViewProps {
-  year: number;
   onEdit: () => void;
   onClose: () => void;
 }
 
-export const SummaryView = ({ year, onEdit, onClose }: SummaryViewProps) => (
+export const SummaryView = ({ onEdit, onClose }: SummaryViewProps) => (
   <motion.div
     key="summary"
     className="flex flex-col items-center justify-between p-4 sm:py-6"

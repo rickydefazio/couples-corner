@@ -13,8 +13,8 @@ export default function NotFoundPage() {
         404
       </h2>
       <p className="max-w-2/3 py-6 text-center text-xl text-slate-600">
-        It seems like the page you're looking for has wandered off on its own
-        love adventure.
+        It seems like the page you&apos;re looking for has wandered off on its
+        own love adventure.
       </p>
       <Link
         href="/"

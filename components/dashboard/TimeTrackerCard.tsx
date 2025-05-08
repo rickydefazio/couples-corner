@@ -1,28 +1,21 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 
 import TimeBoxContainer from '@/components/dashboard/TimeBoxContainer';
 import TimeHeading from '@/components/dashboard/TimeHeading';
 import Modal from '@/components/Modal';
-import { useConfettiEffect } from '@/hooks/useConfettiEffect';
 
 export default function TimeTrackerCard() {
-  const [isTriggered, setIsTriggered] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const buttonRef = useRef(null);
-
-  useConfettiEffect(buttonRef, isTriggered);
 
   const handleOpenModal = () => {
-    setIsTriggered(true);
     setIsModalOpen(true);
   };
 
   const handleCloseModal = () => {
     setIsModalOpen(false);
-    setIsTriggered(false);
   };
 
   return (
@@ -43,11 +36,10 @@ export default function TimeTrackerCard() {
             className="mt-8"
           >
             <button
-              ref={buttonRef}
               onClick={handleOpenModal}
               className="bg-primary hover:bg-primary-dark inline-flex h-10 cursor-pointer items-center justify-center rounded-md px-4 py-2 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg active:scale-95"
             >
-              Share Your Love Story
+              Share Love Story
             </button>
           </motion.div>
         </div>
@@ -56,7 +48,7 @@ export default function TimeTrackerCard() {
       <Modal
         isOpen={isModalOpen}
         onClose={handleCloseModal}
-        title="Share Your Love Story"
+        title="Share Love Story"
       >
         <div className="space-y-4 py-2">
           <motion.p

@@ -15,7 +15,7 @@ type ConfettiOptions = {
  * Can be triggered multiple times by toggling the isTriggered value
  */
 export function useConfettiEffect(
-  buttonRef: RefObject<HTMLElement | null>,
+  elementRef: RefObject<HTMLElement | null>,
   isTriggered: boolean,
   options: ConfettiOptions = {}
 ) {
@@ -30,20 +30,20 @@ export function useConfettiEffect(
 
     // When isTriggered becomes false again, prevTriggeredRef will be updated,
     // allowing the effect to trigger again next time isTriggered becomes true
-    if (!shouldTriggerConfetti || !buttonRef.current) return;
+    if (!shouldTriggerConfetti || !elementRef.current) return;
 
-    const button = buttonRef.current;
+    const element = elementRef.current;
 
     const scalar = 2;
     const hearts = confetti.shapeFromText({ text: '❤️', scalar });
 
-    const rect = button.getBoundingClientRect();
-    const buttonCenter = rect.left + rect.width / 2;
+    const rect = element.getBoundingClientRect();
+    const elementCenter = rect.left + rect.width / 2;
 
     const windowWidth = window.innerWidth;
     const windowHeight = window.innerHeight;
 
-    const xOrigin = buttonCenter / windowWidth;
+    const xOrigin = elementCenter / windowWidth;
     const customConfig = {
       shapes: [hearts],
       scalar,
@@ -65,5 +65,5 @@ export function useConfettiEffect(
     };
 
     confetti(customConfig);
-  }, [isTriggered, buttonRef, options]);
+  }, [isTriggered, elementRef, options]);
 }

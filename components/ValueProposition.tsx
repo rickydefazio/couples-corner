@@ -14,16 +14,16 @@ export default function ValueProposition() {
         y: 0,
       }}
       transition={{ duration: 0.5, delay: 0.3 }}
-      viewport={{ once: true, amount: 0.4 }}
+      viewport={{ once: true }}
     >
       <h2 className="font-primary text-primary relative mb-8 text-center text-3xl text-shadow-md md:text-4xl">
         The Perfect Match For Every Love Story
       </h2>
 
       <p className="relative mx-auto mb-12 max-w-2xl text-center text-slate-600">
-        Whether you're just beginning your journey together or celebrating years
-        of love, Couples Corner is designed to strengthen and celebrate your
-        unique relationship.
+        Whether you&apos;re just beginning your journey together or celebrating
+        years of love, Couples Corner is designed to strengthen and celebrate
+        your unique relationship.
       </p>
       <div className="relative mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
         {/* background glow */}
