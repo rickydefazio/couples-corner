@@ -22,11 +22,6 @@ export async function getRelationship() {
       return null;
     }
 
-    if (!relationship) {
-      console.error('No relationship found for user.');
-      return null;
-    }
-
     return relationship;
   } catch (error) {
     console.error('Failed to fetch relationship:', error);
