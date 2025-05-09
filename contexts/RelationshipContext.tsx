@@ -2,27 +2,33 @@
 
 import { createContext, ReactNode, useContext } from 'react';
 
+import { Tables } from '@/database.types';
 import { useMilestones } from '@/hooks/useMilestones';
 
 interface RelationshipContextType {
   completedYears: number;
   startDate: string;
+  relationshipId: string | null;
 }
 
 const RelationshipContext = createContext<RelationshipContextType | null>(null);
 
 export function RelationshipProvider({
   children,
-  initialStartDate,
+  relationship,
 }: {
   children: ReactNode;
-  initialStartDate: string;
+  relationship: Pick<Tables<'relationships'>, 'id' | 'start_date'> | null;
 }) {
-  const { completedYears } = useMilestones(initialStartDate);
+  const startDate =
+    relationship?.start_date || new Date().toISOString().split('T')[0];
+  const relationshipId = relationship?.id || '';
+  const { completedYears } = useMilestones(startDate);
 
   const value = {
     completedYears,
-    startDate: initialStartDate,
+    startDate,
+    relationshipId,
   };
 
   return (

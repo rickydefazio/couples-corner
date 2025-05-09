@@ -5,21 +5,44 @@ import { Heart } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { completeOnboarding } from './_actions';
+import { useFormStatus } from 'react-dom';
+import { completeOnboarding } from './_action';
+
+function SubmitButton() {
+  const { pending } = useFormStatus();
+
+  return (
+    <button
+      type="submit"
+      disabled={pending}
+      className="bg-primary hover:bg-primary/90 w-full rounded-md px-4 py-2 text-white disabled:opacity-70"
+    >
+      {pending ? 'Submitting...' : 'Submit'}
+    </button>
+  );
+}
 
 export default function OnboardingPage() {
   const { user } = useUser();
   const router = useRouter();
 
+  const [error, setError] = useState<string | null>(null);
+
+  const [startDate, setStartDate] = useState<string>('');
+
   const handleSubmit = async () => {
-    await completeOnboarding();
+    setError(null);
+
+    const { success, message } = await completeOnboarding(startDate);
+
+    if (!success) {
+      console.error(message);
+      return;
+    }
+
     await user?.reload();
     router.push('/dashboard');
   };
-
-  const [startDate, setStartDate] = useState<string>(
-    new Date().toISOString().split('T')[0]
-  );
 
   return (
     <motion.div
@@ -41,6 +64,12 @@ export default function OnboardingPage() {
           This is an important date we'll use to track your journey together.
         </p>
 
+        {error && (
+          <div className="mb-4 rounded-md bg-red-50 p-4 text-red-700">
+            {error}
+          </div>
+        )}
+
         <form action={handleSubmit} className="space-y-6">
           <div>
             <label
@@ -56,17 +85,12 @@ export default function OnboardingPage() {
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
               className="focus:border-primary focus:ring-primary w-full rounded-md border border-slate-300 p-2 shadow-sm focus:ring-1 focus:outline-none"
-              max={startDate}
+              max={new Date().toISOString().split('T')[0]}
               required
             />
           </div>
 
-          <button
-            type="submit"
-            className="bg-primary hover:bg-primary/90 w-full rounded-md px-4 py-2 text-white"
-          >
-            Submit
-          </button>
+          <SubmitButton />
         </form>
       </div>
     </motion.div>

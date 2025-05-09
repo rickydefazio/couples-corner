@@ -1,3 +1,4 @@
+import { getRelationship } from '@/app/actions/getRelationship';
 import FloatingHearts from '@/components/layout/FloatingHearts';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
@@ -30,11 +31,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const relationship = await getRelationship();
+
   return (
     <html lang="en" className={`${poppins.variable} ${pacifico.variable}`}>
       <ClerkProvider>
@@ -47,8 +50,8 @@ export default function RootLayout({
           <main className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-white">
             <div className="container mx-auto max-w-5xl px-4 py-20">
               <FloatingHearts />
-              {/* TODO: get start date from DB */}
-              <RelationshipProvider initialStartDate="2022-07-30">
+
+              <RelationshipProvider relationship={relationship}>
                 {children}
               </RelationshipProvider>
             </div>
