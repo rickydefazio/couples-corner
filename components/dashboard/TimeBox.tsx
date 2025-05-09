@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { FC, memo } from 'react';
 
 interface TimeBoxProps {
   value: number | undefined;
@@ -17,7 +18,11 @@ const TimeBoxSkeleton = () => {
   );
 };
 
-export default function TimeBox({ value, label, index = 0 }: TimeBoxProps) {
+const TimeBox: FC<TimeBoxProps> = ({
+  value,
+  label,
+  index = 0,
+}: TimeBoxProps) => {
   if (value === undefined) return <TimeBoxSkeleton />;
 
   return (
@@ -47,4 +52,6 @@ export default function TimeBox({ value, label, index = 0 }: TimeBoxProps) {
       </div>
     </motion.div>
   );
-}
+};
+
+export default memo(TimeBox);

@@ -6,8 +6,10 @@ import { useState } from 'react';
 import TimeBoxContainer from '@/components/dashboard/TimeBoxContainer';
 import TimeHeading from '@/components/dashboard/TimeHeading';
 import Modal from '@/components/Modal';
+import { useRelationship } from '@/contexts/RelationshipContext';
 
 export default function TimeTrackerCard() {
+  const { startDate } = useRelationship();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleOpenModal = () => {
@@ -27,7 +29,7 @@ export default function TimeTrackerCard() {
         <div className="relative flex flex-col items-center justify-center p-2">
           <TimeHeading />
 
-          <TimeBoxContainer />
+          <TimeBoxContainer startDate={startDate} />
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
