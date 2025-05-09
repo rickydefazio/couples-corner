@@ -1,5 +1,6 @@
 'use client';
 
+import AuthButton from '@/components/navigation/AuthButton';
 import NavLink from '@/components/navigation/NavLink';
 import {
   Sheet,
@@ -18,13 +19,9 @@ type MobileNavigationProps = {
     href: string;
     protected?: boolean;
   }[];
-  authButtons: React.ReactNode;
 };
 
-export default function MobileNavigation({
-  items,
-  authButtons,
-}: MobileNavigationProps) {
+export default function MobileNavigation({ items }: MobileNavigationProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const closeMenu = () => {
@@ -90,7 +87,7 @@ export default function MobileNavigation({
           <div className="flex h-full flex-col p-8 pt-16">
             <div className="flex flex-1 flex-col items-center justify-center space-y-6 pointer-coarse:landscape:flex-row pointer-coarse:landscape:flex-wrap pointer-coarse:landscape:space-y-0 pointer-coarse:landscape:space-x-6">
               {renderLinks()}
-              {authButtons}
+              <AuthButton onClick={closeMenu} />
             </div>
           </div>
         </SheetContent>

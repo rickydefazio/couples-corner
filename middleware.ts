@@ -1,13 +1,34 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
+import { NextResponse } from 'next/server';
 
-const isProtectedRoute = createRouteMatcher([
-  '/dashboard(.*)',
-  '/timeline(.*)',
-  '/challenges(.*)',
+const isOnboardingRoute = createRouteMatcher(['/onboarding(.*)']);
+
+const isPublicRoute = createRouteMatcher([
+  '/',
+  '/sign-in',
+  '/sign-up',
+  '/pricing',
+  '/contact',
 ]);
 
 export default clerkMiddleware(async (auth, req) => {
-  if (isProtectedRoute(req)) await auth.protect();
+  const { userId, sessionClaims, redirectToSignIn } = await auth();
+
+  if (userId && isOnboardingRoute(req)) return NextResponse.next();
+
+  // Redirect to onboarding if user hasn't completed onboarding
+  if (userId && !sessionClaims?.metadata?.onboardingComplete) {
+    const onboardingUrl = new URL('/onboarding', req.url);
+    return NextResponse.redirect(onboardingUrl);
+  }
+
+  // If the user isn't signed in and the route is private, redirect to sign-in
+  if (!userId && !isPublicRoute(req)) {
+    return redirectToSignIn({ returnBackUrl: req.url });
+  }
+
+  // If the user is logged in and the route is protected, let them view.
+  return NextResponse.next();
 });
 
 export const config = {

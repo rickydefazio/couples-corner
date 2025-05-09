@@ -1,3 +1,4 @@
+import AuthButton from '@/components/navigation/AuthButton';
 import NavLink from '@/components/navigation/NavLink';
 import { SignedIn, SignedOut } from '@clerk/nextjs';
 import { LockIcon } from 'lucide-react';
@@ -9,13 +10,9 @@ type DesktopNavigationProps = {
     href: string;
     protected?: boolean;
   }[];
-  authButtons: React.ReactNode;
 };
 
-export default function DesktopNavigation({
-  items,
-  authButtons,
-}: DesktopNavigationProps) {
+export default function DesktopNavigation({ items }: DesktopNavigationProps) {
   const renderLinks = () => {
     return items.map((item) => {
       if (item.protected) {
@@ -50,7 +47,7 @@ export default function DesktopNavigation({
   return (
     <div className="hidden items-center space-x-6 xl:flex">
       {renderLinks()}
-      {authButtons}
+      <AuthButton />
     </div>
   );
 }
