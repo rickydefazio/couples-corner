@@ -33,7 +33,7 @@ A beautiful, interactive relationship app that celebrates your love journey with
 - Yearly Milestone Celebrations with Journal
 - Starter Pack of Engaging Couple Challenges
 - One-Click Social Media Sharing
-- Personalized Relationship Insights
+- Personalized Celebration Ideas
 
 ### Eternal Flame (Premium)
 

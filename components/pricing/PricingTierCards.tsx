@@ -12,7 +12,7 @@ export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
     { text: 'Yearly Milestones with Highlight Journal' },
     { text: 'Couple Challenge Starter Pack' },
     { text: 'One-Click Social Media Sharing' },
-    { text: 'Personalized Relationship Insights' },
+    { text: 'Personalized Celebration Ideas' },
   ];
 
   const premiumFeatures = [

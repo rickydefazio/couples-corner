@@ -20,7 +20,7 @@ export default function ChallengesPage() {
 
       <Divider />
 
-      {/* Premium members should see Relationship Insights */}
+      {/* Premium members should see science-backed facts about doing novel activities together */}
       <CTA
         title="Did you know..."
         description={`Premium challenges include an optional spicy twist! Add to the adventures with fun, new, and suggestive challenges.`}

@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 
 import { animations, DirectionType } from '@/components/journal/animations';
 import { StepperControls } from '@/components/journal/StepperControls';
-import { PROMPTS, RESEARCH } from '@/data/questions';
+import { PROMPTS, RESEARCH } from '@/data/journal';
 
 interface PromptStepperProps {
   step: number;

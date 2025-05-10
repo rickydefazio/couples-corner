@@ -14,6 +14,19 @@ export default function Hero() {
 
   useConfettiEffect(buttonRef, isTriggered);
 
+  const handleScrollToHowItWorks = (e: React.MouseEvent) => {
+    e.preventDefault();
+
+    const element = document.getElementById('how-it-works');
+
+    if (element) {
+      const offsetPosition =
+        element.getBoundingClientRect().top + window.scrollY - 80;
+
+      window.scrollTo({ top: offsetPosition });
+    }
+  };
+
   return (
     <section className="sm:20 overflow-hidden py-20 text-center sm:py-22 md:py-24 lg:py-26">
       <div className="flex flex-col items-center pb-4 sm:pb-6">
@@ -74,7 +87,7 @@ export default function Hero() {
           <Link
             ref={buttonRef}
             onClick={() => setIsTriggered(true)}
-            href="/pricing"
+            href="/sign-up"
             className="bg-primary hover:bg-primary-dark focus:ring-primary mx-auto flex h-full w-full max-w-xs items-center justify-center rounded-full px-8 py-3 font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:mx-0"
             aria-label="Get started and view pricing"
           >
@@ -89,6 +102,7 @@ export default function Hero() {
         >
           <Link
             href="#how-it-works"
+            onClick={handleScrollToHowItWorks}
             className="border-primary text-primary hover:bg-primary/5 focus:ring-primary mx-auto flex w-full max-w-xs items-center justify-center rounded-full border px-8 py-3 font-bold shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:mx-0"
             aria-label="See how Couples Corner works"
           >

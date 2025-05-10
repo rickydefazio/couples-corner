@@ -1,7 +1,6 @@
 'use client';
 
 import { motion } from 'motion/react';
-import Link from 'next/link';
 
 export default function HowItWorks() {
   return (
@@ -59,15 +58,6 @@ export default function HowItWorks() {
               and create new memories together.
             </p>
           </div>
-        </div>
-
-        <div className="mt-12 flex justify-center">
-          <Link
-            href="/sign-up"
-            className="bg-primary hover:bg-primary-dark rounded-full px-8 py-3 font-bold text-white shadow-md transition hover:-translate-y-1 hover:shadow-lg"
-          >
-            Get Started Now
-          </Link>
         </div>
       </div>
     </motion.section>

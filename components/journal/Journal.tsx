@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 import { PromptStepper } from '@/components/journal/PromptStepper';
 import { SummaryView } from '@/components/journal/SummaryView';
-import { PROMPTS, START_YEAR } from '@/data/questions';
+import { PROMPTS } from '@/data/journal';
 
 import {
   Dialog,
@@ -17,7 +17,7 @@ import {
 
 interface JournalProps {
   isOpen?: boolean;
-  selectedYear?: number | null;
+  selectedYear: number | null;
   onClose?: () => void;
 }
 
@@ -28,7 +28,7 @@ export default function Journal({
 }: JournalProps) {
   const [open, setOpen] = useState(isOpen);
   const [answers, setAnswers] = useState<string[]>([]);
-  const [year, setYear] = useState<number>(selectedYear || START_YEAR);
+  const [year, setYear] = useState<number | null>(selectedYear);
   const [step, setStep] = useState(0);
   const [completed, setCompleted] = useState(false);
   const [direction, setDirection] = useState<'next' | 'prev'>('next');

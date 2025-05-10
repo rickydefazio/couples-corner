@@ -79,7 +79,11 @@ export default function CardFront({
               className="border-primary absolute top-3 right-3 rounded-full border-1 bg-black p-1 text-xs"
               variants={itemVariants}
             >
-              <Flame size={20} fill="currentColor" className="text-primary" />
+              <Flame
+                size={20}
+                fill="currentColor"
+                className="text-primary animate-pulse"
+              />
             </motion.div>
           )}
 
