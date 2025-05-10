@@ -2,15 +2,19 @@
 
 import { motion } from 'motion/react';
 
-export default function HowItWorks() {
+type HowItWorksProps = {
+  ref: React.RefObject<HTMLElement | null>;
+};
+
+export default function HowItWorks({ ref }: HowItWorksProps) {
   return (
     <motion.section
-      id="how-it-works"
       className="py-16"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.3 }}
       viewport={{ once: true }}
+      ref={ref}
     >
       <div className="container mx-auto max-w-5xl px-4">
         <h2 className="font-primary text-primary mb-6 text-center text-3xl text-shadow-md md:text-4xl">
