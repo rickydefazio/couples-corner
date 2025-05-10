@@ -6,6 +6,11 @@ import { useState } from 'react';
 export default function FAQ() {
   const faqItems = [
     {
+      question: 'Do you offer any discounts?',
+      answer:
+        'Yes! We currently offer a 20% discount for the first year of a Premium subscription. This is automatically applied at checkout.',
+    },
+    {
       question: 'How do I switch between Free and Premium?',
       answer:
         'You can upgrade or downgrade at any time from your account settings page, or by resubscribing to the plan you want from the pricing page.',
@@ -15,18 +20,13 @@ export default function FAQ() {
       answer: 'We accept all major credit cards, PayPal, and Apple Pay.',
     },
     {
-      question: 'Can I cancel my subscription at any time?',
-      answer: 'Yes! You can cancel your Premium subscription at any time.',
-    },
-    {
       question: 'Is there a mobile app?',
       answer:
         'No, we are currently only available on desktop; however, the web application is fully responsive and works on all devices.',
     },
     {
-      question: 'Do you offer any discounts?',
-      answer:
-        'Yes! We currently offer a 20% discount for the first year of a Premium subscription. This is automatically applied at checkout.',
+      question: 'Can I cancel my subscription at any time?',
+      answer: 'Yes! You can cancel your Premium subscription at any time.',
     },
   ];
 

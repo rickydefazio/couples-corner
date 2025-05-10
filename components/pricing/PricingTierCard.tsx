@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import Link from 'next/link';
 
 interface Feature {
   text: string;
@@ -131,20 +132,24 @@ export default function PricingTierCard({
         </ul>
       </div>
 
-      {/* TODO: Should these link to sign-up page or the checkout? */}
-      <motion.button
+      <motion.div
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1, transition: { duration: 0.3, delay: 0.3 } }}
-        className={`mt-auto w-full cursor-pointer rounded-full px-4 py-3 font-bold ${
-          isPremium
-            ? 'bg-primary hover:bg-primary-dark text-white shadow-sm'
-            : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
-        } `}
+        className="mt-auto w-full"
       >
-        {buttonText}
-      </motion.button>
+        <Link
+          href="/sign-up"
+          className={`block w-full cursor-pointer rounded-full px-4 py-3 text-center font-bold ${
+            isPremium
+              ? 'bg-primary hover:bg-primary-dark text-white shadow-sm'
+              : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+          }`}
+        >
+          {buttonText}
+        </Link>
+      </motion.div>
     </motion.div>
   );
 }
