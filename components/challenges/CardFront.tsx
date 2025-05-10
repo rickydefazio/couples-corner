@@ -1,9 +1,9 @@
-import { Check } from 'lucide-react';
+import { Check, Flame } from 'lucide-react';
 import { motion } from 'motion/react';
 import Image from 'next/image';
 
-import { Challenge } from '@/components/challenges/ChallengeCollection';
 import TagList from '@/components/challenges/TagList';
+import { type Challenge } from '@/data/challenges';
 
 interface CardFrontProps {
   challenge: Challenge;
@@ -18,7 +18,7 @@ export default function CardFront({
   isFlipping,
   onCardClick,
 }: CardFrontProps) {
-  const { title, description, tags, spice, image, completed, isPremium } =
+  const { title, description, tags, image, completed, spicy, isPremium } =
     challenge;
 
   const containerVariants = {
@@ -74,12 +74,12 @@ export default function CardFront({
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
 
-          {isPremium && (
+          {isPremium && spicy && (
             <motion.div
-              className="absolute top-3 right-3 px-3 py-1 text-xs"
+              className="border-primary absolute top-3 right-3 rounded-full border-1 bg-black p-1 text-xs"
               variants={itemVariants}
             >
-              {spice}
+              <Flame size={20} fill="currentColor" className="text-primary" />
             </motion.div>
           )}
 

@@ -2,8 +2,8 @@ import { Calendar, Quote } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 
 import { animations, DirectionType } from '@/components/journal/animations';
-import { PROMPTS, RESEARCH } from '@/components/journal/constants';
 import { StepperControls } from '@/components/journal/StepperControls';
+import { PROMPTS, RESEARCH } from '@/data/questions';
 
 interface PromptStepperProps {
   step: number;

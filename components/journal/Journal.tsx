@@ -4,9 +4,9 @@ import { BookOpen, X } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
 import { useCallback, useEffect, useState } from 'react';
 
-import { PROMPTS, START_YEAR } from '@/components/journal/constants';
 import { PromptStepper } from '@/components/journal/PromptStepper';
 import { SummaryView } from '@/components/journal/SummaryView';
+import { PROMPTS, START_YEAR } from '@/data/questions';
 
 import {
   Dialog,
