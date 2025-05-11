@@ -15,11 +15,8 @@ export default function ChallengesPage() {
     <>
       <ChallengesHeading />
       <Divider />
-
       <ChallengeCollection />
-
       <Divider />
-
       {/* Premium members should see science-backed facts about doing novel activities together */}
       <CTA
         title="Did you know..."

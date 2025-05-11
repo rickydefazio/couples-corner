@@ -22,16 +22,8 @@ export default function Hero({ scrollToHowItWorks }: HeroProps) {
     <section className="sm:20 overflow-hidden py-20 text-center sm:py-22 md:py-24 lg:py-26">
       <div className="flex flex-col items-center pb-4 sm:pb-6">
         <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={{
-            hidden: { opacity: 0, y: -20 },
-            visible: {
-              opacity: 1,
-              y: 0,
-              transition: { duration: 0.4 },
-            },
-          }}
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
           className="pb-3 md:pb-4"
         >
@@ -50,18 +42,8 @@ export default function Hero({ scrollToHowItWorks }: HeroProps) {
         />
       </h2>
       <motion.p
-        initial="hidden"
-        animate="visible"
-        variants={{
-          hidden: { opacity: 0, y: 20 },
-          visible: {
-            opacity: 1,
-            y: 0,
-            transition: {
-              duration: 0.4,
-            },
-          },
-        }}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.3 }}
         className="mx-auto max-w-2xl pb-8 text-lg text-slate-500 sm:pb-10 md:text-xl"
       >
@@ -92,7 +74,7 @@ export default function Hero({ scrollToHowItWorks }: HeroProps) {
         >
           <button
             onClick={scrollToHowItWorks}
-            className="border-primary text-primary hover:bg-primary/5 focus:ring-primary mx-auto flex w-full max-w-xs items-center justify-center rounded-full border px-8 py-3 font-bold shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:mx-0"
+            className="border-primary text-primary hover:bg-primary/5 focus:ring-primary mx-auto flex w-full max-w-xs cursor-pointer items-center justify-center rounded-full border px-8 py-3 font-bold shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:mx-0"
           >
             See How It Works
           </button>

@@ -76,11 +76,11 @@ export default function CardFront({
 
           {isPremium && spicy && (
             <motion.div
-              className="border-primary absolute top-3 right-3 rounded-full border-1 bg-black p-1 text-xs"
+              className="absolute top-3 right-3 rounded-full bg-black p-1"
               variants={itemVariants}
             >
               <Flame
-                size={20}
+                size={22}
                 fill="currentColor"
                 className="text-primary animate-pulse"
               />

@@ -1,7 +1,12 @@
+'use client';
+
 import Logo from '@/components/Logo';
+import { useUser } from '@clerk/nextjs';
 import Link from 'next/link';
 
 export default function NotFoundPage() {
+  const { isSignedIn } = useUser();
+
   return (
     <section className="flex flex-col items-center justify-center">
       <Logo />
@@ -17,7 +22,7 @@ export default function NotFoundPage() {
         own love adventure.
       </p>
       <Link
-        href="/"
+        href={isSignedIn ? '/dashboard' : '/'}
         className="bg-primary hover:bg-primary-dark flex max-w-xs items-center justify-center rounded-full px-8 py-3 text-center font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:outline active:scale-95 sm:mx-0"
       >
         Return to Home

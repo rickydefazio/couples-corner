@@ -10,7 +10,7 @@ import PricingContainer from '@/components/pricing/PricingContainer';
 import ValueProposition from '@/components/ValueProposition';
 import { useRef } from 'react';
 
-export default function HomePage() {
+export default function Home() {
   const howItWorksRef = useRef<HTMLDivElement>(null);
 
   const scrollToHowItWorks = () => {
