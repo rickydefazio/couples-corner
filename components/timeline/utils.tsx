@@ -1,3 +1,4 @@
+import { format, parseISO } from 'date-fns';
 import {
   Baby,
   CircleDollarSign,
@@ -11,41 +12,40 @@ import {
   Plane,
   Utensils,
 } from 'lucide-react';
-import { ReactNode } from 'react';
 
 export const formatDate = (dateString: string): string => {
-  const date = new Date(dateString);
-  return new Intl.DateTimeFormat('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  }).format(date);
+  const date = parseISO(dateString);
+  return format(date, 'MMMM d, yyyy');
 };
 
 // TODO: Add many more icons
-export const getCategoryIcon = (category: string): ReactNode => {
+export const getCategoryIcon = (category: string) => {
+  const iconSize = 20;
+  const iconClass = 'text-foreground';
+
   switch (category) {
     case 'romantic':
-      return <HeartPulse size={16} className="text-white" />;
+      return <HeartPulse size={iconSize} className={iconClass} />;
     case 'travel':
-      return <Plane size={16} className="text-white" />;
+      return <Plane size={iconSize} className={iconClass} />;
     case 'family':
-      return <Home size={16} className="text-white" />;
+      return <Home size={iconSize} className={iconClass} />;
     case 'financial':
-      return <CircleDollarSign size={16} className="text-white" />;
+      return <CircleDollarSign size={iconSize} className={iconClass} />;
     case 'parenting':
-      return <Baby size={16} className="text-white" />;
-    case 'commitment':
-      return <Gem size={16} className="text-white" />;
+      return <Baby size={iconSize} className={iconClass} />;
+    case 'milestone':
+      return <Gem size={iconSize} className={iconClass} />;
     case 'dinner':
-      return <Utensils size={16} className="text-white" />;
+      return <Utensils size={iconSize} className={iconClass} />;
     case 'movie':
-      return <Film size={16} className="text-white" />;
+      return <Film size={iconSize} className={iconClass} />;
     case 'music':
-      return <Music size={16} className="text-white" />;
+      return <Music size={iconSize} className={iconClass} />;
     case 'art':
-      return <PaintRoller size={16} className="text-white" />;
+      return <PaintRoller size={iconSize} className={iconClass} />;
     case 'other':
-      return <Heart size={16} className="text-white" />;
+    default:
+      return <Heart size={iconSize} className={iconClass} />;
   }
 };

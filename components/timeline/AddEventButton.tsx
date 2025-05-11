@@ -7,13 +7,19 @@ interface AddEventButtonProps {
 
 export const AddEventButton = ({ onClick }: AddEventButtonProps) => (
   <motion.button
+    initial={{ scale: 0 }}
+    animate={{ scale: 1 }}
+    transition={{
+      type: 'spring',
+      stiffness: 500,
+      damping: 30,
+    }}
     whileHover={{ scale: 1.05 }}
     whileTap={{ scale: 0.95 }}
     onClick={onClick}
-    className="bg-primary hover:bg-primary-dark mx-auto flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-white shadow-md"
+    className="bg-primary hover:bg-primary-dark absolute top-0 -left-1.5 z-10 flex cursor-pointer items-center gap-2 rounded-full px-3 py-3 text-white shadow-md"
     aria-label="Add new moment"
   >
     <Plus size={18} />
-    <span>Add Moment</span>
   </motion.button>
 );

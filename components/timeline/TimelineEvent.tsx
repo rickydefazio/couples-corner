@@ -1,91 +1,142 @@
 'use client';
 
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 
 import { TimelineEventType } from '@/components/timeline/Timeline';
+import { Collapsible, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { cn } from '@/lib/utils';
+import { AnimatePresence, motion } from 'motion/react';
 import { formatDate, getCategoryIcon } from './utils';
 
 interface TimelineEventProps {
   event: TimelineEventType;
   index: number;
+  isNew?: boolean;
 }
 
-export const TimelineEvent = ({ event, index }: TimelineEventProps) => {
-  const [isExpanded, setIsExpanded] = useState(false);
+export const TimelineEvent = ({
+  event,
+  index,
+  isNew = false,
+}: TimelineEventProps) => {
+  const [isOpen, setIsOpen] = useState(false);
   const isEven = index % 2 === 0;
 
-  const toggleEvent = () => {
-    setIsExpanded(!isExpanded);
-  };
-
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.4, delay: index * 0.1 }}
-      className={`relative mb-12 flex ${
-        isEven ? 'md:justify-end' : 'md:justify-start'
-      } flex-col justify-end md:flex-row`}
-    >
-      {/* Timeline Dot */}
-      <div className="absolute top-4 left-1/2 -mt-1 -translate-x-1/2 md:top-16">
-        <div className="bg-primary flex h-6 w-6 items-center justify-center rounded-full shadow-md">
-          {getCategoryIcon(event.category)}
-        </div>
-      </div>
+    <div className="relative mb-6 sm:mb-8 md:mb-10">
+      {/* Timeline Event Dot */}
+      <motion.div
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+        transition={{
+          type: 'spring',
+          stiffness: 500,
+          damping: 30,
+          delay: isNew ? 0.2 : 0,
+        }}
+        className="bg-primary absolute h-4 w-4 -translate-x-1/2 rounded-full shadow-md"
+      />
 
-      {/* Event Card */}
-      <div
-        className={`relative top-8 w-full rounded-lg bg-white p-4 shadow-md transition-all duration-300 hover:shadow-lg md:top-16 md:w-5/12 ${
-          isEven ? 'md:mr-8' : 'md:ml-8'
-        } mt-4 md:mt-0`}
+      <motion.div
+        initial={{ opacity: 0, y: 30, scale: isNew ? 0.95 : 1 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{
+          duration: 0.5,
+          delay: isNew ? 0.3 : 0,
+          type: 'spring',
+          stiffness: isNew ? 400 : 300,
+          damping: 20,
+        }}
+        className={`flex w-full items-center ${
+          isEven ? 'md:justify-end' : 'md:justify-start'
+        } relative`}
       >
-        <div
-          className="group cursor-pointer"
-          onClick={toggleEvent}
-          aria-expanded={isExpanded}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              toggleEvent();
-            }
-          }}
-        >
-          <div className="flex items-center justify-between">
-            <h3 className="text-primary group-hover:text-primary-dark text-xl font-bold transition-colors">
-              {event.title}
-            </h3>
-            {isExpanded ? (
-              <ChevronUp size={16} className="text-primary" />
-            ) : (
-              <ChevronDown size={16} className="text-primary" />
-            )}
-          </div>
-          <p className="mt-1 text-sm text-slate-500">
-            {formatDate(event.date)}
-          </p>
-        </div>
-
-        {/* Expanded Content */}
-        <AnimatePresence>
-          {isExpanded && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3 }}
-              className="mt-3 border-t border-slate-100 pt-3"
-            >
-              <p className="text-slate-700">{event.description}</p>
-            </motion.div>
+        <Collapsible
+          open={isOpen}
+          onOpenChange={setIsOpen}
+          className={cn(
+            'ml-6 w-full overflow-hidden rounded-xl border shadow-sm transition-all duration-300 sm:ml-8 md:ml-10 md:w-[85%]',
+            isOpen ? 'shadow-md' : '',
+            'bg-primary-light/30 border-primary',
+            isEven ? 'md:mr-10 md:ml-0' : ''
           )}
-        </AnimatePresence>
-      </div>
-    </motion.div>
+        >
+          <div
+            className={cn(
+              'flex items-center justify-between p-4 sm:p-5',
+              isOpen ? 'border-primary/20 border-b' : ''
+            )}
+          >
+            <div className="flex items-center">
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="mr-3 rounded-full bg-white p-2.5 shadow-sm sm:mr-4"
+              >
+                {getCategoryIcon(event.category)}
+              </motion.div>
+              <div>
+                <h3 className="font-primary text-shadow-primary-dark text-lg sm:text-xl md:text-2xl">
+                  {event.title}
+                </h3>
+                <p className="text-xs text-slate-600 sm:text-sm md:text-base">
+                  {formatDate(event.date)}
+                </p>
+              </div>
+            </div>
+            <CollapsibleTrigger className="cursor-pointer rounded-full p-1.5 transition-colors hover:bg-white/50">
+              <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
+                {isOpen ? (
+                  <ChevronUp className="text-primary h-4 w-4 sm:h-5 sm:w-5" />
+                ) : (
+                  <ChevronDown className="text-primary h-4 w-4 sm:h-5 sm:w-5" />
+                )}
+              </motion.div>
+            </CollapsibleTrigger>
+          </div>
+          <AnimatePresence initial={false}>
+            {isOpen && (
+              <motion.div
+                key="content"
+                initial={{ opacity: 0, height: 0 }}
+                animate={{
+                  opacity: 1,
+                  height: 'auto',
+                  transition: {
+                    height: {
+                      duration: 0.3,
+                    },
+                    opacity: {
+                      duration: 0.25,
+                      delay: 0.05,
+                    },
+                  },
+                }}
+                exit={{
+                  opacity: 0,
+                  height: 0,
+                  transition: {
+                    height: {
+                      duration: 0.3,
+                    },
+                    opacity: {
+                      duration: 0.25,
+                    },
+                  },
+                }}
+                className="overflow-hidden bg-white/80 backdrop-blur-sm"
+              >
+                <div className="p-4 sm:p-5">
+                  <p className="text-sm leading-relaxed text-slate-700 sm:text-base md:text-lg">
+                    {event.description}
+                  </p>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </Collapsible>
+      </motion.div>
+    </div>
   );
 };
