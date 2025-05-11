@@ -3,8 +3,8 @@
 import { differenceInDays, isBefore } from 'date-fns';
 import { motion } from 'motion/react';
 
+import MilestoneBadge from '@/components/dashboard/MilestoneBadge';
 import Journal from '@/components/journal/Journal';
-import MilestoneBadge from '@/components/milestones/MilestoneBadge';
 import { useRelationship } from '@/contexts/RelationshipContext';
 import { useJournal } from '@/hooks/useJournal';
 
