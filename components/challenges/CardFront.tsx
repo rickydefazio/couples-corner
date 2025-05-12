@@ -129,7 +129,7 @@ export default function CardFront({
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.95 }}
           >
-            View Details
+            Start Challenge
           </motion.button>
         </motion.div>
       </motion.div>

@@ -7,6 +7,7 @@ export interface Challenge {
   id: number;
   title: string;
   description: string;
+  authorNotes: string;
   tags: Tag[];
   spicy: boolean;
   image: string;
@@ -26,11 +27,13 @@ export const challenges: Challenge[] = [
     title: 'Sunset Adventure',
     description:
       "The day's final light guides you to a secret destination. Pack a blanket and follow the map to where the horizon meets your wildest dreams...",
+    authorNotes:
+      "Ladies and gentlemen, this is a crowd favorite. Bring your A game, because you're going to need it!",
     tags: [
       { iconName: 'MapPin', label: 'Outdoor' },
       { iconName: 'Clock', label: '3-4 Hours' },
       { iconName: 'Car', label: 'Transportation' },
-      { iconName: 'Heart', label: 'Medium Cost' },
+      { iconName: 'CircleDollarSign', label: 'Medium Cost' },
     ],
     image: '/picnic.png?height=400&width=300',
     completed: true,
@@ -64,11 +67,13 @@ export const challenges: Challenge[] = [
     title: 'Sunset Adventure',
     description:
       "The day's final light guides you to a secret destination. Pack a blanket and follow the map to where the horizon meets your wildest dreams...",
+    authorNotes:
+      "Ladies and gentlemen, this is a crowd favorite. Bring your A game, because you're going to need it!",
     tags: [
       { iconName: 'MapPin', label: 'Outdoor' },
       { iconName: 'Clock', label: '3-4 Hours' },
       { iconName: 'Car', label: 'Transportation' },
-      { iconName: 'Heart', label: 'Medium Cost' },
+      { iconName: 'CircleDollarSign', label: 'Medium Cost' },
     ],
     image: '/picnic.png?height=400&width=300',
     completed: true,
@@ -102,11 +107,13 @@ export const challenges: Challenge[] = [
     title: 'Sunset Adventure',
     description:
       "The day's final light guides you to a secret destination. Pack a blanket and follow the map to where the horizon meets your wildest dreams...",
+    authorNotes:
+      "Ladies and gentlemen, this is a crowd favorite. Bring your A game, because you're going to need it!",
     tags: [
       { iconName: 'MapPin', label: 'Outdoor' },
       { iconName: 'Clock', label: '3-4 Hours' },
       { iconName: 'Car', label: 'Transportation' },
-      { iconName: 'Heart', label: 'Medium Cost' },
+      { iconName: 'CircleDollarSign', label: 'Medium Cost' },
     ],
     image: '/picnic.png?height=400&width=300',
     completed: true,

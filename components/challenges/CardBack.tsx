@@ -1,8 +1,9 @@
 import { motion, Variants } from 'motion/react';
 
-import BadgeDisplay from '@/components/challenges/BadgeDisplay';
-import { type Challenge } from '@/components/challenges/ChallengeCollection';
 import ExpectationsList from '@/components/challenges/ExpectationList';
+import { type Challenge } from '@/data/challenges';
+import { Quote } from 'lucide-react';
+import Link from 'next/link';
 
 interface CardBackProps {
   challenge: Challenge;
@@ -17,7 +18,7 @@ export default function CardBack({
   isFlipping,
   onCardClick,
 }: CardBackProps) {
-  const { title, description, badge, expectations } = challenge;
+  const { title, authorNotes, expectations } = challenge;
 
   // Define variants for the animations
   const containerVariants: Variants = {
@@ -75,18 +76,21 @@ export default function CardBack({
             className="mb-6 line-clamp-5 text-slate-600"
             variants={itemVariants}
           >
-            {description}
+            <Quote className="mr-2 inline-block" />
+            {`"${authorNotes}"`}
           </motion.p>
 
           <motion.div variants={itemVariants}>
             <ExpectationsList expectations={expectations} />
           </motion.div>
 
-          {badge && (
-            <motion.div className="my-auto pb-2" variants={itemVariants}>
-              <BadgeDisplay badge={badge} />
-            </motion.div>
-          )}
+          <motion.p
+            variants={itemVariants}
+            className="text-foreground my-auto text-sm"
+          >
+            You will not be able to change your selection after confirming.
+            <span className="text-primary font-bold"> Have fun!</span>
+          </motion.p>
         </div>
 
         <motion.div className="flex gap-3" variants={itemVariants}>
@@ -99,13 +103,16 @@ export default function CardBack({
           >
             Back
           </motion.button>
-          <motion.button
-            className="bg-primary hover:bg-primary-dark flex-1 cursor-pointer rounded-full font-bold text-white transition"
+
+          <motion.div
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.95 }}
+            className="bg-primary hover:bg-primary-dark flex grow cursor-pointer flex-col items-center justify-center rounded-full font-bold text-white transition"
           >
-            Select
-          </motion.button>
+            <Link href={`/challenges/${challenge.id}`} className="text-center">
+              Confirm
+            </Link>
+          </motion.div>
         </motion.div>
       </motion.div>
     </motion.div>

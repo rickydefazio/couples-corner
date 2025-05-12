@@ -1,0 +1,196 @@
+import { ArrowLeft } from 'lucide-react';
+import { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+
+import IconSelector from '@/components/IconSelector';
+import { challenges } from '@/data/challenges';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: { id: string };
+}): Promise<Metadata> {
+  const challenge = challenges.find((c) => c.id === parseInt(params.id));
+
+  if (!challenge) {
+    return {
+      title: 'Challenge Not Found | Couples Corner',
+    };
+  }
+
+  return {
+    title: `${challenge.title} | Couples Corner`,
+    description: challenge.description,
+  };
+}
+
+export default function ChallengePage({ params }: { params: { id: string } }) {
+  const challenge = challenges.find((c) => c.id === parseInt(params.id));
+
+  if (!challenge) notFound();
+
+  const {
+    title,
+    description,
+    authorNotes,
+    tags,
+    image,
+    spicy,
+    isPremium,
+    expectations,
+    backstory,
+    duration,
+    supplies,
+    instructions,
+  } = challenge;
+
+  return (
+    <div className="mx-auto max-w-4xl">
+      {/* Back button */}
+      <Link
+        href="/challenges"
+        className="text-primary hover:text-primary-dark mb-6 inline-flex items-center transition-colors"
+      >
+        <ArrowLeft className="mr-2 h-4 w-4" />
+        <span>Back to Challenges</span>
+      </Link>
+
+      {/* Hero section */}
+      <div className="relative mb-8 h-72 w-full overflow-hidden rounded-xl md:h-96">
+        <Image
+          src={image}
+          alt={title}
+          fill
+          className="object-cover"
+          priority
+          sizes="(max-width: 768px) 100vw, 768px"
+        />
+
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+
+        <div className="absolute right-0 bottom-0 left-0 flex flex-col p-6">
+          <h1 className="font-primary mb-2 text-3xl text-white text-shadow-sm md:text-5xl">
+            {title}
+          </h1>
+
+          <div className="mb-2 flex flex-wrap gap-2">
+            {tags.map((tag, index) => (
+              <div
+                key={index}
+                className="flex items-center rounded-full bg-white/20 px-3 py-1 text-sm text-white backdrop-blur-sm"
+              >
+                <IconSelector iconName={tag.iconName} />
+                <span className="ml-2">{tag.label}</span>
+              </div>
+            ))}
+          </div>
+
+          {isPremium && (
+            <div className="mt-2">
+              <span className="bg-primary rounded-full px-3 py-1 text-sm font-bold text-white">
+                Premium
+              </span>
+              {spicy && (
+                <span className="text-primary ml-2 rounded-full bg-black px-3 py-1 text-sm font-bold">
+                  Spicy
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Main content */}
+      <div className="space-y-8 rounded-xl bg-white p-6 shadow-md md:p-8">
+        {/* Description */}
+        <div>
+          <p className="text-lg text-slate-700 italic">{description}</p>
+        </div>
+
+        {/* Author Notes (if available) */}
+        {authorNotes && (
+          <div className="border-primary rounded-lg border-l-4 bg-slate-50 p-4">
+            <h3 className="text-primary mb-2 font-bold">From the Author</h3>
+            <p className="text-slate-600">{authorNotes}</p>
+          </div>
+        )}
+
+        {/* Backstory */}
+        <div>
+          <h2 className="font-primary text-primary mb-3 text-2xl">
+            About This Challenge
+          </h2>
+          <p className="text-slate-600">{backstory}</p>
+        </div>
+
+        {/* Duration */}
+        <div>
+          <h2 className="font-primary text-primary mb-3 text-2xl">Duration</h2>
+          <div className="flex items-center">
+            <IconSelector iconName="Clock" />
+            <p className="ml-2 text-slate-600">{duration}</p>
+          </div>
+        </div>
+
+        {/* Expectations */}
+        <div>
+          <h2 className="font-primary text-primary mb-3 text-2xl">
+            What to Expect
+          </h2>
+          <ul className="space-y-2">
+            {expectations.map((expectation, index) => (
+              <li key={index} className="flex items-start">
+                <span className="bg-primary mt-2 mr-2 inline-block h-2 w-2 rounded-full"></span>
+                <span className="text-slate-600">{expectation}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Supplies */}
+        <div>
+          <h2 className="font-primary text-primary mb-3 text-2xl">
+            What You'll Need
+          </h2>
+          <div className="flex flex-wrap gap-3">
+            {supplies.map((supply, index) => (
+              <div
+                key={index}
+                className="flex items-center rounded-full bg-slate-100 px-4 py-2"
+              >
+                <IconSelector iconName={supply.iconName} />
+                <span className="ml-2 text-slate-700">{supply.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Instructions */}
+        <div>
+          <h2 className="font-primary text-primary mb-3 text-2xl">
+            Instructions
+          </h2>
+          <ol className="space-y-4">
+            {instructions.map((instruction, index) => (
+              <li key={index} className="flex items-start">
+                <span className="bg-primary mt-0.5 mr-3 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full text-white">
+                  {index + 1}
+                </span>
+                <p className="text-slate-600">{instruction}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {/* Actions */}
+        <div className="flex flex-col justify-center gap-4 pt-4 sm:flex-row">
+          <button className="bg-primary hover:bg-primary-dark flex-1 cursor-pointer rounded-full px-6 py-3 font-bold text-white transition sm:flex-initial">
+            Challenge Completed
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
