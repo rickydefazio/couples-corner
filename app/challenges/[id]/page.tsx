@@ -10,9 +10,11 @@ import { challenges } from '@/data/challenges';
 export async function generateMetadata({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }): Promise<Metadata> {
-  const challenge = challenges.find((c) => c.id === parseInt(params.id));
+  const { id } = await params;
+
+  const challenge = challenges.find((c) => c.id === parseInt(id));
 
   if (!challenge) {
     return {
@@ -26,8 +28,14 @@ export async function generateMetadata({
   };
 }
 
-export default function ChallengePage({ params }: { params: { id: string } }) {
-  const challenge = challenges.find((c) => c.id === parseInt(params.id));
+export default async function ChallengePage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+
+  const challenge = challenges.find((c) => c.id === parseInt(id));
 
   if (!challenge) notFound();
 
