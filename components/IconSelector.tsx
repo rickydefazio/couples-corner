@@ -13,17 +13,17 @@ const IconSelector: React.FC<{ iconName: string; className?: string }> = ({
 }) => {
   switch (iconName) {
     case 'MapPin':
-      return <MapPin size={16} />;
+      return <MapPin size={16} className={className} />;
     case 'Clock':
-      return <Clock size={16} />;
+      return <Clock size={16} className={className} />;
     case 'Car':
-      return <Car size={16} />;
+      return <Car size={16} className={className} />;
     case 'Heart':
-      return <Heart size={16} />;
+      return <Heart size={16} className={className} />;
     case 'CircleDollarSign':
-      return <CircleDollarSign size={16} />;
+      return <CircleDollarSign size={16} className={className} />;
     default:
-      return <Gift size={16} />;
+      return <Gift size={16} className={className} />;
   }
 };
 

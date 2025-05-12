@@ -1,4 +1,4 @@
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, CheckCircle } from 'lucide-react';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -134,12 +134,11 @@ export default async function ChallengePage({
         </div>
 
         {/* Duration */}
-        <div>
-          <h2 className="font-primary text-primary mb-3 text-2xl">Duration</h2>
-          <div className="flex items-center">
-            <IconSelector iconName="Clock" />
-            <p className="ml-2 text-slate-600">{duration}</p>
-          </div>
+        <div className="flex items-center">
+          <IconSelector iconName="Clock" className="text-primary" />
+          <p className="ml-2 font-bold text-slate-600">
+            Estimated Duration: {duration}
+          </p>
         </div>
 
         {/* Expectations */}
@@ -192,9 +191,20 @@ export default async function ChallengePage({
           </ol>
         </div>
 
-        {/* Actions */}
-        <div className="flex flex-col justify-center gap-4 pt-4 sm:flex-row">
-          <button className="bg-primary hover:bg-primary-dark flex-1 cursor-pointer rounded-full px-6 py-3 font-bold text-white transition sm:flex-initial">
+        {/* TODO: update record in DB when user completes challenge */}
+        <div className="flex flex-col items-center justify-center gap-4 pt-4">
+          <div className="flex flex-col gap-2">
+            <h2 className="text-primary font-primary text-left text-2xl">
+              Challenge Completion
+            </h2>
+            <p className="text-slate-600">
+              Complete this challenge together and share your experience with
+              us. Your feedback helps us create better challenges!
+            </p>
+          </div>
+
+          <button className="inline-flex w-fit cursor-pointer items-center rounded-full bg-green-500 px-6 py-3 font-bold text-white transition hover:bg-green-600">
+            <CheckCircle className="mr-2 h-5 w-5" />
             Challenge Completed
           </button>
         </div>
