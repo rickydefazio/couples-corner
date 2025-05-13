@@ -1,0 +1,46 @@
+import Icon from '@/components/Icon';
+import { ChallengeType } from '@/data/challenges';
+import Image from 'next/image';
+
+export default function HeroSection({
+  title,
+  tags,
+  image,
+}: {
+  title: string;
+  tags: ChallengeType['tags'];
+  image: string;
+}) {
+  return (
+    <div className="group relative mb-8 h-72 w-full overflow-hidden rounded-xl shadow-lg transition-all duration-500 hover:shadow-xl md:h-96">
+      <Image
+        src={image}
+        alt={title}
+        fill
+        className="object-cover transition-transform duration-700 group-hover:scale-105"
+        priority
+        sizes="(max-width: 768px) 100vw, 768px"
+      />
+
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+
+      <div className="absolute right-0 bottom-0 left-0 flex flex-col p-6">
+        <h1 className="font-primary text-shadow mb-2 text-3xl tracking-wide text-white md:text-5xl">
+          {title}
+        </h1>
+
+        <div className="mb-2 flex flex-wrap gap-2">
+          {tags.map((tag, index) => (
+            <div
+              key={index}
+              className="flex cursor-default items-center rounded-full bg-white/30 px-3 py-1 text-sm text-white shadow-sm backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-white/40"
+            >
+              <Icon name={tag.iconName} />
+              <span className="ml-2">{tag.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
