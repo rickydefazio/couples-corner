@@ -1,45 +1,12 @@
 'use client';
 
+import { testimonials } from '@/data/testimonials';
 import useEmblaCarousel from 'embla-carousel-react';
 import { Star, StarHalf } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useCallback, useEffect, useState } from 'react';
 
-type Testimonial = {
-  quote: string;
-  author: string;
-  isPremiumMember: boolean;
-  rating: number; // Out of 5
-  yearsTogether: number;
-};
-
 export default function TestimonialCarousel() {
-  const testimonials: Testimonial[] = [
-    {
-      quote: 'Premium tier has been a relationship game-changer for us!',
-      author: 'Riccardo & Asmara',
-      isPremiumMember: true,
-      rating: 5,
-      yearsTogether: 3,
-    },
-    {
-      quote:
-        'We love the monthly challenges! They keep us connected and bring a lot of laughs.',
-      author: 'Paul & Isabelle',
-      isPremiumMember: true,
-      rating: 4.5,
-      yearsTogether: 10,
-    },
-    {
-      quote:
-        'The couple challenges have brought so much joy to our relationship.',
-      author: 'Renee & Chris',
-      isPremiumMember: true,
-      rating: 5,
-      yearsTogether: 5,
-    },
-  ];
-
   const displayedTestimonials = testimonials.filter(
     (testimonial) => testimonial.rating >= 4
   );

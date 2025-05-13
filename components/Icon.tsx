@@ -1,13 +1,16 @@
 import type { LucideIcon, LucideProps } from 'lucide-react';
 import {
   BarChart,
+  Calendar,
   Car,
+  Check,
   CircleDollarSign,
   Clock,
   Gift,
   Heart,
   HeartPulse,
   House,
+  ListCheck,
   MapPin,
   Plane,
 } from 'lucide-react';
@@ -24,6 +27,9 @@ const iconComponents: Record<string, LucideIcon> = {
   Plane,
   Gift,
   House,
+  Check,
+  Calendar,
+  ListCheck,
   // Add more as needed
 };
 

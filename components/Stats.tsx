@@ -1,35 +1,11 @@
 'use client';
 
-import { Award, Calendar, Clock, Heart } from 'lucide-react';
 import { motion } from 'motion/react';
 
 import SingleStat from '@/components/SingleStat';
+import { stats } from '@/data/stats';
 
 const Stats = () => {
-  // TODO: Pull values from the database
-  const stats = [
-    {
-      value: 10762,
-      label: 'Happy Couples',
-      icon: <Heart className="h-8 w-8" />,
-    },
-    {
-      value: 3459,
-      label: 'Milestones Celebrated',
-      icon: <Calendar className="h-8 w-8" />,
-    },
-    {
-      value: 722,
-      label: 'Challenges Completed',
-      icon: <Award className="h-8 w-8" />,
-    },
-    {
-      value: 4295,
-      label: 'Badges Earned',
-      icon: <Clock className="h-8 w-8" />,
-    },
-  ];
-
   return (
     <motion.section
       className="py-8"
@@ -51,7 +27,7 @@ const Stats = () => {
               key={index}
               value={stat.value}
               label={stat.label}
-              icon={stat.icon}
+              iconName={stat.iconName}
               index={index}
             />
           ))}

@@ -1,16 +1,16 @@
 import { motion } from 'motion/react';
-import React from 'react';
 
 import CountUp from '@/components/CountUp';
+import Icon from '@/components/Icon';
 
 interface StatProps {
   value: number;
   label: string;
-  icon: React.ReactNode;
+  iconName: string;
   index: number;
 }
 
-const SingleStat = ({ value, label, icon, index }: StatProps) => {
+const SingleStat = ({ value, label, iconName, index }: StatProps) => {
   return (
     <motion.div
       className="flex min-w-[140px] flex-1 flex-col items-center rounded-lg bg-white p-6 text-center shadow-lg hover:shadow-xl"
@@ -27,7 +27,7 @@ const SingleStat = ({ value, label, icon, index }: StatProps) => {
         className="to-primary/10 mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-white text-slate-700"
         whileHover={{ scale: 1.1, rotate: 5 }}
       >
-        {icon}
+        <Icon name={iconName} className="h-8 w-8" />
       </motion.div>
       <motion.h3
         className="text-primary font-primary text-4xl font-bold"
