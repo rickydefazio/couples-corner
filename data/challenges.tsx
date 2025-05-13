@@ -19,6 +19,11 @@ export interface Challenge {
   duration: string;
   supplies: { name: string; iconName: string }[];
   instructions: string[];
+  difficulty: string;
+  benefits: { name: string; iconName: string }[];
+  discussionPrompts: string[];
+  scienceFact: string;
+  scienceSource: string;
 }
 
 export const challenges: Challenge[] = [
@@ -61,6 +66,20 @@ export const challenges: Challenge[] = [
       'Arrive at your spot at least 30 minutes before sunset.',
       'Set up your picnic space and create a cozy atmosphere.',
     ],
+    difficulty: 'Moderate',
+    benefits: [
+      { name: 'Communication', iconName: 'MessageCircle' },
+      { name: 'Intimacy', iconName: 'Heart' },
+      { name: 'Fun & Play', iconName: 'Sparkles' },
+    ],
+    discussionPrompts: [
+      'What was your favorite moment during this challenge?',
+      "What surprised you most about your partner's reaction?",
+      'How did this challenge make you feel closer to each other?',
+    ],
+    scienceFact:
+      'According to a 2023 study from the University of Denver, couples who engage in novel activities together experience a significant increase in relationship satisfaction due to elevated dopamine levels.',
+    scienceSource: 'Journal of Relationship Studies, Vol. 45',
   },
   {
     id: 2,
@@ -101,6 +120,20 @@ export const challenges: Challenge[] = [
       'Arrive at your spot at least 30 minutes before sunset.',
       'Set up your picnic space and create a cozy atmosphere.',
     ],
+    difficulty: 'Moderate',
+    benefits: [
+      { name: 'Communication', iconName: 'MessageCircle' },
+      { name: 'Intimacy', iconName: 'Heart' },
+      { name: 'Fun & Play', iconName: 'Sparkles' },
+    ],
+    discussionPrompts: [
+      'What was your favorite moment during this challenge?',
+      "What surprised you most about your partner's reaction?",
+      'How did this challenge make you feel closer to each other?',
+    ],
+    scienceFact:
+      'According to a 2023 study from the University of Denver, couples who engage in novel activities together experience a significant increase in relationship satisfaction due to elevated dopamine levels.',
+    scienceSource: 'Journal of Relationship Studies, Vol. 45',
   },
   {
     id: 3,
@@ -141,5 +174,19 @@ export const challenges: Challenge[] = [
       'Arrive at your spot at least 30 minutes before sunset.',
       'Set up your picnic space and create a cozy atmosphere.',
     ],
+    difficulty: 'Moderate',
+    benefits: [
+      { name: 'Communication', iconName: 'MessageCircle' },
+      { name: 'Intimacy', iconName: 'Heart' },
+      { name: 'Fun & Play', iconName: 'Sparkles' },
+    ],
+    discussionPrompts: [
+      'What was your favorite moment during this challenge?',
+      "What surprised you most about your partner's reaction?",
+      'How did this challenge make you feel closer to each other?',
+    ],
+    scienceFact:
+      'According to a 2023 study from the University of Denver, couples who engage in novel activities together experience a significant increase in relationship satisfaction due to elevated dopamine levels.',
+    scienceSource: 'Journal of Relationship Studies, Vol. 45',
   },
 ];

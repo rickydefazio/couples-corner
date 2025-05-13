@@ -42,16 +42,19 @@ export default async function ChallengePage({
   const {
     title,
     description,
-    authorNotes,
     tags,
     image,
     spicy,
     isPremium,
-    expectations,
     backstory,
     duration,
     supplies,
     instructions,
+    difficulty,
+    benefits,
+    discussionPrompts,
+    scienceFact,
+    scienceSource,
   } = challenge;
 
   return (
@@ -117,15 +120,33 @@ export default async function ChallengePage({
           <p className="text-lg text-slate-700 italic">{description}</p>
         </div>
 
-        {/* Author Notes (if available) */}
-        {authorNotes && (
-          <div className="border-primary rounded-lg border-l-4 bg-slate-50 p-4">
-            <h3 className="text-primary mb-2 font-bold">From the Author</h3>
-            <p className="text-slate-600">{authorNotes}</p>
+        {/* Key practical information section */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {/* Duration */}
+          <div className="flex items-center">
+            <IconSelector iconName="Clock" className="text-primary" />
+            <p className="ml-2 font-bold text-slate-600">
+              Estimated Duration: {duration}
+            </p>
           </div>
-        )}
 
-        {/* Backstory */}
+          {/* Difficulty */}
+          <div className="flex items-center">
+            <IconSelector iconName="BarChart" className="text-primary" />
+            <p className="ml-2 font-bold text-slate-600">
+              Difficulty: {difficulty}
+            </p>
+          </div>
+        </div>
+
+        {/* Relationship Science Fact - Positioned early to provide context */}
+        <div className="rounded-lg border-l-4 border-blue-500 bg-blue-50 p-4">
+          <h3 className="mb-2 font-bold text-blue-700">Relationship Science</h3>
+          <p className="text-slate-600">{scienceFact}</p>
+          <p className="mt-2 text-xs text-slate-500">Source: {scienceSource}</p>
+        </div>
+
+        {/* Backstory - Positioned earlier as context for the activity */}
         <div>
           <h2 className="font-primary text-primary mb-3 text-2xl">
             About This Challenge
@@ -133,66 +154,92 @@ export default async function ChallengePage({
           <p className="text-slate-600">{backstory}</p>
         </div>
 
-        {/* Duration */}
-        <div className="flex items-center">
-          <IconSelector iconName="Clock" className="text-primary" />
-          <p className="ml-2 font-bold text-slate-600">
-            Estimated Duration: {duration}
-          </p>
-        </div>
-
-        {/* Expectations */}
+        {/* Relationship Benefits Section */}
         <div>
           <h2 className="font-primary text-primary mb-3 text-2xl">
-            What to Expect
-          </h2>
-          <ul className="space-y-2">
-            {expectations.map((expectation, index) => (
-              <li key={index} className="flex items-start">
-                <span className="bg-primary mt-2 mr-2 inline-block h-2 w-2 rounded-full"></span>
-                <span className="text-slate-600">{expectation}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Supplies */}
-        <div>
-          <h2 className="font-primary text-primary mb-3 text-2xl">
-            What You'll Need
+            Relationship Benefits
           </h2>
           <div className="flex flex-wrap gap-3">
-            {supplies.map((supply, index) => (
+            {benefits.map((benefit, index) => (
               <div
                 key={index}
                 className="flex items-center rounded-full bg-slate-100 px-4 py-2"
               >
-                <IconSelector iconName={supply.iconName} />
-                <span className="ml-2 text-slate-700">{supply.name}</span>
+                <IconSelector iconName={benefit.iconName} />
+                <span className="ml-2 text-slate-700">{benefit.name}</span>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Instructions */}
+        {/* Supplies - Converted to an interactive checklist */}
+        <div>
+          <h2 className="font-primary text-primary mb-3 text-2xl">
+            What You'll Need
+          </h2>
+          <div className="space-y-3">
+            {supplies.map((supply, index) => (
+              <div
+                key={index}
+                className="flex items-center rounded-full bg-slate-50 p-3"
+              >
+                <input
+                  type="checkbox"
+                  id={`supply-${index}`}
+                  className="text-primary focus:ring-primary h-5 w-5 rounded border-slate-300"
+                />
+                <label
+                  htmlFor={`supply-${index}`}
+                  className="ml-3 flex flex-1 cursor-pointer items-center"
+                >
+                  <IconSelector
+                    iconName={supply.iconName}
+                    className="text-primary mr-2"
+                  />
+                  <span className="text-slate-700">{supply.name}</span>
+                </label>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Instructions - Core value of the page */}
+
         <div>
           <h2 className="font-primary text-primary mb-3 text-2xl">
             Instructions
           </h2>
           <ol className="space-y-4">
             {instructions.map((instruction, index) => (
-              <li key={index} className="flex items-start">
-                <span className="bg-primary mt-0.5 mr-3 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full text-white">
+              <li key={index} className="flex items-center">
+                <span className="bg-primary mr-3 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full text-white">
                   {index + 1}
                 </span>
+
                 <p className="text-slate-600">{instruction}</p>
               </li>
             ))}
           </ol>
         </div>
 
-        {/* TODO: update record in DB when user completes challenge */}
-        <div className="flex flex-col items-center justify-center gap-4 pt-4">
+        {/* Discussion Prompts - Enhances the experience */}
+        <div>
+          <h2 className="font-primary text-primary mb-3 text-2xl">
+            Discussion Prompts
+          </h2>
+          <ul className="space-y-3">
+            {discussionPrompts.map((prompt, index) => (
+              <li key={index} className="rounded-lg bg-slate-50 p-4">
+                <p className="text-slate-700 italic">"{prompt}"</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <hr />
+
+        {/* Challenge Completion */}
+        <div className="flex flex-col items-center justify-center gap-4 pt-2">
           <div className="flex flex-col gap-2">
             <h2 className="text-primary font-primary text-left text-2xl">
               Challenge Completion
