@@ -3,8 +3,8 @@ interface Tag {
   label: string;
 }
 
-export interface Challenge {
-  id: number;
+export interface ChallengeType {
+  id: string;
   title: string;
   description: string;
   authorNotes: string;
@@ -26,9 +26,9 @@ export interface Challenge {
   scienceSource: string;
 }
 
-export const challenges: Challenge[] = [
+export const challenges: ChallengeType[] = [
   {
-    id: 1,
+    id: '1',
     title: 'Sunset Adventure',
     description:
       "The day's final light guides you to a secret destination. Pack a blanket and follow the map to where the horizon meets your wildest dreams...",
@@ -78,7 +78,7 @@ export const challenges: Challenge[] = [
     scienceSource: 'Journal of Relationship Studies, Vol. 45',
   },
   {
-    id: 2,
+    id: '2',
     title: 'Sunset Adventure',
     description:
       "The day's final light guides you to a secret destination. Pack a blanket and follow the map to where the horizon meets your wildest dreams...",
@@ -128,7 +128,7 @@ export const challenges: Challenge[] = [
     scienceSource: 'Journal of Relationship Studies, Vol. 45',
   },
   {
-    id: 3,
+    id: '3',
     title: 'Sunset Adventure',
     description:
       "The day's final light guides you to a secret destination. Pack a blanket and follow the map to where the horizon meets your wildest dreams...",
