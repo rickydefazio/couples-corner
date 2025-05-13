@@ -90,7 +90,7 @@ export default function PricingTierCard({
             <span className="ml-1 text-sm text-slate-700">/month</span>
             {isYearly && (
               <span className="ml-1.5 inline-block text-sm font-medium text-emerald-600">
-                ($47.99 billed annually)
+                ($69.99 billed annually)
               </span>
             )}
           </>
