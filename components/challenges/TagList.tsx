@@ -1,4 +1,4 @@
-import IconSelector from '@/components/IconSelector';
+import { Icon } from '@/components/Icon';
 import { motion } from 'motion/react';
 
 interface Tag {
@@ -32,7 +32,7 @@ export default function TagList({ tags }: TagListProps) {
           whileHover="hover"
           initial="initial"
         >
-          <IconSelector iconName={tag.iconName} />
+          <Icon name={tag.iconName} />
           <span>{tag.label}</span>
         </motion.div>
       ))}

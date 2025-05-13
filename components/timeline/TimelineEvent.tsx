@@ -3,11 +3,12 @@
 import { ChevronDown, ChevronUp, X } from 'lucide-react';
 import { useState } from 'react';
 
-import { TimelineEventType } from '@/components/timeline/Timeline';
+import { Icon } from '@/components/Icon';
+
 import { Collapsible, CollapsibleTrigger } from '@/components/ui/collapsible';
-import { cn } from '@/lib/utils';
+import { TimelineEventType } from '@/data/timeline';
+import { cn, formatDate, mapCategoryToIconName } from '@/lib/utils';
 import { AnimatePresence, motion } from 'motion/react';
-import { formatDate, getCategoryIcon } from './utils';
 
 interface TimelineEventProps {
   event: TimelineEventType;
@@ -74,7 +75,7 @@ export const TimelineEvent = ({
                 whileTap={{ scale: 0.95 }}
                 className="mr-3 rounded-full bg-white p-2.5 shadow-sm sm:mr-4"
               >
-                {getCategoryIcon(event.category)}
+                <Icon name={mapCategoryToIconName(event.category)} />
               </motion.div>
               <div>
                 <h3 className="font-primary text-shadow-primary-dark text-lg sm:text-xl md:text-2xl">

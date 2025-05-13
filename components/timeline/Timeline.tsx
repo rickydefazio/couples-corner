@@ -5,45 +5,12 @@ import { AddEventButton } from '@/components/timeline/AddEventButton';
 import { EventForm } from '@/components/timeline/EventForm';
 import { Header } from '@/components/timeline/Header';
 import { TimelineEvent } from '@/components/timeline/TimelineEvent';
+import { timelineEvents, TimelineEventType } from '@/data/timeline';
 
 import { useState } from 'react';
 
-export interface TimelineEventType {
-  id: string;
-  date: string; // ISO date string
-  title: string;
-  category: string;
-  description: string;
-}
-
-export const defaultEvents: TimelineEventType[] = [
-  {
-    id: '1',
-    date: '2022-07-30',
-    title: 'First Date',
-    category: 'romantic',
-    description:
-      'We met at Barnes and Noble. Exploring the store together until we found a cozy corner to sit and talk. We decided to go to a local ice rink. We skated and laughed, and we knew we had to see each other again.',
-  },
-  {
-    id: '2',
-    date: '2022-09-08',
-    title: 'First Vacation Together',
-    category: 'travel',
-    description: 'Our trip to the waterpark. We had a great time together.',
-  },
-  {
-    id: '3',
-    date: '2023-09-01',
-    title: 'Moved In Together',
-    category: 'family',
-    description:
-      'Combining our lives into one home. So many boxes, but worth every minute.',
-  },
-];
-
 export const Timeline = () => {
-  const [events, setEvents] = useState<TimelineEventType[]>(defaultEvents);
+  const [events, setEvents] = useState<TimelineEventType[]>(timelineEvents);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [newEvent, setNewEvent] = useState<Partial<TimelineEventType>>({});
 

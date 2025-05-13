@@ -1,8 +1,7 @@
 'use client';
 
-import { CalendarHeart, Gift } from 'lucide-react';
+import { Icon } from '@/components/Icon';
 import { motion } from 'motion/react';
-import React from 'react';
 
 // Types for our memory entries
 interface MemoryEntry {
@@ -25,16 +24,6 @@ const memory: MemoryEntry = {
   iconType: 'gift',
 };
 
-const IconSelector: React.FC<{ type: string }> = ({ type }) => {
-  switch (type) {
-    case 'gift':
-      return <Gift className="text-primary h-6 w-6" />;
-    case 'calendar':
-    default:
-      return <CalendarHeart className="text-primary h-6 w-6" />;
-  }
-};
-
 // TODO: Should this component appear on the dashboard, or should it be a modal that appears when the user logs into their account and they have a memory to remember?
 export default function Memory() {
   return (
@@ -49,7 +38,7 @@ export default function Memory() {
         <div className="relative bg-gradient-to-r from-red-50 to-red-50/50 p-6 pb-8">
           <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 transform">
             <div className="rounded-full border-2 border-red-100 bg-white p-2 shadow-sm">
-              <IconSelector type={memory.iconType} />
+              <Icon name={memory.iconType} />
             </div>
           </div>
 

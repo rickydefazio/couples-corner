@@ -17,10 +17,10 @@ export interface Challenge {
   expectations: string[];
   backstory: string;
   duration: string;
-  supplies: { name: string; iconName: string }[];
+  supplies: string[];
   instructions: string[];
   difficulty: string;
-  benefits: { name: string; iconName: string }[];
+  benefits: string[];
   discussionPrompts: string[];
   scienceFact: string;
   scienceSource: string;
@@ -54,10 +54,10 @@ export const challenges: Challenge[] = [
       "In the hustle of daily life, it's easy to forget the simple joys of being together. This challenge invites you both to slow down, disconnect from the digital world, and reconnect with each other against the backdrop of a stunning sunset. Find a special spot, share a meal, and create memories that will last long after the sun dips below the horizon.",
     duration: '3-4 hours',
     supplies: [
-      { name: 'Picnic blanket', iconName: 'MapPin' },
-      { name: 'Favorite foods and drinks', iconName: 'Heart' },
-      { name: 'Music player', iconName: 'Music' },
-      { name: 'Transportation', iconName: 'Car' },
+      'Picnic blanket',
+      'Favorite foods and drinks',
+      'Music player',
+      'Transportation',
     ],
     instructions: [
       'Research and choose a scenic location with a good view of the sunset.',
@@ -67,11 +67,7 @@ export const challenges: Challenge[] = [
       'Set up your picnic space and create a cozy atmosphere.',
     ],
     difficulty: 'Moderate',
-    benefits: [
-      { name: 'Communication', iconName: 'MessageCircle' },
-      { name: 'Intimacy', iconName: 'Heart' },
-      { name: 'Fun & Play', iconName: 'Sparkles' },
-    ],
+    benefits: ['Communication', 'Intimacy', 'Fun & Play'],
     discussionPrompts: [
       'What was your favorite moment during this challenge?',
       "What surprised you most about your partner's reaction?",
@@ -108,10 +104,10 @@ export const challenges: Challenge[] = [
       "In the hustle of daily life, it's easy to forget the simple joys of being together. This challenge invites you both to slow down, disconnect from the digital world, and reconnect with each other against the backdrop of a stunning sunset. Find a special spot, share a meal, and create memories that will last long after the sun dips below the horizon.",
     duration: '3-4 hours',
     supplies: [
-      { name: 'Picnic blanket', iconName: 'MapPin' },
-      { name: 'Favorite foods and drinks', iconName: 'Heart' },
-      { name: 'Music player', iconName: 'Music' },
-      { name: 'Transportation', iconName: 'Car' },
+      'Picnic blanket',
+      'Favorite foods and drinks',
+      'Music player',
+      'Transportation',
     ],
     instructions: [
       'Research and choose a scenic location with a good view of the sunset.',
@@ -121,11 +117,7 @@ export const challenges: Challenge[] = [
       'Set up your picnic space and create a cozy atmosphere.',
     ],
     difficulty: 'Moderate',
-    benefits: [
-      { name: 'Communication', iconName: 'MessageCircle' },
-      { name: 'Intimacy', iconName: 'Heart' },
-      { name: 'Fun & Play', iconName: 'Sparkles' },
-    ],
+    benefits: ['Communication', 'Intimacy', 'Fun & Play'],
     discussionPrompts: [
       'What was your favorite moment during this challenge?',
       "What surprised you most about your partner's reaction?",
@@ -162,10 +154,10 @@ export const challenges: Challenge[] = [
       "In the hustle of daily life, it's easy to forget the simple joys of being together. This challenge invites you both to slow down, disconnect from the digital world, and reconnect with each other against the backdrop of a stunning sunset. Find a special spot, share a meal, and create memories that will last long after the sun dips below the horizon.",
     duration: '3-4 hours',
     supplies: [
-      { name: 'Picnic blanket', iconName: 'MapPin' },
-      { name: 'Favorite foods and drinks', iconName: 'Heart' },
-      { name: 'Music player', iconName: 'Music' },
-      { name: 'Transportation', iconName: 'Car' },
+      'Picnic blanket',
+      'Favorite foods and drinks',
+      'Music player',
+      'Transportation',
     ],
     instructions: [
       'Research and choose a scenic location with a good view of the sunset.',
@@ -175,11 +167,7 @@ export const challenges: Challenge[] = [
       'Set up your picnic space and create a cozy atmosphere.',
     ],
     difficulty: 'Moderate',
-    benefits: [
-      { name: 'Communication', iconName: 'MessageCircle' },
-      { name: 'Intimacy', iconName: 'Heart' },
-      { name: 'Fun & Play', iconName: 'Sparkles' },
-    ],
+    benefits: ['Communication', 'Intimacy', 'Fun & Play'],
     discussionPrompts: [
       'What was your favorite moment during this challenge?',
       "What surprised you most about your partner's reaction?",
