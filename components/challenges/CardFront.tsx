@@ -1,4 +1,4 @@
-import { Check, Flame } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { motion } from 'motion/react';
 import Image from 'next/image';
 
@@ -18,8 +18,7 @@ export default function CardFront({
   isFlipping,
   onCardClick,
 }: CardFrontProps) {
-  const { title, description, tags, image, completed, spicy, isPremium } =
-    challenge;
+  const { title, description, tags, image, completed } = challenge;
 
   const containerVariants = {
     hidden: {},
@@ -73,19 +72,6 @@ export default function CardFront({
             priority
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
-
-          {isPremium && spicy && (
-            <motion.div
-              className="absolute top-3 right-3 rounded-full bg-black p-1"
-              variants={itemVariants}
-            >
-              <Flame
-                size={22}
-                fill="currentColor"
-                className="text-primary animate-pulse"
-              />
-            </motion.div>
-          )}
 
           {completed && (
             <motion.div

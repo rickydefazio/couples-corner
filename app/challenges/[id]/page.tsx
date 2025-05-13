@@ -44,8 +44,6 @@ export default async function ChallengePage({
     description,
     tags,
     image,
-    spicy,
-    isPremium,
     backstory,
     duration,
     supplies,
@@ -97,19 +95,6 @@ export default async function ChallengePage({
               </div>
             ))}
           </div>
-
-          {isPremium && (
-            <div className="mt-2">
-              <span className="bg-primary rounded-full px-3 py-1 text-sm font-bold text-white">
-                Premium
-              </span>
-              {spicy && (
-                <span className="text-primary ml-2 rounded-full bg-black px-3 py-1 text-sm font-bold">
-                  Spicy
-                </span>
-              )}
-            </div>
-          )}
         </div>
       </div>
 
