@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp, X } from 'lucide-react';
 import { useState } from 'react';
 
 import { TimelineEventType } from '@/components/timeline/Timeline';
@@ -64,7 +64,7 @@ export const TimelineEvent = ({
         >
           <div
             className={cn(
-              'flex items-center justify-between p-4 sm:p-5',
+              'relative flex items-center justify-between p-4 sm:p-5',
               isOpen ? 'border-primary/20 border-b' : ''
             )}
           >
@@ -85,15 +85,27 @@ export const TimelineEvent = ({
                 </p>
               </div>
             </div>
-            <CollapsibleTrigger className="cursor-pointer rounded-full p-1.5 transition-colors hover:bg-white/50">
-              <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
-                {isOpen ? (
-                  <ChevronUp className="text-primary h-4 w-4 sm:h-5 sm:w-5" />
-                ) : (
-                  <ChevronDown className="text-primary h-4 w-4 sm:h-5 sm:w-5" />
-                )}
-              </motion.div>
-            </CollapsibleTrigger>
+            <div className="isolate flex items-center gap-2">
+              <CollapsibleTrigger className="cursor-pointer rounded-full p-1.5 hover:bg-white/20">
+                <span className="absolute inset-0" />
+                <motion.div
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
+                >
+                  {isOpen ? (
+                    <ChevronUp className="text-primary h-4 w-4 sm:h-5 sm:w-5" />
+                  ) : (
+                    <ChevronDown className="text-primary h-4 w-4 sm:h-5 sm:w-5" />
+                  )}
+                </motion.div>
+              </CollapsibleTrigger>
+              <button
+                className="z-10 cursor-pointer rounded-full p-1.5 text-black transition-colors hover:bg-white/50"
+                aria-label="Remove event"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
           </div>
           <AnimatePresence initial={false}>
             {isOpen && (

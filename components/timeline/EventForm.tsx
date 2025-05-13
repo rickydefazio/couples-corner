@@ -107,13 +107,13 @@ export const EventForm = ({
       <button
         type="button"
         onClick={onCancel}
-        className="w-[48%] rounded-md border border-slate-300 px-4 py-2.5 text-slate-700 transition-colors hover:bg-slate-50"
+        className="w-[48%] cursor-pointer rounded-md border border-slate-300 px-4 py-2.5 text-slate-700 transition-colors hover:bg-slate-50"
       >
         Cancel
       </button>
       <button
         type="submit"
-        className="bg-primary hover:bg-primary/90 w-[48%] rounded-md px-4 py-2.5 text-white transition-colors"
+        className="bg-primary hover:bg-primary/90 w-[48%] cursor-pointer rounded-md px-4 py-2.5 text-white transition-colors"
       >
         Save Moment
       </button>
