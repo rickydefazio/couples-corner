@@ -80,14 +80,6 @@ export default function CardBack({
           <motion.div variants={itemVariants}>
             <ExpectationsList expectations={expectations} />
           </motion.div>
-
-          <motion.p
-            variants={itemVariants}
-            className="text-foreground my-auto text-sm"
-          >
-            You will not be able to change your selection after confirming.
-            <span className="text-primary font-bold"> Have fun!</span>
-          </motion.p>
         </div>
 
         <motion.div className="flex gap-3" variants={itemVariants}>
