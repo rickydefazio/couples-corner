@@ -1,4 +1,5 @@
 import Icon from '@/components/Icon';
+import { Quote } from 'lucide-react';
 import { motion } from 'motion/react';
 
 export default function KeyInformationSection({
@@ -21,12 +22,15 @@ export default function KeyInformationSection({
       }}
     >
       <motion.p
-        className="mb-8 text-lg leading-relaxed text-slate-700 italic"
+        className="mb-8 flex items-start gap-2 text-lg leading-relaxed text-slate-700 italic"
         variants={{
           hidden: { opacity: 0, y: 20 },
           visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
         }}
       >
+        <span className="flex h-7.5 shrink-0 items-center">
+          <Quote />
+        </span>
         {description}
       </motion.p>
       <motion.div
