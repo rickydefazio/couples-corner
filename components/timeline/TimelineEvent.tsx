@@ -78,7 +78,7 @@ export const TimelineEvent = ({
                 <Icon name={mapCategoryToIconName(event.category)} />
               </motion.div>
               <div>
-                <h3 className="font-primary text-shadow-primary-dark text-lg sm:text-xl md:text-2xl">
+                <h3 className="font-writing text-shadow-primary-dark text-lg font-bold sm:text-xl md:text-2xl">
                   {event.title}
                 </h3>
                 <p className="text-xs text-slate-600 sm:text-sm md:text-base">

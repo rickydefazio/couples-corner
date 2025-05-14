@@ -7,7 +7,7 @@ export default function ValueProposition() {
   return (
     <motion.section
       id="value-proposition"
-      className="relative overflow-hidden px-4 py-20"
+      className="relative overflow-hidden px-2 py-20"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{
         opacity: 1,

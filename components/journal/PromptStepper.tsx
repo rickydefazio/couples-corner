@@ -67,7 +67,7 @@ export const PromptStepper = ({
             onChange={(e) => onAnswer(e.target.value)}
             onKeyDown={handleNextOnKeyDown}
             placeholder="Write your answer here..."
-            className="focus:border-primary mb-3 min-h-[120px] resize-none rounded-xl border border-red-100 bg-red-50 p-3 text-sm leading-relaxed text-slate-700 shadow-inner transition-all outline-none placeholder:text-slate-400 sm:min-h-[150px] sm:p-4 sm:text-base pointer-coarse:landscape:min-h-[100px] pointer-coarse:landscape:p-2 pointer-coarse:landscape:text-xs"
+            className="font-writing focus:border-primary mb-3 min-h-[120px] resize-none rounded-xl border border-red-100 bg-red-50 p-3 text-lg leading-relaxed text-slate-700 shadow-inner transition-all outline-none placeholder:text-slate-400 sm:min-h-[150px] sm:p-4 pointer-coarse:landscape:min-h-[100px] pointer-coarse:landscape:p-2"
             autoFocus
           />
           <p className="px-2 text-xs text-slate-500 sm:px-4 sm:text-sm md:px-6 pointer-coarse:landscape:text-xs">

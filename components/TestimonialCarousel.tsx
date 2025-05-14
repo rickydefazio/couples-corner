@@ -86,7 +86,7 @@ export default function TestimonialCarousel() {
           {displayedTestimonials.map((testimonial, index) => (
             <motion.div
               key={index}
-              className="flex min-h-[240px] min-w-full cursor-grab flex-col justify-center rounded-full bg-slate-100 p-6 text-center text-slate-700 opacity-80 transition-opacity duration-500 active:cursor-grabbing"
+              className="flex min-h-[240px] min-w-full cursor-grab flex-col justify-center rounded-xl bg-slate-100 p-6 text-center text-slate-700 opacity-80 transition-opacity duration-500 active:cursor-grabbing sm:rounded-full"
               variants={testimonialVariants}
               initial="hidden"
               whileInView="visible"

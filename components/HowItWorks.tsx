@@ -16,7 +16,7 @@ export default function HowItWorks({ ref }: HowItWorksProps) {
       viewport={{ once: true }}
       ref={ref}
     >
-      <div className="container mx-auto max-w-5xl px-4">
+      <div className="container mx-auto max-w-5xl">
         <h2 className="font-primary text-primary mb-6 text-center text-3xl text-shadow-md md:text-4xl">
           How It Works
         </h2>

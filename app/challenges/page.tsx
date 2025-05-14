@@ -2,8 +2,8 @@ import { Metadata } from 'next/types';
 
 import ChallengeCollection from '@/components/challenges/ChallengeCollection';
 import ChallengesHeading from '@/components/challenges/ChallengesHeading';
-import CTA from '@/components/CTA';
 import Divider from '@/components/layout/Divider';
+import MarketingCTA from '@/components/MarketingCTA';
 
 export const metadata: Metadata = {
   title: 'Challenges | Couples Corner',
@@ -18,7 +18,7 @@ export default function ChallengesPage() {
       <ChallengeCollection />
       <Divider />
       {/* Premium members should see science-backed facts about doing novel activities together */}
-      <CTA
+      <MarketingCTA
         title="Did you know..."
         description={`Premium challenges include an optional spicy twist! Add to the adventures with fun, new, and suggestive challenges.`}
         buttonText="Upgrade Today"

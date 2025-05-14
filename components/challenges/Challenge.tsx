@@ -41,7 +41,7 @@ export default function Challenge({ challenge }: ChallengeProps) {
 
       <HeroSection title={title} tags={tags} image={image} />
 
-      <div className="space-y-8 rounded-xl border border-slate-100 bg-white p-6 shadow-lg transition-all duration-300 hover:shadow-xl md:p-8">
+      <div className="space-y-8 rounded-xl border border-slate-100 bg-white p-4 shadow-lg transition-all duration-300 hover:shadow-xl sm:p-6 md:p-8">
         <KeyInformationSection
           description={description}
           duration={duration}
@@ -67,6 +67,8 @@ export default function Challenge({ challenge }: ChallengeProps) {
             <SpicyOptionSection spicyOption={spicyOption} />
           </>
         )}
+
+        <hr className="border-t border-slate-200" />
 
         <DiscussionPromptsSection discussionPrompts={discussionPrompts} />
 

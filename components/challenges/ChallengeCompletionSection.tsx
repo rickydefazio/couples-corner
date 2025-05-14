@@ -54,7 +54,7 @@ export default function ChallengeCompletionSection() {
           }}
         >
           <motion.h2
-            className="text-primary font-primary text-left text-2xl tracking-wide"
+            className="text-primary font-primary text-center text-2xl tracking-wide"
             variants={{
               hidden: { opacity: 0, y: 10 },
               visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
@@ -63,7 +63,7 @@ export default function ChallengeCompletionSection() {
             Challenge Completion
           </motion.h2>
           <motion.p
-            className="leading-relaxed text-slate-600"
+            className="text-center leading-relaxed text-slate-600"
             variants={{
               hidden: { opacity: 0 },
               visible: {

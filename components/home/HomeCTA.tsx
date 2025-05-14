@@ -11,7 +11,7 @@ export default function HomeCTA() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.5 }}
       transition={{ duration: 0.5 }}
-      className="relative overflow-hidden px-4 py-8 sm:py-12 md:py-16"
+      className="relative overflow-hidden px-2 py-8 sm:py-12 md:py-16"
     >
       <div className="relative mx-auto max-w-4xl">
         <div className="to-primary/10 rounded-3xl bg-gradient-to-br from-white p-8 shadow-xl sm:p-12 md:p-16">

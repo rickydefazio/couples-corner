@@ -75,9 +75,8 @@ export const challenges: ChallengeType[] = [
       'Break from routine and digital distractions',
     ],
     discussionPrompts: [
-      'What was your favorite moment during this challenge?',
-      "What surprised you most about your partner's reaction?",
-      'How did this challenge make you feel closer to each other?',
+      'What was your favorite moment during the challenge?',
+      'What would you like to do differently next time?',
       'What other beautiful places would you like to experience together?',
     ],
     scienceFact:

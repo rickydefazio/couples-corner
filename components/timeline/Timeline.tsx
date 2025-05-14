@@ -56,7 +56,7 @@ export const Timeline = () => {
   };
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8">
+    <div className="mx-auto max-w-4xl py-8">
       <Header />
 
       <div className="relative mx-auto max-w-3xl px-4 py-16">

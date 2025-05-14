@@ -5,7 +5,12 @@ import Header from '@/components/layout/Header';
 import { RelationshipProvider } from '@/contexts/RelationshipContext';
 import { ClerkProvider } from '@clerk/nextjs';
 import type { Metadata } from 'next';
-import { Pacifico, Poppins } from 'next/font/google';
+import {
+  Give_You_Glory,
+  Love_Light,
+  Pacifico,
+  Poppins,
+} from 'next/font/google';
 import './globals.css';
 
 const pacifico = Pacifico({
@@ -19,6 +24,20 @@ const poppins = Poppins({
   subsets: ['latin'],
   weight: ['400', '700'],
   variable: '--font-poppins',
+  display: 'swap',
+});
+
+const loveLight = Love_Light({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-love-light',
+  display: 'swap',
+});
+
+const giveYouGlory = Give_You_Glory({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-give-you-glory',
   display: 'swap',
 });
 
@@ -39,7 +58,10 @@ export default async function RootLayout({
   const relationship = await getRelationship();
 
   return (
-    <html lang="en" className={`${poppins.variable} ${pacifico.variable}`}>
+    <html
+      lang="en"
+      className={`${poppins.variable} ${pacifico.variable} ${loveLight.variable} ${giveYouGlory.variable}`}
+    >
       <ClerkProvider>
         <body
           className="font-secondary overflow-x-hidden text-slate-900 antialiased"

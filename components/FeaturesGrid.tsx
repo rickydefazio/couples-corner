@@ -52,7 +52,7 @@ export default function FeaturesGrid() {
 
   return (
     <motion.section
-      className="relative overflow-hidden px-4 py-12"
+      className="relative overflow-hidden px-2 py-12"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{
         opacity: 1,

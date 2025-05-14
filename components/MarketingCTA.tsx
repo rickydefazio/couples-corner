@@ -3,7 +3,7 @@
 import { motion } from 'motion/react';
 import Link from 'next/link';
 
-export default function CTA({
+export default function MarketingCTA({
   title,
   description,
   buttonText,

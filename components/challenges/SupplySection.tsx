@@ -53,10 +53,10 @@ export default function SupplySection({ supplies }: { supplies: string[] }) {
           >
             <label
               htmlFor={`supply-${index}`}
-              className="flex cursor-pointer items-center rounded-full border border-slate-100 bg-white p-3 shadow-sm hover:shadow-md active:scale-95"
+              className="flex cursor-pointer items-start rounded-xl border border-slate-100 bg-white p-4 shadow-sm transition-all duration-300 hover:shadow-md active:scale-95"
               aria-label={`Select ${supply}`}
             >
-              <div className="relative h-5 w-5">
+              <div className="relative h-5 w-5 flex-shrink-0">
                 <input
                   type="checkbox"
                   id={`supply-${index}`}
@@ -66,7 +66,7 @@ export default function SupplySection({ supplies }: { supplies: string[] }) {
                   ✓
                 </span>
               </div>
-              <span className="ml-3 text-slate-700">{supply}</span>
+              <span className="ml-3 leading-snug text-slate-700">{supply}</span>
             </label>
           </motion.div>
         ))}

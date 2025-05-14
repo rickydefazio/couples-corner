@@ -7,7 +7,7 @@ export default function DiscussionPromptsSection({
 }) {
   return (
     <motion.div
-      className="rounded-lg bg-slate-50 p-6"
+      className="rounded-lg bg-slate-50 p-4 sm:p-6"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: '-100px' }}

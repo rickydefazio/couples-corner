@@ -31,7 +31,7 @@ export default function Memory() {
       initial={{ opacity: 0, y: 100 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="mx-auto max-w-6xl px-4 py-12"
+      className="mx-auto max-w-6xl px-2 py-12"
     >
       <div className="mx-auto w-full max-w-xl overflow-hidden rounded-lg border border-red-200 shadow-sm transition-all duration-300 hover:shadow-md">
         {/* Top section with gradient background */}
