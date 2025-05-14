@@ -1,12 +1,11 @@
 import { motion, Variants } from 'motion/react';
 
 import ExpectationsList from '@/components/challenges/ExpectationList';
-import { type Challenge } from '@/data/challenges';
-import { Quote } from 'lucide-react';
+import { type ChallengeType } from '@/data/challenges';
 import Link from 'next/link';
 
 interface CardBackProps {
-  challenge: Challenge;
+  challenge: ChallengeType;
   showDetails: boolean;
   isFlipping: boolean;
   onCardClick: () => void;
@@ -18,9 +17,8 @@ export default function CardBack({
   isFlipping,
   onCardClick,
 }: CardBackProps) {
-  const { title, authorNotes, expectations } = challenge;
+  const { title, about, expectations } = challenge;
 
-  // Define variants for the animations
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
@@ -76,8 +74,7 @@ export default function CardBack({
             className="mb-6 line-clamp-5 text-slate-600"
             variants={itemVariants}
           >
-            <Quote className="mr-2 inline-block" />
-            {`"${authorNotes}"`}
+            {about}
           </motion.p>
 
           <motion.div variants={itemVariants}>

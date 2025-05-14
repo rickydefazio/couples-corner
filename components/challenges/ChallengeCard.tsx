@@ -14,16 +14,17 @@ interface ChallengeCardProps {
 
 export default function ChallengeCard({ challenge }: ChallengeCardProps) {
   const { isFlipped, isFlipping, handleFlip } = useCardFlip();
-  const { locked } = challenge;
+  const { isPremium } = challenge;
 
   const handleCardClick = () => {
-    if (locked) return;
+    // TODO: Use membership status and whether the challenge is premium to determine if the card should be clickable
+    if (isPremium) return;
     handleFlip();
   };
 
   return (
     <motion.div
-      className={`relative h-[474px] w-full max-w-sm rounded-xl perspective-midrange ${locked ? 'opacity-80' : ''} last:mx-auto last:sm:col-start-1 last:sm:col-end-3 last:lg:col-start-auto last:lg:col-end-auto`}
+      className={`relative h-[474px] w-full max-w-sm rounded-xl perspective-midrange ${isPremium ? 'opacity-80' : ''} last:mx-auto last:sm:col-start-1 last:sm:col-end-3 last:lg:col-start-auto last:lg:col-end-auto`}
       variants={{
         hidden: {
           opacity: 0,
@@ -68,8 +69,8 @@ export default function ChallengeCard({ challenge }: ChallengeCardProps) {
           onCardClick={handleCardClick}
         />
       </motion.div>
-
-      {locked && <PremiumOverlay />}
+      {/* TODO: Use membership status and whether the challenge is premium to determine if the card should be locked */}
+      {isPremium && <PremiumOverlay />}
     </motion.div>
   );
 }

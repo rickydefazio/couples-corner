@@ -31,7 +31,7 @@ export default function BenefitsSection({ benefits }: { benefits: string[] }) {
         Relationship Benefits
       </motion.h2>
       <motion.div
-        className="flex flex-wrap gap-3"
+        className="grid grid-cols-1 gap-3 md:grid-cols-2"
         variants={{
           hidden: { opacity: 0 },
           visible: {
@@ -43,7 +43,7 @@ export default function BenefitsSection({ benefits }: { benefits: string[] }) {
         {benefits.map((benefit, index) => (
           <motion.div
             key={index}
-            className="bg-primary-lightest/70 group flex cursor-default items-center rounded-full border border-slate-100 px-4 py-2 shadow-sm hover:shadow-md"
+            className="flex cursor-default items-start"
             variants={{
               hidden: { opacity: 0, scale: 0.8 },
               visible: {
@@ -57,10 +57,14 @@ export default function BenefitsSection({ benefits }: { benefits: string[] }) {
               },
             }}
           >
-            <div className="flex items-center">
-              <Heart className="mr-2 h-4 w-4" />
-              <span className="text-slate-700">{benefit}</span>
-            </div>
+            <span className="flex h-6 items-center">
+              <Heart
+                size={16}
+                fill="currentColor"
+                className="text-secondary mr-2"
+              />
+            </span>
+            <span className="line-clamp-2 text-slate-700">{benefit}</span>
           </motion.div>
         ))}
       </motion.div>

@@ -7,12 +7,9 @@ export interface ChallengeType {
   id: string;
   title: string;
   description: string;
-  authorNotes: string;
   tags: Tag[];
-  spicy: boolean;
   image: string;
   completed: boolean;
-  locked: boolean;
   isPremium: boolean;
   expectations: string[];
   about: string;
@@ -24,6 +21,12 @@ export interface ChallengeType {
   discussionPrompts: string[];
   scienceFact: string;
   scienceSource: string;
+  spicyOption?: {
+    title: string;
+    description: string;
+    additions: string[];
+    note: string;
+  };
 }
 
 export const challenges: ChallengeType[] = [
@@ -32,23 +35,19 @@ export const challenges: ChallengeType[] = [
     title: 'Sunset Adventure',
     description:
       "The day's final light guides you to a secret destination. Pack a blanket and follow the map to where the horizon meets your wildest dreams...",
-    authorNotes:
-      "Ladies and gentlemen, this is a crowd favorite. Bring your A game, because you're going to need it!",
     tags: [
       { iconName: 'MapPin', label: 'Outdoor' },
       { iconName: 'Clock', label: '3-4 Hours' },
       { iconName: 'Car', label: 'Transportation' },
-      { iconName: 'CircleDollarSign', label: 'Medium Cost' },
+      { iconName: 'CircleDollarSign', label: 'Low Cost' },
     ],
     image: '/picnic.png?height=400&width=300',
     completed: true,
-    locked: false,
-    spicy: true,
-    isPremium: true,
+    isPremium: false,
     expectations: [
-      'Intimate moments together',
-      'Emotional connection',
-      'Surprising revelations',
+      'Golden hour photography moments',
+      'Nostalgic conversation about your relationship journey',
+      'A cinematic view away from crowds',
     ],
     about:
       "In the hustle of daily life, it's easy to forget the simple joys of being together. This challenge invites you both to slow down, disconnect from the digital world, and reconnect with each other against the backdrop of a stunning sunset. Find a special spot, share a meal, and create memories that will last long after the sun dips below the horizon.",
@@ -58,6 +57,7 @@ export const challenges: ChallengeType[] = [
       'Favorite foods and drinks',
       'Music player',
       'Transportation',
+      'Camera or smartphone',
     ],
     instructions: [
       'Research and choose a scenic location with a good view of the sunset.',
@@ -65,25 +65,44 @@ export const challenges: ChallengeType[] = [
       'Prepare a playlist of songs that are meaningful to your relationship.',
       'Arrive at your spot at least 30 minutes before sunset.',
       'Set up your picnic space and create a cozy atmosphere.',
+      'Take turns sharing three favorite memories from your relationship.',
+      'Watch the entire sunset without checking your phones.',
     ],
     difficulty: 'Moderate',
-    benefits: ['Communication', 'Intimacy', 'Fun & Play'],
+    benefits: [
+      'Heightened presence and mindfulness',
+      'Shared appreciation of natural beauty',
+      'Physical closeness in a romantic setting',
+      'Break from routine and digital distractions jskdhfksdjhfksjdhfkjshdfkjshdfkjhsdkfjfhsdkjfhks',
+    ],
     discussionPrompts: [
       'What was your favorite moment during this challenge?',
       "What surprised you most about your partner's reaction?",
       'How did this challenge make you feel closer to each other?',
+      'What other beautiful places would you like to experience together?',
     ],
     scienceFact:
       'According to a 2023 study from the University of Denver, couples who engage in novel activities together experience a significant increase in relationship satisfaction due to elevated dopamine levels.',
     scienceSource: 'Journal of Relationship Studies, Vol. 45',
+    spicyOption: {
+      title: 'Sunset & Starlight',
+      description:
+        'Extend your adventure into the evening for a more intimate experience',
+      additions: [
+        'Pack a small tent or extra blankets for privacy',
+        'Bring massage oil and take turns giving each other a relaxing massage',
+        'Create a "desire deck" – write down intimate activities on index cards and draw them randomly',
+        'Play "truth or dare" with increasingly intimate questions or challenges',
+        'Stay until the stars come out and find constellations while cuddling close for warmth',
+      ],
+      note: 'Remember to choose a secluded but safe location, respect public spaces, and prioritize consent and comfort throughout your adventure.',
+    },
   },
   {
     id: '2',
     title: 'Sunset Adventure',
     description:
       "The day's final light guides you to a secret destination. Pack a blanket and follow the map to where the horizon meets your wildest dreams...",
-    authorNotes:
-      "Ladies and gentlemen, this is a crowd favorite. Bring your A game, because you're going to need it!",
     tags: [
       { iconName: 'MapPin', label: 'Outdoor' },
       { iconName: 'Clock', label: '3-4 Hours' },
@@ -92,8 +111,6 @@ export const challenges: ChallengeType[] = [
     ],
     image: '/picnic.png?height=400&width=300',
     completed: true,
-    locked: true,
-    spicy: true,
     isPremium: true,
     expectations: [
       'Intimate moments together',
@@ -132,8 +149,6 @@ export const challenges: ChallengeType[] = [
     title: 'Sunset Adventure',
     description:
       "The day's final light guides you to a secret destination. Pack a blanket and follow the map to where the horizon meets your wildest dreams...",
-    authorNotes:
-      "Ladies and gentlemen, this is a crowd favorite. Bring your A game, because you're going to need it!",
     tags: [
       { iconName: 'MapPin', label: 'Outdoor' },
       { iconName: 'Clock', label: '3-4 Hours' },
@@ -142,8 +157,6 @@ export const challenges: ChallengeType[] = [
     ],
     image: '/picnic.png?height=400&width=300',
     completed: true,
-    locked: true,
-    spicy: true,
     isPremium: true,
     expectations: [
       'Intimate moments together',
