@@ -55,7 +55,7 @@ export default function SupplySection({ supplies }: { supplies: string[] }) {
               },
             }}
           >
-            <div className="relative z-10 h-5 w-5">
+            <div className="relative h-5 w-5">
               <input
                 type="checkbox"
                 id={`supply-${index}`}
