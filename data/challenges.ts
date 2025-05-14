@@ -73,7 +73,7 @@ export const challenges: ChallengeType[] = [
       'Heightened presence and mindfulness',
       'Shared appreciation of natural beauty',
       'Physical closeness in a romantic setting',
-      'Break from routine and digital distractions jskdhfksdjhfksjdhfkjshdfkjshdfkjhsdkfjfhsdkjfhks',
+      'Break from routine and digital distractions',
     ],
     discussionPrompts: [
       'What was your favorite moment during this challenge?',
