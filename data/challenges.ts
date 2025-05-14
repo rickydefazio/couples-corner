@@ -89,7 +89,7 @@ export const challenges: ChallengeType[] = [
       additions: [
         'Pack a small tent or extra blankets for privacy',
         'Bring massage oil and take turns giving each other a relaxing massage',
-        'Create a "desire deck" – write down intimate activities on index cards and draw them randomly',
+        'Create a "desire deck" — write down intimate activities on index cards and draw them randomly',
         'Play "truth or dare" with increasingly intimate questions or challenges',
         'Stay until the stars come out and find constellations while cuddling close for warmth',
       ],
