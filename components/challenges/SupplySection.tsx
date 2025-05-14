@@ -41,37 +41,33 @@ export default function SupplySection({ supplies }: { supplies: string[] }) {
         {supplies.map((supply, index) => (
           <motion.div
             key={index}
-            className="relative flex items-center rounded-full border border-slate-100 bg-white p-3 shadow-sm hover:shadow-md active:scale-95"
+            className="relative"
             variants={{
               hidden: { opacity: 0, x: index % 2 === 0 ? -20 : 20 },
               visible: {
                 opacity: 1,
                 x: 0,
-                transition: {
-                  duration: 0.4,
-                  type: 'spring',
-                  stiffness: 100,
-                },
+                transition: { duration: 0.4, type: 'spring', stiffness: 100 },
               },
             }}
           >
-            <div className="relative h-5 w-5">
-              <input
-                type="checkbox"
-                id={`supply-${index}`}
-                className="peer checked:border-primary checked:bg-primary focus:ring-primary absolute h-5 w-5 cursor-pointer appearance-none rounded-full border border-slate-300 transition-colors duration-200 focus:ring-offset-0"
-              />
-              <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-white opacity-0 peer-checked:opacity-100">
-                ✓
-              </span>
-            </div>
-            <span className="ml-3 text-slate-700">{supply}</span>
-
             <label
               htmlFor={`supply-${index}`}
-              className="absolute inset-0 cursor-pointer rounded-full"
+              className="flex cursor-pointer items-center rounded-full border border-slate-100 bg-white p-3 shadow-sm hover:shadow-md active:scale-95"
               aria-label={`Select ${supply}`}
-            />
+            >
+              <div className="relative h-5 w-5">
+                <input
+                  type="checkbox"
+                  id={`supply-${index}`}
+                  className="peer checked:border-primary checked:bg-primary focus:ring-primary absolute h-5 w-5 cursor-pointer appearance-none rounded-full border border-slate-300 transition-colors duration-200 focus:ring-offset-0"
+                />
+                <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-white opacity-0 peer-checked:opacity-100">
+                  ✓
+                </span>
+              </div>
+              <span className="ml-3 text-slate-700">{supply}</span>
+            </label>
           </motion.div>
         ))}
       </motion.div>
