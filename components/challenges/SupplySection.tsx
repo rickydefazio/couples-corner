@@ -1,14 +1,59 @@
+import { motion } from 'motion/react';
+
 export default function SupplySection({ supplies }: { supplies: string[] }) {
   return (
-    <div className="rounded-lg bg-slate-50 p-6">
-      <h2 className="font-primary text-primary mb-4 text-2xl tracking-wide">
+    <motion.div
+      className="rounded-lg bg-slate-50 p-6"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: '-100px' }}
+      variants={{
+        hidden: { opacity: 0, y: 30 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: {
+            duration: 0.5,
+            when: 'beforeChildren',
+          },
+        },
+      }}
+    >
+      <motion.h2
+        className="font-primary text-primary mb-4 text-2xl tracking-wide"
+        variants={{
+          hidden: { opacity: 0, y: 10 },
+          visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
+        }}
+      >
         What You'll Need
-      </h2>
-      <div className="flex flex-col space-y-3 sm:grid sm:grid-cols-2 sm:gap-3 sm:space-y-0">
+      </motion.h2>
+      <motion.div
+        className="flex flex-col space-y-3 sm:grid sm:grid-cols-2 sm:gap-3 sm:space-y-0"
+        variants={{
+          hidden: { opacity: 0 },
+          visible: {
+            opacity: 1,
+            transition: { staggerChildren: 0.1, delayChildren: 0.2 },
+          },
+        }}
+      >
         {supplies.map((supply, index) => (
-          <div
+          <motion.div
             key={index}
-            className="flex items-center rounded-full border border-slate-100 bg-white p-3 shadow-sm transition-all duration-300 hover:shadow-md active:scale-95"
+            className="relative flex items-center rounded-full border border-slate-100 bg-white p-3 shadow-sm hover:shadow-md active:scale-95"
+            variants={{
+              hidden: { opacity: 0, x: index % 2 === 0 ? -20 : 20 },
+              visible: {
+                opacity: 1,
+                x: 0,
+                transition: {
+                  duration: 0.4,
+                  type: 'spring',
+                  stiffness: 100,
+                },
+              },
+            }}
           >
             <div className="relative h-5 w-5">
               <input
@@ -22,13 +67,13 @@ export default function SupplySection({ supplies }: { supplies: string[] }) {
             </div>
             <label
               htmlFor={`supply-${index}`}
-              className="ml-3 flex flex-1 cursor-pointer items-center"
+              className="absolute inset-0 flex flex-1 cursor-pointer items-center"
             >
-              <span className="text-slate-700">{supply}</span>
+              <span className="ml-10 text-slate-700">{supply}</span>
             </label>
-          </div>
+          </motion.div>
         ))}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

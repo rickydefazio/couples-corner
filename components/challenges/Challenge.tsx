@@ -1,5 +1,7 @@
+'use client';
+
+import AboutSection from '@/components/challenges/AboutSection';
 import BackToChallenges from '@/components/challenges/BackToChallenges';
-import BackstorySection from '@/components/challenges/BackstorySection';
 import BenefitsSection from '@/components/challenges/BenefitsSection';
 import ChallengeCompletionSection from '@/components/challenges/ChallengeCompletionSection';
 import DiscussionPromptsSection from '@/components/challenges/DiscussionPromptsSection';
@@ -20,7 +22,7 @@ export default function Challenge({ challenge }: ChallengeProps) {
     description,
     tags,
     image,
-    backstory,
+    about,
     duration,
     supplies,
     instructions,
@@ -49,7 +51,7 @@ export default function Challenge({ challenge }: ChallengeProps) {
           scienceSource={scienceSource}
         />
 
-        <BackstorySection backstory={backstory} />
+        <AboutSection about={about} />
 
         <BenefitsSection benefits={benefits} />
 

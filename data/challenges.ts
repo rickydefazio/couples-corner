@@ -15,7 +15,7 @@ export interface ChallengeType {
   locked: boolean;
   isPremium: boolean;
   expectations: string[];
-  backstory: string;
+  about: string;
   duration: string;
   supplies: string[];
   instructions: string[];
@@ -50,7 +50,7 @@ export const challenges: ChallengeType[] = [
       'Emotional connection',
       'Surprising revelations',
     ],
-    backstory:
+    about:
       "In the hustle of daily life, it's easy to forget the simple joys of being together. This challenge invites you both to slow down, disconnect from the digital world, and reconnect with each other against the backdrop of a stunning sunset. Find a special spot, share a meal, and create memories that will last long after the sun dips below the horizon.",
     duration: '3-4 hours',
     supplies: [
@@ -100,7 +100,7 @@ export const challenges: ChallengeType[] = [
       'Emotional connection',
       'Surprising revelations',
     ],
-    backstory:
+    about:
       "In the hustle of daily life, it's easy to forget the simple joys of being together. This challenge invites you both to slow down, disconnect from the digital world, and reconnect with each other against the backdrop of a stunning sunset. Find a special spot, share a meal, and create memories that will last long after the sun dips below the horizon.",
     duration: '3-4 hours',
     supplies: [
@@ -150,7 +150,7 @@ export const challenges: ChallengeType[] = [
       'Emotional connection',
       'Surprising revelations',
     ],
-    backstory:
+    about:
       "In the hustle of daily life, it's easy to forget the simple joys of being together. This challenge invites you both to slow down, disconnect from the digital world, and reconnect with each other against the backdrop of a stunning sunset. Find a special spot, share a meal, and create memories that will last long after the sun dips below the horizon.",
     duration: '3-4 hours',
     supplies: [

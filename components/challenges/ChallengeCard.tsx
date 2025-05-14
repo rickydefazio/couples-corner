@@ -5,11 +5,11 @@ import { motion } from 'motion/react';
 import CardBack from '@/components/challenges/CardBack';
 import CardFront from '@/components/challenges/CardFront';
 import PremiumOverlay from '@/components/challenges/PremiumOverlay';
-import { type Challenge } from '@/data/challenges';
+import { type ChallengeType } from '@/data/challenges';
 import { useCardFlip } from '@/hooks/useCardFlip';
 
 interface ChallengeCardProps {
-  challenge: Challenge;
+  challenge: ChallengeType;
 }
 
 export default function ChallengeCard({ challenge }: ChallengeCardProps) {

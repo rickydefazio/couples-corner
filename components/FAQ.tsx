@@ -8,7 +8,7 @@ export default function FAQ() {
     {
       question: 'Do you offer any discounts?',
       answer:
-        'Yes! We currently offer a 20% discount for the first year of a Premium subscription. This is automatically applied at checkout.',
+        'Yes! We currently offer a 42% discount for the first year of a Premium subscription. This is automatically applied at checkout.',
     },
     {
       question: 'How do I switch between Free and Premium?',

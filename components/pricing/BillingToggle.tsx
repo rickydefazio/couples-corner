@@ -92,7 +92,7 @@ export default function BillingToggle({
               : {}
           }
         >
-          Save 20%
+          Save 42%
         </motion.span>
       </motion.span>
     </motion.div>
