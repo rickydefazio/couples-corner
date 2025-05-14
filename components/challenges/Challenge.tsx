@@ -8,6 +8,7 @@ import DiscussionPromptsSection from '@/components/challenges/DiscussionPromptsS
 import InstructionsSection from '@/components/challenges/InstructionsSection';
 import KeyInformationSection from '@/components/challenges/KeyInformationSection';
 import RelationshipScienceSection from '@/components/challenges/RelationshipScienceSection';
+import SpicyOptionSection from '@/components/challenges/SpicyOptionSection';
 import SupplySection from '@/components/challenges/SupplySection';
 import { ChallengeType } from '@/data/challenges';
 import HeroSection from './HeroSection';
@@ -31,6 +32,7 @@ export default function Challenge({ challenge }: ChallengeProps) {
     discussionPrompts,
     scienceFact,
     scienceSource,
+    spicyOption,
   } = challenge;
 
   return (
@@ -58,6 +60,13 @@ export default function Challenge({ challenge }: ChallengeProps) {
         <SupplySection supplies={supplies} />
 
         <InstructionsSection instructions={instructions} />
+
+        {spicyOption && (
+          <>
+            <hr className="border-t border-slate-200" />
+            <SpicyOptionSection spicyOption={spicyOption} />
+          </>
+        )}
 
         <DiscussionPromptsSection discussionPrompts={discussionPrompts} />
 

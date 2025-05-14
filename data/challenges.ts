@@ -22,7 +22,6 @@ export interface ChallengeType {
   scienceFact: string;
   scienceSource: string;
   spicyOption?: {
-    title: string;
     description: string;
     additions: string[];
     note: string;
@@ -42,7 +41,7 @@ export const challenges: ChallengeType[] = [
       { iconName: 'CircleDollarSign', label: 'Low Cost' },
     ],
     image: '/picnic.png?height=400&width=300',
-    completed: true,
+    completed: false,
     isPremium: false,
     expectations: [
       'Golden hour photography moments',
@@ -85,7 +84,6 @@ export const challenges: ChallengeType[] = [
       'According to a 2023 study from the University of Denver, couples who engage in novel activities together experience a significant increase in relationship satisfaction due to elevated dopamine levels.',
     scienceSource: 'Journal of Relationship Studies, Vol. 45',
     spicyOption: {
-      title: 'Sunset & Starlight',
       description:
         'Extend your adventure into the evening for a more intimate experience',
       additions: [
