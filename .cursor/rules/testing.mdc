@@ -1,9 +1,0 @@
----
-description:
-globs:
-alwaysApply: false
----
-# Testing
-- Use Vitest and React Testing Library for all unit and functional testing
-- Focus on testing core functionality
-- Cover edge cases that concern important business logic

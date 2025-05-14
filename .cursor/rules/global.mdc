@@ -3,28 +3,18 @@ description:
 globs:
 alwaysApply: true
 ---
-# Core Development Principles
-- Prioritize maintainable, readable code over clever solutions
-- Explain your reasoning when making code suggestions so that I can learn from you
-- Always follow best practices from the languages and frameworks used
+# CRITICAL PRIORITIES
+- TypeScript with strict typing and proper interfaces for all code
+- React functional components with proper hook usage
+- Next.js 15+ App Router patterns
+- Responsive design with Tailwind CSS
+- Accessibility (ARIA, semantic HTML)
 
-# Code Style & Architecture
-- Use TypeScript with strict type checking and proper interfaces/types for all components and functions
-- Follow functional React component patterns with proper hook usage
-- Adhere to Next.js 15+ App Router conventions and best practices
-- Implement responsive mobile-first design using Tailwind CSS
-- Utilize Motion for smooth, performant animations
-- Follow atomic design principles for component organization
+# CODE STYLE
+- Maintainable, readable code over clever solutions
+- JSDoc comments for complex logic
+- Atomic design for component organization
 
-# Component Development
-- Add ARIA labels and roles for accessibility
-- Use semantic HTML elements
-- Include proper prop validation with TypeScript
-- Add JSDoc comments for complex component logic
-
-# Animation Guidelines
-- Use Motion for complex animations
-- Ensure animations don't impact core functionality
-- Consider performance impact of concurrent animations
-- Use consistent animation timing and easing
-
+# ANIMATION & TESTING
+- Motion for animations with performance considerations
+- Vitest and React Testing Library focused on core functionality
