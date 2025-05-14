@@ -55,7 +55,7 @@ export default function SupplySection({ supplies }: { supplies: string[] }) {
               },
             }}
           >
-            <div className="relative h-5 w-5">
+            <div className="relative z-10 h-5 w-5">
               <input
                 type="checkbox"
                 id={`supply-${index}`}
@@ -65,12 +65,13 @@ export default function SupplySection({ supplies }: { supplies: string[] }) {
                 ✓
               </span>
             </div>
+            <span className="ml-3 text-slate-700">{supply}</span>
+
             <label
               htmlFor={`supply-${index}`}
-              className="absolute inset-0 flex flex-1 cursor-pointer items-center"
-            >
-              <span className="ml-10 text-slate-700">{supply}</span>
-            </label>
+              className="absolute inset-0 cursor-pointer rounded-full"
+              aria-label={`Select ${supply}`}
+            />
           </motion.div>
         ))}
       </motion.div>
