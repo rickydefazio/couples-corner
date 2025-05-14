@@ -1,7 +1,9 @@
 import type { LucideIcon, LucideProps } from 'lucide-react';
 import {
   BarChart,
+  Bell,
   Calendar,
+  CalendarDays,
   Car,
   Check,
   CircleDollarSign,
@@ -12,10 +14,13 @@ import {
   House,
   ListCheck,
   MapPin,
+  NotebookPen,
   Plane,
+  Swords,
+  Users,
 } from 'lucide-react';
 
-// Create a lookup object with only the icons you use
+// Add Icons here as needed
 const iconComponents: Record<string, LucideIcon> = {
   MapPin,
   Clock,
@@ -30,7 +35,11 @@ const iconComponents: Record<string, LucideIcon> = {
   Check,
   Calendar,
   ListCheck,
-  // Add more as needed
+  Bell,
+  NotebookPen,
+  Swords,
+  Users,
+  CalendarDays,
 };
 
 interface IconProps extends LucideProps {
@@ -38,7 +47,6 @@ interface IconProps extends LucideProps {
 }
 
 export const Icon = ({ name, size = 16, className, ...props }: IconProps) => {
-  // Use the requested icon or fall back to a default
   const IconComponent = iconComponents[name] || Heart;
   return <IconComponent size={size} className={className} {...props} />;
 };

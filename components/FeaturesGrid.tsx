@@ -1,55 +1,12 @@
 'use client';
 
-import {
-  Bell,
-  CalendarDays,
-  Clock,
-  NotebookPen,
-  Swords,
-  Users,
-} from 'lucide-react';
 import { motion } from 'motion/react';
 
-export default function FeaturesGrid() {
-  const features = [
-    {
-      icon: <CalendarDays className="text-primary h-6 w-6" />,
-      title: 'Interactive Timeline',
-      description:
-        'Document your relationship journey with photos, notes, and special moments in a beautiful interactive timeline.',
-    },
-    {
-      icon: <Swords className="text-primary h-6 w-6" />,
-      title: 'Couple Challenges',
-      description:
-        'Strengthen your bond with fun, thoughtful challenges designed to bring you closer together.',
-    },
-    {
-      icon: <NotebookPen className="text-primary h-6 w-6" />,
-      title: 'Milestone Journal',
-      description:
-        'Capture and cherish your relationship highlights in a dedicated journal.',
-    },
-    {
-      icon: <Clock className="text-primary h-6 w-6" />,
-      title: 'Memory Preservation',
-      description:
-        'Create a digital memory bank of your relationship that you can look back on for years to come.',
-    },
-    {
-      icon: <Bell className="text-primary h-6 w-6" />,
-      title: 'Just-In-Time Reminders',
-      description:
-        'Get timely reminders to celebrate your relationship milestones and stay connected.',
-    },
-    {
-      icon: <Users className="text-primary h-6 w-6" />,
-      title: 'Shareable Snapshots',
-      description:
-        'Share your relationship highlights privately with family and friends, or publicly with the world.',
-    },
-  ];
+import { features } from '@/data/features';
 
+import { Icon } from '@/components/Icon';
+
+export default function FeaturesGrid() {
   return (
     <motion.section
       className="relative overflow-hidden px-2 py-12"
@@ -84,7 +41,7 @@ export default function FeaturesGrid() {
               className="to-primary/10 mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-white shadow-md"
               whileHover={{ scale: 1.1, rotate: 5 }}
             >
-              {feature.icon}
+              <Icon name={feature.iconName} className="text-primary h-6 w-6" />
             </motion.div>
             <h3 className="mb-3 text-center text-xl font-bold">
               {feature.title}

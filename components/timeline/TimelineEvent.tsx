@@ -75,7 +75,7 @@ export const TimelineEvent = ({
                 whileTap={{ scale: 0.95 }}
                 className="mr-3 rounded-full bg-white p-2.5 shadow-sm sm:mr-4"
               >
-                <Icon name={mapCategoryToIconName(event.category)} />
+                <Icon name={mapCategoryToIconName(event.category)} size={20} />
               </motion.div>
               <div>
                 <h3 className="font-writing text-shadow-primary-dark text-lg font-bold sm:text-xl md:text-2xl">

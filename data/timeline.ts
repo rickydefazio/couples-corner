@@ -18,7 +18,7 @@ export const timelineEvents: TimelineEventType[] = [
   {
     id: '2',
     date: '2022-09-08',
-    title: 'First Vacation Together',
+    title: 'First Vacation',
     category: 'travel',
     description: 'Our trip to the waterpark. We had a great time together.',
   },
