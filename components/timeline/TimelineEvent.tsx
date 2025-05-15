@@ -36,7 +36,7 @@ export const TimelineEvent = ({
           damping: 30,
           delay: isNew ? 0.2 : 0,
         }}
-        className="bg-primary absolute h-4 w-4 -translate-x-1/2 rounded-full shadow-md"
+        className="bg-primary-dark absolute h-4 w-4 -translate-x-1/2 rounded-full shadow-md"
       />
 
       <motion.div

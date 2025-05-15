@@ -17,7 +17,7 @@ export const AddEventButton = ({ onClick }: AddEventButtonProps) => (
     whileHover={{ scale: 1.05 }}
     whileTap={{ scale: 0.95 }}
     onClick={onClick}
-    className="bg-primary hover:bg-primary-dark absolute top-0 -left-1.5 z-10 flex cursor-pointer items-center gap-2 rounded-full px-3 py-3 text-white shadow-md"
+    className="bg-primary hover:bg-primary-dark absolute top-0 -left-1.5 z-10 flex animate-pulse cursor-pointer items-center gap-2 rounded-full px-3 py-3 text-white shadow-md"
     aria-label="Add new moment"
   >
     <Plus size={18} />
