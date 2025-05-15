@@ -91,17 +91,17 @@ export default function Journal({
       }}
     >
       <DialogContent
-        className="data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 h-auto max-w-3xl overflow-y-auto rounded-2xl border-none bg-white p-0 shadow-2xl duration-200 sm:max-h-[85vh] sm:max-w-3xl"
+        className="h-auto max-w-3xl overflow-y-auto rounded-2xl border-none bg-white p-0 shadow-2xl duration-200 sm:max-w-4xl"
         hideCloseButton
       >
-        {/* Custom Header */}
-        <div className="bg-primary flex items-center justify-between p-3 shadow-sm sm:p-5 pointer-coarse:landscape:px-3 pointer-coarse:landscape:py-1">
-          <DialogTitle className="flex items-center gap-2 text-lg font-medium text-white text-shadow-md sm:gap-3 sm:text-xl pointer-coarse:landscape:text-sm">
-            <BookOpen className="text-white" size={18} />
+        {/* Header */}
+        <div className="bg-primary flex h-fit items-center justify-between p-3 shadow-sm sm:p-5 pointer-coarse:landscape:px-3 pointer-coarse:landscape:py-1">
+          <DialogTitle className="flex items-center gap-2 text-lg font-medium text-white text-shadow-md sm:gap-3 sm:text-2xl pointer-coarse:landscape:text-sm">
+            <BookOpen className="text-white" size={24} />
             Highlights from Year {year}
           </DialogTitle>
 
-          <DialogClose className="ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground cursor-pointer rounded-full bg-white/10 p-2 text-white opacity-70 transition-[opacity,colors] hover:bg-white/20 hover:opacity-100 hover:outline-1 hover:outline-white focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4">
+          <DialogClose className="cursor-pointer rounded-full bg-white/10 p-2 text-white opacity-70 transition-[opacity,colors] hover:bg-white/20 hover:opacity-100">
             <X size={18} />
           </DialogClose>
         </div>

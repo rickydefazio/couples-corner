@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { animations, DirectionType } from '@/components/journal/animations';
 import { StepperControls } from '@/components/journal/StepperControls';
 import { PROMPTS, RESEARCH } from '@/data/journal';
+import { useState } from 'react';
 
 interface PromptStepperProps {
   step: number;
@@ -22,6 +23,8 @@ export const PromptStepper = ({
   onNext,
   onBack,
 }: PromptStepperProps) => {
+  const [charCount, setCharCount] = useState(0);
+
   const handleNextOnKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter') {
       e.preventDefault();
@@ -62,14 +65,23 @@ export const PromptStepper = ({
           <h3 className="mb-3 text-base leading-relaxed font-medium text-slate-600 sm:text-xl pointer-coarse:landscape:text-sm">
             {PROMPTS[step]}
           </h3>
-          <textarea
-            value={answers[step] || ''}
-            onChange={(e) => onAnswer(e.target.value)}
-            onKeyDown={handleNextOnKeyDown}
-            placeholder="Write your answer here..."
-            className="font-writing focus:border-primary mb-3 min-h-[120px] resize-none rounded-xl border border-red-100 bg-red-50 p-3 text-lg leading-relaxed text-slate-700 shadow-inner transition-all outline-none placeholder:text-slate-400 sm:min-h-[150px] sm:p-4 pointer-coarse:landscape:min-h-[100px] pointer-coarse:landscape:p-2"
-            autoFocus
-          />
+          <div className="relative mb-3">
+            <textarea
+              value={answers[step] || ''}
+              onChange={(e) => {
+                onAnswer(e.target.value);
+                setCharCount(e.target.value.length);
+              }}
+              onKeyDown={handleNextOnKeyDown}
+              placeholder="Write your answer here..."
+              className="font-writing focus:border-primary mb-0 min-h-30 w-full resize-none rounded-xl border border-red-100 bg-red-50 p-3 text-lg leading-snug text-slate-700 shadow-inner transition-all outline-none placeholder:text-slate-400 sm:min-h-80 sm:p-4 sm:text-2xl pointer-coarse:landscape:min-h-[100px] pointer-coarse:landscape:p-2"
+              autoFocus
+              maxLength={500}
+            />
+            <p className="pointer-events-none absolute right-3 bottom-2 bg-red-50 px-1 text-xs text-slate-500 sm:right-4 sm:bottom-3">
+              {charCount} / 500
+            </p>
+          </div>
           <p className="px-2 text-xs text-slate-500 sm:px-4 sm:text-sm md:px-6 pointer-coarse:landscape:text-xs">
             <Quote className="mr-1 inline-block sm:mr-2" size={14} />
             {RESEARCH[step]}
