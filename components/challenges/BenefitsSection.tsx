@@ -61,7 +61,7 @@ export default function BenefitsSection({ benefits }: { benefits: string[] }) {
               <Heart
                 size={16}
                 fill="currentColor"
-                className="text-secondary mr-2"
+                className="text-primary mr-2"
               />
             </span>
             <span className="line-clamp-2 text-slate-700">{benefit}</span>

@@ -60,7 +60,7 @@ export default function InstructionsSection({
             }}
           >
             <motion.span
-              className="bg-secondary flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white shadow-md text-shadow-sm"
+              className="bg-primary flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white shadow-md text-shadow-sm"
               initial={{ scale: 0.8 }}
               whileInView={{ scale: 1 }}
               transition={{ delay: 0.3 + index * 0.1, duration: 0.3 }}
