@@ -24,6 +24,13 @@
   --color-secondary-light: var(--secondary-light);
   --color-secondary-dark: var(--secondary-dark);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-deep: var(--secondary-deep);
+  --color-secondary-deeper: var(--secondary-deeper);
+  --color-secondary-indigo: var(--secondary-indigo);
+  --color-secondary-pink: var(--secondary-pink);
+  --color-secondary-pink-light: var(--secondary-pink-light);
+  --color-secondary-pink-lighter: var(--secondary-pink-lighter);
+  --color-secondary-lightest: var(--secondary-lightest);
   --color-tertiary: var(--tertiary);
   --color-tertiary-light: var(--tertiary-light);
   --color-tertiary-dark: var(--tertiary-dark);
@@ -95,6 +102,13 @@
   --secondary-light: #b289f0;
   --secondary-dark: #7b38d8;
   --secondary-foreground: #ffffff;
+  --secondary-deep: #3c0366;
+  --secondary-deeper: #59168b;
+  --secondary-indigo: #312c85;
+  --secondary-pink: #f6339a;
+  --secondary-pink-light: #fb64b6;
+  --secondary-pink-lighter: #fda5d5;
+  --secondary-lightest: #f3e8ff;
 
   /* Tertiary - Warm Gold */
   --tertiary: #eab308;
@@ -142,33 +156,10 @@
   --popover: #1e293b;
   --popover-foreground: #f8fafc;
 
-  /* RGB versions for transparency operations */
-  --primary-rgb: 233, 76, 60;
-  --secondary-rgb: 148, 87, 235;
-  --tertiary-rgb: 234, 179, 8;
-
-  --primary: #e94c3c;
-  --primary-dark: #d4392a;
-  --primary-light: #f26b5e;
-  --primary-lighter: #f9a89f;
-  --primary-lightest: #fde5e2;
-  --primary-foreground: #ffffff;
-
-  --secondary: #9457eb;
-  --secondary-light: #b289f0;
-  --secondary-dark: #7b38d8;
-  --secondary-foreground: #ffffff;
-
-  --tertiary: #eab308;
-  --tertiary-light: #fde047;
-  --tertiary-dark: #ca8a04;
-  --tertiary-foreground: #ffffff;
-
   --muted: #334155;
   --muted-foreground: #94a3b8;
   --accent: #334155;
   --accent-foreground: #f8fafc;
-  --destructive: #ef4444;
   --border: rgba(255, 255, 255, 0.1);
   --input: rgba(255, 255, 255, 0.15);
   --ring: #64748b;

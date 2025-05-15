@@ -12,7 +12,7 @@ export default function SpicyOptionSection({
 
   return (
     <motion.div
-      className="relative rounded-lg bg-gradient-to-br from-purple-900 to-indigo-900 p-6 text-white shadow-lg"
+      className="from-secondary-deep to-secondary-indigo relative rounded-lg bg-gradient-to-br p-6 text-white shadow-lg"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: '-100px' }}
@@ -37,7 +37,7 @@ export default function SpicyOptionSection({
           type: 'spring',
           stiffness: 200,
         }}
-        className="absolute -top-3 -right-2 rounded-full bg-pink-500 px-3 py-1 text-xs font-bold text-white shadow-md"
+        className="bg-secondary-pink absolute -top-3 -right-2 rounded-full px-3 py-1 text-xs font-bold text-white shadow-md"
       >
         Optional
       </motion.div>
@@ -50,7 +50,7 @@ export default function SpicyOptionSection({
         }}
       >
         <motion.h3
-          className="font-special text-5xl font-bold text-pink-300"
+          className="font-special text-secondary-pink text-5xl font-bold"
           variants={{
             hidden: { opacity: 0, scale: 0.95 },
             visible: { opacity: 1, scale: 1, transition: { duration: 0.4 } },
@@ -61,7 +61,7 @@ export default function SpicyOptionSection({
       </motion.div>
 
       <motion.p
-        className="mb-5 text-purple-100"
+        className="text-secondary-lightest mb-5"
         variants={{
           hidden: { opacity: 0, y: 15 },
           visible: {
@@ -85,7 +85,7 @@ export default function SpicyOptionSection({
         }}
       >
         <motion.h4
-          className="mb-2 font-semibold text-pink-300"
+          className="text-secondary-pink mb-2 font-semibold"
           variants={{
             hidden: { opacity: 0, y: 5 },
             visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
@@ -112,7 +112,7 @@ export default function SpicyOptionSection({
               }}
             >
               <motion.span
-                className="mr-2 text-pink-400"
+                className="text-secondary-pink mr-2"
                 initial={{ scale: 0.8 }}
                 whileInView={{ scale: 1 }}
                 transition={{ delay: 0.3 + index * 0.1, duration: 0.3 }}
@@ -127,7 +127,7 @@ export default function SpicyOptionSection({
       </motion.div>
 
       <motion.div
-        className="rounded-md bg-purple-950/50 p-3 text-sm text-purple-200 italic"
+        className="bg-secondary-deep/50 text-secondary-lightest rounded-md p-3 text-sm italic"
         variants={{
           hidden: { opacity: 0, y: 10 },
           visible: {

@@ -18,7 +18,7 @@ export const mapCategoryToIconName = (category: string) => {
     case 'travel':
       return 'Plane';
     case 'family':
-      return 'House';
+      return 'Users';
     case 'financial':
       return 'CircleDollarSign';
     case 'parenting':
@@ -33,6 +33,8 @@ export const mapCategoryToIconName = (category: string) => {
       return 'Music';
     case 'art':
       return 'PaintRoller';
+    case 'commitment':
+      return 'Gem';
     case 'other':
     default:
       return 'Heart';

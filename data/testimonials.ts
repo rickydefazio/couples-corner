@@ -35,7 +35,7 @@ export const testimonials: Testimonial[] = [
       'We value the event-driven timeline and celebration suggestions. It lets us look back on our relationship and see how far we have come.',
     author: 'Jen & Martin',
     isPremiumMember: true,
-    rating: 5,
+    rating: 4,
     yearsTogether: 12,
   },
 ];

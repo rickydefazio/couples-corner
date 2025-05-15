@@ -32,7 +32,7 @@ export default function PremiumOverlay() {
       variants={container}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.5 }}
+      viewport={{ once: true, amount: 0.4 }}
     >
       <motion.div variants={item}>
         <Lock size={32} />

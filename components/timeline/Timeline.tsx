@@ -62,7 +62,7 @@ export const Timeline = () => {
       <div className="relative mx-auto max-w-3xl px-4 py-16">
         <AddEventButton onClick={toggleModal} />
         {/* Timeline Center Line */}
-        <div className="bg-primary/30 absolute top-11 left-4 h-full w-0.5 -translate-x-1/2"></div>
+        <div className="bg-primary/30 absolute top-11 left-4 h-11/12 w-0.5 -translate-x-1/2"></div>
 
         {sortedEvents.map((event, index) => (
           <TimelineEvent event={event} index={index} key={event.id} />

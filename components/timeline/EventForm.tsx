@@ -59,6 +59,9 @@ export const EventForm = ({
           <option value="movie">Movie</option>
           <option value="music">Music</option>
           <option value="art">Art</option>
+          <option value="commitment">Commitment</option>
+          <option value="financial">Financial</option>
+          <option value="parenting">Parenting</option>
           <option value="other">Other</option>
         </select>
         <div className="pointer-events-none absolute inset-y-0 right-2.5 flex items-center px-2 text-slate-700">

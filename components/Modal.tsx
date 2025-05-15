@@ -35,7 +35,7 @@ export default function Modal({
               transition={{ duration: 0.3, delay: 0.3 }}
             >
               <DialogHeader className="mb-4 flex items-center justify-between">
-                <DialogTitle className="font-primary text-primary text-2xl font-semibold dark:text-white">
+                <DialogTitle className="font-primary text-primary text-2xl font-semibold tracking-wide sm:text-3xl dark:text-white">
                   {title}
                 </DialogTitle>
                 <DialogDescription className="sr-only">Modal</DialogDescription>

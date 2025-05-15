@@ -30,4 +30,25 @@ export const timelineEvents: TimelineEventType[] = [
     description:
       'Combining our lives into one home. So many boxes, but worth every minute.',
   },
+  {
+    id: '4',
+    date: '2024-01-01',
+    title: 'Engaged',
+    category: 'commitment',
+    description: 'We got engaged on a beautiful day at the beach.',
+  },
+  {
+    id: '5',
+    date: '2024-05-01',
+    title: 'Married',
+    category: 'family',
+    description: 'We got married on a beautiful day at the beach.',
+  },
+  {
+    id: '6',
+    date: '2025-05-01',
+    title: 'First Child',
+    category: 'parenting',
+    description: 'Our beautiful daughter was born.',
+  },
 ];

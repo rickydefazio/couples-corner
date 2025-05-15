@@ -1,5 +1,6 @@
 import type { LucideIcon, LucideProps } from 'lucide-react';
 import {
+  Baby,
   BarChart,
   Bell,
   Calendar,
@@ -8,6 +9,7 @@ import {
   Check,
   CircleDollarSign,
   Clock,
+  Gem,
   Gift,
   Heart,
   HeartPulse,
@@ -40,6 +42,8 @@ const iconComponents: Record<string, LucideIcon> = {
   Swords,
   Users,
   CalendarDays,
+  Gem,
+  Baby,
 };
 
 interface IconProps extends LucideProps {

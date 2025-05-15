@@ -8,7 +8,7 @@ export default function PricingHeading() {
   return (
     <div className="text-center">
       <h1 className="font-primary text-primary py-4 text-5xl leading-normal font-medium text-shadow-md md:text-6xl">
-        <AnimatedText text="Choose Your Love Plan" />
+        <AnimatedText text="Choose Your Plan" />
       </h1>
       <motion.p
         initial="hidden"

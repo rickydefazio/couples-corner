@@ -41,7 +41,7 @@ export default function ChallengeCard({ challenge }: ChallengeCardProps) {
       }}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.5 }}
+      viewport={{ once: true, amount: 0.4 }}
       whileHover={{ y: -4 }}
       transition={{ duration: 0.3, ease: 'easeInOut' }}
     >
