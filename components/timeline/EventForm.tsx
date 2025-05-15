@@ -1,4 +1,4 @@
-import { TimelineEventType } from '@/components/timeline/Timeline';
+import { TimelineEventType } from '@/data/timeline';
 import { ChevronDown } from 'lucide-react';
 
 interface EventFormProps {
