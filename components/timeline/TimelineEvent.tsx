@@ -36,7 +36,7 @@ export const TimelineEvent = ({
           damping: 30,
           delay: isNew ? 0.2 : 0,
         }}
-        className="bg-primary-dark absolute h-4 w-4 -translate-x-1/2 rounded-full shadow-md"
+        className="bg-primary-dark absolute top-11 h-4 w-4 -translate-x-1/2 rounded-full shadow-md"
       />
 
       <motion.div
@@ -49,7 +49,7 @@ export const TimelineEvent = ({
           stiffness: isNew ? 400 : 300,
           damping: 20,
         }}
-        className={`flex w-full items-center ${
+        className={`top-11 flex w-full items-center ${
           isEven ? 'md:justify-end' : 'md:justify-start'
         } relative`}
       >
