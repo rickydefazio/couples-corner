@@ -15,8 +15,10 @@ const FloatingHearts: React.FC<FloatingHeartsProps> = ({
 }) => {
   const hearts = [...Array(count)].map((_, i) => {
     const size = Math.floor(Math.random() * (maxSize - minSize)) + minSize;
-    const left = `${Math.floor(Math.random() * 100)}%`;
-    const top = `${Math.floor(Math.random() * 100)}%`;
+
+    const left = `${Math.floor(Math.random() * 80)}%`;
+    const top = `${Math.floor(Math.random() * 80)}%`;
+
     const animationDelay = `${Math.floor(Math.random() * 10)}s`;
     const animationDuration = `${Math.floor(Math.random() * 10) + 15}s`;
 

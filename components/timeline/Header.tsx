@@ -30,8 +30,9 @@ export const Header = () => (
         transition={{ duration: 0.3, delay: 0.4 }}
         className="mb-4 text-slate-700"
       >
-        Whenever a memorable moment occurs, add it to your timeline! Over time,
-        you&apos;ll have a beautiful collection of memories to look back on.
+        Whenever a memorable moment occurs, capture it on your timeline! Over
+        time, you&apos;ll have a beautiful collection of memories to look back
+        on.
       </motion.p>
 
       <motion.div

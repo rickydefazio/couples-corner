@@ -1,7 +1,7 @@
 'use client';
 
 import Modal from '@/components/Modal';
-import { AddEventButton } from '@/components/timeline/AddEventButton';
+import AddMemoryButton from '@/components/timeline/AddMemoryButton';
 import { EventForm } from '@/components/timeline/EventForm';
 import { Header } from '@/components/timeline/Header';
 import { TimelineEvent } from '@/components/timeline/TimelineEvent';
@@ -60,9 +60,8 @@ export const Timeline = () => {
       <Header />
 
       <div className="relative mx-auto max-w-3xl px-4 py-16">
-        <AddEventButton onClick={toggleModal} />
         {/* Timeline Center Line */}
-        <div className="bg-primary/30 absolute top-11 left-4 h-11/12 w-0.5 -translate-x-1/2"></div>
+        <div className="bg-primary/30 absolute top-0 left-4 h-11/12 w-0.5 -translate-x-1/2"></div>
 
         {sortedEvents.map((event, index) => (
           <TimelineEvent event={event} index={index} key={event.id} />
@@ -78,6 +77,8 @@ export const Timeline = () => {
           </div>
         )}
       </div>
+
+      <AddMemoryButton onClick={toggleModal} />
 
       <Modal isOpen={isFormOpen} onClose={toggleModal} title="Add New Moment">
         <EventForm
