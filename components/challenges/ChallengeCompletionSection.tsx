@@ -109,108 +109,106 @@ export default function ChallengeCompletionSection() {
         onClose={handleCloseModal}
         title="Challenge Completed"
       >
-        <div className="p-4">
-          <motion.form
-            onSubmit={handleSubmit}
-            className="flex flex-col space-y-6"
-            initial="hidden"
-            animate="visible"
-            variants={{
-              hidden: { opacity: 0 },
-              visible: {
-                opacity: 1,
-                transition: {
-                  staggerChildren: 0.15,
-                },
+        <motion.form
+          onSubmit={handleSubmit}
+          className="flex flex-col space-y-6"
+          initial="hidden"
+          animate="visible"
+          variants={{
+            hidden: { opacity: 0 },
+            visible: {
+              opacity: 1,
+              transition: {
+                staggerChildren: 0.15,
               },
+            },
+          }}
+        >
+          <motion.div
+            className="space-y-2"
+            variants={{
+              hidden: { opacity: 0, y: 20 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
             }}
           >
-            <motion.div
-              className="space-y-2"
-              variants={{
-                hidden: { opacity: 0, y: 20 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
-              }}
-            >
-              <p className="text-lg font-medium text-gray-700">
-                How would you rate this challenge?
-              </p>
-              <div className="flex items-center justify-start space-x-2">
-                {[1, 2, 3, 4, 5].map((star, index) => (
-                  <motion.div
-                    key={star}
-                    variants={{
-                      hidden: { opacity: 0, scale: 0.8 },
-                      visible: {
-                        opacity: 1,
-                        scale: 1,
-                        transition: { delay: index * 0.08, duration: 0.3 },
-                      },
-                    }}
-                  >
-                    <Star
-                      size={32}
-                      className={`cursor-pointer transition-all duration-150 ${
-                        star <= (hoveredRating || rating)
-                          ? 'fill-yellow-400 text-yellow-400'
-                          : 'text-gray-300'
-                      }`}
-                      onClick={() => handleRatingClick(star)}
-                      onMouseEnter={() => setHoveredRating(star)}
-                      onMouseLeave={() => setHoveredRating(0)}
-                    />
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
+            <p className="text-lg font-medium text-gray-700">
+              How would you rate this challenge?
+            </p>
+            <div className="flex items-center justify-start space-x-2">
+              {[1, 2, 3, 4, 5].map((star, index) => (
+                <motion.div
+                  key={star}
+                  variants={{
+                    hidden: { opacity: 0, scale: 0.8 },
+                    visible: {
+                      opacity: 1,
+                      scale: 1,
+                      transition: { delay: index * 0.08, duration: 0.3 },
+                    },
+                  }}
+                >
+                  <Star
+                    size={32}
+                    className={`cursor-pointer transition-all duration-150 ${
+                      star <= (hoveredRating || rating)
+                        ? 'fill-yellow-400 text-yellow-400'
+                        : 'text-gray-300'
+                    }`}
+                    onClick={() => handleRatingClick(star)}
+                    onMouseEnter={() => setHoveredRating(star)}
+                    onMouseLeave={() => setHoveredRating(0)}
+                  />
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
 
-            <motion.div
-              className="space-y-2"
-              variants={{
-                hidden: { opacity: 0, y: 20 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
-              }}
+          <motion.div
+            className="space-y-2"
+            variants={{
+              hidden: { opacity: 0, y: 20 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
+            }}
+          >
+            <label
+              htmlFor="feedback"
+              className="text-lg font-medium text-gray-700"
             >
-              <label
-                htmlFor="feedback"
-                className="text-lg font-medium text-gray-700"
-              >
-                Share your experience with us!
-              </label>
-              <textarea
-                id="feedback"
-                rows={4}
-                className="focus:border-primary focus:ring-primary w-full rounded-md border border-gray-300 p-3 text-gray-700 shadow-sm focus:ring-1 focus:outline-none"
-                placeholder="What did you enjoy about this challenge? Any suggestions for improvement?"
-                value={feedback}
-                onChange={(e) => setFeedback(e.target.value)}
-              />
-            </motion.div>
+              Share your experience with us!
+            </label>
+            <textarea
+              id="feedback"
+              rows={4}
+              className="focus:border-primary focus:ring-primary w-full rounded-md border border-gray-300 p-3 text-gray-700 shadow-sm focus:ring-1 focus:outline-none"
+              placeholder="What did you enjoy about this challenge? Any suggestions for improvement?"
+              value={feedback}
+              onChange={(e) => setFeedback(e.target.value)}
+            />
+          </motion.div>
 
-            <motion.div
-              className="flex justify-end space-x-3 pt-2"
-              variants={{
-                hidden: { opacity: 0, y: 20 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
-              }}
+          <motion.div
+            className="flex justify-end space-x-3 pt-2"
+            variants={{
+              hidden: { opacity: 0, y: 20 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
+            }}
+          >
+            <Button
+              type="button"
+              onClick={handleCloseModal}
+              variant="outline"
+              className="cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95"
             >
-              <Button
-                type="button"
-                onClick={handleCloseModal}
-                variant="outline"
-                className="cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95"
-              >
-                Cancel
-              </Button>
-              <Button
-                className="cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95"
-                type="submit"
-              >
-                Submit Feedback
-              </Button>
-            </motion.div>
-          </motion.form>
-        </div>
+              Cancel
+            </Button>
+            <Button
+              className="cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95"
+              type="submit"
+            >
+              Submit Feedback
+            </Button>
+          </motion.div>
+        </motion.form>
       </Modal>
     </>
   );

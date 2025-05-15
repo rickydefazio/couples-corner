@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 
 import { animations, DirectionType } from '@/components/journal/animations';
 import { StepperControls } from '@/components/journal/StepperControls';
+import { useRelationship } from '@/contexts/RelationshipContext';
 import { PROMPTS, RESEARCH } from '@/data/journal';
 import { useState } from 'react';
 
@@ -13,6 +14,7 @@ interface PromptStepperProps {
   onAnswer: (val: string) => void;
   onNext: () => void;
   onBack: () => void;
+  year: number;
 }
 
 export const PromptStepper = ({
@@ -22,7 +24,9 @@ export const PromptStepper = ({
   onAnswer,
   onNext,
   onBack,
+  year,
 }: PromptStepperProps) => {
+  const { startDate } = useRelationship();
   const [charCount, setCharCount] = useState(0);
 
   const handleNextOnKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -47,8 +51,10 @@ export const PromptStepper = ({
       <div className="mb-3 flex items-center gap-2 pointer-coarse:landscape:mb-2">
         <Calendar className="text-primary" size={18} />
         <div className="text-xs text-slate-600 sm:text-sm">
-          {/* TODO: Add year dynamically */}
-          2023
+          {/* TODO: Improve this */}
+          {year === 1
+            ? new Date(startDate).getFullYear()
+            : new Date(startDate).getFullYear() + 1}
         </div>
       </div>
 

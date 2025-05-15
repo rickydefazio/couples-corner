@@ -28,7 +28,7 @@ export default function Journal({
 }: JournalProps) {
   const [open, setOpen] = useState(isOpen);
   const [answers, setAnswers] = useState<string[]>([]);
-  const [year, setYear] = useState<number | null>(selectedYear);
+  const [year, setYear] = useState<number>(selectedYear || 0);
   const [step, setStep] = useState(0);
   const [completed, setCompleted] = useState(false);
   const [direction, setDirection] = useState<'next' | 'prev'>('next');
@@ -112,6 +112,7 @@ export default function Journal({
                 step={step}
                 direction={direction}
                 answers={answers}
+                year={year}
                 onAnswer={handleAnswer}
                 onNext={handleNext}
                 onBack={handleBack}

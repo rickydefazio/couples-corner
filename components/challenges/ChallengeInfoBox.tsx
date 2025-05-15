@@ -30,17 +30,11 @@ export default function ChallengeInfoBox() {
           type: 'spring',
           stiffness: 200,
         }}
-        className="bg-primary/10 mx-auto flex max-w-md items-center justify-center rounded-full p-4"
+        className="bg-primary/10 mx-auto flex max-w-md items-center justify-center rounded-xl p-4"
       >
         <p className="text-sm font-bold text-slate-700">
           Your next challenge selection is available in:{' '}
-          <motion.span
-            className="text-primary font-bold"
-            whileHover={{ scale: 1.1 }}
-            transition={{ type: 'spring', stiffness: 300 }}
-          >
-            10 days
-          </motion.span>
+          <span className="text-primary font-bold">10 days</span>
         </p>
       </motion.div>
     </motion.section>
