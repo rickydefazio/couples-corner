@@ -4,7 +4,7 @@ import { Database } from '@/database.types';
 import { useSession } from '@clerk/nextjs';
 import { createClient } from '@supabase/supabase-js';
 
-export const createClientSupabaseClient = () => {
+export const useSupabaseClient = () => {
   const { session } = useSession();
 
   return createClient<Database>(

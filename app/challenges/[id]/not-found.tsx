@@ -7,8 +7,8 @@ export default function ChallengeNotFound() {
         Challenge Not Found
       </h2>
       <p className="mb-6 text-slate-600">
-        Oops! The challenge you're looking for doesn't exist or has been
-        removed.
+        Oops! The challenge you&apos;re looking for doesn&apos;t exist or has
+        been removed.
       </p>
       <Link
         href="/challenges"

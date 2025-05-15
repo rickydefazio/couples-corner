@@ -61,7 +61,8 @@ export default function OnboardingPage() {
         </h2>
 
         <p className="mb-8 text-center text-slate-600">
-          This is an important date we'll use to track your journey together.
+          This is an important date we&apos;ll use to track your journey
+          together.
         </p>
 
         {error && (

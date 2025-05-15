@@ -73,7 +73,7 @@ export default function DiscussionPromptsSection({
                 },
               }}
             >
-              "{prompt}"
+              &quot;{prompt}&quot;
             </motion.p>
           </motion.li>
         ))}

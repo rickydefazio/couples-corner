@@ -26,7 +26,7 @@ export default function SupplySection({ supplies }: { supplies: string[] }) {
           visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
         }}
       >
-        What You'll Need
+        What You&apos;ll Need
       </motion.h2>
       <motion.div
         className="flex flex-col space-y-3 sm:grid sm:grid-cols-2 sm:gap-3 sm:space-y-0"
