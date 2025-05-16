@@ -64,13 +64,13 @@ export default async function RootLayout({
     >
       <ClerkProvider>
         <body
-          className="font-secondary overflow-x-hidden text-slate-900 antialiased"
+          className="font-secondary flex min-h-screen flex-col overflow-x-hidden text-slate-900 antialiased"
           suppressHydrationWarning
         >
           <Header />
 
-          <main className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-white">
-            <div className="container mx-auto my-auto max-w-5xl overflow-hidden px-4 py-20">
+          <main className="flex-grow bg-gradient-to-b from-white via-slate-50 to-white">
+            <div className="container mx-auto max-w-5xl overflow-hidden px-4 py-20">
               <FloatingHearts />
 
               <RelationshipProvider relationship={relationship}>

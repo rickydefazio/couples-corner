@@ -54,7 +54,7 @@ export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
       <PricingTierCard
         key={`premium-${isYearly ? 'yearly' : 'monthly'}`}
         title="Eternal Flame"
-        price={isYearly ? '$5.83' : '$9.99'}
+        price={isYearly ? '$6.99' : '$9.99'}
         description="Everything you need to enrich your relationship!"
         features={premiumFeatures}
         buttonText={isYearly ? 'Subscribe Yearly' : 'Subscribe Monthly'}

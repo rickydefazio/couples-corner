@@ -26,9 +26,8 @@ export default function PricingHeading() {
         transition={{ duration: 0.5, delay: 0.3 }}
         className="mx-auto max-w-2xl py-4 text-lg text-slate-500 sm:pb-6 md:text-xl"
       >
-        Invest in your relationship journey, celebrate milestones, and
-        strengthen your relationship with thoughtful challenges designed just
-        for couples.
+        Invest in your relationship journey with the platform designed with
+        couples in mind.
       </motion.p>
     </div>
   );
