@@ -3,10 +3,10 @@ import { motion } from 'motion/react';
 import Image from 'next/image';
 
 import TagList from '@/components/challenges/TagList';
-import { type Challenge } from '@/data/challenges';
+import { type ChallengeType } from '@/data/challenges';
 
 interface CardFrontProps {
-  challenge: Challenge;
+  challenge: ChallengeType;
   showDetails: boolean;
   isFlipping: boolean;
   onCardClick: () => void;

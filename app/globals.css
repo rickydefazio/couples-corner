@@ -66,8 +66,8 @@
   --primary-light: #f26b5e;
   --primary-lighter: #f9a89f;
   --primary-lightest: #fde5e2;
-
   --primary-foreground: oklch(0.985 0 0);
+
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);

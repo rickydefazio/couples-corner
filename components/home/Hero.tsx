@@ -2,22 +2,15 @@
 
 import { motion } from 'motion/react';
 import Link from 'next/link';
-import { useRef, useState } from 'react';
 
 import AnimatedText from '@/components/AnimatedText';
 import Logo from '@/components/Logo';
-import { useConfettiEffect } from '@/hooks/useConfettiEffect';
 
 type HeroProps = {
   scrollToHowItWorks: () => void;
 };
 
 export default function Hero({ scrollToHowItWorks }: HeroProps) {
-  const buttonRef = useRef<HTMLAnchorElement>(null);
-  const [isTriggered, setIsTriggered] = useState(false);
-
-  useConfettiEffect(buttonRef, isTriggered);
-
   return (
     <section className="sm:20 overflow-hidden py-20 text-center sm:py-22 md:py-24 lg:py-26">
       <div className="flex flex-col items-center pb-4 sm:pb-6">
@@ -58,8 +51,6 @@ export default function Hero({ scrollToHowItWorks }: HeroProps) {
           transition={{ duration: 0.5, delay: 0.5 }}
         >
           <Link
-            ref={buttonRef}
-            onClick={() => setIsTriggered(true)}
             href="/sign-up"
             className="bg-primary hover:bg-primary-dark focus:ring-primary mx-auto flex h-full w-full max-w-xs items-center justify-center rounded-full px-8 py-3 font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:mx-0"
           >
@@ -80,12 +71,6 @@ export default function Hero({ scrollToHowItWorks }: HeroProps) {
           </button>
         </motion.div>
       </div>
-
-      {isTriggered && (
-        <div className="sr-only" aria-live="polite">
-          Celebration animation triggered
-        </div>
-      )}
     </section>
   );
 }
