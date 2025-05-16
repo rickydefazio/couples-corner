@@ -9,7 +9,7 @@ export default function RelationshipScienceSection({
 }) {
   return (
     <motion.div
-      className="border-secondary bg-secondary-lightest/10 rounded-lg border-l-4 p-6 shadow-md hover:shadow-lg"
+      className="rounded-lg border-l-4 border-cyan-700 bg-cyan-100/10 p-6 shadow-md hover:shadow-lg"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: '-100px' }}
@@ -27,7 +27,7 @@ export default function RelationshipScienceSection({
       }}
     >
       <motion.h3
-        className="text-secondary-dark mb-2 font-bold tracking-wide"
+        className="mb-2 font-bold tracking-wide text-cyan-700"
         variants={{
           hidden: { opacity: 0 },
           visible: {

@@ -45,7 +45,7 @@ export default function DiscussionPromptsSection({
         {discussionPrompts.map((prompt, index) => (
           <motion.li
             key={index}
-            className="border-tertiary rounded-lg border-l-4 bg-white p-5 shadow-md hover:shadow-lg"
+            className="border-primary rounded-lg border-l-4 bg-white p-5 shadow-md hover:shadow-lg"
             variants={{
               hidden: { opacity: 0, y: 20 },
               visible: {
