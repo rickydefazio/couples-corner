@@ -16,38 +16,72 @@ interface Content {
 export const JOURNAL_PROMPTS: Content[] = [
   {
     id: '1',
-    question:
-      "What shared experience this year made you both feel most connected to each other, and how did it strengthen your bond in ways you didn't expect?",
+    question: 'What made you laugh the hardest together this year?',
     research:
-      'Research shows 45 minutes of "reciprocal self-disclosure" can dramatically increase feelings of closeness between people.',
+      'Studies show shared humor and laughter create powerful bonding experiences in relationships.',
   },
   {
     id: '2',
     question:
-      'Describe a challenge you faced together this year that initially felt difficult but ultimately revealed new strengths in your relationship. What did you discover about yourselves as a couple?',
-    research:
-      'Studies show couples who celebrate successes and support each other through difficulties develop stronger bonds through a process called "capitalization."',
-  },
-  {
-    id: '3',
-    question:
-      'What small, everyday moment between you this year felt surprisingly meaningful or representative of why your relationship works so well?',
+      "What little everyday moment between you two this year made you think, 'This is why we work so well together'?",
     research:
       'Relationship research indicates noticing and appreciating small moments is more crucial for emotional connection than focusing solely on major milestones.',
   },
   {
+    id: '3',
+    question:
+      'What tradition or ritual did you enjoy most together this year? Or what new one did you create?',
+    research:
+      'Couples who maintain meaningful rituals report stronger relationship stability across different life stages.',
+  },
+  {
     id: '4',
     question:
-      "How did you support each other's individual growth this year, and how has that personal development enhanced your relationship?",
+      "What's something new you discovered about each other this year, even after all this time together?",
     research:
-      "Research with over 500,000 participants shows recognizing your partner's preferred expressions of love is associated with greater relationship satisfaction.",
+      'Long-term couples who continue to learn new things about each other report higher relationship satisfaction.',
   },
   {
     id: '5',
     question:
-      'If you could capture one moment from this year to revisit together years from now, what would it be, and what would you want your future selves to remember about your relationship during this time?',
+      'What was the most meaningful gift you gave to each other this year?',
+    research:
+      'Research shows giving and receiving gifts strengthens emotional connections between partners.',
+  },
+  {
+    id: '6',
+    question:
+      'What moment together this year made you feel closest to each other? What about it surprised you?',
+    research:
+      'Research shows 45 minutes of "reciprocal self-disclosure" can dramatically increase feelings of closeness between people.',
+  },
+  {
+    id: '7',
+    question:
+      "What challenge did you overcome together this year? What did you learn about your relationship that you didn't know before?",
+    research:
+      'Studies show couples who celebrate successes and support each other through difficulties develop stronger bonds through a process called "capitalization."',
+  },
+  {
+    id: '8',
+    question:
+      'How did you help each other grow as individuals this year? How has that made your relationship better?',
+    research:
+      "Research with over 500,000 participants shows recognizing your partner's preferred expressions of love is associated with greater relationship satisfaction.",
+  },
+  {
+    id: '9',
+    question:
+      "What's one moment from this year you'd put in a time capsule to open together years from now? Why is it special to your story as a couple?",
     research:
       'Studies show probing personal questions help couples create a shared narrative about their relationship that strengthens their bond over time.',
+  },
+  {
+    id: '10',
+    question:
+      "What's one thing your partner did this year that you're especially grateful for, and why did it matter so much to you?",
+    research:
+      '2010 study in the Journal of Personality and Social Psychology found that expressing gratitude serves a "find, remind, and bind" function in relationships. Couples who regularly express specific gratitude report higher relationship satisfaction.',
   },
 ];
 
