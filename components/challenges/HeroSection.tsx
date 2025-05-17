@@ -1,4 +1,4 @@
-import Icon from '@/components/Icon';
+import DynamicIcon from '@/components/DynamicIcon';
 import { ChallengeType } from '@/data/challenges';
 import { motion } from 'motion/react';
 import Image from 'next/image';
@@ -59,7 +59,7 @@ export default function HeroSection({
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.5 + index * 0.1, duration: 0.3 }}
             >
-              <Icon name={tag.iconName} />
+              <DynamicIcon name={tag.iconName} />
               <span className="ml-2">{tag.label}</span>
             </motion.div>
           ))}

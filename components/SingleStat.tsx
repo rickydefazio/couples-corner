@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
 
 import CountUp from '@/components/CountUp';
-import Icon from '@/components/Icon';
+import DynamicIcon from '@/components/DynamicIcon';
 
 interface StatProps {
   value: number;
@@ -27,7 +27,7 @@ const SingleStat = ({ value, label, iconName, index }: StatProps) => {
         className="to-primary/10 mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-white text-slate-700"
         whileHover={{ scale: 1.1, rotate: 5 }}
       >
-        <Icon name={iconName} className="h-8 w-8" />
+        <DynamicIcon name={iconName} className="h-8 w-8" />
       </motion.div>
       <motion.h3
         className="text-primary font-primary text-4xl font-bold"

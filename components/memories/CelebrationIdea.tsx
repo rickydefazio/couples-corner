@@ -1,6 +1,6 @@
 'use client';
 
-import { Icon } from '@/components/Icon';
+import { DynamicIcon } from '@/components/DynamicIcon';
 import { motion } from 'motion/react';
 
 // Types for our memory entries
@@ -25,20 +25,20 @@ const memory: MemoryEntry = {
 };
 
 // TODO: Should this component appear on the dashboard, or should it be a modal that appears when the user logs into their account and they have a memory to remember?
-export default function Memory() {
+export default function CelebrationIdea({ className }: { className?: string }) {
   return (
     <motion.section
       initial={{ opacity: 0, y: 100 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="mx-auto max-w-6xl px-2 py-12"
+      className={`mx-auto ${className}`}
     >
-      <div className="mx-auto w-full max-w-xl overflow-hidden rounded-lg border border-red-200 shadow-sm transition-all duration-300 hover:shadow-md">
+      <div className="mx-auto w-full overflow-hidden rounded-lg border border-red-200 shadow-sm transition-all duration-300 hover:shadow-md">
         {/* Top section with gradient background */}
         <div className="relative bg-gradient-to-r from-red-50 to-red-50/50 p-6 pb-8">
-          <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 transform">
+          <div className="absolute -bottom-4.5 left-1/2 -translate-x-1/2 transform">
             <div className="rounded-full border-2 border-red-100 bg-white p-2 shadow-sm">
-              <Icon name={memory.iconType} />
+              <DynamicIcon name={memory.iconType} />
             </div>
           </div>
 

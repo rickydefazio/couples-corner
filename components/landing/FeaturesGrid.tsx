@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 
 import { features } from '@/data/features';
 
-import { Icon } from '@/components/Icon';
+import { DynamicIcon } from '@/components/DynamicIcon';
 
 export default function FeaturesGrid() {
   return (
@@ -41,7 +41,10 @@ export default function FeaturesGrid() {
               className="to-primary/10 mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-white shadow-md"
               whileHover={{ scale: 1.1, rotate: 5 }}
             >
-              <Icon name={feature.iconName} className="text-primary h-6 w-6" />
+              <DynamicIcon
+                name={feature.iconName}
+                className="text-primary h-6 w-6"
+              />
             </motion.div>
             <h3 className="mb-3 text-center text-xl font-bold">
               {feature.title}

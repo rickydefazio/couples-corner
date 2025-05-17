@@ -1,7 +1,7 @@
 'use client';
 
-import AuthButton from '@/components/navigation/AuthButton';
-import NavLink from '@/components/navigation/NavLink';
+import AuthButton from '@/components/AuthButton';
+import NavLink from '@/components/NavLink';
 import {
   Sheet,
   SheetContent,
@@ -48,6 +48,7 @@ export default function MobileNavigation({ items }: MobileNavigationProps) {
                 key={item.name}
                 href={item.href}
                 onClick={closeMenu}
+                disabled
                 className="flex items-center text-lg"
               >
                 {item.name}

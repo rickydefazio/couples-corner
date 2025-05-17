@@ -1,20 +1,27 @@
 import { Metadata } from 'next/types';
 
-import MilestoneSection from '@/components/dashboard/MilestoneSection';
+import QuickNavGrid from '@/components/dashboard/QuickNavGrid';
 import TimeTrackerCard from '@/components/dashboard/TimeTrackerCard';
-import Divider from '@/components/layout/Divider';
+import UpcomingReminders from '@/components/dashboard/UpcomingReminders';
+import PageContainer from '@/components/layout/PageContainer';
+import CelebrationIdea from '@/components/memories/CelebrationIdea';
 
 export const metadata: Metadata = {
   title: 'Dashboard | Couples Corner',
-  description: 'Track your love story together, one milestone at a time.',
+  description: 'Your relationship dashboard.',
 };
 
 export default function DashboardPage() {
   return (
-    <>
+    <PageContainer className="py-10 sm:py-16 md:py-20 lg:py-24">
       <TimeTrackerCard />
-      <Divider />
-      <MilestoneSection />
-    </>
+
+      <QuickNavGrid />
+
+      <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <UpcomingReminders className="md:col-span-1" />
+        <CelebrationIdea className="md:col-span-2" />
+      </div>
+    </PageContainer>
   );
 }

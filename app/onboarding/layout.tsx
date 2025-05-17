@@ -1,7 +1,12 @@
 import { auth } from '@clerk/nextjs/server';
 import { redirect } from 'next/navigation';
+import { Metadata } from 'next/types';
 
-export default async function RootLayout({
+export const metadata: Metadata = {
+  title: 'Onboarding | Couples Corner',
+};
+
+export default async function OnboardingLayout({
   children,
 }: {
   children: React.ReactNode;

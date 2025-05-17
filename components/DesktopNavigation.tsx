@@ -1,5 +1,5 @@
-import AuthButton from '@/components/navigation/AuthButton';
-import NavLink from '@/components/navigation/NavLink';
+import AuthButton from '@/components/AuthButton';
+import NavLink from '@/components/NavLink';
 import { SignedIn, SignedOut } from '@clerk/nextjs';
 import { LockIcon } from 'lucide-react';
 import { Fragment } from 'react';
@@ -22,6 +22,7 @@ export default function DesktopNavigation({ items }: DesktopNavigationProps) {
               <NavLink
                 key={item.name}
                 href={item.href}
+                disabled
                 className="flex items-center"
               >
                 {item.name}

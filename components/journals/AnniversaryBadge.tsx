@@ -1,18 +1,18 @@
 import { NotebookPen } from 'lucide-react';
 
-interface MilestoneBadgeProps {
+interface AnniversaryBadgeProps {
   year: number;
   unlocked: boolean;
   hasEntry: boolean;
   onClick?: (year: number) => void;
 }
 
-export default function MilestoneBadge({
+export default function AnniversaryBadge({
   year,
   unlocked,
   hasEntry,
   onClick,
-}: MilestoneBadgeProps) {
+}: AnniversaryBadgeProps) {
   return (
     <button
       onClick={() => unlocked && onClick?.(year)}

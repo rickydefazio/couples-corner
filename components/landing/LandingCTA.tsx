@@ -4,7 +4,7 @@ import { ArrowRightIcon, HeartPulseIcon } from 'lucide-react';
 import { motion } from 'motion/react';
 import Link from 'next/link';
 
-export default function HomeCTA() {
+export default function LandingCTA() {
   return (
     <motion.section
       initial={{ opacity: 0, y: 20 }}

@@ -1,4 +1,5 @@
 import Challenge from '@/components/challenges/Challenge';
+import PageContainer from '@/components/layout/PageContainer';
 import { challenges } from '@/data/challenges';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -35,5 +36,9 @@ export default async function ChallengePage({
 
   if (!challenge) notFound();
 
-  return <Challenge challenge={challenge} />;
+  return (
+    <PageContainer className="py-12">
+      <Challenge challenge={challenge} />
+    </PageContainer>
+  );
 }
