@@ -36,7 +36,7 @@ export default function Memory() {
       <div className="mx-auto w-full max-w-xl overflow-hidden rounded-lg border border-red-200 shadow-sm transition-all duration-300 hover:shadow-md">
         {/* Top section with gradient background */}
         <div className="relative bg-gradient-to-r from-red-50 to-red-50/50 p-6 pb-8">
-          <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 transform">
+          <div className="absolute -bottom-4.5 left-1/2 -translate-x-1/2 transform">
             <div className="rounded-full border-2 border-red-100 bg-white p-2 shadow-sm">
               <Icon name={memory.iconType} />
             </div>

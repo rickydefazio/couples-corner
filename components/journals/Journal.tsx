@@ -4,8 +4,8 @@ import { BookOpen, X } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
 import { useCallback, useEffect, useState } from 'react';
 
-import { PromptStepper } from '@/components/journal/PromptStepper';
-import { SummaryView } from '@/components/journal/SummaryView';
+import { PromptStepper } from '@/components/journals/PromptStepper';
+import { SummaryView } from '@/components/journals/SummaryView';
 import { PROMPTS } from '@/data/journal';
 
 import {

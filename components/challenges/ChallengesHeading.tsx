@@ -11,7 +11,7 @@ export default function ChallengesHeading() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className="mb-6 overflow-hidden py-4 text-center"
+      className="mb-6 overflow-hidden pb-4 text-center"
     >
       <h1 className="font-primary text-primary mb-4 text-4xl leading-tight text-shadow-md sm:text-5xl md:text-6xl">
         <AnimatedText text="Relationship Challenges" />

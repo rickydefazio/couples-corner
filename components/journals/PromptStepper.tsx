@@ -1,8 +1,8 @@
 import { Calendar, Quote } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 
-import { animations, DirectionType } from '@/components/journal/animations';
-import { StepperControls } from '@/components/journal/StepperControls';
+import { animations, DirectionType } from '@/components/journals/animations';
+import { StepperControls } from '@/components/journals/StepperControls';
 import { useRelationship } from '@/contexts/RelationshipContext';
 import { PROMPTS, RESEARCH } from '@/data/journal';
 import { useState } from 'react';

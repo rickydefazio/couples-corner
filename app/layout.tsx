@@ -70,13 +70,11 @@ export default async function RootLayout({
           <Header />
 
           <main className="flex-grow bg-gradient-to-b from-white via-slate-50 to-white">
-            <div className="container mx-auto max-w-5xl overflow-hidden px-4 py-20">
-              <FloatingHearts />
+            <FloatingHearts />
 
-              <RelationshipProvider relationship={relationship}>
-                {children}
-              </RelationshipProvider>
-            </div>
+            <RelationshipProvider relationship={relationship}>
+              {children}
+            </RelationshipProvider>
           </main>
 
           <Footer />

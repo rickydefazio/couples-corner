@@ -3,12 +3,13 @@
 import { differenceInDays, isBefore } from 'date-fns';
 import { motion } from 'motion/react';
 
-import MilestoneBadge from '@/components/dashboard/MilestoneBadge';
-import Journal from '@/components/journal/Journal';
+import AnimatedText from '@/components/AnimatedText';
+import AnniversaryBadge from '@/components/journals/AnniversaryBadge';
+import Journal from '@/components/journals/Journal';
 import { useRelationship } from '@/contexts/RelationshipContext';
 import { useJournal } from '@/hooks/useJournal';
 
-export default function MilestoneSection() {
+export default function AnniversarySection() {
   const { completedYears, startDate } = useRelationship();
 
   const milestones = new Array(completedYears + 1)
@@ -49,30 +50,31 @@ export default function MilestoneSection() {
   const daysUntilNextMilestone = getDaysUntilNextMilestone();
 
   return (
-    <section className="mt-8 pt-6 sm:mt-10 sm:pt-8 md:mt-12">
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="font-primary text-primary py-2 text-center text-4xl leading-normal sm:text-5xl"
+    <section>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5 }}
+        className="mb-6 overflow-hidden py-4 text-center"
       >
-        Your Journey Together
-      </motion.h2>
+        <h1 className="font-primary text-primary mb-10 text-4xl leading-tight text-shadow-md sm:text-5xl md:text-6xl">
+          <AnimatedText text="Anniversary Journals" />
+        </h1>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.5 }}
+          className="mx-auto max-w-2xl text-lg text-slate-500 md:text-xl"
+        >
+          Every year together tells a unique story worth treasuring.{' '}
+        </motion.p>
+      </motion.div>
 
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: 0.2 }}
-        className="px-2 py-4 text-center text-slate-500 sm:text-lg"
-      >
-        Every year together tells a unique story worth treasuring.{' '}
-      </motion.p>
-
-      <motion.section
+      <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.2 }}
-        className="to-primary/10 mx-auto mb-4 max-w-3xl rounded-xl bg-gradient-to-br from-white p-6 text-center shadow-md sm:mb-6 md:mb-8 lg:mb-10"
+        className="to-primary/10 mx-auto mb-4 max-w-2xl rounded-xl bg-gradient-to-br from-white p-6 text-center shadow-md sm:mb-6 md:mb-8 lg:mb-10"
       >
         <motion.p
           initial={{ opacity: 0 }}
@@ -80,9 +82,8 @@ export default function MilestoneSection() {
           transition={{ duration: 0.3, delay: 0.4 }}
           className="mb-4 text-slate-700"
         >
-          Select any <span className="font-bold">unlocked</span> milestone to
-          view special moments or add new highlights from that year of your
-          journey together.
+          Select any <span className="font-bold">anniversary</span> to view or
+          add highlights using our journal.
         </motion.p>
 
         <motion.div
@@ -97,7 +98,7 @@ export default function MilestoneSection() {
           className="bg-primary/10 mx-auto flex max-w-md items-center justify-center rounded-xl p-4"
         >
           <p className="text-sm font-bold text-slate-700">
-            Your next milestone unlocks in:{' '}
+            Your anniversary is in:{' '}
             <motion.span
               className="text-primary cursor-default font-bold"
               whileHover={{ scale: 1.1 }}
@@ -107,7 +108,7 @@ export default function MilestoneSection() {
             </motion.span>
           </p>
         </motion.div>
-      </motion.section>
+      </motion.div>
 
       <div className="flex flex-wrap justify-center gap-4 py-4">
         {milestones.map((year, index) => (
@@ -119,7 +120,7 @@ export default function MilestoneSection() {
             transition={{ duration: 0.3, delay: index * 0.1 }}
             className="flex justify-center"
           >
-            <MilestoneBadge
+            <AnniversaryBadge
               year={year}
               unlocked={year <= completedYears}
               hasEntry={index === 0 ? true : false}

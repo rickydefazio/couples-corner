@@ -2,15 +2,15 @@
 
 import FAQ from '@/components/FAQ';
 import FeaturesGrid from '@/components/FeaturesGrid';
-import Hero from '@/components/home/Hero';
-import HomeCTA from '@/components/home/HomeCTA';
 import HowItWorks from '@/components/HowItWorks';
+import Hero from '@/components/landing/Hero';
+import HomeCTA from '@/components/landing/LandingCTA';
 import Divider from '@/components/layout/Divider';
 import PricingContainer from '@/components/pricing/PricingContainer';
 import ValueProposition from '@/components/ValueProposition';
 import { useRef } from 'react';
 
-export default function Home() {
+export default function Landing() {
   const howItWorksRef = useRef<HTMLDivElement>(null);
 
   const scrollToHowItWorks = () => {

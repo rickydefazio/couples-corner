@@ -1,20 +1,16 @@
 import { Metadata } from 'next/types';
 
-import MilestoneSection from '@/components/dashboard/MilestoneSection';
 import TimeTrackerCard from '@/components/dashboard/TimeTrackerCard';
-import Divider from '@/components/layout/Divider';
+import PageContainer from '@/components/layout/PageContainer';
 
 export const metadata: Metadata = {
   title: 'Dashboard | Couples Corner',
-  description: 'Track your love story together, one milestone at a time.',
 };
 
 export default function DashboardPage() {
   return (
-    <>
+    <PageContainer className="py-20 sm:py-26 md:py-32 lg:py-36 xl:py-40">
       <TimeTrackerCard />
-      <Divider />
-      <MilestoneSection />
-    </>
+    </PageContainer>
   );
 }

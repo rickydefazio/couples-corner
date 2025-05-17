@@ -12,7 +12,7 @@ type HeroProps = {
 
 export default function Hero({ scrollToHowItWorks }: HeroProps) {
   return (
-    <section className="sm:20 overflow-hidden py-20 text-center sm:py-22 md:py-24 lg:py-26">
+    <section className="overflow-hidden py-20 text-center">
       <div className="flex flex-col items-center pb-4 sm:pb-6">
         <motion.div
           initial={{ opacity: 0, y: -20 }}

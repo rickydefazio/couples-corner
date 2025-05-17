@@ -1,7 +1,7 @@
 import { Check, Pencil } from 'lucide-react';
 import { motion } from 'motion/react';
 
-import { animations } from '@/components/journal/animations';
+import { animations } from '@/components/journals/animations';
 
 interface SummaryViewProps {
   onEdit: () => void;
