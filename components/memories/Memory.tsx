@@ -1,6 +1,6 @@
 import { DynamicIcon } from '@/components/DynamicIcon';
 import { mapCategoryToIconName } from '@/lib/utils';
-import { MapPin } from 'lucide-react';
+import { MapPin, X } from 'lucide-react';
 
 type Memory = {
   id: string;
@@ -34,6 +34,14 @@ export default function Memory({ memory }: { memory: Memory }) {
               {memory.title}
             </h3>
             <p className="text-xs text-slate-700">{memory.date}</p>
+          </div>
+          <div className="ml-auto">
+            <button
+              className="cursor-pointer rounded-full p-1.5 text-black transition-colors hover:bg-white/50"
+              aria-label="Remove memory"
+            >
+              <X className="h-4 w-4" />
+            </button>
           </div>
         </div>
       </div>
