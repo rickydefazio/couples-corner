@@ -50,9 +50,14 @@ interface IconProps extends LucideProps {
   name: string;
 }
 
-export const Icon = ({ name, size = 16, className, ...props }: IconProps) => {
+export const DynamicIcon = ({
+  name,
+  size = 16,
+  className,
+  ...props
+}: IconProps) => {
   const IconComponent = iconComponents[name] || Heart;
   return <IconComponent size={size} className={className} {...props} />;
 };
 
-export default Icon;
+export default DynamicIcon;

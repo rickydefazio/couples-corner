@@ -1,4 +1,4 @@
-import { Icon } from '@/components/Icon';
+import { DynamicIcon } from '@/components/DynamicIcon';
 import { motion } from 'motion/react';
 
 interface Tag {
@@ -32,7 +32,7 @@ export default function TagList({ tags }: TagListProps) {
           whileHover="hover"
           initial="initial"
         >
-          <Icon name={tag.iconName} />
+          <DynamicIcon name={tag.iconName} />
           <span>{tag.label}</span>
         </motion.div>
       ))}

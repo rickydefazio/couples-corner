@@ -1,4 +1,4 @@
-import Icon from '@/components/Icon';
+import DynamicIcon from '@/components/DynamicIcon';
 import { Quote } from 'lucide-react';
 import { motion } from 'motion/react';
 
@@ -50,7 +50,7 @@ export default function KeyInformationSection({
             visible: { opacity: 1, x: 0, transition: { duration: 0.5 } },
           }}
         >
-          <Icon name="Clock" className="text-primary" />
+          <DynamicIcon name="Clock" className="text-primary" />
           <p className="ml-2 font-bold text-slate-700">
             Estimated Duration: {duration}
           </p>
@@ -62,7 +62,7 @@ export default function KeyInformationSection({
             visible: { opacity: 1, x: 0, transition: { duration: 0.5 } },
           }}
         >
-          <Icon name="BarChart" className="text-primary" />
+          <DynamicIcon name="BarChart" className="text-primary" />
           <p className="ml-2 font-bold text-slate-700">
             Difficulty: {difficulty}
           </p>

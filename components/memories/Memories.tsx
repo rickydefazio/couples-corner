@@ -1,8 +1,10 @@
 'use client';
 
 import AnimatedText from '@/components/AnimatedText';
+import DynamicIcon from '@/components/DynamicIcon';
 import AddMemoryButton from '@/components/memories/AddMemoryButton';
 import { memoryData } from '@/data/memories';
+import { mapCategoryToIconName } from '@/lib/utils';
 import { Award, Calendar, Filter, MapPin, Plus, Search } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
@@ -100,44 +102,40 @@ export default function Memories() {
         </div>
 
         {/* Memory cards grid */}
+
         <div className="mb-10">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {memoryData.map((memory) => (
               <div
                 key={memory.id}
-                className="overflow-hidden rounded-xl bg-white shadow-sm hover:shadow-md"
+                className="border-primary-lighter overflow-hidden rounded-xl border shadow-sm hover:shadow-md"
               >
-                <div className="relative">
-                  <img
-                    src={memory.image}
-                    alt={memory.title}
-                    className="h-40 w-full object-cover"
-                  />
-                  {/* {memory.isChallenge && (
-                  <div className="bg-secondary absolute top-3 left-3 rounded-full px-2 py-1 text-xs font-medium text-white">
-                    Challenge
-                  </div>
-                )} */}
-                  {/* {memory.isFavorite && (
-                  <div className="absolute top-3 right-3">
-                    <Star className="text-tertiary fill-tertiary h-5 w-5" />
-                  </div>
-                )} */}
-
-                  <div className="absolute right-0 bottom-0 left-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                    <h3 className="font-writing line-clamp-1 text-xl font-bold text-white text-shadow-sm">
-                      {memory.title}
-                    </h3>
-                    <p className="text-xs text-white/80">{memory.date}</p>
+                {/* Header with heart icon, title and date */}
+                <div className="bg-primary-lightest rounded-t-xl p-3">
+                  <div className="flex items-start">
+                    <div className="bg-secondary mr-3 flex h-10 w-10 items-center justify-center rounded-full p-1.5 shadow-sm">
+                      <DynamicIcon
+                        name={mapCategoryToIconName(memory.category)}
+                        size={20}
+                      />
+                    </div>
+                    <div>
+                      <h3 className="font-writing text-xl font-bold text-gray-800">
+                        {memory.title}
+                      </h3>
+                      <p className="text-xs text-gray-600">{memory.date}</p>
+                    </div>
                   </div>
                 </div>
 
-                <div className="p-3">
-                  <p className="mt-1 line-clamp-2 text-sm text-slate-600">
+                {/* Content */}
+                <div className="relative h-40 bg-white p-4">
+                  <p className="text-sm leading-relaxed text-gray-700">
                     {memory.description}
                   </p>
 
-                  <div className="mt-3 flex items-center text-xs text-slate-500">
+                  {/* Location - as requested */}
+                  <div className="absolute bottom-4 flex items-center text-xs text-slate-500">
                     <MapPin className="mr-1 h-3 w-3" />
                     {memory.location}
                   </div>

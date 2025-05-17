@@ -1,6 +1,6 @@
 'use client';
 
-import { Icon } from '@/components/Icon';
+import { DynamicIcon } from '@/components/DynamicIcon';
 import { motion } from 'motion/react';
 
 // Types for our memory entries
@@ -38,7 +38,7 @@ export default function Memory() {
         <div className="relative bg-gradient-to-r from-red-50 to-red-50/50 p-6 pb-8">
           <div className="absolute -bottom-4.5 left-1/2 -translate-x-1/2 transform">
             <div className="rounded-full border-2 border-red-100 bg-white p-2 shadow-sm">
-              <Icon name={memory.iconType} />
+              <DynamicIcon name={memory.iconType} />
             </div>
           </div>
 
