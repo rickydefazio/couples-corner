@@ -17,18 +17,18 @@ import {
 
 interface JournalProps {
   isOpen?: boolean;
-  selectedYear: number | null;
+  selectedYear: number;
   onClose?: () => void;
 }
 
 export default function Journal({
   isOpen = false,
-  selectedYear = null,
+  selectedYear,
   onClose,
 }: JournalProps) {
   const [open, setOpen] = useState(isOpen);
   const [answers, setAnswers] = useState<string[]>([]);
-  const [year, setYear] = useState<number>(selectedYear || 0);
+  const [year, setYear] = useState<number>(selectedYear);
   const [step, setStep] = useState(0);
   const [completed, setCompleted] = useState(false);
   const [direction, setDirection] = useState<'next' | 'prev'>('next');

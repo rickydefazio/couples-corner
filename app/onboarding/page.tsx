@@ -1,7 +1,8 @@
 'use client';
 
+import PageContainer from '@/components/layout/PageContainer';
 import { useUser } from '@clerk/nextjs';
-import { Container, Heart } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -45,7 +46,7 @@ export default function OnboardingPage() {
   };
 
   return (
-    <Container className="py-20 sm:py-26 md:py-32 lg:py-36 xl:py-40">
+    <PageContainer className="py-20 sm:py-26 md:py-32 lg:py-36 xl:py-40">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -96,6 +97,6 @@ export default function OnboardingPage() {
           </form>
         </div>
       </motion.div>
-    </Container>
+    </PageContainer>
   );
 }

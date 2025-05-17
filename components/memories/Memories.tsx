@@ -1,11 +1,10 @@
 'use client';
 
 import AnimatedText from '@/components/AnimatedText';
-import DynamicIcon from '@/components/DynamicIcon';
 import AddMemoryButton from '@/components/memories/AddMemoryButton';
+import Memory from '@/components/memories/Memory';
 import { memoryData } from '@/data/memories';
-import { mapCategoryToIconName } from '@/lib/utils';
-import { Award, Calendar, Filter, MapPin, Plus, Search } from 'lucide-react';
+import { Award, Calendar, Filter, Plus, Search } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 
@@ -106,41 +105,7 @@ export default function Memories() {
         <div className="mb-10">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {memoryData.map((memory) => (
-              <div
-                key={memory.id}
-                className="border-primary-lighter overflow-hidden rounded-xl border shadow-sm hover:shadow-md"
-              >
-                {/* Header with heart icon, title and date */}
-                <div className="bg-primary-lightest rounded-t-xl p-3">
-                  <div className="flex items-start">
-                    <div className="bg-secondary mr-3 flex h-10 w-10 items-center justify-center rounded-full p-1.5 shadow-sm">
-                      <DynamicIcon
-                        name={mapCategoryToIconName(memory.category)}
-                        size={20}
-                      />
-                    </div>
-                    <div>
-                      <h3 className="font-writing text-xl font-bold text-gray-800">
-                        {memory.title}
-                      </h3>
-                      <p className="text-xs text-gray-600">{memory.date}</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="relative h-40 bg-white p-4">
-                  <p className="text-sm leading-relaxed text-gray-700">
-                    {memory.description}
-                  </p>
-
-                  {/* Location - as requested */}
-                  <div className="absolute bottom-4 flex items-center text-xs text-slate-500">
-                    <MapPin className="mr-1 h-3 w-3" />
-                    {memory.location}
-                  </div>
-                </div>
-              </div>
+              <Memory key={memory.id} memory={memory} />
             ))}
           </div>
         </div>

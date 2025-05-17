@@ -3,12 +3,16 @@
 import { createContext, ReactNode, useContext } from 'react';
 
 import { Tables } from '@/database.types';
-import { useMilestones } from '@/hooks/useMilestones';
+import {
+  calculateCompletedYears,
+  getDaysUntilNextAnniversary,
+} from '@/lib/utils';
 
 interface RelationshipContextType {
   completedYears: number;
   startDate: string;
   relationshipId: string | null;
+  daysUntilNextAnniversary: number;
 }
 
 const RelationshipContext = createContext<RelationshipContextType | null>(null);
@@ -23,12 +27,15 @@ export function RelationshipProvider({
   const startDate =
     relationship?.start_date || new Date().toISOString().split('T')[0];
   const relationshipId = relationship?.id || '';
-  const { completedYears } = useMilestones(startDate);
+  const completedYears = calculateCompletedYears(startDate);
+
+  const daysUntilNextAnniversary = getDaysUntilNextAnniversary(startDate);
 
   const value = {
     completedYears,
     startDate,
     relationshipId,
+    daysUntilNextAnniversary,
   };
 
   return (

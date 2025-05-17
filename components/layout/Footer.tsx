@@ -1,7 +1,7 @@
+import NavLink from '@/components/NavLink';
 import { SignedIn, SignedOut } from '@clerk/nextjs';
 import { auth } from '@clerk/nextjs/server';
 import { LockIcon } from 'lucide-react';
-import Link from 'next/link';
 import { Fragment } from 'react';
 
 export default async function Footer() {
@@ -9,7 +9,7 @@ export default async function Footer() {
 
   const navigation = {
     main: [
-      { name: 'Home', href: `${userId ? '/dashboard' : '/'}` },
+      { name: 'Home', href: userId ? '/dashboard' : '/' },
       { name: 'Journals', href: '/journals', protected: true },
       { name: 'Challenges', href: '/challenges', protected: true },
       { name: 'Memories', href: '/memories', protected: true },
@@ -74,35 +74,32 @@ export default async function Footer() {
         return (
           <Fragment key={`${item.name}-protected`}>
             <SignedOut>
-              <Link
+              <NavLink
                 key={item.name}
                 href={item.href}
+                disabled
                 className="hover:text-primary flex items-center text-slate-700"
               >
                 {item.name}
                 <LockIcon className="ml-1 h-3 w-3" />
-              </Link>
+              </NavLink>
             </SignedOut>
             <SignedIn>
-              <Link
+              <NavLink
                 key={item.name}
                 href={item.href}
                 className="hover:text-primary text-slate-700"
               >
                 {item.name}
-              </Link>
+              </NavLink>
             </SignedIn>
           </Fragment>
         );
       }
       return (
-        <Link
-          key={item.name}
-          href={item.href}
-          className="hover:text-primary text-slate-700"
-        >
+        <NavLink key={item.name} href={item.href}>
           {item.name}
-        </Link>
+        </NavLink>
       );
     });
   };

@@ -8,6 +8,7 @@ type NavLinkProps = {
   onClick?: () => void;
   children: React.ReactNode;
   className?: string;
+  disabled?: boolean;
 };
 
 export default function NavLink({
@@ -15,17 +16,27 @@ export default function NavLink({
   onClick,
   children,
   className = '',
+  disabled = false,
 }: NavLinkProps) {
   const pathname = usePathname();
   const isActive = pathname === href;
 
+  const handleClick = (e: React.MouseEvent) => {
+    if (disabled) {
+      e.preventDefault();
+      return;
+    }
+    onClick?.();
+  };
+
   return (
     <Link
-      href={href}
+      href={disabled ? '#' : href}
       className={`transition-colors ${
         isActive ? 'text-primary font-bold' : 'text-slate-700'
-      } hover:text-primary ${className}`}
-      onClick={onClick}
+      } hover:text-primary ${disabled && 'cursor-not-allowed opacity-60 hover:text-slate-700'} ${className}`}
+      onClick={handleClick}
+      aria-disabled={disabled}
     >
       {children}
     </Link>
