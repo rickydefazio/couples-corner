@@ -1,8 +1,9 @@
 'use client';
 
 import AnimatedText from '@/components/AnimatedText';
-import AddMemoryButton from '@/components/memories/AddMemoryButton';
+
 import Memory from '@/components/memories/Memory';
+import { Button } from '@/components/ui/button';
 import { memoryData } from '@/data/memories';
 import { Award, Calendar, Filter, Plus, Search } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -58,10 +59,10 @@ export default function Memories() {
               </button>
               <button
                 onClick={handleAddMemory}
-                className="bg-primary hover:bg-primary-dark hidden items-center rounded-full px-3 py-2 text-sm font-medium text-white lg:inline-flex"
+                className="bg-primary hover:bg-primary-dark inline-flex cursor-pointer items-center rounded-full px-3 py-2 text-sm font-medium text-white"
               >
-                <Plus className="mr-2 h-4 w-4" />
-                New Memory
+                <Plus className="h-4 w-4 lg:mr-2" />
+                <span className="hidden lg:inline">New Memory</span>
               </button>
             </div>
           </div>
@@ -110,8 +111,6 @@ export default function Memories() {
           </div>
         </div>
 
-        <AddMemoryButton />
-
         {/* Year in Review call-to-action */}
         <div className="to-primary-lighest from-primary mb-10 rounded-xl bg-gradient-to-r p-6 text-white shadow-md">
           <div className="flex flex-col items-center justify-between md:flex-row">
@@ -152,7 +151,13 @@ export default function Memories() {
         </div>
       </div>
 
-      <AddMemoryButton />
+      <Button
+        size="lg"
+        className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-soft animate-fade-in fixed right-8 bottom-8 z-50 cursor-pointer rounded-xl p-4 font-semibold hover:scale-105 active:scale-95 sm:hidden"
+      >
+        <Plus className="mr-2 h-6 w-6" />
+        New Memory
+      </Button>
     </section>
   );
 }
