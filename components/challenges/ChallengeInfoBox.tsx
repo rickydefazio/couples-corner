@@ -8,7 +8,7 @@ export default function ChallengeInfoBox() {
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.2 }}
-      className="to-primary/10 mx-auto max-w-2xl rounded-xl bg-gradient-to-br from-white p-6 text-center shadow-md"
+      className="to-primary/10 mx-auto max-w-3xl rounded-xl bg-gradient-to-br from-white p-6 text-center shadow-md"
     >
       <motion.p
         initial={{ opacity: 0 }}
@@ -28,11 +28,11 @@ export default function ChallengeInfoBox() {
           type: 'spring',
           stiffness: 200,
         }}
-        className="bg-primary/10 mx-auto flex max-w-md items-center justify-center rounded-xl p-4"
+        className="bg-primary/10 mx-auto flex max-w-lg items-center justify-center rounded-xl p-4"
       >
         <p className="text-sm font-bold text-slate-700">
-          A new challenge will be available in:{' '}
-          <span className="text-primary font-bold">10 days</span>
+          You have <span className="text-primary">7 days</span> to complete the
+          challenge after activation.
         </p>
       </motion.div>
     </motion.section>
