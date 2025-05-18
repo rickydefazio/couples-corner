@@ -45,7 +45,7 @@ export function RelationshipProvider({
   );
 }
 
-export const useRelationship = () => {
+export const useRelationshipContext = () => {
   const context = useContext(RelationshipContext);
 
   if (!context) {

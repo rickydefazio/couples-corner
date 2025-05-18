@@ -1,6 +1,6 @@
 'use client';
 
-import { useRelationship } from '@/contexts/RelationshipContext';
+import { useRelationshipContext } from '@/contexts/RelationshipContext';
 import { addDays, format, isBefore } from 'date-fns';
 import { Bell, CalendarDays, Gift, Heart } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -18,7 +18,7 @@ export default function UpcomingReminders({
 }: {
   className?: string;
 }) {
-  const { startDate } = useRelationship();
+  const { startDate } = useRelationshipContext();
 
   // In a real app, these would come from a database or API
   // For now, we'll create some example reminders

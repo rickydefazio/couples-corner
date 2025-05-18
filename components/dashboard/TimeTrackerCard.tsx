@@ -6,10 +6,10 @@ import { useState } from 'react';
 import TimeBoxContainer from '@/components/dashboard/TimeBoxContainer';
 import TimeHeading from '@/components/dashboard/TimeHeading';
 import Modal from '@/components/Modal';
-import { useRelationship } from '@/contexts/RelationshipContext';
+import { useRelationshipContext } from '@/contexts/RelationshipContext';
 
 export default function TimeTrackerCard() {
-  const { startDate } = useRelationship();
+  const { startDate } = useRelationshipContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleOpenModal = () => {

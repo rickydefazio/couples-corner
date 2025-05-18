@@ -1,128 +1,91 @@
-'use client';
-
-import { BookOpen, X } from 'lucide-react';
-import { AnimatePresence } from 'motion/react';
-import { useCallback, useEffect, useState } from 'react';
-
-import { PromptStepper } from '@/components/journals/PromptStepper';
-import { SummaryView } from '@/components/journals/SummaryView';
-import { PROMPTS } from '@/data/journal';
-
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogTitle,
-} from '@/components/ui/dialog';
+import { BookOpen, Pencil } from 'lucide-react';
+import { motion } from 'motion/react';
 
 interface JournalProps {
-  isOpen?: boolean;
-  selectedYear: number;
-  onClose?: () => void;
+  year: number;
+  unlocked: boolean;
+  hasEntry: boolean;
+  onClick?: (year: number) => void;
 }
 
 export default function Journal({
-  isOpen = false,
-  selectedYear,
-  onClose,
+  year,
+  unlocked,
+  hasEntry,
+  onClick,
 }: JournalProps) {
-  const [open, setOpen] = useState(isOpen);
-  const [answers, setAnswers] = useState<string[]>([]);
-  const [year, setYear] = useState<number>(selectedYear);
-  const [step, setStep] = useState(0);
-  const [completed, setCompleted] = useState(false);
-  const [direction, setDirection] = useState<'next' | 'prev'>('next');
-
-  // Update local state when props change
-  useEffect(() => {
-    setOpen(isOpen);
-    if (isOpen) {
-      setAnswers(Array(PROMPTS.length).fill(''));
-      setCompleted(false);
-      setStep(0);
-    }
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (selectedYear) {
-      setYear(selectedYear);
-    }
-  }, [selectedYear]);
-
-  const closeJournal = useCallback(() => {
-    setOpen(false);
-    onClose?.();
-  }, [onClose]);
-
-  const handleAnswer = (val: string) => {
-    setAnswers((prev) => {
-      const copy = [...prev];
-      copy[step] = val;
-      return copy;
-    });
-  };
-
-  const handleNext = () => {
-    if (step === PROMPTS.length - 1) {
-      setCompleted(true);
-    } else {
-      setDirection('next');
-      setStep((s) => s + 1);
-    }
-  };
-
-  const handleBack = () => {
-    if (step > 0) {
-      setDirection('prev');
-      setStep((s) => s - 1);
-    }
-  };
-
-  const handleEdit = () => {
-    setCompleted(false);
-  };
-
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(isOpen) => {
-        setOpen(isOpen);
-        if (!isOpen) closeJournal();
-      }}
+    <motion.button
+      onClick={() => unlocked && onClick?.(year)}
+      whileHover={unlocked ? { rotateY: 10, scale: 1.05 } : {}}
+      className={`group relative flex h-28 w-24 flex-col overflow-hidden rounded-r-lg border-l-8 drop-shadow-md md:h-32 md:w-28 ${
+        unlocked
+          ? 'border-l-primary cursor-pointer bg-white opacity-100 filter-none hover:drop-shadow-lg'
+          : 'cursor-not-allowed border-l-slate-300 bg-slate-100 opacity-40 grayscale filter'
+      }`}
+      data-year={year}
+      aria-label={`${year} ${year === 1 ? 'Year' : 'Years'} Journal ${unlocked ? 'Unlocked' : 'Locked'}`}
+      type="button"
+      disabled={!unlocked}
     >
-      <DialogContent
-        className="h-auto max-w-3xl overflow-y-auto rounded-2xl border-none bg-white p-0 shadow-2xl duration-200 sm:max-w-4xl"
-        hideCloseButton
-      >
-        {/* Header */}
-        <div className="bg-primary flex h-fit items-center justify-between p-3 shadow-sm sm:p-5 pointer-coarse:landscape:px-3 pointer-coarse:landscape:py-1">
-          <DialogTitle className="flex items-center gap-2 text-lg font-medium text-white text-shadow-md sm:gap-3 sm:text-2xl pointer-coarse:landscape:text-sm">
-            <BookOpen className="text-white" size={24} />
-            Highlights from Year {year}
-          </DialogTitle>
+      {/* Bookmark indicator for entries */}
+      {unlocked && hasEntry && (
+        <div
+          className="bg-primary absolute top-0 right-2 z-20 h-7 w-4 rounded-b-sm shadow-sm"
+          aria-hidden="true"
+        />
+      )}
 
-          <DialogClose className="cursor-pointer rounded-full bg-white/10 p-2 text-white opacity-70 transition-[opacity,colors] hover:bg-white/20 hover:opacity-100">
-            <X size={18} />
-          </DialogClose>
+      {/* Journal cover texture */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-30"
+        style={{ backgroundImage: "url('/leather-texture.png')" }}
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-transparent to-black/5" />
+
+      {/* Journal binding/spine effect */}
+      <div className="absolute top-0 left-0 h-full w-1 bg-gradient-to-r from-black/10 to-transparent" />
+
+      {/* Edit overlay on hover */}
+      {unlocked && (
+        <div className="absolute inset-0 z-10 hidden flex-col items-center justify-center gap-2 bg-white/90 group-hover:flex">
+          <Pencil size={20} className="text-primary" />
+          <span className="text-primary-dark text-xs font-medium">
+            Edit Journal
+          </span>
         </div>
-        <div className="flex h-full flex-col p-3 sm:px-6 pointer-coarse:pointer-coarse:landscape:px-3 pointer-coarse:pointer-coarse:landscape:py-1">
-          <AnimatePresence mode="wait">
-            {!completed ? (
-              <PromptStepper
-                step={step}
-                direction={direction}
-                answers={answers}
-                year={year}
-                onAnswer={handleAnswer}
-                onNext={handleNext}
-                onBack={handleBack}
-              />
-            ) : (
-              <SummaryView onEdit={handleEdit} onClose={closeJournal} />
-            )}
-          </AnimatePresence>
+      )}
+
+      {!unlocked && (
+        <div className="absolute inset-0 z-10 hidden items-center justify-center bg-white/90 group-hover:flex">
+          <span className="text-xs font-medium text-slate-500">
+            Coming Soon
+          </span>
         </div>
-      </DialogContent>
-    </Dialog>
+      )}
+
+      {/* Journal cover content */}
+      <div className="mt-3 flex w-full flex-1 flex-col items-center justify-center p-2 text-center">
+        <BookOpen
+          size={16}
+          className={`mb-1 ${unlocked ? 'text-primary' : 'text-slate-400'}`}
+        />
+        <div
+          className={`text-xl leading-tight font-bold ${
+            unlocked ? 'text-primary' : 'text-slate-400'
+          }`}
+        >
+          {year}
+        </div>
+        <div
+          className={`mt-1 text-xs ${unlocked ? 'text-primary-dark' : 'text-slate-400'} xl:text-sm`}
+        >
+          {year === 1 ? 'Year' : 'Years'}
+        </div>
+      </div>
+
+      {/* Journal pages effect */}
+      <div className="absolute right-0 bottom-0 h-full w-1 bg-gradient-to-l from-black/10 to-transparent" />
+    </motion.button>
   );
 }

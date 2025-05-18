@@ -2,10 +2,10 @@
 
 import { motion } from 'motion/react';
 
-import AnniversaryBadge from '@/components/journals/AnniversaryBadge';
 import Journal from '@/components/journals/Journal';
+import JournalModal from '@/components/journals/JournalModal';
 import JournalsHeader from '@/components/journals/JournalsHeader';
-import { useRelationship } from '@/contexts/RelationshipContext';
+import { useRelationshipContext } from '@/contexts/RelationshipContext';
 import { useState } from 'react';
 
 export default function Journals() {
@@ -21,7 +21,7 @@ export default function Journals() {
     setIsOpen(false);
   };
 
-  const { completedYears, daysUntilNextAnniversary } = useRelationship();
+  const { completedYears, daysUntilNextAnniversary } = useRelationshipContext();
 
   const anniversaries = new Array(completedYears + 1)
     .fill(0)
@@ -35,7 +35,7 @@ export default function Journals() {
     <>
       <JournalsHeader daysUntilNextAnniversary={daysUntilNextAnniversary} />
 
-      <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-4 py-10">
+      <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-4 py-10">
         {anniversaries.map((year, index) => (
           <motion.div
             key={index}
@@ -45,7 +45,7 @@ export default function Journals() {
             transition={{ duration: 0.3, delay: index * 0.1 }}
             className="flex justify-center"
           >
-            <AnniversaryBadge
+            <Journal
               year={year}
               unlocked={year <= completedYears}
               hasEntry={index === 0 ? true : false}
@@ -55,7 +55,7 @@ export default function Journals() {
         ))}
       </div>
 
-      <Journal
+      <JournalModal
         isOpen={isOpen}
         selectedYear={selectedYear}
         onClose={closeJournal}

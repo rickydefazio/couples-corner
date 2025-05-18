@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 
 import { animations, DirectionType } from '@/components/journals/animations';
 import { StepperControls } from '@/components/journals/StepperControls';
-import { useRelationship } from '@/contexts/RelationshipContext';
+import { useRelationshipContext } from '@/contexts/RelationshipContext';
 import { PROMPTS, RESEARCH } from '@/data/journal';
 import { useState } from 'react';
 
@@ -26,7 +26,7 @@ export const PromptStepper = ({
   onBack,
   year,
 }: PromptStepperProps) => {
-  const { startDate } = useRelationship();
+  const { startDate } = useRelationshipContext();
   const [charCount, setCharCount] = useState(0);
 
   const handleNextOnKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
