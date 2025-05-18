@@ -25,7 +25,7 @@ export default function JournalsHeader({
           transition={{ duration: 0.5, delay: 0.5 }}
           className="mx-auto max-w-2xl text-lg text-slate-500 md:text-xl"
         >
-          Every year together tells a unique story worth treasuring.{' '}
+          Every year together tells a unique story worth treasuring.
         </motion.p>
       </motion.div>
 

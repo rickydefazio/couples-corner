@@ -22,9 +22,14 @@ export default function Memories() {
         <AnimatedText text="Your Love Story" />
       </h1>
 
-      <p className="mb-8 px-2 py-4 text-center text-lg text-slate-500 md:text-xl">
+      <motion.p
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.2 }}
+        className="mb-8 px-2 py-4 text-center text-lg text-slate-500 md:text-xl"
+      >
         Every special moment deserves to be remembered and celebrated.
-      </p>
+      </motion.p>
 
       <div>
         {/* Controls */}

@@ -37,9 +37,9 @@ export default function UpcomingReminders({
     },
     {
       id: '2',
-      title: 'Date Night',
+      title: 'Challenge Expires',
       date: addDays(now, 3),
-      type: 'custom',
+      type: 'challenge',
       icon: <CalendarDays className="text-blue-500" size={18} />,
     },
     {
