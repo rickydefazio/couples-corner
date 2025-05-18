@@ -3,29 +3,65 @@
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { auth, clerkClient } from '@clerk/nextjs/server';
 import { revalidatePath } from 'next/cache';
+import { FormState, onboardingSchema } from './schema';
 
-export const completeOnboarding = async (startDate: string) => {
+export async function completeOnboarding(
+  prevState: FormState,
+  formData: FormData
+): Promise<FormState> {
   const client = await clerkClient();
-
   const { userId } = await auth();
 
-  if (!userId) return { success: false, message: 'No Logged In User' };
+  if (!userId)
+    return {
+      success: false,
+      message: 'No Logged In User',
+      relationshipId: null,
+    };
 
   try {
+    // Parse and validate the form data
+    const validationData = {
+      startDate: formData.get('startDate') as string,
+      relationshipStatus: formData.get('relationshipStatus') as string,
+      hasChildren: formData.get('hasChildren') === 'true',
+      sharedActivities: formData.getAll('sharedActivities') as string[],
+    };
+
+    // Validate with the schema
+    const result = onboardingSchema.safeParse(validationData);
+
+    if (!result.success) {
+      return {
+        success: false,
+        message: result.error.errors[0].message,
+        relationshipId: null,
+      };
+    }
+
+    const validatedData = result.data;
+
     const supabase = await createServerSupabaseClient();
 
     const { data: relationship, error } = await supabase
       .from('relationships')
       .insert({
         clerk_id: userId,
-        start_date: startDate,
+        start_date: validatedData.startDate,
+        relationship_status: validatedData.relationshipStatus,
+        has_children: validatedData.hasChildren,
+        shared_activities: validatedData.sharedActivities,
       })
       .select()
       .single();
 
     if (error) {
       console.error('Supabase error:', error);
-      return { success: false, message: 'Error creating relationship' };
+      return {
+        success: false,
+        message: 'Error creating relationship',
+        relationshipId: null,
+      };
     }
 
     await client.users.updateUser(userId, {
@@ -43,7 +79,11 @@ export const completeOnboarding = async (startDate: string) => {
       relationshipId: relationship.id,
     };
   } catch (e) {
-    console.log('error', e);
-    return { success: false, message: 'Error Updating User Metadata' };
+    console.error('error', e);
+    return {
+      success: false,
+      message: 'Error Updating User Metadata',
+      relationshipId: null,
+    };
   }
-};
+}

@@ -1,99 +1,179 @@
 'use client';
 
 import PageContainer from '@/components/layout/PageContainer';
+import Logo from '@/components/Logo';
 import { useUser } from '@clerk/nextjs';
-import { Heart } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
-import { useFormStatus } from 'react-dom';
+import { useActionState, useEffect } from 'react';
 import { completeOnboarding } from './_action';
-
-function SubmitButton() {
-  const { pending } = useFormStatus();
-
-  return (
-    <button
-      type="submit"
-      disabled={pending}
-      className="bg-primary hover:bg-primary/90 w-full rounded-md px-4 py-2 text-white disabled:opacity-70"
-    >
-      {pending ? 'Submitting...' : 'Submit'}
-    </button>
-  );
-}
+import { INITIAL_STATE, SHARED_ACTIVITIES } from './constants';
 
 export default function OnboardingPage() {
-  const { user } = useUser();
+  const today = new Date().toISOString().split('T')[0];
   const router = useRouter();
+  const { user } = useUser();
 
-  const [error, setError] = useState<string | null>(null);
+  const [state, formAction, isPending] = useActionState(
+    completeOnboarding,
+    INITIAL_STATE
+  );
 
-  const [startDate, setStartDate] = useState<string>('');
+  useEffect(() => {
+    if (state.success) {
+      const updateUserAndNavigate = async () => {
+        if (user) {
+          await user.reload();
+        }
+        router.push('/dashboard');
+      };
 
-  const handleSubmit = async () => {
-    setError(null);
-
-    const { success, message } = await completeOnboarding(startDate);
-
-    if (!success) {
-      console.error(message);
-      return;
+      updateUserAndNavigate();
     }
-
-    await user?.reload();
-    router.push('/dashboard');
-  };
+  }, [state.success, router, user]);
 
   return (
-    <PageContainer className="py-20 sm:py-26 md:py-32 lg:py-36 xl:py-40">
+    <PageContainer className="px-4 py-6 sm:py-12 md:py-16 lg:py-20">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="mx-auto max-w-md"
+        className="mx-auto max-w-3xl"
       >
-        <div className="rounded-xl border border-pink-100 bg-white p-8 shadow-lg">
-          <div className="mb-6 flex justify-center">
-            <Heart />
+        <div className="rounded-xl border border-pink-100 bg-white p-5 shadow-lg md:p-10">
+          <div className="mb-6 flex justify-center md:mb-10">
+            <Logo />
           </div>
 
-          <h2 className="font-primary text-primary mb-6 text-center text-3xl">
-            When did your relationship begin?
+          <h2 className="font-primary text-primary mb-3 text-center text-2xl leading-normal sm:text-3xl">
+            Tell us about your relationship
           </h2>
 
           <p className="mb-8 text-center text-slate-600">
-            This is an important date we&apos;ll use to track your journey
-            together.
+            This information helps us personalize your experience
           </p>
 
-          {error && (
-            <div className="mb-4 rounded-md bg-red-50 p-4 text-red-700">
-              {error}
+          {state.message && !state.success && (
+            <div className="mb-6 rounded-md bg-red-50 p-4 text-red-700">
+              {state.message}
             </div>
           )}
 
-          <form action={handleSubmit} className="space-y-6">
-            <div>
-              <label
-                htmlFor="started_at"
-                className="mb-2 block text-sm font-medium text-slate-700"
-              >
-                Relationship Start Date
-              </label>
-              <input
-                type="date"
-                id="started_at"
-                name="started_at"
-                value={startDate}
-                onChange={(e) => setStartDate(e.target.value)}
-                className="focus:border-primary focus:ring-primary w-full rounded-md border border-slate-300 p-2 shadow-sm focus:ring-1 focus:outline-none"
-                max={new Date().toISOString().split('T')[0]}
-                required
-              />
+          <form action={formAction} className="space-y-10">
+            <div className="space-y-7">
+              <div className="form-group">
+                <label
+                  htmlFor="startDate"
+                  className="mb-2.5 block text-base font-medium text-slate-700"
+                >
+                  Relationship Start Date
+                </label>
+                <div className="relative">
+                  <input
+                    type="date"
+                    id="startDate"
+                    name="startDate"
+                    className="focus:border-primary focus:ring-primary w-full rounded-lg border border-slate-300 p-3.5 text-slate-800 shadow-sm focus:ring-1 focus:outline-none md:max-w-xs"
+                    max={today}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <fieldset className="mb-5">
+                  <legend className="mb-3 block text-base font-medium text-slate-700">
+                    Relationship Status
+                  </legend>
+                  <div className="flex flex-wrap gap-3">
+                    {['Dating', 'Engaged', 'Married'].map((status) => (
+                      <label
+                        key={status}
+                        className="relative flex cursor-pointer items-center"
+                      >
+                        <input
+                          type="radio"
+                          name="relationshipStatus"
+                          value={status.toLowerCase()}
+                          className="peer sr-only"
+                        />
+                        <div className="peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary peer-focus:ring-primary/60 peer-focus:outline-primary/50 flex h-12 min-w-24 items-center justify-center rounded-full border-2 border-slate-200 px-4 font-medium text-slate-600 transition-all outline-none peer-focus:ring-2 peer-focus:outline-offset-2">
+                          {status}
+                        </div>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              </div>
+
+              <div className="form-group">
+                <fieldset className="mb-5">
+                  <legend className="mb-3 block text-base font-medium text-slate-700">
+                    Do you have children?
+                  </legend>
+                  <div className="flex gap-3">
+                    {['Yes', 'No'].map((option) => (
+                      <label
+                        key={option}
+                        className="relative flex cursor-pointer items-center"
+                      >
+                        <input
+                          type="radio"
+                          name="hasChildren"
+                          value={option === 'Yes' ? 'true' : 'false'}
+                          className="peer sr-only"
+                        />
+                        <div className="peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary peer-focus:ring-primary/60 peer-focus:outline-primary/50 flex h-12 min-w-20 items-center justify-center rounded-full border-2 border-slate-200 px-4 font-medium text-slate-600 transition-all outline-none peer-focus:ring-2 peer-focus:outline-offset-2">
+                          {option}
+                        </div>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              </div>
+
+              <div className="form-group pt-2">
+                <fieldset>
+                  <legend className="mb-4 block text-base font-medium text-slate-700">
+                    Shared Activities
+                  </legend>
+                  <p className="mb-4 text-sm text-slate-500">
+                    Select all that apply
+                  </p>
+                  <div className="mt-3 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+                    {SHARED_ACTIVITIES.map((activity) => (
+                      <label
+                        key={activity.name}
+                        className="relative flex min-h-24 cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-slate-200 p-3 transition-all hover:bg-slate-50"
+                      >
+                        <input
+                          type="checkbox"
+                          name="sharedActivities"
+                          value={activity.name}
+                          className="peer sr-only"
+                        />
+                        <span className="mb-2 text-2xl">{activity.icon}</span>
+                        <span className="peer-checked:text-primary text-center text-sm peer-checked:font-medium">
+                          {activity.name}
+                        </span>
+                        <div className="border-primary bg-primary/10 pointer-events-none absolute inset-0 rounded-lg border-2 opacity-0 transition-opacity peer-checked:opacity-100"></div>
+                        <div className="peer-focus:ring-primary/60 absolute inset-0 rounded-lg opacity-0 ring-0 transition-opacity peer-focus:opacity-100 peer-focus:ring-2 peer-focus:ring-offset-2"></div>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              </div>
             </div>
 
-            <SubmitButton />
+            <div className="flex justify-center pt-4">
+              <button
+                type="submit"
+                disabled={isPending}
+                className="bg-primary hover:bg-primary/90 w-full cursor-pointer rounded-lg px-6 py-4 font-medium text-white shadow-sm transition-colors duration-200 hover:scale-105 active:scale-95 disabled:opacity-70 md:mx-auto md:max-w-xs"
+              >
+                {isPending ? 'Submitting...' : 'Submit'}
+              </button>
+            </div>
           </form>
         </div>
       </motion.div>
