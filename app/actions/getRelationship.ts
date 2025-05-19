@@ -3,6 +3,9 @@
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { auth } from '@clerk/nextjs/server';
 
+const REQUESTED_RELATIONSHIP_FIELDS =
+  'id, start_date, relationship_status, has_children, shared_activities';
+
 export async function getRelationship() {
   const { userId } = await auth();
 
@@ -13,7 +16,7 @@ export async function getRelationship() {
 
     const { data: relationship, error } = await supabase
       .from('relationships')
-      .select('id, start_date')
+      .select(REQUESTED_RELATIONSHIP_FIELDS)
       .eq('clerk_id', userId)
       .maybeSingle();
 

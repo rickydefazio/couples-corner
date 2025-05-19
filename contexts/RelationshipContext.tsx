@@ -8,25 +8,37 @@ import {
   getDaysUntilNextAnniversary,
 } from '@/lib/utils';
 
-interface RelationshipContextType {
+interface RelationshipContext {
   completedYears: number;
   startDate: string;
   relationshipId: string | null;
   daysUntilNextAnniversary: number;
 }
 
-const RelationshipContext = createContext<RelationshipContextType | null>(null);
+const RelationshipContext = createContext<RelationshipContext | null>(null);
+
+export type RelationshipData = Pick<
+  Tables<'relationships'>,
+  | 'id'
+  | 'start_date'
+  | 'relationship_status'
+  | 'has_children'
+  | 'shared_activities'
+>;
 
 export function RelationshipProvider({
   children,
   relationship,
 }: {
   children: ReactNode;
-  relationship: Pick<Tables<'relationships'>, 'id' | 'start_date'> | null;
+  relationship: RelationshipData | null;
 }) {
   const startDate =
     relationship?.start_date || new Date().toISOString().split('T')[0];
   const relationshipId = relationship?.id || '';
+  const relationshipStatus = relationship?.relationship_status || '';
+  const hasChildren = relationship?.has_children || false;
+  const sharedActivities = relationship?.shared_activities || [];
   const completedYears = calculateCompletedYears(startDate);
 
   const daysUntilNextAnniversary = getDaysUntilNextAnniversary(startDate);
@@ -36,6 +48,9 @@ export function RelationshipProvider({
     startDate,
     relationshipId,
     daysUntilNextAnniversary,
+    relationshipStatus,
+    hasChildren,
+    sharedActivities,
   };
 
   return (

@@ -1,15 +1,23 @@
 'use client';
 
 import { useRelationshipContext } from '@/contexts/RelationshipContext';
-import { addDays, format, isBefore } from 'date-fns';
-import { Bell, CalendarDays, Gift, Heart } from 'lucide-react';
+import {
+  addDays,
+  addMonths,
+  differenceInDays,
+  differenceInMonths,
+  differenceInWeeks,
+  format,
+  isBefore,
+} from 'date-fns';
+import { Bell, CalendarDays, Gift, Heart, Sword } from 'lucide-react';
 import { motion } from 'motion/react';
 
 type Reminder = {
   id: string;
   title: string;
   date: Date;
-  type: 'anniversary' | 'birthday' | 'custom' | 'milestone';
+  type: 'anniversary' | 'birthday' | 'challenge' | 'milestone';
   icon: React.ReactNode;
 };
 
@@ -20,18 +28,14 @@ export default function UpcomingReminders({
 }) {
   const { startDate } = useRelationshipContext();
 
-  // In a real app, these would come from a database or API
-  // For now, we'll create some example reminders
+  // TODO: Pull data from the database
   const now = new Date();
+
   const reminders = [
     {
       id: '1',
       title: 'Monthly Anniversary',
-      date: new Date(
-        now.getFullYear(),
-        now.getMonth() + 1,
-        new Date(startDate).getDate()
-      ),
+      date: addMonths(now, 1),
       type: 'anniversary',
       icon: <Heart className="text-rose-500" size={18} />,
     },
@@ -40,58 +44,65 @@ export default function UpcomingReminders({
       title: 'Challenge Expires',
       date: addDays(now, 3),
       type: 'challenge',
-      icon: <CalendarDays className="text-blue-500" size={18} />,
+      icon: <Sword className="text-blue-500" size={18} />,
     },
     {
       id: '3',
       title: "Partner's Birthday",
-      date: new Date(now.getFullYear(), now.getMonth() + 2, 15),
+      date: addMonths(now, 2),
       type: 'birthday',
       icon: <Gift className="text-purple-500" size={18} />,
     },
+    {
+      id: '4',
+      title: 'Anniversary',
+      date: addMonths(now, 3),
+      type: 'anniversary',
+      icon: <CalendarDays className="text-blue-500" size={18} />,
+    },
   ]
     .sort((a, b) => a.date.getTime() - b.date.getTime())
-    .filter((reminder) => !isBefore(reminder.date, now))
-    .slice(0, 3);
+    .filter((reminder) => !isBefore(reminder.date, now));
 
   const getTimeLabel = (date: Date) => {
-    const dayDiff = Math.ceil(
-      (date.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)
-    );
+    const days = differenceInDays(date, now);
+    const weeks = differenceInWeeks(date, now);
+    const months = differenceInMonths(date, now);
 
-    if (dayDiff === 0) return 'Today';
-    if (dayDiff === 1) return 'Tomorrow';
-    if (dayDiff < 7) return `${dayDiff} days`;
-    if (dayDiff < 30) return `${Math.floor(dayDiff / 7)} weeks`;
+    if (days === 0) return 'Today';
+    if (days === 1) return 'Tomorrow';
+    if (days < 30) return `${days} days`;
+    if (days < 90) return `${weeks} weeks`;
+    if (days < 365) return `${months} months`;
     return format(date, 'MMM d');
   };
 
   return (
     <div
-      className={`relative flex flex-col overflow-hidden rounded-xl bg-white shadow-md dark:bg-slate-800 ${className}`}
+      className={`relative flex h-[372px] flex-col overflow-hidden rounded-xl bg-white shadow-md ${className}`}
     >
-      <div className="flex items-center justify-between border-b border-slate-200 p-5 dark:border-slate-700">
+      <div className="flex items-center justify-between border-b border-slate-200 p-5">
         <h2 className="text-lg font-semibold">Upcoming Reminders</h2>
         <Bell size={20} className="text-slate-600 dark:text-slate-400" />
       </div>
 
       {reminders.length > 0 ? (
-        <div className="max-h-[250px] divide-y divide-slate-100 overflow-y-auto dark:divide-slate-700">
+        <div className="max-h-full divide-y divide-slate-100 overflow-y-auto">
           {reminders.map((reminder, index) => (
             <motion.div
               key={reminder.id}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: index * 0.1 }}
-              className="flex items-center justify-between p-4 transition-colors hover:bg-slate-50 dark:hover:bg-slate-700/50"
+              className="flex items-center justify-between p-4 transition-colors hover:bg-slate-50"
             >
               <div className="flex items-center">
-                <div className="mr-3 rounded-full bg-slate-100 p-2 dark:bg-slate-700">
+                <div className="mr-3 rounded-full bg-slate-100 p-2">
                   {reminder.icon}
                 </div>
                 <div>
                   <h3 className="font-medium">{reminder.title}</h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500">
                     {format(reminder.date, 'EEEE, MMMM d')}
                   </p>
                 </div>
@@ -109,16 +120,16 @@ export default function UpcomingReminders({
           ))}
         </div>
       ) : (
-        <div className="p-6 text-center text-slate-500 dark:text-slate-400">
+        <div className="p-6 text-center text-slate-500">
           <p>No upcoming reminders</p>
         </div>
       )}
 
-      <div className="sticky bottom-0 mt-auto border-t border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/80">
+      {/* <div className="sticky bottom-0 mt-auto border-t border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/80">
         <button className="text-primary hover:text-primary-dark flex w-full items-center justify-center text-sm font-medium">
           <span>Add Reminder</span>
         </button>
-      </div>
+      </div> */}
     </div>
   );
 }
