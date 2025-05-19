@@ -71,4 +71,40 @@ export const memoryData = [
     location: 'Lookout Point',
     category: 'milestone',
   },
+  {
+    id: '7',
+    date: 'December 25, 2024',
+    title: 'Christmas Day',
+    description:
+      'Celebrating the holidays together. The house was decorated beautifully!',
+    image: '/picnic.png',
+    isChallenge: false,
+    isFavorite: true,
+    location: 'Home',
+    category: 'romantic',
+  },
+  {
+    id: '8',
+    date: 'December 24, 2024',
+    title: 'Christmas Eve',
+    description:
+      'Celebrating the holidays together. The house was decorated beautifully!',
+    image: '/picnic.png',
+    isChallenge: false,
+    isFavorite: true,
+    location: 'Home',
+    category: 'romantic',
+  },
+  {
+    id: '9',
+    date: 'December 23, 2024',
+    title: 'Christmas Eve Eve',
+    description:
+      'Celebrating the holidays together. The house was decorated beautifully!',
+    image: '/picnic.png',
+    isChallenge: false,
+    isFavorite: true,
+    location: 'Home',
+    category: 'romantic',
+  },
 ];

@@ -88,7 +88,7 @@ export default async function Footer() {
               <NavLink
                 key={item.name}
                 href={item.href}
-                className="hover:text-primary text-slate-700"
+                className="hover:text-primary"
               >
                 {item.name}
               </NavLink>

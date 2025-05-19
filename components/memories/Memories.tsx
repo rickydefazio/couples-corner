@@ -5,7 +5,7 @@ import AnimatedText from '@/components/AnimatedText';
 import Memory from '@/components/memories/Memory';
 import { Button } from '@/components/ui/button';
 import { memoryData } from '@/data/memories';
-import { Award, Calendar, Filter, Plus, Search } from 'lucide-react';
+import { Calendar, Filter, Plus, Search } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 
@@ -113,45 +113,6 @@ export default function Memories() {
             {memoryData.map((memory) => (
               <Memory key={memory.id} memory={memory} />
             ))}
-          </div>
-        </div>
-
-        {/* Year in Review call-to-action */}
-        <div className="to-primary-lighest from-primary mb-10 rounded-xl bg-gradient-to-r p-6 text-white shadow-md">
-          <div className="flex flex-col items-center justify-between md:flex-row">
-            <div className="mb-4 md:mb-0">
-              <div className="flex items-center">
-                <Award className="mr-2 h-6 w-6" />
-                <h3 className="font-primary text-xl font-semibold">
-                  2024 Year in Review
-                </h3>
-              </div>
-              <p className="mt-2 max-w-lg">
-                Relive your favorite moments from last year with our beautifully
-                crafted summary.
-              </p>
-            </div>
-            <button className="bg-primary hover:bg-primary-dark rounded-lg px-6 py-3 font-medium text-white transition-colors">
-              View Memories
-            </button>
-          </div>
-        </div>
-
-        {/* Coming Soon Celebration Ideas */}
-        <div className="to-primary-lightest border-primary-lightest mb-10 rounded-xl border bg-gradient-to-br from-white p-6 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="font-primary text-primary-dark text-xl font-semibold">
-                Anniversary Coming Up!
-              </h3>
-              <p className="mt-1 text-slate-600">
-                Your 2-year anniversary is in 10 days. Explore celebration
-                ideas!
-              </p>
-            </div>
-            <button className="bg-primary hover:bg-primary-dark rounded-lg px-4 py-2 text-sm text-white">
-              View Ideas
-            </button>
           </div>
         </div>
       </div>
