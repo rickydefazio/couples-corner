@@ -2,7 +2,7 @@ import { ArrowLeft } from 'lucide-react';
 import { motion } from 'motion/react';
 import Link from 'next/link';
 
-export default function BackToChallenges() {
+export default function BackToQuests() {
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
@@ -12,8 +12,8 @@ export default function BackToChallenges() {
       className="text-primary hover:text-primary-dark mb-6 inline-flex items-center"
     >
       <ArrowLeft className="mr-2 h-4 w-4" />
-      <Link href="/challenges" className="">
-        Back to Challenges
+      <Link href="/quests" className="">
+        Back to Quests
       </Link>
     </motion.div>
   );

@@ -6,10 +6,10 @@ export const features = [
       'Document your relationship journey with photos, notes, and special moments in a beautiful interactive timeline.',
   },
   {
-    iconName: 'Swords',
-    title: 'Couple Challenges',
+    iconName: 'MountainSnow',
+    title: 'Connection Quests',
     description:
-      'Strengthen your bond with fun, thoughtful challenges designed to bring you closer together.',
+      'Strengthen your bond with fun, thoughtful adventures designed to bring you closer together.',
   },
   {
     iconName: 'NotebookPen',

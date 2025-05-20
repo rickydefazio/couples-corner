@@ -1,20 +1,18 @@
-'use client';
-
 import { motion } from 'motion/react';
 
-import CardBack from '@/components/challenges/CardBack';
-import CardFront from '@/components/challenges/CardFront';
-import PremiumOverlay from '@/components/challenges/PremiumOverlay';
-import { type ChallengeType } from '@/data/challenges';
+import CardBack from '@/components/quests/CardBack';
+import CardFront from '@/components/quests/CardFront';
+import PremiumOverlay from '@/components/quests/PremiumOverlay';
+import { type QuestType } from '@/data/quests';
 import { useCardFlip } from '@/hooks/useCardFlip';
 
-interface ChallengeCardProps {
-  challenge: ChallengeType;
+interface QuestCardProps {
+  quest: QuestType;
 }
 
-export default function ChallengeCard({ challenge }: ChallengeCardProps) {
+export default function ChallengeCard({ quest }: QuestCardProps) {
   const { isFlipped, isFlipping, handleFlip } = useCardFlip();
-  const { isPremium } = challenge;
+  const { isPremium } = quest;
 
   const handleCardClick = () => {
     // TODO: Use membership status and whether the challenge is premium to determine if the card should be clickable
@@ -24,7 +22,7 @@ export default function ChallengeCard({ challenge }: ChallengeCardProps) {
 
   return (
     <motion.div
-      className={`relative h-[474px] w-full max-w-sm rounded-xl perspective-midrange ${isPremium ? 'opacity-80' : ''} last:mx-auto last:sm:col-start-1 last:sm:col-end-3 last:lg:col-start-auto last:lg:col-end-auto`}
+      className={`relative h-[474px] w-full max-w-sm rounded-xl perspective-midrange ${isPremium && 'opacity-80'}`}
       variants={{
         hidden: {
           opacity: 0,
@@ -56,14 +54,14 @@ export default function ChallengeCard({ challenge }: ChallengeCardProps) {
         }}
       >
         <CardFront
-          challenge={challenge}
+          quest={quest}
           showDetails={isFlipped}
           isFlipping={isFlipping}
           onCardClick={handleCardClick}
         />
 
         <CardBack
-          challenge={challenge}
+          quest={quest}
           showDetails={isFlipped}
           isFlipping={isFlipping}
           onCardClick={handleCardClick}

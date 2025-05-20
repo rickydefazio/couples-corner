@@ -41,7 +41,7 @@ export default function Hero({ scrollToHowItWorks }: HeroProps) {
         className="mx-auto max-w-2xl pb-8 text-lg text-slate-500 sm:pb-10 md:text-xl"
       >
         Track your love journey, celebrate milestones, and strengthen your
-        relationship with thoughtful challenges designed just for couples.
+        relationship with thoughtful adventures designed just for couples.
       </motion.p>
 
       <div className="flex flex-col justify-center gap-4 sm:flex-row">

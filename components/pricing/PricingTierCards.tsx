@@ -5,21 +5,15 @@ import { motion } from 'motion/react';
 import PricingTierCard from '@/components/pricing/PricingTierCard';
 
 export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
-  // TODO: Should these be pulled from the backend?
+  // TODO: Add to a configuration file
   const freeFeatures = [
-    { text: 'Complete Digital Relationship Footprint' },
-    { text: 'Interactive Relationship Timeline' },
-    { text: 'Yearly Milestones with Highlight Journal' },
-    { text: 'Couple Challenge Starter Pack' },
-    { text: 'One-Click Social Media Sharing' },
-    { text: 'Personalized Celebration Ideas' },
+    { text: 'Relationship Duration Tracker' },
+    { text: 'Connection Quests' },
   ];
 
   const premiumFeatures = [
     { text: 'Everything in First Spark' },
-    { text: 'Enhanced Milestones with Photo Memories' },
-    { text: 'New Couple Challenges Available Monthly' },
-    { text: 'Collectible Achievement Badges' },
+    { text: 'Personalized Quests' },
     { text: '100% Ad-Free Experience' },
     { text: 'Priority Access to All New Features' },
   ];

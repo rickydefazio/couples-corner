@@ -49,7 +49,7 @@ export default function FAQ() {
       transition={{ duration: 0.5 }}
     >
       <motion.h2
-        className="font-primary text-primary mb-6 text-center text-3xl"
+        className="font-primary text-primary mb-6 text-center text-3xl text-shadow-md sm:text-4xl"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, amount: 0.5 }}

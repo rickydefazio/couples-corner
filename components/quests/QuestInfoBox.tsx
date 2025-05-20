@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react';
 
-export default function ChallengeInfoBox() {
+export default function QuestInfoBox() {
   return (
     <motion.section
       initial={{ opacity: 0, y: 30 }}
@@ -31,8 +31,7 @@ export default function ChallengeInfoBox() {
         className="bg-primary/10 mx-auto flex max-w-lg items-center justify-center rounded-xl p-4"
       >
         <p className="text-sm font-bold text-slate-700">
-          You have <span className="text-primary">7 days</span> to complete the
-          challenge after activation.
+          You have <span className="text-primary">one</span> quest to complete.
         </p>
       </motion.div>
     </motion.section>

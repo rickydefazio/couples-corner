@@ -17,7 +17,7 @@ export default function HowItWorks({ ref }: HowItWorksProps) {
       ref={ref}
     >
       <div className="container mx-auto max-w-5xl">
-        <h2 className="font-primary text-primary mb-6 text-center text-3xl text-shadow-md md:text-4xl">
+        <h2 className="font-primary text-primary mb-6 text-center text-3xl text-shadow-md sm:text-4xl md:text-5xl">
           How It Works
         </h2>
 
@@ -56,9 +56,9 @@ export default function HowItWorks({ ref }: HowItWorksProps) {
             <div className="text-primary to-primary/10 border-primary/20 mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-white text-2xl font-bold shadow-md">
               3
             </div>
-            <h3 className="mb-4 text-xl font-bold">Start Challenges</h3>
+            <h3 className="mb-4 text-xl font-bold">Start Quests</h3>
             <p className="text-slate-600">
-              Explore our relationship challenges designed to bring you closer
+              Explore our relationship adventures designed to bring you closer
               and create new memories together.
             </p>
           </div>

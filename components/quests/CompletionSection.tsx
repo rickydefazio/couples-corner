@@ -6,7 +6,7 @@ import { CheckCircle, Star } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 
-export default function ChallengeCompletionSection() {
+export default function CompletionSection() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [rating, setRating] = useState(0);
   const [feedback, setFeedback] = useState('');
@@ -63,7 +63,7 @@ export default function ChallengeCompletionSection() {
             Challenge Completion
           </motion.h2>
           <motion.p
-            className="text-center leading-relaxed text-slate-600"
+            className="max-w-xl text-center leading-relaxed text-slate-600"
             variants={{
               hidden: { opacity: 0 },
               visible: {
@@ -72,8 +72,8 @@ export default function ChallengeCompletionSection() {
               },
             }}
           >
-            Complete this challenge together and share your experience with us.
-            Your feedback helps us create better challenges!
+            Complete this quest together and share your experience with us. Your
+            feedback helps us create better quests!
           </motion.p>
         </motion.div>
 

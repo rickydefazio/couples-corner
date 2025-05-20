@@ -18,7 +18,7 @@ export default function FeaturesGrid() {
       transition={{ duration: 0.5, delay: 0.3 }}
       viewport={{ once: true }}
     >
-      <h2 className="font-primary text-primary mb-8 text-center text-3xl text-shadow-md md:text-4xl">
+      <h2 className="font-primary text-primary mb-8 text-center text-3xl text-shadow-md sm:text-4xl md:text-5xl">
         Spark Moments, Capture Forever
       </h2>
 

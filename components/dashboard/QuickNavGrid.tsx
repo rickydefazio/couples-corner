@@ -1,13 +1,6 @@
 'use client';
 
-import {
-  Clock,
-  Lightbulb,
-  NotebookPen,
-  Swords,
-  Users,
-  Zap,
-} from 'lucide-react';
+import { MountainSnow, Users, Zap } from 'lucide-react';
 import { motion } from 'motion/react';
 
 import Link from 'next/link';
@@ -23,41 +16,18 @@ type NavItem = {
 const navItems: NavItem[] = [
   {
     icon: <Zap size={24} />,
-    title: 'Active Challenge',
-    description: 'View your active challenge',
-    href: '/challenges/1',
+    title: 'Active Quest',
+    description: 'View your active quest',
+    href: '/quests/1',
     color: 'bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400',
   },
   {
-    icon: <Swords size={24} />,
-    title: 'Challenges',
-    description: 'Complete couple activities together',
-    href: '/challenges',
+    icon: <MountainSnow size={24} />,
+    title: 'Quests',
+    description: 'Complete activities together',
+    href: '/quests',
     color:
       'bg-purple-50 text-purple-600 dark:bg-purple-900/20 dark:text-purple-400',
-  },
-  {
-    icon: <NotebookPen size={24} />,
-    title: 'Journals',
-    description: 'Record your special moments',
-    href: '/journals',
-    color:
-      'bg-amber-50 text-amber-600 dark:bg-amber-900/20 dark:text-amber-400',
-  },
-  {
-    icon: <Clock size={24} />,
-    title: 'Memories',
-    description: 'Browse your favorite moments',
-    href: '/memories',
-    color:
-      'bg-emerald-50 text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-400',
-  },
-  {
-    icon: <Lightbulb size={24} />,
-    title: 'Celebration Ideas',
-    description: 'Get ideas for your next celebration',
-    href: '/celebration-ideas',
-    color: 'bg-rose-50 text-rose-600 dark:bg-rose-900/20 dark:text-rose-400',
   },
   {
     icon: <Users size={24} />,

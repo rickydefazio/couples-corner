@@ -44,7 +44,7 @@ const giveYouGlory = Give_You_Glory({
 export const metadata: Metadata = {
   title: 'Couples Corner',
   description:
-    'Track your love journey, celebrate milestones, and strengthen your relationship with thoughtful challenges designed just for couples.',
+    'Track your love journey, celebrate milestones, and strengthen your relationship with thoughtful experiences designed just for couples.',
   icons: {
     icon: '/heart.svg',
   },

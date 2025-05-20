@@ -1,8 +1,7 @@
 # Couples Corner
 
-A beautiful, interactive relationship app that celebrates your love journey with your significant other. Track time together, unlock milestone achievements, and strengthen your bond with thoughtful relationship challenges.
 
-![Couples Corner Preview](https://via.placeholder.com/800x400?text=Couples+Corner+Preview)
+
 
 ## ✨ Features
 

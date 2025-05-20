@@ -17,7 +17,7 @@ export const stats: Stats[] = [
   },
   {
     value: 722,
-    label: 'Challenges Completed',
+    label: 'Quests Completed',
     iconName: 'Check',
   },
   {

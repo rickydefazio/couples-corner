@@ -1,8 +1,8 @@
-import { ChallengeType } from '@/data/challenges';
+import { QuestType } from '@/data/quests';
 import { motion } from 'motion/react';
 
 interface SpicyOptionSectionProps {
-  spicyOption?: ChallengeType['spicyOption'];
+  spicyOption?: QuestType['spicyOption'];
 }
 
 export default function SpicyOptionSection({
