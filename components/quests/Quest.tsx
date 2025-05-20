@@ -1,23 +1,23 @@
 'use client';
 
-import AboutSection from '@/components/challenges/AboutSection';
-import BackToChallenges from '@/components/challenges/BackToChallenges';
-import BenefitsSection from '@/components/challenges/BenefitsSection';
-import ChallengeCompletionSection from '@/components/challenges/ChallengeCompletionSection';
-import DiscussionPromptsSection from '@/components/challenges/DiscussionPromptsSection';
-import InstructionsSection from '@/components/challenges/InstructionsSection';
-import KeyInformationSection from '@/components/challenges/KeyInformationSection';
-import RelationshipScienceSection from '@/components/challenges/RelationshipScienceSection';
-import SpicyOptionSection from '@/components/challenges/SpicyOptionSection';
-import SupplySection from '@/components/challenges/SupplySection';
-import { ChallengeType } from '@/data/challenges';
+import AboutSection from '@/components/quests/AboutSection';
+import BackToQuests from '@/components/quests/BackToQuests';
+import BenefitsSection from '@/components/quests/BenefitsSection';
+import CompletionSection from '@/components/quests/CompletionSection';
+import DiscussionPromptsSection from '@/components/quests/DiscussionPromptsSection';
+import InstructionsSection from '@/components/quests/InstructionsSection';
+import KeyInformationSection from '@/components/quests/KeyInformationSection';
+import RelationshipScienceSection from '@/components/quests/RelationshipScienceSection';
+import SpicyOptionSection from '@/components/quests/SpicyOptionSection';
+import SupplySection from '@/components/quests/SupplySection';
+import { QuestType } from '@/data/quests';
 import HeroSection from './HeroSection';
 
-interface ChallengeProps {
-  challenge: ChallengeType;
+interface QuestProps {
+  quest: QuestType;
 }
 
-export default function Challenge({ challenge }: ChallengeProps) {
+export default function Quest({ quest }: QuestProps) {
   const {
     title,
     description,
@@ -33,11 +33,11 @@ export default function Challenge({ challenge }: ChallengeProps) {
     scienceFact,
     scienceSource,
     spicyOption,
-  } = challenge;
+  } = quest;
 
   return (
     <div className="mx-auto max-w-4xl">
-      <BackToChallenges />
+      <BackToQuests />
 
       <HeroSection title={title} tags={tags} image={image} />
 
@@ -74,7 +74,7 @@ export default function Challenge({ challenge }: ChallengeProps) {
 
         <hr className="border-t border-slate-200" />
 
-        <ChallengeCompletionSection />
+        <CompletionSection />
       </div>
     </div>
   );

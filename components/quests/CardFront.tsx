@@ -2,23 +2,23 @@ import { Check } from 'lucide-react';
 import { motion } from 'motion/react';
 import Image from 'next/image';
 
-import TagList from '@/components/challenges/TagList';
-import { type ChallengeType } from '@/data/challenges';
+import TagList from '@/components/quests/TagList';
+import { type QuestType } from '@/data/quests';
 
 interface CardFrontProps {
-  challenge: ChallengeType;
+  quest: QuestType;
   showDetails: boolean;
   isFlipping: boolean;
   onCardClick: () => void;
 }
 
 export default function CardFront({
-  challenge,
+  quest,
   showDetails,
   isFlipping,
   onCardClick,
 }: CardFrontProps) {
-  const { title, description, tags, image, completed } = challenge;
+  const { title, description, tags, image, completed } = quest;
 
   const containerVariants = {
     hidden: {},
@@ -84,7 +84,7 @@ export default function CardFront({
         </motion.div>
 
         <motion.div
-          className="flex flex-1 flex-col justify-between p-4"
+          className="flex flex-1 flex-col p-4"
           variants={itemVariants}
         >
           <div>

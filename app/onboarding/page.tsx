@@ -159,7 +159,6 @@ export default function OnboardingPage() {
                           name="sharedActivities"
                           value={activity.name}
                           className="peer sr-only"
-                          required
                         />
                         <span className="mb-2 text-2xl">{activity.icon}</span>
                         <span className="peer-checked:text-primary text-center text-sm peer-checked:font-medium">

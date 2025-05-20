@@ -3,9 +3,9 @@
 import { motion } from 'motion/react';
 
 import AnimatedText from '@/components/AnimatedText';
-import ChallengeInfoBox from '@/components/challenges/ChallengeInfoBox';
+import QuestInfoBox from '@/components/quests/QuestInfoBox';
 
-export default function ChallengesHeading() {
+export default function QuestsHeading() {
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -14,7 +14,7 @@ export default function ChallengesHeading() {
       className="mb-6 overflow-hidden pb-4 text-center"
     >
       <h1 className="font-primary text-primary mb-4 text-4xl leading-tight text-shadow-md sm:text-5xl md:text-6xl">
-        <AnimatedText text="Relationship Challenges" />
+        <AnimatedText text="Connection Quests" />
       </h1>
       <motion.p
         initial={{ opacity: 0, y: 20 }}
@@ -22,11 +22,11 @@ export default function ChallengesHeading() {
         transition={{ duration: 0.5, delay: 0.5 }}
         className="mx-auto my-10 max-w-2xl text-lg text-slate-500 md:text-xl"
       >
-        Spice up your relationship with challenges designed to help you grow
+        Spice up your relationship with quests designed to help you grow
         together!
       </motion.p>
 
-      <ChallengeInfoBox />
+      <QuestInfoBox />
     </motion.section>
   );
 }

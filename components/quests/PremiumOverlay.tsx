@@ -38,10 +38,10 @@ export default function PremiumOverlay() {
         <Lock size={32} />
       </motion.div>
       <motion.h4 className="mt-2 text-lg font-bold" variants={item}>
-        Premium Challenge
+        Premium Quest
       </motion.h4>
       <motion.p className="mt-1 text-sm text-white/80" variants={item}>
-        Upgrade to unlock this and other premium challenges
+        Upgrade to unlock this and other premium quests
       </motion.p>
       <motion.button
         className="bg-primary hover:bg-primary-dark mt-4 cursor-pointer rounded-full px-4 py-2 text-sm font-bold"

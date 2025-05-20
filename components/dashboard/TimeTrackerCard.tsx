@@ -1,24 +1,11 @@
 'use client';
 
-import { motion } from 'motion/react';
-import { useState } from 'react';
-
 import TimeBoxContainer from '@/components/dashboard/TimeBoxContainer';
 import TimeHeading from '@/components/dashboard/TimeHeading';
-import Modal from '@/components/Modal';
 import { useRelationshipContext } from '@/contexts/RelationshipContext';
 
 export default function TimeTrackerCard() {
   const { startDate } = useRelationshipContext();
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const handleOpenModal = () => {
-    setIsModalOpen(true);
-  };
-
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
-  };
 
   return (
     <>
@@ -30,41 +17,8 @@ export default function TimeTrackerCard() {
           <TimeHeading />
 
           <TimeBoxContainer startDate={startDate} />
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            className="mt-8"
-          >
-            <button
-              onClick={handleOpenModal}
-              className="bg-primary hover:bg-primary-dark inline-flex h-10 cursor-pointer items-center justify-center rounded-md px-4 py-2 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg active:scale-95"
-            >
-              Share Love Story
-            </button>
-          </motion.div>
         </div>
       </div>
-
-      <Modal
-        isOpen={isModalOpen}
-        onClose={handleCloseModal}
-        title="Share Love Story"
-      >
-        <div className="space-y-4 py-2">
-          <motion.p
-            key="share-love-story"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            className="text-slate-700 dark:text-slate-300"
-          >
-            Share the love story with friends and family!
-          </motion.p>
-          {/* Add your share functionality here */}
-        </div>
-      </Modal>
     </>
   );
 }

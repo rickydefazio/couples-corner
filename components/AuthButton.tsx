@@ -23,7 +23,7 @@ export default function AuthButton({ onClick }: { onClick?: () => void }) {
               userButtonPopoverRootBox: {
                 width: '100%',
                 pointerEvents: 'auto',
-                zIndex: 50,
+                zIndex: 100,
               },
             },
           }}

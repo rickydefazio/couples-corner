@@ -16,6 +16,7 @@ import {
   House,
   ListCheck,
   MapPin,
+  MountainSnow,
   NotebookPen,
   Plane,
   Swords,
@@ -44,6 +45,7 @@ const iconComponents: Record<string, LucideIcon> = {
   CalendarDays,
   Gem,
   Baby,
+  MountainSnow,
 };
 
 interface IconProps extends LucideProps {

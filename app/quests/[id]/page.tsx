@@ -1,6 +1,6 @@
-import Challenge from '@/components/challenges/Challenge';
 import PageContainer from '@/components/layout/PageContainer';
-import { challenges } from '@/data/challenges';
+import Quest from '@/components/quests/Quest';
+import { quests } from '@/data/quests';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -11,7 +11,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
 
-  const challenge = challenges.find((c) => c.id === id);
+  const challenge = quests.find((c) => c.id === id);
 
   if (!challenge) {
     return {
@@ -32,13 +32,13 @@ export default async function ChallengePage({
 }) {
   const { id } = await params;
 
-  const challenge = challenges.find((c) => c.id === id);
+  const quest = quests.find((c) => c.id === id);
 
-  if (!challenge) notFound();
+  if (!quest) notFound();
 
   return (
     <PageContainer className="py-12">
-      <Challenge challenge={challenge} />
+      <Quest quest={quest} />
     </PageContainer>
   );
 }

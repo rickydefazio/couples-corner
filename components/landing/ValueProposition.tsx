@@ -16,8 +16,8 @@ export default function ValueProposition() {
       transition={{ duration: 0.5, delay: 0.3 }}
       viewport={{ once: true }}
     >
-      <h2 className="font-primary text-primary relative mb-8 text-center text-3xl text-shadow-md md:text-4xl">
-        The Perfect Match For Every Love Story
+      <h2 className="font-primary text-primary relative mb-8 text-center text-3xl text-shadow-md sm:text-4xl md:text-5xl">
+        Perfect For Every Love Story
       </h2>
 
       <p className="relative mx-auto mb-12 max-w-2xl text-center text-slate-600">
@@ -67,7 +67,7 @@ export default function ValueProposition() {
           </h3>
           <p className="text-center text-slate-600">
             Reignite your connection and rediscover the joy in your
-            relationship. Break out of routines with new challenges, celebrate
+            relationship. Break out of routines with new adventures, celebrate
             your journey together, and create fresh memories that deepen your
             bond.
           </p>

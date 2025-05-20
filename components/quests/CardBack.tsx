@@ -1,23 +1,23 @@
 import { motion, Variants } from 'motion/react';
 
-import ExpectationsList from '@/components/challenges/ExpectationList';
-import { type ChallengeType } from '@/data/challenges';
+import ExpectationsList from '@/components/quests/ExpectationList';
+import { type QuestType } from '@/data/quests';
 import Link from 'next/link';
 
 interface CardBackProps {
-  challenge: ChallengeType;
+  quest: QuestType;
   showDetails: boolean;
   isFlipping: boolean;
   onCardClick: () => void;
 }
 
 export default function CardBack({
-  challenge,
+  quest,
   showDetails,
   isFlipping,
   onCardClick,
 }: CardBackProps) {
-  const { title, about, expectations } = challenge;
+  const { title, about, expectations } = quest;
 
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
@@ -98,7 +98,7 @@ export default function CardBack({
             whileTap={{ scale: 0.95 }}
             className="bg-primary hover:bg-primary-dark flex grow cursor-pointer flex-col items-center justify-center rounded-full font-bold text-white transition"
           >
-            <Link href={`/challenges/${challenge.id}`} className="text-center">
+            <Link href={`/quests/${quest.id}`} className="text-center">
               Confirm
             </Link>
           </motion.div>
