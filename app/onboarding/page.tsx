@@ -6,7 +6,7 @@ import { useUser } from '@clerk/nextjs';
 import { motion } from 'motion/react';
 import { useRouter } from 'next/navigation';
 import { useActionState, useEffect } from 'react';
-import { completeOnboarding } from './_action';
+import { completeOnboarding } from '../actions/completeOnboarding';
 import { INITIAL_STATE, SHARED_ACTIVITIES } from './constants';
 
 export default function OnboardingPage() {

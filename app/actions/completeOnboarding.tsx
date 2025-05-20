@@ -3,7 +3,7 @@
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { auth, clerkClient } from '@clerk/nextjs/server';
 import { revalidatePath } from 'next/cache';
-import { FormState, onboardingSchema } from './schema';
+import { FormState, onboardingSchema } from '../onboarding/schema';
 
 export async function completeOnboarding(
   prevState: FormState,
