@@ -64,7 +64,7 @@ export default function OnboardingPage() {
               <div className="form-group">
                 <label
                   htmlFor="startDate"
-                  className="mb-2.5 block text-base font-medium text-slate-700"
+                  className="mb-2.5 block text-base font-bold text-slate-700"
                 >
                   Relationship Start Date
                 </label>
@@ -82,11 +82,17 @@ export default function OnboardingPage() {
 
               <div className="form-group">
                 <fieldset className="mb-5">
-                  <legend className="mb-3 block text-base font-medium text-slate-700">
+                  <legend className="mb-3 block text-base font-bold text-slate-700">
                     Relationship Status
                   </legend>
                   <div className="flex flex-wrap gap-3">
-                    {['Dating', 'Engaged', 'Married'].map((status) => (
+                    {[
+                      'Dating',
+                      'Committed',
+                      'Engaged',
+                      'Married',
+                      'Life Partners',
+                    ].map((status) => (
                       <label
                         key={status}
                         className="relative flex cursor-pointer items-center"
@@ -96,6 +102,7 @@ export default function OnboardingPage() {
                           name="relationshipStatus"
                           value={status.toLowerCase()}
                           className="peer sr-only"
+                          required
                         />
                         <div className="peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary peer-focus:ring-primary/60 peer-focus:outline-primary/50 flex h-12 min-w-24 items-center justify-center rounded-full border-2 border-slate-200 px-4 font-medium text-slate-600 transition-all outline-none peer-focus:ring-2 peer-focus:outline-offset-2">
                           {status}
@@ -108,7 +115,7 @@ export default function OnboardingPage() {
 
               <div className="form-group">
                 <fieldset className="mb-5">
-                  <legend className="mb-3 block text-base font-medium text-slate-700">
+                  <legend className="mb-3 block text-base font-bold text-slate-700">
                     Do you have children?
                   </legend>
                   <div className="flex gap-3">
@@ -122,6 +129,7 @@ export default function OnboardingPage() {
                           name="hasChildren"
                           value={option === 'Yes' ? 'true' : 'false'}
                           className="peer sr-only"
+                          required
                         />
                         <div className="peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary peer-focus:ring-primary/60 peer-focus:outline-primary/50 flex h-12 min-w-20 items-center justify-center rounded-full border-2 border-slate-200 px-4 font-medium text-slate-600 transition-all outline-none peer-focus:ring-2 peer-focus:outline-offset-2">
                           {option}
@@ -134,7 +142,7 @@ export default function OnboardingPage() {
 
               <div className="form-group pt-2">
                 <fieldset>
-                  <legend className="mb-4 block text-base font-medium text-slate-700">
+                  <legend className="mb-4 block text-base font-bold text-slate-700">
                     Shared Activities
                   </legend>
                   <p className="mb-4 text-sm text-slate-500">
@@ -151,6 +159,7 @@ export default function OnboardingPage() {
                           name="sharedActivities"
                           value={activity.name}
                           className="peer sr-only"
+                          required
                         />
                         <span className="mb-2 text-2xl">{activity.icon}</span>
                         <span className="peer-checked:text-primary text-center text-sm peer-checked:font-medium">

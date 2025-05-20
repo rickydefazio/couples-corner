@@ -78,9 +78,10 @@ export default function MobileNavigation({ items }: MobileNavigationProps) {
         <SheetTrigger className="cursor-pointer xl:hidden">
           <MenuIcon className="h-8 w-8 text-slate-700" />
         </SheetTrigger>
+        {/* TODO: Either adjust size of sheet or make sure sheet codesn't collapse until mouseUp */}
         <SheetContent
           side="right"
-          className="w-full bg-white p-0 sm:w-[60%] pointer-coarse:landscape:w-full"
+          className="w-full bg-white p-0 pointer-coarse:landscape:w-full"
         >
           <SheetHeader className="relative">
             <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>

@@ -1,17 +1,18 @@
-import { z } from 'zod';
+import { z } from 'zod/v4';
 
 export const onboardingSchema = z.object({
   startDate: z.string().nonempty({
-    message: 'A relationship start date is required.',
+    error: 'A relationship start date is required.',
   }),
-  relationshipStatus: z.enum(['dating', 'engaged', 'married'], {
-    errorMap: () => ({ message: 'A relationship status is required.' }),
-  }),
-  hasChildren: z.boolean({
-    errorMap: () => ({ message: 'A response is required.' }),
-  }),
+  relationshipStatus: z.enum(
+    ['dating', 'committed', 'engaged', 'married', 'life partners'],
+    {
+      error: 'A relationship status is required.',
+    }
+  ),
+  hasChildren: z.boolean({ error: 'A response is required.' }),
   sharedActivities: z.array(z.string()).min(1, {
-    message: 'Select at least one activity.',
+    error: 'Select at least one activity.',
   }),
 });
 
@@ -22,9 +23,3 @@ export type FormState = {
   message: string;
   relationshipId: string | null;
 };
-
-export function formatValidationErrors(error: z.ZodError) {
-  return error.errors
-    .map((err) => `${err.path.join('.')}: ${err.message}`)
-    .join(', ');
-}

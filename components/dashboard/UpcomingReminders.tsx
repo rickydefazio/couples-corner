@@ -13,14 +13,6 @@ import {
 import { Bell, CalendarDays, Gift, Heart, Sword } from 'lucide-react';
 import { motion } from 'motion/react';
 
-type Reminder = {
-  id: string;
-  title: string;
-  date: Date;
-  type: 'anniversary' | 'birthday' | 'challenge' | 'milestone';
-  icon: React.ReactNode;
-};
-
 export default function UpcomingReminders({
   className = '',
 }: {

@@ -8,7 +8,7 @@ export default function FAQ() {
     {
       question: 'Do you offer any discounts?',
       answer:
-        'Yes! We currently offer a 42% discount for the first year of a Premium subscription. This is automatically applied at checkout.',
+        'Yes! We currently offer a 30% discount for the first year of our Premium subscription. This is automatically applied at checkout.',
     },
     {
       question: 'How do I switch between Free and Premium?',
@@ -20,9 +20,9 @@ export default function FAQ() {
       answer: 'We accept all major credit cards, PayPal, and Apple Pay.',
     },
     {
-      question: 'Is there a mobile app?',
+      question: 'Can we use this on our mobile devices?',
       answer:
-        'No, we are currently only available on desktop; however, the web application is fully responsive and works on all devices.',
+        'Yes! We are fully responsive and work on all devices (including mobile).',
     },
     {
       question: 'Can I cancel my subscription at any time?',

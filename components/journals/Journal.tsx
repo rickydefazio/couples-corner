@@ -1,4 +1,4 @@
-import { Bookmark, BookOpen, LockIcon, Pencil } from 'lucide-react';
+import { BookHeart, Bookmark, BookOpen, LockIcon } from 'lucide-react';
 import { motion } from 'motion/react';
 
 interface JournalProps {
@@ -53,9 +53,9 @@ export default function Journal({
       {/* Edit overlay on hover */}
       {unlocked && (
         <div className="absolute inset-0 z-10 hidden flex-col items-center justify-center gap-2 bg-white/60 backdrop-blur-xs transition-all duration-200 group-hover:flex">
-          <Pencil size={20} className="text-primary drop-shadow-sm" />
+          <BookOpen size={20} className="text-primary drop-shadow-sm" />
           <span className="text-primary-dark text-xs font-medium tracking-wide">
-            Edit Journal
+            View/Edit Journal
           </span>
         </div>
       )}
@@ -70,7 +70,7 @@ export default function Journal({
 
       {/* Journal cover content */}
       <div className="mt-3 flex w-full flex-1 flex-col items-center justify-center p-2 text-center">
-        <BookOpen
+        <BookHeart
           size={18}
           className={`mb-1 ${unlocked ? 'text-primary-dark drop-shadow-sm' : 'text-black'}`}
         />

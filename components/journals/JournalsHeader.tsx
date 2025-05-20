@@ -41,8 +41,8 @@ export default function JournalsHeader({
           transition={{ duration: 0.3, delay: 0.4 }}
           className="mb-4 text-slate-700"
         >
-          Select any <span className="font-bold">anniversary</span> to view or
-          add highlights using our journal.
+          Select any <span className="font-bold">journal</span> to view or add
+          highlights from that year.
         </motion.p>
 
         <motion.div
