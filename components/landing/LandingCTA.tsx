@@ -75,13 +75,6 @@ export default function LandingCTA() {
                   <ArrowRightIcon size={16} />
                 </motion.span>
               </Link>
-
-              <Link
-                href="/pricing"
-                className="border-primary text-primary hover:bg-primary/5 flex items-center justify-center rounded-full border px-6 py-3 font-bold transition hover:-translate-y-1 active:scale-95"
-              >
-                View Pricing
-              </Link>
             </motion.div>
 
             <motion.p
@@ -91,8 +84,7 @@ export default function LandingCTA() {
               viewport={{ once: true }}
               className="mt-6 text-sm text-slate-500"
             >
-              No credit card required for free plan • Setup takes less than 2
-              minutes
+              Takes less than 2 minutes • No credit card required
             </motion.p>
           </div>
         </div>

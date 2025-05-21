@@ -7,7 +7,6 @@ import HowItWorks from '@/components/landing/HowItWorks';
 import HomeCTA from '@/components/landing/LandingCTA';
 import ValueProposition from '@/components/landing/ValueProposition';
 import Divider from '@/components/layout/Divider';
-import PricingContainer from '@/components/pricing/PricingContainer';
 import { useRef } from 'react';
 
 export default function Landing() {
@@ -31,8 +30,6 @@ export default function Landing() {
       <FeaturesGrid />
       <Divider />
       <HowItWorks ref={howItWorksRef} />
-      <Divider />
-      <PricingContainer />
       <Divider />
       <FAQ />
       <Divider />

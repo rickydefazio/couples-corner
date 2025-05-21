@@ -7,22 +7,17 @@ export type Stats = {
 export const stats: Stats[] = [
   {
     value: 10762,
-    label: 'Happy Couples',
+    label: 'Adventurous Couples',
     iconName: 'Heart',
   },
   {
-    value: 3459,
-    label: 'Milestones Celebrated',
-    iconName: 'Calendar',
-  },
-  {
     value: 722,
-    label: 'Quests Completed',
+    label: 'Main Quests Completed',
     iconName: 'Check',
   },
   {
     value: 4295,
-    label: 'Events Logged',
+    label: 'Side Quests Completed',
     iconName: 'ListCheck',
   },
 ];

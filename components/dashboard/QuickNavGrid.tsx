@@ -16,24 +16,24 @@ type NavItem = {
 const navItems: NavItem[] = [
   {
     icon: <Zap size={24} />,
-    title: 'Active Quest',
-    description: 'View your active quest',
+    title: 'Active Quests',
+    description: 'View your active quests',
     href: '/quests/1',
     color: 'bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400',
   },
   {
     icon: <MountainSnow size={24} />,
-    title: 'Quests',
-    description: 'Complete activities together',
+    title: 'Main Quests',
+    description: 'Go on an adventure together',
     href: '/quests',
     color:
       'bg-purple-50 text-purple-600 dark:bg-purple-900/20 dark:text-purple-400',
   },
   {
     icon: <Users size={24} />,
-    title: 'Share',
-    description: 'Share moments with loved ones',
-    href: '/share',
+    title: 'Side Quests',
+    description: 'Explore shorter, optional quests',
+    href: '/quests',
     color:
       'bg-indigo-50 text-indigo-600 dark:bg-indigo-900/20 dark:text-indigo-400',
   },
