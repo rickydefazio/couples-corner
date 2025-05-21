@@ -46,37 +46,6 @@ export default function CompletionSection() {
           },
         }}
       >
-        <motion.div
-          className="flex flex-col gap-2"
-          variants={{
-            hidden: { opacity: 0 },
-            visible: { opacity: 1 },
-          }}
-        >
-          <motion.h2
-            className="text-primary font-primary text-center text-2xl tracking-wide"
-            variants={{
-              hidden: { opacity: 0, y: 10 },
-              visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
-            }}
-          >
-            Challenge Completion
-          </motion.h2>
-          <motion.p
-            className="max-w-xl text-center leading-relaxed text-slate-600"
-            variants={{
-              hidden: { opacity: 0 },
-              visible: {
-                opacity: 1,
-                transition: { delay: 0.1, duration: 0.3 },
-              },
-            }}
-          >
-            Complete this quest together and share your experience with us. Your
-            feedback helps us create better quests!
-          </motion.p>
-        </motion.div>
-
         <motion.button
           className="my-2 flex w-fit cursor-pointer items-center rounded-full bg-gradient-to-r from-green-500 to-green-600 px-6 py-3 font-bold text-white shadow-md hover:shadow-lg"
           variants={{

@@ -11,7 +11,6 @@ export default async function Footer() {
     main: [
       { name: 'Home', href: userId ? '/dashboard' : '/' },
       { name: 'Quests', href: '/quests', protected: true },
-      { name: 'Pricing', href: '/pricing' },
       { name: 'Contact', href: '/contact' },
     ],
     social: [
@@ -127,7 +126,7 @@ export default async function Footer() {
           {renderSocialLinks()}
         </div>
         <p className="mt-10 text-center text-sm/6 text-slate-700">
-          &copy; 2025 Couples Corner, LLC. All rights reserved.
+          &copy; 2025
         </p>
       </section>
     </footer>

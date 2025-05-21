@@ -3,7 +3,6 @@
 import { motion } from 'motion/react';
 
 import AnimatedText from '@/components/AnimatedText';
-import QuestInfoBox from '@/components/quests/QuestInfoBox';
 
 export default function QuestsHeading() {
   return (
@@ -11,7 +10,7 @@ export default function QuestsHeading() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className="mb-6 overflow-hidden pb-4 text-center"
+      className="overflow-hidden text-center"
     >
       <h1 className="font-primary text-primary mb-4 text-4xl leading-tight text-shadow-md sm:text-5xl md:text-6xl">
         <AnimatedText text="Connection Quests" />
@@ -22,11 +21,8 @@ export default function QuestsHeading() {
         transition={{ duration: 0.5, delay: 0.5 }}
         className="mx-auto my-10 max-w-2xl text-lg text-slate-500 md:text-xl"
       >
-        Spice up your relationship with quests designed to help you grow
-        together!
+        Activate this month's adventure, or explore a quick side quest!
       </motion.p>
-
-      <QuestInfoBox />
     </motion.section>
   );
 }

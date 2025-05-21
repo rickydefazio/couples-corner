@@ -1,6 +1,6 @@
 'use client';
 
-import { MountainSnow, Users, Zap } from 'lucide-react';
+import { MessageCircle, MountainSnow, Zap } from 'lucide-react';
 import { motion } from 'motion/react';
 
 import Link from 'next/link';
@@ -16,32 +16,32 @@ type NavItem = {
 const navItems: NavItem[] = [
   {
     icon: <Zap size={24} />,
-    title: 'Active Quests',
-    description: 'View your active quests',
+    title: 'Active Quest',
+    description: 'View your active quest',
     href: '/quests/1',
     color: 'bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400',
   },
   {
     icon: <MountainSnow size={24} />,
-    title: 'Main Quests',
+    title: 'Monthly Quest',
     description: 'Go on an adventure together',
     href: '/quests',
     color:
       'bg-purple-50 text-purple-600 dark:bg-purple-900/20 dark:text-purple-400',
   },
   {
-    icon: <Users size={24} />,
-    title: 'Side Quests',
-    description: 'Explore shorter, optional quests',
-    href: '/quests',
+    icon: <MessageCircle size={24} />,
+    title: 'Feedback',
+    description: 'Leave us feedback',
+    href: '/feedback',
     color:
-      'bg-indigo-50 text-indigo-600 dark:bg-indigo-900/20 dark:text-indigo-400',
+      'bg-green-50 text-green-600 dark:bg-green-900/20 dark:text-green-400',
   },
 ];
 
 export default function QuickNavGrid() {
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
       {navItems.map((item, index) => (
         <motion.div
           key={item.title}

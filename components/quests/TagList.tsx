@@ -1,3 +1,5 @@
+'use client';
+
 import { DynamicIcon } from '@/components/DynamicIcon';
 import { motion } from 'motion/react';
 
@@ -23,7 +25,7 @@ export default function TagList({ tags }: TagListProps) {
   };
 
   return (
-    <div className="mt-4 flex flex-wrap gap-2">
+    <div className="mb-8 flex flex-wrap justify-center gap-3">
       {tags.map((tag, index) => (
         <motion.div
           variants={tagVariants}
