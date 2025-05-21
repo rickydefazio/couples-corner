@@ -21,10 +21,15 @@ export async function completeOnboarding(
 
   try {
     // Parse and validate the form data
+
+    const hasChildrenValue = formData.get('hasChildren') as string;
+    const hasChildren =
+      hasChildrenValue === null ? undefined : hasChildrenValue === 'true';
+
     const validationData = {
       startDate: formData.get('startDate') as string,
       relationshipStatus: formData.get('relationshipStatus') as string,
-      hasChildren: formData.get('hasChildren') === 'true',
+      hasChildren: hasChildren as boolean,
       sharedActivities: formData.getAll('sharedActivities') as string[],
     };
 
@@ -36,6 +41,12 @@ export async function completeOnboarding(
         success: false,
         message: result.error.issues[0].message,
         relationshipId: null,
+        formData: {
+          startDate: validationData.startDate,
+          relationshipStatus: validationData.relationshipStatus,
+          hasChildren: validationData.hasChildren,
+          sharedActivities: validationData.sharedActivities,
+        },
       };
     }
 

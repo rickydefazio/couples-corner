@@ -22,4 +22,10 @@ export type FormState = {
   success: boolean;
   message: string;
   relationshipId: string | null;
+  formData?: {
+    startDate: string;
+    relationshipStatus: string;
+    hasChildren: boolean;
+    sharedActivities: string[];
+  };
 };

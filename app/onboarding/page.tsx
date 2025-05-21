@@ -75,6 +75,7 @@ export default function OnboardingPage() {
                     name="startDate"
                     className="focus:border-primary focus:ring-primary w-full rounded-lg border border-slate-300 p-3.5 text-slate-800 shadow-sm focus:ring-1 focus:outline-none md:max-w-xs"
                     max={today}
+                    defaultValue={state.formData?.startDate}
                     required
                   />
                 </div>
@@ -102,6 +103,10 @@ export default function OnboardingPage() {
                           name="relationshipStatus"
                           value={status.toLowerCase()}
                           className="peer sr-only"
+                          defaultChecked={
+                            state.formData?.relationshipStatus ===
+                            status.toLowerCase()
+                          }
                           required
                         />
                         <div className="peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary peer-focus:ring-primary/60 peer-focus:outline-primary/50 flex h-12 min-w-24 items-center justify-center rounded-full border-2 border-slate-200 px-4 font-medium text-slate-600 transition-all outline-none peer-focus:ring-2 peer-focus:outline-offset-2">
@@ -116,7 +121,7 @@ export default function OnboardingPage() {
               <div className="form-group">
                 <fieldset className="mb-5">
                   <legend className="mb-3 block text-base font-bold text-slate-700">
-                    Do you have children?
+                    Children
                   </legend>
                   <div className="flex gap-3">
                     {['Yes', 'No'].map((option) => (
@@ -129,6 +134,10 @@ export default function OnboardingPage() {
                           name="hasChildren"
                           value={option === 'Yes' ? 'true' : 'false'}
                           className="peer sr-only"
+                          defaultChecked={
+                            String(state.formData?.hasChildren) ===
+                            (option === 'Yes' ? 'true' : 'false')
+                          }
                           required
                         />
                         <div className="peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary peer-focus:ring-primary/60 peer-focus:outline-primary/50 flex h-12 min-w-20 items-center justify-center rounded-full border-2 border-slate-200 px-4 font-medium text-slate-600 transition-all outline-none peer-focus:ring-2 peer-focus:outline-offset-2">
@@ -159,6 +168,9 @@ export default function OnboardingPage() {
                           name="sharedActivities"
                           value={activity.name}
                           className="peer sr-only"
+                          defaultChecked={state.formData?.sharedActivities.includes(
+                            activity.name
+                          )}
                         />
                         <span className="mb-2 text-2xl">{activity.icon}</span>
                         <span className="peer-checked:text-primary text-center text-sm peer-checked:font-medium">
