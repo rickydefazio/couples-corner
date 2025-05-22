@@ -24,13 +24,16 @@ export default function SpicyOptionSection({
       className="relative overflow-hidden rounded-2xl border border-purple-200 bg-gradient-to-br from-purple-900/90 to-rose-800/90 shadow-lg"
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: '-100px' }}
+      viewport={{ once: true }}
       variants={{
         hidden: { opacity: 0, y: 20 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.4 },
+          transition: {
+            duration: 0.4,
+            when: 'beforeChildren',
+          },
         },
       }}
     >
@@ -51,21 +54,51 @@ export default function SpicyOptionSection({
                   />
                 </div>
                 <div>
-                  <h3 className="font-medium text-rose-100">
+                  <motion.h3
+                    className="font-medium text-rose-100"
+                    variants={{
+                      hidden: { opacity: 0, y: 10 },
+                      visible: {
+                        opacity: 1,
+                        y: 0,
+                        transition: { duration: 0.3 },
+                      },
+                    }}
+                  >
                     Make it More Intimate
-                  </h3>
-                  <p className="text-xs text-pink-200/80 sm:text-sm">
+                  </motion.h3>
+                  <motion.p
+                    className="text-xs text-pink-200/80 sm:text-sm"
+                    variants={{
+                      hidden: { opacity: 0, y: 10 },
+                      visible: {
+                        opacity: 1,
+                        y: 0,
+                        transition: { duration: 0.3 },
+                      },
+                    }}
+                  >
                     Optional romantic additions
-                  </p>
+                  </motion.p>
                 </div>
               </div>
               <div className="mt-2 flex items-center justify-between gap-2 sm:mt-0 sm:justify-end">
-                <div className="flex items-center rounded-full bg-purple-800/50 px-2 py-1 sm:px-3">
+                <motion.div
+                  className="flex items-center rounded-full bg-purple-800/50 px-2 py-1 sm:px-3"
+                  variants={{
+                    hidden: { opacity: 0, y: 10 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.3 },
+                    },
+                  }}
+                >
                   <Sparkles className="mr-1 h-3 w-3 text-pink-300" />
                   <span className="text-xs font-medium text-pink-200">
                     After Dark
                   </span>
-                </div>
+                </motion.div>
                 <motion.div
                   className="text-pink-300"
                   animate={{ rotate: isOpen ? 180 : 0 }}

@@ -12,8 +12,7 @@ interface MomentProps {
 }
 
 export default function Moment({ moment }: MomentProps) {
-  const { title, tags, image, instructions, discussionPrompts, spicyOption } =
-    moment;
+  const { title, tags, image, instructions, spicyOption } = moment;
 
   return (
     <div className="mx-auto max-w-4xl">

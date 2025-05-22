@@ -38,14 +38,14 @@ export default function CompletionSection() {
         className="flex flex-col items-center justify-center gap-4 pt-2"
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: '-100px' }}
+        viewport={{ once: true }}
         variants={{
           hidden: { opacity: 0, y: 30 },
           visible: {
             opacity: 1,
             y: 0,
             transition: {
-              duration: 0.6,
+              duration: 0.4,
               when: 'beforeChildren',
               staggerChildren: 0.2,
             },
