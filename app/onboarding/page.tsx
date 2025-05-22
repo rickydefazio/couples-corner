@@ -38,7 +38,7 @@ export default function OnboardingPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="mx-auto max-w-3xl"
+        className="mx-auto max-w-xl"
       >
         <div className="rounded-xl border border-pink-100 bg-white p-5 shadow-lg md:p-10">
           <div className="mb-6 flex justify-center md:mb-10">
@@ -46,7 +46,7 @@ export default function OnboardingPage() {
           </div>
 
           <h2 className="font-primary text-primary mb-3 text-center text-2xl leading-normal sm:text-3xl">
-            Tell us about your relationship
+            The Final Step
           </h2>
 
           <p className="mb-8 text-center text-slate-600">
