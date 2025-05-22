@@ -75,7 +75,7 @@ export default function MobileNavigation({ items }: MobileNavigationProps) {
   return (
     <>
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
-        <SheetTrigger className="cursor-pointer xl:hidden">
+        <SheetTrigger className="cursor-pointer md:hidden">
           <MenuIcon className="h-8 w-8 text-slate-700" />
         </SheetTrigger>
         <SheetContent

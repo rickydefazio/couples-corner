@@ -37,9 +37,9 @@ export const moments: MomentType[] = [
       'Perfect excuse to disconnect from phones and reconnect with each other.',
     ],
     discussionPrompts: [
-      'What was your favorite moment during the challenge?',
+      'What was your favorite moment during the experience?',
       'What would you like to do differently next time?',
-      'What other beautiful places would you like to experience together?',
+      'What other beautiful places would you like to go together?',
     ],
     spicyOption: {
       description:
@@ -47,9 +47,7 @@ export const moments: MomentType[] = [
       additions: [
         'Pack a small tent or extra blankets for privacy',
         'Bring massage oil and take turns giving each other a relaxing massage',
-        'Create a "desire deck" — write down intimate activities on index cards and draw them randomly',
         'Play "truth or dare" with increasingly intimate questions or challenges',
-        'Stay until the stars come out while cuddling close for warmth',
       ],
       note: 'Remember to choose a secluded but safe location, respect public spaces, and prioritize consent and comfort throughout your adventure.',
     },

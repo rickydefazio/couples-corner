@@ -3,6 +3,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from '@/components/ui/collapsible';
+import { MomentType } from '@/data/moments';
 import { ChevronDown, Heart, Sparkles } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
@@ -97,21 +98,19 @@ export default function SpicyOptionSection({
                   </p>
 
                   <div className="space-y-2">
-                    {spicyOption.additions
-                      .slice(0, 3)
-                      .map((addition, index) => (
-                        <motion.div
-                          key={index}
-                          initial={{ opacity: 0, x: -10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          exit={{ opacity: 0, x: -10 }}
-                          transition={{ delay: index * 0.1, duration: 0.3 }}
-                          className="flex items-start gap-2 text-sm text-pink-200/90"
-                        >
-                          <span className="mt-1 text-pink-400">•</span>
-                          <span>{addition}</span>
-                        </motion.div>
-                      ))}
+                    {spicyOption.additions.map((addition, index) => (
+                      <motion.div
+                        key={index}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -10 }}
+                        transition={{ delay: index * 0.1, duration: 0.3 }}
+                        className="flex items-start gap-2 text-sm text-pink-200/90"
+                      >
+                        <span className="mt-1 text-pink-400">•</span>
+                        <span>{addition}</span>
+                      </motion.div>
+                    ))}
                   </div>
 
                   <div className="mt-3 rounded-lg border border-purple-500/30 bg-purple-900/40 p-3 backdrop-blur-sm">
