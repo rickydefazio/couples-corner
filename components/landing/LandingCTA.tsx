@@ -84,7 +84,7 @@ export default function LandingCTA() {
               viewport={{ once: true }}
               className="mt-6 text-sm text-slate-500"
             >
-              Takes less than 2 minutes • No credit card required
+              Takes less than 60 • No credit card required
             </motion.p>
           </div>
         </div>
