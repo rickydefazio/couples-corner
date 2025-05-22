@@ -1,6 +1,6 @@
 'use client';
 
-import { MessageCircle, MountainSnow, Zap } from 'lucide-react';
+import { MapPlus, MessageCircle, Zap } from 'lucide-react';
 import { motion } from 'motion/react';
 
 import Link from 'next/link';
@@ -22,7 +22,7 @@ const navItems: NavItem[] = [
     color: 'bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400',
   },
   {
-    icon: <MountainSnow size={24} />,
+    icon: <MapPlus size={24} />,
     title: 'Monthly Quest',
     description: 'Go on an adventure together',
     href: '/quests',

@@ -11,7 +11,7 @@ type QuestCardProps = {
 
 export default function QuestCard({ quest }: QuestCardProps) {
   return (
-    <section className="animate-float relative py-12 text-center">
+    <section className="animate-float relative z-10 py-12 text-center">
       <div className="border-brand-rose-100 mx-auto max-w-md transform rounded-xl border bg-white p-6 shadow-xl transition-all hover:shadow-2xl sm:p-8 lg:p-10">
         <Image
           src="/picnic.png"
