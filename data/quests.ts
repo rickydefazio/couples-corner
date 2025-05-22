@@ -10,6 +10,7 @@ export interface QuestType {
   tags: Tag[];
   image: string;
   about: string;
+  supplies: string[];
   duration: string;
   instructions: string[];
   discussionPrompts: string[];
@@ -34,6 +35,7 @@ export const quests: QuestType[] = [
     ],
     image: '/picnic.png?height=400&width=300',
     duration: '3-4 Hours',
+    supplies: ['blanket', 'picnic basket', 'playlist', 'transportation'],
     about:
       "In the hustle of daily life, it's easy to forget the simple joys of being together. This challenge invites you both to slow down, disconnect from the digital world, and reconnect with each other against the backdrop of a stunning sunset. Find a special spot, share a meal, and create memories that will last long after the sun dips below the horizon.",
     instructions: [

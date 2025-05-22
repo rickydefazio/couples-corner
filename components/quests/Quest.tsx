@@ -6,6 +6,7 @@ import CompletionSection from '@/components/quests/CompletionSection';
 import DiscussionPromptsSection from '@/components/quests/DiscussionPromptsSection';
 import InstructionsSection from '@/components/quests/InstructionsSection';
 import SpicyOptionSection from '@/components/quests/SpicyOptionSection';
+import SupplySection from '@/components/quests/SupplySection';
 import { QuestType } from '@/data/quests';
 import HeroSection from './HeroSection';
 
@@ -22,6 +23,7 @@ export default function Quest({ quest }: QuestProps) {
     instructions,
     discussionPrompts,
     spicyOption,
+    supplies,
   } = quest;
 
   return (
@@ -32,6 +34,8 @@ export default function Quest({ quest }: QuestProps) {
 
       <div className="space-y-8 rounded-xl border border-slate-100 bg-white p-4 shadow-lg transition-all duration-300 hover:shadow-xl sm:p-6 md:p-8">
         <AboutSection about={about} />
+
+        <SupplySection supplies={supplies} />
 
         <InstructionsSection instructions={instructions} />
 
