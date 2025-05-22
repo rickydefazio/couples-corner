@@ -2,7 +2,6 @@
 
 import BackToQuests from '@/components/quests/BackToQuests';
 import CompletionSection from '@/components/quests/CompletionSection';
-import DiscussionPromptsSection from '@/components/quests/DiscussionPromptsSection';
 import InstructionsSection from '@/components/quests/InstructionsSection';
 import SpicyOptionSection from '@/components/quests/SpicyOptionSection';
 import { QuestType } from '@/data/quests';
@@ -17,26 +16,25 @@ export default function Quest({ quest }: QuestProps) {
     quest;
 
   return (
-    <div className="mx-auto">
+    <div className="mx-auto max-w-4xl">
       <BackToQuests />
 
       <HeroSection title={title} tags={tags} image={image} />
 
-      <div className="space-y-8 rounded-xl border border-slate-100 bg-white p-4 shadow-lg transition-all duration-300 hover:shadow-xl sm:p-6 md:p-8">
-        <InstructionsSection instructions={instructions} />
+      <div className="space-y-6">
+        <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-6">
+          <InstructionsSection instructions={instructions} />
+        </div>
 
-        {spicyOption && (
-          <>
-            <hr className="border-t border-slate-200" />
-            <SpicyOptionSection spicyOption={spicyOption} />
-          </>
-        )}
+        <SpicyOptionSection spicyOption={spicyOption} />
 
-        <hr className="border-t border-slate-200" />
+        {/* <div className="rounded-2xl border border-gray-100 bg-gray-50 p-6">
+          <DiscussionPromptsSection discussionPrompts={discussionPrompts} />
+        </div>  */}
 
-        <DiscussionPromptsSection discussionPrompts={discussionPrompts} />
-
-        <CompletionSection />
+        <div className="pb-8">
+          <CompletionSection />
+        </div>
       </div>
     </div>
   );
