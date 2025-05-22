@@ -9,8 +9,6 @@ export interface QuestType {
   description: string;
   tags: Tag[];
   image: string;
-  about: string;
-  supplies: string[];
   duration: string;
   instructions: string[];
   discussionPrompts: string[];
@@ -35,17 +33,10 @@ export const quests: QuestType[] = [
     ],
     image: '/picnic.png?height=400&width=300',
     duration: '3-4 Hours',
-    supplies: ['blanket', 'picnic basket', 'playlist', 'transportation'],
-    about:
-      "In the hustle of daily life, it's easy to forget the simple joys of being together. This challenge invites you both to slow down, disconnect from the digital world, and reconnect with each other against the backdrop of a stunning sunset. Find a special spot, share a meal, and create memories that will last long after the sun dips below the horizon.",
     instructions: [
-      'Research and choose a scenic location with a good view of the sunset.',
-      'Pack a special picnic with both of your favorite foods and drinks.',
-      'Prepare a playlist of songs that are meaningful to your relationship.',
-      'Arrive at your spot at least 30 minutes before sunset.',
-      'Set up your picnic space and create a cozy atmosphere.',
-      'Take turns sharing three favorite memories from your relationship.',
-      'Watch the entire sunset without checking your phones.',
+      'Find a scenic spot and pack your favorite snacks for a golden hour picnic.',
+      'Arrive 30 minutes before sunset, share some treats, and watch the day end together.',
+      'Perfect excuse to disconnect from phones and reconnect with each other.',
     ],
     discussionPrompts: [
       'What was your favorite moment during the challenge?',
