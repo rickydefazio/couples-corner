@@ -1,11 +1,5 @@
 import { clsx, type ClassValue } from 'clsx';
-import {
-  differenceInDays,
-  differenceInYears,
-  format,
-  isBefore,
-  parseISO,
-} from 'date-fns';
+import { differenceInDays, format, isBefore, parseISO } from 'date-fns';
 import { twMerge } from 'tailwind-merge';
 
 export function cn(...inputs: ClassValue[]) {
@@ -71,9 +65,3 @@ export const getDaysUntilNextAnniversary = (startDate: string) => {
 
   return differenceInDays(nextAnniversary, today);
 };
-
-export function calculateCompletedYears(startDateStr: string): number {
-  const startDate = parseISO(startDateStr);
-
-  return differenceInYears(new Date(), startDate);
-}

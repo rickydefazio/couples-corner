@@ -1,15 +1,9 @@
 import { z } from 'zod/v4';
 
 export const onboardingSchema = z.object({
-  startDate: z.string().nonempty({
+  relationshipStartDate: z.string().nonempty({
     error: 'A relationship start date is required.',
   }),
-  relationshipStatus: z.enum(
-    ['dating', 'committed', 'engaged', 'married', 'life partners'],
-    {
-      error: 'A relationship status is required.',
-    }
-  ),
 });
 
 export type OnboardingData = z.infer<typeof onboardingSchema>;
@@ -17,9 +11,8 @@ export type OnboardingData = z.infer<typeof onboardingSchema>;
 export type FormState = {
   success: boolean;
   message: string;
-  relationshipId: string | null;
+  profileId: string | null;
   formData?: {
-    startDate: string;
-    relationshipStatus: string;
+    relationshipStartDate: string;
   };
 };

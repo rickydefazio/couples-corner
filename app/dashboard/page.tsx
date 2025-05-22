@@ -5,7 +5,7 @@ import TimeTrackerCard from '@/components/dashboard/TimeTrackerCard';
 import PageContainer from '@/components/layout/PageContainer';
 export const metadata: Metadata = {
   title: 'Dashboard | Couples Corner',
-  description: 'Your relationship dashboard.',
+  description: '',
 };
 
 export default function DashboardPage() {

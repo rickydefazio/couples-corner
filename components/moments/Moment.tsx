@@ -1,7 +1,6 @@
 'use client';
 
 import BackToMoments from '@/components/moments/BackToMoments';
-import CompletionSection from '@/components/moments/CompletionSection';
 import InstructionsSection from '@/components/moments/InstructionsSection';
 import SpicyOptionSection from '@/components/moments/SpicyOptionSection';
 import { MomentType } from '@/data/moments';
@@ -26,10 +25,6 @@ export default function Moment({ moment }: MomentProps) {
         </div>
 
         <SpicyOptionSection spicyOption={spicyOption} />
-
-        <div className="pb-8">
-          <CompletionSection />
-        </div>
       </div>
     </div>
   );

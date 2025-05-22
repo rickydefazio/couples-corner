@@ -1,16 +1,11 @@
-import { getRelationship } from '@/app/actions/getRelationship';
+import { getProfile } from '@/app/actions/getProfile';
 import FloatingHearts from '@/components/layout/FloatingHearts';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
-import { RelationshipProvider } from '@/contexts/RelationshipContext';
+import { ProfileProvider } from '@/contexts/ProfileContext';
 import { ClerkProvider } from '@clerk/nextjs';
 import type { Metadata } from 'next';
-import {
-  Give_You_Glory,
-  Love_Light,
-  Pacifico,
-  Poppins,
-} from 'next/font/google';
+import { Give_You_Glory, Pacifico, Poppins } from 'next/font/google';
 import './globals.css';
 
 const pacifico = Pacifico({
@@ -27,13 +22,6 @@ const poppins = Poppins({
   display: 'swap',
 });
 
-const loveLight = Love_Light({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-love-light',
-  display: 'swap',
-});
-
 const giveYouGlory = Give_You_Glory({
   subsets: ['latin'],
   weight: '400',
@@ -43,8 +31,7 @@ const giveYouGlory = Give_You_Glory({
 
 export const metadata: Metadata = {
   title: 'Couples Corner',
-  description:
-    'Track your love journey, celebrate milestones, and strengthen your relationship with thoughtful experiences designed just for couples.',
+  description: '',
   icons: {
     icon: '/heart.svg',
   },
@@ -55,12 +42,12 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const relationship = await getRelationship();
+  const profile = await getProfile();
 
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${pacifico.variable} ${loveLight.variable} ${giveYouGlory.variable}`}
+      className={`${poppins.variable} ${pacifico.variable} ${giveYouGlory.variable}`}
     >
       <ClerkProvider>
         <body
@@ -72,9 +59,7 @@ export default async function RootLayout({
           <main className="flex-grow bg-gradient-to-b from-white via-slate-50 to-white">
             <FloatingHearts />
 
-            <RelationshipProvider relationship={relationship}>
-              {children}
-            </RelationshipProvider>
+            <ProfileProvider profile={profile}>{children}</ProfileProvider>
           </main>
 
           <Footer />

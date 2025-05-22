@@ -2,10 +2,10 @@
 
 import TimeBoxContainer from '@/components/dashboard/TimeBoxContainer';
 import TimeHeading from '@/components/dashboard/TimeHeading';
-import { useRelationshipContext } from '@/contexts/RelationshipContext';
+import { useProfileContext } from '@/contexts/ProfileContext';
 
 export default function TimeTrackerCard() {
-  const { startDate } = useRelationshipContext();
+  const { relationshipStartDate } = useProfileContext();
 
   return (
     <>
@@ -16,7 +16,7 @@ export default function TimeTrackerCard() {
         <div className="relative flex flex-col items-center justify-center p-2">
           <TimeHeading />
 
-          <TimeBoxContainer startDate={startDate} />
+          <TimeBoxContainer relationshipStartDate={relationshipStartDate} />
         </div>
       </div>
     </>

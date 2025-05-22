@@ -34,12 +34,12 @@ interface TimeData {
   seconds: number;
 }
 
-export function useTimeTracking(startDateStr: string) {
+export function useTimeTracking(relationshipStartDate: string) {
   const [dateData, setDateData] = useState<DateData | null>(null);
   const [timeData, setTimeData] = useState<TimeData | null>(null);
 
   // Parse the date only once and memoize
-  const startDate = useRef<Date>(startOfDay(parseISO(startDateStr)));
+  const startDate = useRef<Date>(startOfDay(parseISO(relationshipStartDate)));
 
   // Store interval references
   const secondsIntervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -86,13 +86,13 @@ export function useTimeTracking(startDateStr: string) {
 
   useEffect(() => {
     // Parse and set date to start of day when startDateStr changes
-    const parsedDate = parseISO(startDateStr);
+    const parsedDate = parseISO(relationshipStartDate);
 
     // Validate the start date
     if (!isValid(parsedDate)) {
       console.error(
         'Invalid start date provided to useTimeTracking:',
-        startDateStr
+        relationshipStartDate
       );
       return;
     }
@@ -137,7 +137,7 @@ export function useTimeTracking(startDateStr: string) {
       if (secondsIntervalRef.current) clearInterval(secondsIntervalRef.current);
       if (midnightTimeoutRef.current) clearTimeout(midnightTimeoutRef.current);
     };
-  }, [startDateStr, updateDateData, updateTimeData]);
+  }, [relationshipStartDate, updateDateData, updateTimeData]);
 
   // Combine the date and time components for the return value
   const dateTimeData: DateTimeData | null =

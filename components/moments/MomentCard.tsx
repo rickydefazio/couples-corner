@@ -50,7 +50,7 @@ export default function MomentCard({ moment }: MomentCardProps) {
               size="lg"
               className="bg-primary hover:bg-primary-dark w-full transform cursor-pointer rounded-lg px-8 py-3 font-semibold text-white shadow-md transition-all hover:scale-105 hover:shadow-lg active:scale-95"
             >
-              Capture Moment
+              View Details
             </Button>
           </Link>
         </div>

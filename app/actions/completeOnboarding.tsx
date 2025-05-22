@@ -16,14 +16,13 @@ export async function completeOnboarding(
     return {
       success: false,
       message: 'No Logged In User',
-      relationshipId: null,
+      profileId: null,
     };
 
   try {
     // Parse and validate the form data
     const validationData = {
-      startDate: formData.get('startDate') as string,
-      relationshipStatus: formData.get('relationshipStatus') as string,
+      relationshipStartDate: formData.get('relationshipStartDate') as string,
     };
 
     // Validate with the schema
@@ -33,10 +32,9 @@ export async function completeOnboarding(
       return {
         success: false,
         message: result.error.issues[0].message,
-        relationshipId: null,
+        profileId: null,
         formData: {
-          startDate: validationData.startDate,
-          relationshipStatus: validationData.relationshipStatus,
+          relationshipStartDate: validationData.relationshipStartDate,
         },
       };
     }
@@ -45,12 +43,11 @@ export async function completeOnboarding(
 
     const supabase = await createServerSupabaseClient();
 
-    const { data: relationship, error } = await supabase
-      .from('relationships')
+    const { data: profile, error } = await supabase
+      .from('profiles')
       .insert({
         clerk_id: userId,
-        start_date: validatedData.startDate,
-        relationship_status: validatedData.relationshipStatus,
+        relationship_start_date: validatedData.relationshipStartDate,
       })
       .select()
       .single();
@@ -59,8 +56,8 @@ export async function completeOnboarding(
       console.error('Supabase error:', error);
       return {
         success: false,
-        message: 'Error creating relationship',
-        relationshipId: null,
+        message: 'Error creating profile',
+        profileId: null,
       };
     }
 
@@ -70,20 +67,20 @@ export async function completeOnboarding(
       },
     });
 
-    // Revalidate cache at root level to ensure the relationship data is updated
+    // Revalidate cache at root level to ensure the profile data is updated
     revalidatePath('/', 'layout');
 
     return {
       success: true,
       message: 'Onboarding completed successfully',
-      relationshipId: relationship.id,
+      profileId: profile.id,
     };
   } catch (e) {
     console.error('error', e);
     return {
       success: false,
       message: 'Error Updating User Metadata',
-      relationshipId: null,
+      profileId: null,
     };
   }
 }

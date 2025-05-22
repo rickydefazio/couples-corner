@@ -9,29 +9,29 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
-      relationships: {
+      profiles: {
         Row: {
           clerk_id: string
           created_at: string
+          has_library_access: boolean
           id: string
-          relationship_status: string | null
-          start_date: string
+          relationship_start_date: string
           updated_at: string
         }
         Insert: {
           clerk_id: string
           created_at?: string
+          has_library_access?: boolean
           id?: string
-          relationship_status?: string | null
-          start_date: string
+          relationship_start_date: string
           updated_at?: string
         }
         Update: {
           clerk_id?: string
           created_at?: string
+          has_library_access?: boolean
           id?: string
-          relationship_status?: string | null
-          start_date?: string
+          relationship_start_date?: string
           updated_at?: string
         }
         Relationships: []

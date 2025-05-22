@@ -5,8 +5,12 @@ import { motion } from 'motion/react';
 import TimeBox from '@/components/dashboard/TimeBox';
 import { useTimeTracking } from '@/hooks/useTimeTracking';
 
-export default function TimeBoxContainer({ startDate }: { startDate: string }) {
-  const { dateTimeData } = useTimeTracking(startDate);
+export default function TimeBoxContainer({
+  relationshipStartDate,
+}: {
+  relationshipStartDate: string;
+}) {
+  const { dateTimeData } = useTimeTracking(relationshipStartDate);
 
   const timeBoxes = [
     { value: dateTimeData?.years, label: 'Years' },
