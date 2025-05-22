@@ -6,22 +6,22 @@ import { DynamicIcon } from '@/components/DynamicIcon';
 
 const features = [
   {
-    iconName: 'CalendarDays',
-    title: 'Duration Tracker',
+    iconName: 'MapPlus',
+    title: 'Monthly Date Ideas',
     description:
-      'See how many Moments you&apos;ve shared—celebrate your journey at a glance.',
+      'Fresh, curated experiences delivered every month. No more "what should we do tonight?"',
   },
   {
-    iconName: 'MapPlus',
-    title: 'Monthly Moments',
+    iconName: 'CalendarDays',
+    title: 'Relationship Tracking',
     description:
-      'Unlock a fresh Moment every month: an experience or challenge crafted just for you.',
+      "See how long you've been together, upcoming anniversaries, and moments you've shared.",
   },
   {
     iconName: 'Users',
-    title: 'Bonus Moments (Coming Soon)',
+    title: 'Memory Storage (Coming Soon)',
     description:
-      'Earn extra Moments for added fun, surprise, and deeper connection anytime you want.',
+      'Save details about your experiences, and create a catalog of memories.',
   },
 ];
 
@@ -37,14 +37,9 @@ export default function FeaturesGrid() {
       transition={{ duration: 0.5, delay: 0.3 }}
       viewport={{ once: true }}
     >
-      <h2 className="font-primary text-primary mb-8 text-center text-3xl text-shadow-md sm:text-4xl md:text-5xl">
-        Capture a Moment, Hold It Forever
+      <h2 className="font-primary text-primary mb-16 text-center text-3xl text-shadow-md sm:text-4xl md:text-5xl">
+        Capture The Moment, Hold It Forever
       </h2>
-
-      <p className="mx-auto mb-12 max-w-3xl text-center text-slate-600">
-        Each Moment is a guided experience that invites you to reconnect,
-        reflect, and grow—together.
-      </p>
 
       <div className="relative grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         {/* background glow */}

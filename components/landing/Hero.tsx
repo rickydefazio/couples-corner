@@ -5,12 +5,9 @@ import Link from 'next/link';
 
 import AnimatedText from '@/components/AnimatedText';
 import Logo from '@/components/Logo';
+import { ArrowRightIcon } from 'lucide-react';
 
-type HeroProps = {
-  scrollToHowItWorks: () => void;
-};
-
-export default function Hero({ scrollToHowItWorks }: HeroProps) {
+export default function Hero() {
   return (
     <section className="overflow-hidden py-16 text-center">
       <div className="flex flex-col items-center pb-4 sm:pb-6">
@@ -40,8 +37,8 @@ export default function Hero({ scrollToHowItWorks }: HeroProps) {
         transition={{ duration: 0.5, delay: 0.3 }}
         className="mx-auto max-w-2xl pb-8 text-lg text-slate-500 sm:pb-10 md:text-xl"
       >
-        Discover a new Moment each month—curated experiences designed to deepen
-        your connection, celebrate your journey, and keep the passion alive.
+        Get a new date idea every month. Track your relationship milestones.
+        Create memories that last forever.
       </motion.p>
 
       <div className="flex flex-col justify-center gap-4 sm:flex-row">
@@ -52,23 +49,21 @@ export default function Hero({ scrollToHowItWorks }: HeroProps) {
         >
           <Link
             href="/sign-up"
-            className="bg-primary hover:bg-primary-dark focus:ring-primary mx-auto flex h-full w-full max-w-xs items-center justify-center rounded-full px-8 py-3 font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:mx-0"
+            className="bg-primary hover:bg-primary-dark focus:ring-primary mx-auto flex h-full w-full max-w-sm items-center justify-center rounded-full px-8 py-3 font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:mx-0"
           >
-            Get Started Now
+            Capture This Month's Moment
+            <motion.span
+              animate={{ x: [0, 5, 0] }}
+              transition={{
+                repeat: Infinity,
+                duration: 1.5,
+                ease: 'easeInOut',
+                repeatDelay: 2,
+              }}
+            >
+              <ArrowRightIcon size={16} />
+            </motion.span>
           </Link>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-        >
-          <button
-            onClick={scrollToHowItWorks}
-            className="border-primary text-primary hover:bg-primary/5 focus:ring-primary mx-auto flex w-full max-w-xs cursor-pointer items-center justify-center rounded-full border px-8 py-3 font-bold shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:mx-0"
-          >
-            See How It Works
-          </button>
         </motion.div>
       </div>
     </section>

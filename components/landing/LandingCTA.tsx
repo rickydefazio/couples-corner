@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowRightIcon, HeartPulseIcon } from 'lucide-react';
+import { ArrowRightIcon } from 'lucide-react';
 import { motion } from 'motion/react';
 import Link from 'next/link';
 
@@ -16,20 +16,6 @@ export default function LandingCTA() {
       <div className="relative mx-auto max-w-4xl">
         <div className="to-primary/10 rounded-3xl bg-gradient-to-br from-white p-8 shadow-xl sm:p-12 md:p-16">
           <div className="text-center">
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              whileInView={{
-                scale: 1,
-                opacity: 1,
-                transition: { duration: 0.5 },
-              }}
-              whileHover={{ scale: 1.1, rotate: 5 }}
-              viewport={{ once: true, amount: 0.5 }}
-              className="bg-primary-lightest/70 border-primary-lighter mx-auto mb-6 flex h-18 w-18 items-center justify-center rounded-full border-1"
-            >
-              <HeartPulseIcon className="text-primary h-10 w-10" />
-            </motion.div>
-
             <motion.h2
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -37,7 +23,7 @@ export default function LandingCTA() {
               viewport={{ once: true, amount: 0.5 }}
               className="font-primary text-primary mb-6 text-3xl sm:text-4xl md:text-5xl"
             >
-              Capture The Moment Today
+              Your Next Adventure Awaits
             </motion.h2>
 
             <motion.p
@@ -47,8 +33,7 @@ export default function LandingCTA() {
               viewport={{ once: true, amount: 0.5 }}
               className="mb-8 text-base text-slate-600 md:text-lg"
             >
-              Your relationship deserves intentional time, fresh experiences,
-              and memories that last.
+              Join a community of couples who are making memories every month.
             </motion.p>
 
             <motion.div
@@ -62,7 +47,7 @@ export default function LandingCTA() {
                 href="/sign-up"
                 className="bg-primary hover:bg-primary-dark group flex items-center justify-center gap-2 rounded-full px-6 py-3 font-bold text-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl active:scale-95"
               >
-                Try Couples Corner Free
+                Create Your Free Account
                 <motion.span
                   animate={{ x: [0, 5, 0] }}
                   transition={{
@@ -84,7 +69,7 @@ export default function LandingCTA() {
               viewport={{ once: true }}
               className="mt-6 text-sm text-slate-500"
             >
-              Takes less than 60 • No credit card required
+              Takes less than 30 seconds • No credit card required
             </motion.p>
           </div>
         </div>
