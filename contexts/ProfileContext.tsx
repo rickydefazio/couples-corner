@@ -7,6 +7,7 @@ import { getDaysUntilNextAnniversary } from '@/lib/utils';
 
 interface ProfileContext {
   relationshipStartDate: string;
+  hasLibraryAccess: boolean;
   profileId: string | null;
   daysUntilNextAnniversary: number;
 }
@@ -29,6 +30,8 @@ export function ProfileProvider({
     profile?.relationship_start_date || new Date().toISOString().split('T')[0];
   const profileId = profile?.id || '';
 
+  const hasLibraryAccess = profile?.has_library_access || false;
+
   const daysUntilNextAnniversary = getDaysUntilNextAnniversary(
     relationshipStartDate
   );
@@ -37,6 +40,7 @@ export function ProfileProvider({
     relationshipStartDate,
     profileId,
     daysUntilNextAnniversary,
+    hasLibraryAccess,
   };
 
   return (
