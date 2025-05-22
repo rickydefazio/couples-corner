@@ -3,8 +3,7 @@
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { auth } from '@clerk/nextjs/server';
 
-const REQUESTED_RELATIONSHIP_FIELDS =
-  'id, start_date, relationship_status, has_children, shared_activities';
+const REQUESTED_RELATIONSHIP_FIELDS = 'id, start_date, relationship_status';
 
 export async function getRelationship() {
   const { userId } = await auth();

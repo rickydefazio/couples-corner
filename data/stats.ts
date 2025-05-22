@@ -12,12 +12,12 @@ export const stats: Stats[] = [
   },
   {
     value: 722,
-    label: 'Main Quests Completed',
+    label: 'Moments Completed',
     iconName: 'Check',
   },
   {
     value: 4295,
-    label: 'Side Quests Completed',
+    label: 'Bonus Moments Completed',
     iconName: 'ListCheck',
   },
 ];

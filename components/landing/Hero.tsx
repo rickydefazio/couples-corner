@@ -40,8 +40,8 @@ export default function Hero({ scrollToHowItWorks }: HeroProps) {
         transition={{ duration: 0.5, delay: 0.3 }}
         className="mx-auto max-w-2xl pb-8 text-lg text-slate-500 sm:pb-10 md:text-xl"
       >
-        Track your love journey, celebrate milestones, and strengthen your
-        relationship with thoughtful adventures designed just for couples.
+        Discover a new Moment each month—curated experiences designed to deepen
+        your connection, celebrate your journey, and keep the passion alive.
       </motion.p>
 
       <div className="flex flex-col justify-center gap-4 sm:flex-row">

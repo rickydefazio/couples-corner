@@ -13,30 +13,24 @@ export type Database = {
         Row: {
           clerk_id: string
           created_at: string
-          has_children: boolean | null
           id: string
           relationship_status: string | null
-          shared_activities: string[] | null
           start_date: string
           updated_at: string
         }
         Insert: {
           clerk_id: string
           created_at?: string
-          has_children?: boolean | null
           id?: string
           relationship_status?: string | null
-          shared_activities?: string[] | null
           start_date: string
           updated_at?: string
         }
         Update: {
           clerk_id?: string
           created_at?: string
-          has_children?: boolean | null
           id?: string
           relationship_status?: string | null
-          shared_activities?: string[] | null
           start_date?: string
           updated_at?: string
         }

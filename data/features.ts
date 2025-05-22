@@ -2,18 +2,19 @@ export const features = [
   {
     iconName: 'CalendarDays',
     title: 'Duration Tracker',
-    description: 'Track your relationship duration in a beautiful display.',
+    description:
+      'See how many Moments you&apos;ve shared—celebrate your journey at a glance.',
   },
   {
-    iconName: 'MountainSnow',
-    title: 'Main Quests',
+    iconName: 'MapPlus',
+    title: 'Monthly Moments',
     description:
-      'Strengthen your bond with fun, thoughtful adventures designed to bring you closer together.',
+      'Unlock a fresh Moment every month: an experience or challenge crafted just for you.',
   },
   {
     iconName: 'Users',
-    title: 'Side Quests',
+    title: 'Bonus Moments (Coming Soon)',
     description:
-      'Explore fun, optional side quests to enhance your relationship with greater intimacy.',
+      'Earn extra Moments for added fun, surprise, and deeper connection anytime you want.',
   },
 ];

@@ -3,13 +3,12 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from '@/components/ui/collapsible';
-import { QuestType } from '@/data/quests';
 import { ChevronDown, Heart, Sparkles } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 
 interface SpicyOptionSectionProps {
-  spicyOption?: QuestType['spicyOption'];
+  spicyOption?: MomentType['spicyOption'];
 }
 
 export default function SpicyOptionSection({

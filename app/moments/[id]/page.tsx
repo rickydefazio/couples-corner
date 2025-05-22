@@ -1,6 +1,6 @@
 import PageContainer from '@/components/layout/PageContainer';
-import Quest from '@/components/quests/Quest';
-import { quests } from '@/data/quests';
+import Moment from '@/components/moments/Moment';
+import { moments } from '@/data/moments';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -11,34 +11,34 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
 
-  const challenge = quests.find((c) => c.id === id);
+  const moment = moments.find((m) => m.id === id);
 
-  if (!challenge) {
+  if (!moment) {
     return {
-      title: 'Challenge Not Found | Couples Corner',
+      title: 'Moment Not Found | Couples Corner',
     };
   }
 
   return {
-    title: `${challenge.title} | Couples Corner`,
-    description: challenge.description,
+    title: `${moment.title} | Couples Corner`,
+    description: moment.description,
   };
 }
 
-export default async function ChallengePage({
+export default async function MomentPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
 
-  const quest = quests.find((c) => c.id === id);
+  const moment = moments.find((m) => m.id === id);
 
-  if (!quest) notFound();
+  if (!moment) notFound();
 
   return (
     <PageContainer className="py-12">
-      <Quest quest={quest} />
+      <Moment moment={moment} />
     </PageContainer>
   );
 }

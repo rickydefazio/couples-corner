@@ -10,7 +10,7 @@ export default async function Footer() {
   const navigation = {
     main: [
       { name: 'Home', href: userId ? '/dashboard' : '/' },
-      { name: 'Quests', href: '/quests', protected: true },
+      { name: 'Moments', href: '/moments', protected: true },
       { name: 'Contact', href: '/contact' },
     ],
     social: [

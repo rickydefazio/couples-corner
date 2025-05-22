@@ -3,7 +3,7 @@ interface Tag {
   label: string;
 }
 
-export interface QuestType {
+export interface MomentType {
   id: string;
   title: string;
   description: string;
@@ -18,7 +18,7 @@ export interface QuestType {
   };
 }
 
-export const quests: QuestType[] = [
+export const moments: MomentType[] = [
   {
     id: '1',
     title: 'Sunset Adventure',

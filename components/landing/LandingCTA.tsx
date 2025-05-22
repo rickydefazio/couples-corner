@@ -37,7 +37,7 @@ export default function LandingCTA() {
               viewport={{ once: true, amount: 0.5 }}
               className="font-primary text-primary mb-6 text-3xl sm:text-4xl md:text-5xl"
             >
-              Start Your Love Journey Today
+              Capture The Moment Today
             </motion.h2>
 
             <motion.p
@@ -47,8 +47,8 @@ export default function LandingCTA() {
               viewport={{ once: true, amount: 0.5 }}
               className="mb-8 text-base text-slate-600 md:text-lg"
             >
-              Create lasting memories and strengthen your bond every day. Your
-              relationship deserves a special place to grow and celebrate.
+              Your relationship deserves intentional time, fresh experiences,
+              and memories that last.
             </motion.p>
 
             <motion.div
@@ -62,7 +62,7 @@ export default function LandingCTA() {
                 href="/sign-up"
                 className="bg-primary hover:bg-primary-dark group flex items-center justify-center gap-2 rounded-full px-6 py-3 font-bold text-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl active:scale-95"
               >
-                Get Started Free
+                Try Couples Corner Free
                 <motion.span
                   animate={{ x: [0, 5, 0] }}
                   transition={{

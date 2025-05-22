@@ -17,13 +17,13 @@ export default function ValueProposition() {
       viewport={{ once: true }}
     >
       <h2 className="font-primary text-primary relative mb-8 text-center text-3xl text-shadow-md sm:text-4xl md:text-5xl">
-        Perfect For Every Love Story
+        For Every Kind of Love
       </h2>
 
       <p className="relative mx-auto mb-12 max-w-2xl text-center text-slate-600">
-        Whether you&apos;re just beginning your journey together or celebrating
-        years of love, Couples Corner is designed to strengthen and celebrate
-        your unique relationship.
+        Whether you&apos;re writing your first chapters or adding new pages to a
+        long story, Couples Corner brings you closer—one shared Moment at a
+        time.
       </p>
       <div className="relative mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
         {/* background glow */}
@@ -41,13 +41,11 @@ export default function ValueProposition() {
             <Calendar size={32} className="text-primary" />
           </motion.div>
           <h3 className="mb-4 text-center text-xl font-bold md:text-2xl">
-            New Couples and Newlyweds
+            New Couples
           </h3>
           <p className="text-center text-slate-600">
-            Start your journey right by documenting your firsts, learning more
-            about each other, and establishing traditions that will last a
-            lifetime. Create the foundation for a strong partnership from day
-            one.
+            Build a foundation of meaningful Moments that help you learn, grow,
+            and create lasting memories together.
           </p>
         </motion.div>
 
@@ -66,10 +64,8 @@ export default function ValueProposition() {
             Established Relationships
           </h3>
           <p className="text-center text-slate-600">
-            Reignite your connection and rediscover the joy in your
-            relationship. Break out of routines with new adventures, celebrate
-            your journey together, and create fresh memories that deepen your
-            bond.
+            Break out of routine with thoughtfully designed Moments that spark
+            laughter, conversation, and rediscovery.
           </p>
         </motion.div>
 
@@ -88,10 +84,9 @@ export default function ValueProposition() {
             The Perfect Gift
           </h3>
           <p className="text-center text-slate-600">
-            Give the gift of quality time and shared experiences. Whether for an
-            anniversary, wedding, or just because, Couples Corner is an
-            investment in a relationship that the special couple in your life
-            will treasure.
+            Surprise your partner with the gift of presence. Whether it&apos;s
+            an anniversary or just-because, a Moment shared is a memory
+            treasured.
           </p>
         </motion.div>
       </div>

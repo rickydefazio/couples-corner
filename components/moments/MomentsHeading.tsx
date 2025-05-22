@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 
 import AnimatedText from '@/components/AnimatedText';
 
-export default function QuestsHeading() {
+export default function MomentsHeading() {
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -13,7 +13,7 @@ export default function QuestsHeading() {
       className="overflow-hidden text-center"
     >
       <h1 className="font-primary text-primary mb-4 text-4xl leading-tight text-shadow-md sm:text-5xl md:text-6xl">
-        <AnimatedText text="Connection Quests" />
+        <AnimatedText text="Monthly Moments" />
       </h1>
       <motion.p
         initial={{ opacity: 0, y: 20 }}

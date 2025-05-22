@@ -1,10 +1,9 @@
 'use client';
 
-import FAQ from '@/components/FAQ';
 import FeaturesGrid from '@/components/landing/FeaturesGrid';
 import Hero from '@/components/landing/Hero';
 import HowItWorks from '@/components/landing/HowItWorks';
-import HomeCTA from '@/components/landing/LandingCTA';
+import LandingCTA from '@/components/landing/LandingCTA';
 import ValueProposition from '@/components/landing/ValueProposition';
 import Divider from '@/components/layout/Divider';
 import { useRef } from 'react';
@@ -31,9 +30,7 @@ export default function Landing() {
       <Divider />
       <HowItWorks ref={howItWorksRef} />
       <Divider />
-      <FAQ />
-      <Divider />
-      <HomeCTA />
+      <LandingCTA />
     </>
   );
 }

@@ -16,7 +16,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      'We love the monthly quests! They keep us connected and bring a lot of laughs.',
+      'We love the monthly moments! They keep us connected and bring a lot of laughs.',
     author: 'Paul & Isabelle',
     isPremiumMember: true,
     rating: 4.5,
@@ -24,7 +24,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      'The connection quests have brought so much joy to our relationship.',
+      'The connection moments have brought so much joy to our relationship.',
     author: 'Renee & Chris',
     isPremiumMember: true,
     rating: 5,

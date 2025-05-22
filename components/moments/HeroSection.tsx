@@ -1,5 +1,5 @@
 import DynamicIcon from '@/components/DynamicIcon';
-import { QuestType } from '@/data/quests';
+import { MomentType } from '@/data/moments';
 import { motion } from 'motion/react';
 import Image from 'next/image';
 
@@ -9,7 +9,7 @@ export default function HeroSection({
   image,
 }: {
   title: string;
-  tags: QuestType['tags'];
+  tags: MomentType['tags'];
   image: string;
 }) {
   return (

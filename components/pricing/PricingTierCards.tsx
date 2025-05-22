@@ -8,12 +8,11 @@ export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
   // TODO: Add to a configuration file
   const freeFeatures = [
     { text: 'Relationship Duration Tracker' },
-    { text: 'Connection Quests' },
+    { text: 'Monthly Moments' },
   ];
 
   const premiumFeatures = [
     { text: 'Everything in First Spark' },
-    { text: 'Personalized Quests' },
     { text: '100% Ad-Free Experience' },
     { text: 'Priority Access to All New Features' },
   ];

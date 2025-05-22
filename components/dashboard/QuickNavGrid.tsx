@@ -16,16 +16,16 @@ type NavItem = {
 const navItems: NavItem[] = [
   {
     icon: <Zap size={24} />,
-    title: 'Active Quest',
-    description: 'View your active quest',
-    href: '/quests/1',
+    title: 'Current Moment',
+    description: 'View your current moment',
+    href: '/moments/1',
     color: 'bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400',
   },
   {
     icon: <MapPlus size={24} />,
-    title: 'Monthly Quest',
+    title: 'Monthly Moments',
     description: 'Go on an adventure together',
-    href: '/quests',
+    href: '/moments',
     color:
       'bg-purple-50 text-purple-600 dark:bg-purple-900/20 dark:text-purple-400',
   },

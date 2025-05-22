@@ -1,23 +1,23 @@
 'use client';
 
-import BackToQuests from '@/components/quests/BackToQuests';
-import CompletionSection from '@/components/quests/CompletionSection';
-import InstructionsSection from '@/components/quests/InstructionsSection';
-import SpicyOptionSection from '@/components/quests/SpicyOptionSection';
-import { QuestType } from '@/data/quests';
+import BackToMoments from '@/components/moments/BackToMoments';
+import CompletionSection from '@/components/moments/CompletionSection';
+import InstructionsSection from '@/components/moments/InstructionsSection';
+import SpicyOptionSection from '@/components/moments/SpicyOptionSection';
+import { MomentType } from '@/data/moments';
 import HeroSection from './HeroSection';
 
-interface QuestProps {
-  quest: QuestType;
+interface MomentProps {
+  moment: MomentType;
 }
 
-export default function Quest({ quest }: QuestProps) {
+export default function Moment({ moment }: MomentProps) {
   const { title, tags, image, instructions, discussionPrompts, spicyOption } =
-    quest;
+    moment;
 
   return (
     <div className="mx-auto max-w-4xl">
-      <BackToQuests />
+      <BackToMoments />
 
       <HeroSection title={title} tags={tags} image={image} />
 

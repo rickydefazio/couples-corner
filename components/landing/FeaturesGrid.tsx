@@ -19,12 +19,12 @@ export default function FeaturesGrid() {
       viewport={{ once: true }}
     >
       <h2 className="font-primary text-primary mb-8 text-center text-3xl text-shadow-md sm:text-4xl md:text-5xl">
-        Spark Moments, Capture Forever
+        Capture a Moment, Hold It Forever
       </h2>
 
       <p className="mx-auto mb-12 max-w-3xl text-center text-slate-600">
-        From first kisses to inside jokes, our thoughtful features help you
-        preserve what makes your relationship uniquely yours.
+        Each Moment is a guided experience that invites you to reconnect,
+        reflect, and grow—together.
       </p>
 
       <div className="relative grid gap-8 md:grid-cols-2 lg:grid-cols-3">

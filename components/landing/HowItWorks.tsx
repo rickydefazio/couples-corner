@@ -22,8 +22,8 @@ export default function HowItWorks({ ref }: HowItWorksProps) {
         </h2>
 
         <p className="mx-auto mb-12 max-w-3xl text-center text-slate-600">
-          Getting started with Couples Corner is easy. Follow these simple steps
-          to begin your love journey.
+          Getting started is easy—here&apos;s how to begin making Moments that
+          matter.
         </p>
 
         <div className="grid gap-8 md:grid-cols-3">
@@ -34,8 +34,8 @@ export default function HowItWorks({ ref }: HowItWorksProps) {
             </div>
             <h3 className="mb-4 text-xl font-bold">Create Your Account</h3>
             <p className="text-slate-600">
-              Sign up for free and create your couple profile with basic
-              information about your relationship.
+              Sign up for free and create your profile with basic information
+              about your relationship.
             </p>
           </div>
 
@@ -44,10 +44,10 @@ export default function HowItWorks({ ref }: HowItWorksProps) {
             <div className="text-primary to-primary/10 mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-white text-2xl font-bold shadow-md">
               2
             </div>
-            <h3 className="mb-4 text-xl font-bold">Add Your Milestones</h3>
+            <h3 className="mb-4 text-xl font-bold">Capture The Moment</h3>
             <p className="text-slate-600">
-              Document your special moments, from your first date to your
-              biggest achievements together.
+              Participate in the monthly Moment, or choose a side quest to
+              enhance your relationship.
             </p>
           </div>
 
@@ -56,10 +56,10 @@ export default function HowItWorks({ ref }: HowItWorksProps) {
             <div className="text-primary to-primary/10 border-primary/20 mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-white text-2xl font-bold shadow-md">
               3
             </div>
-            <h3 className="mb-4 text-xl font-bold">Start Quests</h3>
+            <h3 className="mb-4 text-xl font-bold">Start Making Moments</h3>
             <p className="text-slate-600">
-              Explore our relationship adventures designed to bring you closer
-              and create new memories together.
+              Each month, dive into a new Moment and create stories you&apos;ll
+              look back on forever.
             </p>
           </div>
         </div>

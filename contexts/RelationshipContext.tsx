@@ -19,11 +19,7 @@ const RelationshipContext = createContext<RelationshipContext | null>(null);
 
 export type RelationshipData = Pick<
   Tables<'relationships'>,
-  | 'id'
-  | 'start_date'
-  | 'relationship_status'
-  | 'has_children'
-  | 'shared_activities'
+  'id' | 'start_date' | 'relationship_status'
 >;
 
 export function RelationshipProvider({
@@ -37,8 +33,6 @@ export function RelationshipProvider({
     relationship?.start_date || new Date().toISOString().split('T')[0];
   const relationshipId = relationship?.id || '';
   const relationshipStatus = relationship?.relationship_status || '';
-  const hasChildren = relationship?.has_children || false;
-  const sharedActivities = relationship?.shared_activities || [];
   const completedYears = calculateCompletedYears(startDate);
 
   const daysUntilNextAnniversary = getDaysUntilNextAnniversary(startDate);
@@ -49,8 +43,6 @@ export function RelationshipProvider({
     relationshipId,
     daysUntilNextAnniversary,
     relationshipStatus,
-    hasChildren,
-    sharedActivities,
   };
 
   return (

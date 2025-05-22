@@ -7,7 +7,7 @@ import { motion } from 'motion/react';
 import { useRouter } from 'next/navigation';
 import { useActionState, useEffect } from 'react';
 import { completeOnboarding } from '../actions/completeOnboarding';
-import { INITIAL_STATE, SHARED_ACTIVITIES } from './constants';
+import { INITIAL_STATE } from './constants';
 
 export default function OnboardingPage() {
   const today = new Date().toISOString().split('T')[0];
@@ -112,72 +112,6 @@ export default function OnboardingPage() {
                         <div className="peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary peer-focus:ring-primary/60 peer-focus:outline-primary/50 flex h-12 min-w-24 items-center justify-center rounded-full border-2 border-slate-200 px-4 font-medium text-slate-600 transition-all outline-none peer-focus:ring-2 peer-focus:outline-offset-2">
                           {status}
                         </div>
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-              </div>
-
-              <div className="form-group">
-                <fieldset className="mb-5">
-                  <legend className="mb-3 block text-base font-bold text-slate-700">
-                    Children
-                  </legend>
-                  <div className="flex gap-3">
-                    {['Yes', 'No'].map((option) => (
-                      <label
-                        key={option}
-                        className="relative flex cursor-pointer items-center"
-                      >
-                        <input
-                          type="radio"
-                          name="hasChildren"
-                          value={option === 'Yes' ? 'true' : 'false'}
-                          className="peer sr-only"
-                          defaultChecked={
-                            String(state.formData?.hasChildren) ===
-                            (option === 'Yes' ? 'true' : 'false')
-                          }
-                          required
-                        />
-                        <div className="peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:text-primary peer-focus:ring-primary/60 peer-focus:outline-primary/50 flex h-12 min-w-20 items-center justify-center rounded-full border-2 border-slate-200 px-4 font-medium text-slate-600 transition-all outline-none peer-focus:ring-2 peer-focus:outline-offset-2">
-                          {option}
-                        </div>
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-              </div>
-
-              <div className="form-group pt-2">
-                <fieldset>
-                  <legend className="mb-4 block text-base font-bold text-slate-700">
-                    Shared Activities
-                  </legend>
-                  <p className="mb-4 text-sm text-slate-500">
-                    Select all that apply
-                  </p>
-                  <div className="mt-3 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
-                    {SHARED_ACTIVITIES.map((activity) => (
-                      <label
-                        key={activity.name}
-                        className="relative flex min-h-24 cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-slate-200 p-3 transition-all hover:bg-slate-50"
-                      >
-                        <input
-                          type="checkbox"
-                          name="sharedActivities"
-                          value={activity.name}
-                          className="peer sr-only"
-                          defaultChecked={state.formData?.sharedActivities.includes(
-                            activity.name
-                          )}
-                        />
-                        <span className="mb-2 text-2xl">{activity.icon}</span>
-                        <span className="peer-checked:text-primary text-center text-sm peer-checked:font-medium">
-                          {activity.name}
-                        </span>
-                        <div className="border-primary bg-primary/10 pointer-events-none absolute inset-0 rounded-lg border-2 opacity-0 transition-opacity peer-checked:opacity-100"></div>
-                        <div className="peer-focus:ring-primary/60 absolute inset-0 rounded-lg opacity-0 ring-0 transition-opacity peer-focus:opacity-100 peer-focus:ring-2 peer-focus:ring-offset-2"></div>
                       </label>
                     ))}
                   </div>
