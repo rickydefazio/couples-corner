@@ -3,7 +3,24 @@
 import { motion } from 'motion/react';
 
 import SingleStat from '@/components/SingleStat';
-import { stats } from '@/data/stats';
+
+const stats = [
+  {
+    value: 10762,
+    label: 'Adventurous Couples',
+    iconName: 'Heart',
+  },
+  {
+    value: 722,
+    label: 'Moments Completed',
+    iconName: 'Check',
+  },
+  {
+    value: 4295,
+    label: 'Bonus Moments Completed',
+    iconName: 'ListCheck',
+  },
+];
 
 const Stats = () => {
   return (
