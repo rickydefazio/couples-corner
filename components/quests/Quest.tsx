@@ -28,10 +28,6 @@ export default function Quest({ quest }: QuestProps) {
 
         <SpicyOptionSection spicyOption={spicyOption} />
 
-        {/* <div className="rounded-2xl border border-gray-100 bg-gray-50 p-6">
-          <DiscussionPromptsSection discussionPrompts={discussionPrompts} />
-        </div>  */}
-
         <div className="pb-8">
           <CompletionSection />
         </div>
