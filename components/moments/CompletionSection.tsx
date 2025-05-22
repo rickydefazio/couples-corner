@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { CheckCircle, Star } from 'lucide-react';
+import { Heart, Star } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 
@@ -53,7 +53,7 @@ export default function CompletionSection() {
         }}
       >
         <motion.button
-          className="my-2 flex w-fit cursor-pointer items-center rounded-full bg-gradient-to-r from-green-500 to-green-600 px-6 py-3 font-bold text-white shadow-md hover:shadow-lg"
+          className="group relative my-2 flex w-fit cursor-pointer items-center overflow-hidden rounded-full bg-gradient-to-r from-rose-400 via-pink-500 to-rose-500 px-8 py-4 font-bold text-white shadow-lg hover:shadow-xl"
           variants={{
             hidden: { opacity: 0 },
             visible: {
@@ -74,8 +74,62 @@ export default function CompletionSection() {
           }}
           onClick={handleOpenModal}
         >
-          <CheckCircle className="mr-2 h-5 w-5" />
-          Moment Captured
+          {/* Animated background overlay */}
+          <motion.div
+            className="absolute inset-0 bg-gradient-to-r from-pink-400 via-rose-400 to-pink-500"
+            initial={{ opacity: 0 }}
+            whileHover={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
+          />
+
+          {/* Floating hearts animation */}
+          <motion.div
+            className="absolute inset-0 overflow-hidden"
+            initial={{ opacity: 0 }}
+            whileHover={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
+          >
+            {[...Array(3)].map((_, i) => (
+              <motion.div
+                key={i}
+                className="absolute"
+                style={{
+                  left: `${20 + i * 30}%`,
+                  top: '50%',
+                }}
+                animate={{
+                  y: [-10, -20, -10],
+                  opacity: [0.3, 0.8, 0.3],
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  delay: i * 0.3,
+                }}
+              >
+                <Heart className="h-3 w-3 text-white/60" fill="currentColor" />
+              </motion.div>
+            ))}
+          </motion.div>
+
+          {/* Button content */}
+          <div className="relative z-10 flex items-center">
+            <motion.div
+              whileHover={{ scale: 1.1, rotate: 5 }}
+              transition={{ duration: 0.2 }}
+            >
+              <Heart className="mr-3 h-5 w-5" fill="currentColor" />
+            </motion.div>
+            <span className="relative">
+              Memory Created
+              <motion.span
+                className="absolute -bottom-1 left-0 h-0.5 bg-white/60"
+                initial={{ width: 0 }}
+                whileHover={{ width: '100%' }}
+                transition={{ duration: 0.3 }}
+              />
+            </span>
+          </div>
         </motion.button>
       </motion.div>
 

@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 
-export default function DiscussionPromptsSection({
+export default function DiscussionPrompts({
   discussionPrompts,
 }: {
   discussionPrompts: string[];

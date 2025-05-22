@@ -107,7 +107,7 @@ export default function SpicyOptionSection({
                         transition={{ delay: index * 0.1, duration: 0.3 }}
                         className="flex items-start gap-2 text-sm text-pink-200/90"
                       >
-                        <span className="mt-1 text-pink-400">•</span>
+                        <span className="text-pink-400">↳</span>
                         <span>{addition}</span>
                       </motion.div>
                     ))}
