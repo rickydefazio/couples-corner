@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { Heart, Star } from 'lucide-react';
+import { CheckCircle, Heart, Star } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 
@@ -53,7 +53,7 @@ export default function CompletionSection() {
         }}
       >
         <motion.button
-          className="group relative my-2 flex w-fit cursor-pointer items-center overflow-hidden rounded-full bg-gradient-to-r from-rose-400 via-pink-500 to-rose-500 px-8 py-4 font-bold text-white shadow-lg hover:shadow-xl"
+          className="group relative my-2 flex w-fit cursor-pointer items-center justify-center overflow-hidden rounded-full bg-gradient-to-r from-rose-400 via-pink-500 to-rose-500 px-8 py-4 font-bold text-white shadow-lg hover:shadow-xl"
           variants={{
             hidden: { opacity: 0 },
             visible: {
@@ -114,14 +114,8 @@ export default function CompletionSection() {
 
           {/* Button content */}
           <div className="relative z-10 flex items-center">
-            <motion.div
-              whileHover={{ scale: 1.1, rotate: 5 }}
-              transition={{ duration: 0.2 }}
-            >
-              <Heart className="mr-3 h-5 w-5" fill="currentColor" />
-            </motion.div>
             <span className="relative">
-              Memory Created
+              Capture It
               <motion.span
                 className="absolute -bottom-1 left-0 h-0.5 bg-white/60"
                 initial={{ width: 0 }}
@@ -129,6 +123,8 @@ export default function CompletionSection() {
                 transition={{ duration: 0.3 }}
               />
             </span>
+
+            <CheckCircle className="ml-3 h-5 w-5" />
           </div>
         </motion.button>
       </motion.div>
