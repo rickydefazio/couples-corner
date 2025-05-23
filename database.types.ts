@@ -17,7 +17,6 @@ export type Database = {
           id: string
           purchase_date: string | null
           relationship_start_date: string
-          relationship_status: string | null
         }
         Insert: {
           clerk_id: string
@@ -26,7 +25,6 @@ export type Database = {
           id?: string
           purchase_date?: string | null
           relationship_start_date: string
-          relationship_status?: string | null
         }
         Update: {
           clerk_id?: string
@@ -35,7 +33,6 @@ export type Database = {
           id?: string
           purchase_date?: string | null
           relationship_start_date?: string
-          relationship_status?: string | null
         }
         Relationships: []
       }

@@ -1,5 +1,6 @@
 'use server';
 
+import { safeSubscribeToKit } from '@/lib/kit/safeSubscribeToKit';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { auth, clerkClient } from '@clerk/nextjs/server';
 import { revalidatePath } from 'next/cache';
@@ -12,18 +13,19 @@ export async function completeOnboarding(
   const client = await clerkClient();
   const { userId } = await auth();
 
-  if (!userId)
+  if (!userId) {
+    console.warn('No Logged In User');
     return {
       success: false,
       message: 'No Logged In User',
       profileId: null,
     };
+  }
 
   try {
     // Parse and validate the form data
     const validationData = {
       relationshipStartDate: formData.get('relationshipStartDate') as string,
-      relationshipStatus: formData.get('relationshipStatus') as string,
     };
 
     // Validate with the schema
@@ -36,7 +38,6 @@ export async function completeOnboarding(
         profileId: null,
         formData: {
           relationshipStartDate: validationData.relationshipStartDate,
-          relationshipStatus: validationData.relationshipStatus,
         },
       };
     }
@@ -50,7 +51,6 @@ export async function completeOnboarding(
       .insert({
         clerk_id: userId,
         relationship_start_date: validatedData.relationshipStartDate,
-        relationship_status: validatedData.relationshipStatus,
       })
       .select()
       .single();
@@ -62,6 +62,29 @@ export async function completeOnboarding(
         message: 'Error creating profile',
         profileId: null,
       };
+    }
+
+    // TODO: Uncomment this when we want to include Kit subscriptions
+    if (false) {
+      // Get the user data for Kit subscription
+      const user = await client.users.getUser(userId);
+
+      // Subscribe to Kit newsletter (safe - won't break onboarding if it fails)
+      const kitResult = await safeSubscribeToKit({
+        email_address: user.emailAddresses[0].emailAddress,
+      });
+
+      if (kitResult.success) {
+        console.log(
+          '✅ Successfully subscribed user to Kit newsletter:',
+          kitResult.data?.subscriber.id
+        );
+      } else {
+        console.warn(
+          '⚠️ Kit newsletter subscription failed (continuing onboarding):',
+          kitResult.error
+        );
+      }
     }
 
     await client.users.updateUser(userId, {
