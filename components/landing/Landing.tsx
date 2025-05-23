@@ -1,7 +1,7 @@
 'use client';
 
-import FeaturesGrid from '@/components/landing/FeaturesGrid';
 import Hero from '@/components/landing/Hero';
+import HowItWorks from '@/components/landing/HowItWorks';
 import LandingCTA from '@/components/landing/LandingCTA';
 import Divider from '@/components/layout/Divider';
 import MomentCard from '@/components/moments/MomentCard';
@@ -10,9 +10,9 @@ export default function Landing() {
   return (
     <>
       <Hero />
-      <Divider />
+
       <MomentCard moment={moments[0]} />
-      <FeaturesGrid />
+      <HowItWorks />
       <Divider />
       <LandingCTA />
     </>
