@@ -75,7 +75,7 @@ export default function OnboardingPage() {
                     name="startDate"
                     className="focus:border-primary focus:ring-primary w-full rounded-lg border border-slate-300 p-3.5 text-slate-800 shadow-sm focus:ring-1 focus:outline-none md:max-w-xs"
                     max={today}
-                    defaultValue={state.formData?.startDate}
+                    defaultValue={state.formData?.relationshipStartDate}
                     required
                   />
                 </div>

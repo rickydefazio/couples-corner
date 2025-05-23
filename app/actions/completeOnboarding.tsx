@@ -23,6 +23,7 @@ export async function completeOnboarding(
     // Parse and validate the form data
     const validationData = {
       relationshipStartDate: formData.get('relationshipStartDate') as string,
+      relationshipStatus: formData.get('relationshipStatus') as string,
     };
 
     // Validate with the schema
@@ -35,6 +36,7 @@ export async function completeOnboarding(
         profileId: null,
         formData: {
           relationshipStartDate: validationData.relationshipStartDate,
+          relationshipStatus: validationData.relationshipStatus,
         },
       };
     }

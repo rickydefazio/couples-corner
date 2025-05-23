@@ -15,24 +15,27 @@ export type Database = {
           created_at: string
           has_library_access: boolean
           id: string
+          purchase_date: string | null
           relationship_start_date: string
-          updated_at: string
+          relationship_status: string | null
         }
         Insert: {
           clerk_id: string
           created_at?: string
           has_library_access?: boolean
           id?: string
+          purchase_date?: string | null
           relationship_start_date: string
-          updated_at?: string
+          relationship_status?: string | null
         }
         Update: {
           clerk_id?: string
           created_at?: string
           has_library_access?: boolean
           id?: string
+          purchase_date?: string | null
           relationship_start_date?: string
-          updated_at?: string
+          relationship_status?: string | null
         }
         Relationships: []
       }

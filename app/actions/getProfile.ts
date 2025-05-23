@@ -4,7 +4,7 @@ import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { auth } from '@clerk/nextjs/server';
 
 const REQUESTED_PROFILE_FIELDS =
-  'id, relationship_start_date, has_library_access';
+  'id, relationship_start_date, has_library_access, relationship_status';
 
 export async function getProfile() {
   const { userId } = await auth();
