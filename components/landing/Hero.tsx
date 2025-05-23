@@ -37,8 +37,10 @@ export default function Hero() {
         transition={{ duration: 0.5, delay: 0.3 }}
         className="mx-auto max-w-2xl pb-8 text-lg text-slate-500 sm:pb-10 md:text-xl"
       >
-        Get a new date idea every month. Track your relationship milestones.
-        Create memories that last forever.
+        Break out of date night routine with carefully curated monthly
+        experiences. Science shows that{' '}
+        <span className="font-bold">novelty keeps relationships thriving</span>{' '}
+        — we make it effortless.
       </motion.p>
 
       <div className="flex flex-col justify-center gap-4 sm:flex-row">

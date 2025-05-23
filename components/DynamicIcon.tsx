@@ -3,6 +3,7 @@ import {
   Baby,
   BarChart,
   Bell,
+  BookPlus,
   Calendar,
   CalendarDays,
   Car,
@@ -48,6 +49,7 @@ const iconComponents: Record<string, LucideIcon> = {
   Baby,
   MountainSnow,
   MapPlus,
+  BookPlus,
 };
 
 interface IconProps extends LucideProps {

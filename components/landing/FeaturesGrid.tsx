@@ -18,8 +18,8 @@ const features = [
       "See how long you've been together, upcoming anniversaries, and moments you've shared.",
   },
   {
-    iconName: 'Users',
-    title: 'Memory Storage (Coming Soon)',
+    iconName: 'BookPlus',
+    title: 'Full Library Access for Paid Users',
     description:
       'Save details about your experiences, and create a catalog of memories.',
   },
