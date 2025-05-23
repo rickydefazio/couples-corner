@@ -21,7 +21,7 @@ export default function LandingCTA() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
               viewport={{ once: true, amount: 0.5 }}
-              className="font-writing text-primary mb-6 text-3xl font-bold sm:text-4xl md:text-5xl"
+              className="mb-6 text-3xl font-bold text-slate-700 text-shadow-md sm:text-4xl md:text-5xl"
             >
               Ready to Escape the Routine?
             </motion.h2>
@@ -33,7 +33,8 @@ export default function LandingCTA() {
               viewport={{ once: true, amount: 0.5 }}
               className="mb-8 text-base text-slate-600 md:text-lg"
             >
-              Join a community of couples who are making memories every month.
+              Join couples who've discovered that novel experiences create
+              lasting memories.
             </motion.p>
 
             <motion.div

@@ -1,3 +1,4 @@
+import { CheckCircle } from 'lucide-react';
 import { motion } from 'motion/react';
 import Link from 'next/link';
 
@@ -41,7 +42,7 @@ export default function PricingTierCard({
       viewport={{ once: true, amount: 0.5 }}
       transition={{ duration: 0.4, delay: index * 0.1 }}
       whileHover={{ y: -5 }}
-      className={`relative flex max-w-[473px] flex-1 flex-col rounded-xl p-6 text-left shadow-md md:p-8 ${
+      className={`relative flex w-full max-w-[473px] flex-1 flex-col rounded-xl p-6 text-left shadow-md md:p-8 ${
         isPremium
           ? 'border-primary to-primary/10 border-2 bg-gradient-to-br from-white'
           : 'border border-slate-200 hover:border-slate-300'
@@ -113,7 +114,7 @@ export default function PricingTierCard({
               }}
             >
               <span className="text-primary flex h-[1lh] items-center">
-                <span className="text-xs">❤️</span>
+                <CheckCircle size={16} />
               </span>
               <span className="text-slate-700">{feature.text}</span>
             </motion.li>

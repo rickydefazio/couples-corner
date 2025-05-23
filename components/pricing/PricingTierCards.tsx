@@ -39,7 +39,7 @@ export default function PricingTierCards() {
       <PricingTierCard
         title="Monthly Explorer"
         price="Free"
-        description="Start your relationship journey with the basics!"
+        description="Perfect for getting started"
         features={freeFeatures}
         buttonText="Get Started Now"
         isPremium={false}
@@ -49,7 +49,7 @@ export default function PricingTierCards() {
         key={'paid-tier'}
         title="Full Library Access"
         price={'$27'}
-        description="Everything you need to enrich your relationship!"
+        description="One-time purchase, lifetime access"
         features={premiumFeatures}
         buttonText={'Get Instant Access'}
         isPremium={true}

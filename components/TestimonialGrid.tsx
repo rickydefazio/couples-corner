@@ -30,13 +30,7 @@ export default function TestimonialGrid() {
   };
 
   return (
-    <motion.section
-      className="relative mt-16"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, amount: 0.5 }}
-      transition={{ duration: 0.5 }}
-    >
+    <section className="relative mt-16">
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {displayedTestimonials.map((testimonial, index) => (
           <motion.div
@@ -109,6 +103,6 @@ export default function TestimonialGrid() {
           </motion.div>
         ))}
       </div>
-    </motion.section>
+    </section>
   );
 }

@@ -8,6 +8,7 @@ import { motion } from 'motion/react';
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useRef, useState } from 'react';
 
 type MomentCardProps = {
@@ -15,6 +16,7 @@ type MomentCardProps = {
 };
 
 export default function MomentCard({ moment }: MomentCardProps) {
+  const pathname = usePathname();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [isTriggered, setIsTriggered] = useState(false);
   useConfettiEffect(buttonRef, isTriggered);
@@ -50,7 +52,7 @@ export default function MomentCard({ moment }: MomentCardProps) {
               size="lg"
               className="bg-primary hover:bg-primary-dark w-full transform cursor-pointer rounded-lg px-8 py-3 font-semibold text-white shadow-md transition-all hover:scale-105 hover:shadow-lg active:scale-95"
             >
-              View Details
+              {pathname === '/' ? 'Unlock This Experience' : 'View Details'}
             </Button>
           </Link>
         </div>
