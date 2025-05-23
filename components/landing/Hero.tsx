@@ -1,13 +1,16 @@
 'use client';
 
 import { motion } from 'motion/react';
-import Link from 'next/link';
 
 import AnimatedText from '@/components/AnimatedText';
 import Logo from '@/components/Logo';
 import { ArrowDown } from 'lucide-react';
 
-export default function Hero() {
+export default function Hero({
+  scrollToMoment,
+}: {
+  scrollToMoment: () => void;
+}) {
   return (
     <section className="overflow-hidden py-16 text-center">
       <div className="flex flex-col items-center pb-4 sm:pb-6">
@@ -50,12 +53,12 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.5 }}
           className="mb-2"
         >
-          <Link
-            href="/sign-up"
+          <button
+            onClick={scrollToMoment}
             className="bg-primary hover:bg-primary-dark focus:ring-primary mx-auto flex h-full w-full items-center justify-center rounded-full px-8 py-3 font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:text-xl"
           >
-            See This Month's Experience
-          </Link>
+            See This Month&apos;s Experience
+          </button>
         </motion.div>
         <motion.span
           animate={{ y: [0, 5, 0] }}
