@@ -43,7 +43,7 @@ export default function Hero() {
         — we make it effortless.
       </motion.p>
 
-      <div className="flex flex-col justify-center gap-4 sm:flex-row">
+      <div className="flex flex-col items-center justify-center gap-4">
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           animate={{ opacity: 1, x: 0 }}
@@ -51,9 +51,9 @@ export default function Hero() {
         >
           <Link
             href="/sign-up"
-            className="bg-primary hover:bg-primary-dark focus:ring-primary mx-auto flex h-full w-full max-w-sm items-center justify-center rounded-full px-8 py-3 font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:mx-0"
+            className="bg-primary hover:bg-primary-dark focus:ring-primary mx-auto flex h-full w-full items-center justify-center rounded-full px-8 py-3 font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:text-xl"
           >
-            Capture This Month's Moment
+            Get This Month's Experience Free
             <motion.span
               animate={{ x: [0, 5, 0] }}
               transition={{
@@ -62,11 +62,20 @@ export default function Hero() {
                 ease: 'easeInOut',
                 repeatDelay: 2,
               }}
+              className="ml-2"
             >
-              <ArrowRightIcon size={16} />
+              <ArrowRightIcon size={20} />
             </motion.span>
           </Link>
         </motion.div>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.5 }}
+          className="text-sm text-slate-500"
+        >
+          Join couples creating memories every month
+        </motion.p>
       </div>
     </section>
   );

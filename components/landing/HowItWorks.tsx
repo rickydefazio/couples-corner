@@ -17,8 +17,7 @@ export default function HowItWorks() {
         </h2>
 
         <p className="mx-auto mb-12 max-w-3xl text-center text-slate-600">
-          Getting started is easy—here&apos;s how to begin making Moments that
-          matter.
+          Here&apos;s how to begin creating moments that matter.
         </p>
 
         <div className="grid gap-8 md:grid-cols-3">
@@ -27,10 +26,10 @@ export default function HowItWorks() {
             <div className="text-primary to-primary/10 mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-white text-2xl font-bold shadow-md">
               1
             </div>
-            <h3 className="mb-4 text-xl font-bold">Create Your Account</h3>
+            <h3 className="mb-4 text-xl font-bold">Get Monthly Inspiration</h3>
             <p className="text-slate-600">
-              Sign up for free and create your profile with basic information
-              about your relationship.
+              Receive a new, thoughtfully curated experience on the 1st of every
+              month.
             </p>
           </div>
 
@@ -41,8 +40,8 @@ export default function HowItWorks() {
             </div>
             <h3 className="mb-4 text-xl font-bold">Capture The Moment</h3>
             <p className="text-slate-600">
-              Participate in the monthly Moment, or choose a side quest to
-              enhance your relationship.
+              Follow the detailed guide with optional intimate extras for deeper
+              connection.
             </p>
           </div>
 
@@ -51,10 +50,9 @@ export default function HowItWorks() {
             <div className="text-primary to-primary/10 border-primary/20 mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-white text-2xl font-bold shadow-md">
               3
             </div>
-            <h3 className="mb-4 text-xl font-bold">Start Making Memories</h3>
+            <h3 className="mb-4 text-xl font-bold">Enrich Your Relationship</h3>
             <p className="text-slate-600">
-              Each month, dive into a new Moment and create stories you&apos;ll
-              look back on forever.
+              Expand your horizons with new experiences and memories.
             </p>
           </div>
         </div>

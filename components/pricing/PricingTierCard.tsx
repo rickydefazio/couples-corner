@@ -12,7 +12,6 @@ interface PricingTierCardProps {
   features: Feature[];
   buttonText: string;
   isPremium?: boolean;
-  isYearly?: boolean;
   index?: number;
 }
 
@@ -23,7 +22,6 @@ export default function PricingTierCard({
   features,
   buttonText,
   isPremium = false,
-  isYearly = false,
   index = 0,
 }: PricingTierCardProps) {
   return (
@@ -61,7 +59,7 @@ export default function PricingTierCard({
           }}
           className="bg-primary absolute -top-3 -right-2 rounded-full px-3 py-1 text-xs font-bold text-white shadow-md"
         >
-          {isYearly ? 'Best Value' : 'Most Popular'}
+          {'Most Popular'}
         </motion.div>
       )}
       <motion.h3
@@ -85,19 +83,10 @@ export default function PricingTierCard({
         >
           {price}
         </span>
-        {isPremium && (
-          <>
-            <span className="ml-1 text-sm text-slate-700">/month</span>
-            {isYearly && (
-              <span className="ml-1.5 inline-block text-sm font-medium text-emerald-600">
-                ($83.99 billed annually)
-              </span>
-            )}
-          </>
-        )}
+
         {isPremium && (
           <p className="mt-1 text-xs text-black italic opacity-75">
-            Less than the cost of a coffee date
+            Less than the cost of a movie date
           </p>
         )}
       </motion.div>

@@ -4,17 +4,19 @@ import { motion } from 'motion/react';
 
 import PricingTierCard from '@/components/pricing/PricingTierCard';
 
-export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
-  // TODO: Add to a configuration file
+export default function PricingTierCards() {
   const freeFeatures = [
-    { text: 'Relationship Duration Tracker' },
-    { text: 'Monthly Moments' },
+    { text: 'One new experience every month' },
+    { text: 'Relationship dashboard & stats' },
+    { text: 'Monthly newsletter delivery' },
+    { text: 'Community of couples' },
   ];
 
   const premiumFeatures = [
-    { text: 'Everything in First Spark' },
-    { text: '100% Ad-Free Experience' },
-    { text: 'Priority Access to All New Features' },
+    { text: 'All 45+ curated experiences instantly' },
+    { text: 'Sort by mood, budget, & time' },
+    { text: 'Relationship milestone tracking' },
+    { text: 'Priority access to new experiences' },
   ];
 
   return (
@@ -35,24 +37,22 @@ export default function PricingTierCards({ isYearly }: { isYearly: boolean }) {
       animate="visible"
     >
       <PricingTierCard
-        title="First Spark"
+        title="Monthly Explorer"
         price="Free"
         description="Start your relationship journey with the basics!"
         features={freeFeatures}
-        buttonText="Get Started"
+        buttonText="Get Started Now"
         isPremium={false}
-        isYearly={isYearly}
         index={0}
       />
       <PricingTierCard
-        key={`premium-${isYearly ? 'yearly' : 'monthly'}`}
-        title="Eternal Flame"
-        price={isYearly ? '$6.99' : '$9.99'}
+        key={'paid-tier'}
+        title="Full Library Access"
+        price={'$27'}
         description="Everything you need to enrich your relationship!"
         features={premiumFeatures}
-        buttonText={isYearly ? 'Subscribe Yearly' : 'Subscribe Monthly'}
+        buttonText={'Get Instant Access'}
         isPremium={true}
-        isYearly={isYearly}
         index={1}
       />
     </motion.div>

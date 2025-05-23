@@ -21,9 +21,9 @@ export default function LandingCTA() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
               viewport={{ once: true, amount: 0.5 }}
-              className="font-primary text-primary mb-6 text-3xl sm:text-4xl md:text-5xl"
+              className="font-writing text-primary mb-6 text-3xl font-bold sm:text-4xl md:text-5xl"
             >
-              Your Next Adventure Awaits
+              Ready to Escape the Routine?
             </motion.h2>
 
             <motion.p
