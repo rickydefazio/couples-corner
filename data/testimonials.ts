@@ -38,4 +38,20 @@ export const testimonials: Testimonial[] = [
     rating: 4,
     yearsTogether: 12,
   },
+  {
+    quote:
+      'We value the event-driven timeline and celebration suggestions. It lets us look back on our relationship and see how far we have come.',
+    author: 'Andrew & Sarah',
+    isPremiumMember: true,
+    rating: 4,
+    yearsTogether: 12,
+  },
+  {
+    quote:
+      'We value the event-driven timeline and celebration suggestions. It lets us look back on our relationship and see how far we have come.',
+    author: 'Brad & Meredith',
+    isPremiumMember: true,
+    rating: 4,
+    yearsTogether: 12,
+  },
 ];
