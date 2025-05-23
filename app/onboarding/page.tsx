@@ -63,7 +63,7 @@ export default function OnboardingPage() {
             <div className="space-y-7">
               <div className="form-group">
                 <label
-                  htmlFor="startDate"
+                  htmlFor="relationshipStartDate"
                   className="mb-2.5 block text-base font-bold text-slate-700"
                 >
                   Relationship Start Date
@@ -71,8 +71,8 @@ export default function OnboardingPage() {
                 <div className="relative">
                   <input
                     type="date"
-                    id="startDate"
-                    name="startDate"
+                    id="relationshipStartDate"
+                    name="relationshipStartDate"
                     className="focus:border-primary focus:ring-primary w-full rounded-lg border border-slate-300 p-3.5 text-slate-800 shadow-sm focus:ring-1 focus:outline-none md:max-w-xs"
                     max={today}
                     defaultValue={state.formData?.relationshipStartDate}

@@ -50,6 +50,7 @@ export async function completeOnboarding(
       .insert({
         clerk_id: userId,
         relationship_start_date: validatedData.relationshipStartDate,
+        relationship_status: validatedData.relationshipStatus,
       })
       .select()
       .single();
