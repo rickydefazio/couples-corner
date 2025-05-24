@@ -27,7 +27,7 @@ export default function MomentCard({ moment }: MomentCardProps) {
     >
       <section className="animate-float relative z-10 text-center">
         <div className="mx-auto w-fit lg:mx-0 lg:ml-auto">
-          <h2 className="font-writing mb-10 text-center text-4xl font-bold text-slate-700">
+          <h2 className="font-glory mb-10 text-center text-4xl font-bold text-slate-700">
             Monthly Moment
           </h2>
 

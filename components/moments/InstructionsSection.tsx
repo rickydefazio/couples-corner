@@ -23,7 +23,7 @@ export default function InstructionsSection({
       }}
     >
       <motion.h2
-        className="font-writing mb-6 text-center text-2xl font-bold text-gray-900 sm:text-left sm:text-3xl"
+        className="font-glory mb-6 text-center text-2xl font-bold text-gray-900 sm:text-left sm:text-3xl"
         variants={{
           hidden: { opacity: 0, y: 10 },
           visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
