@@ -3,7 +3,7 @@
 import TagList from '@/components/moments/TagList';
 import { Button } from '@/components/ui/button';
 import { MomentType } from '@/data/moments';
-import { useConfettiEffect } from '@/hooks/useConfettiEffect';
+import { useConfettiFireworks } from '@/hooks/useConfettiFireworks';
 import { motion } from 'motion/react';
 
 import Image from 'next/image';
@@ -17,7 +17,7 @@ type MomentCardProps = {
 export default function MomentCard({ moment }: MomentCardProps) {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [isTriggered, setIsTriggered] = useState(false);
-  useConfettiEffect(buttonRef, isTriggered);
+  useConfettiFireworks(buttonRef, isTriggered);
 
   return (
     <motion.div

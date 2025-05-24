@@ -14,7 +14,7 @@ type ConfettiOptions = {
  * Hook to create a confetti effect when a trigger changes from false to true
  * Can be triggered multiple times by toggling the isTriggered value
  */
-export function useConfettiEffect(
+export function useConfettiBurst(
   elementRef: RefObject<HTMLElement | null>,
   isTriggered: boolean,
   options: ConfettiOptions = {}
@@ -35,7 +35,7 @@ export function useConfettiEffect(
     const element = elementRef.current;
 
     const scalar = 2;
-    const hearts = confetti.shapeFromText({ text: '❤️', scalar });
+    const hearts = confetti.shapeFromText({ text: '♥️', scalar });
 
     const rect = element.getBoundingClientRect();
     const elementCenter = rect.left + rect.width / 2;
@@ -50,13 +50,6 @@ export function useConfettiEffect(
       particleCount: options.particleCount || 100,
       spread: options.spread || 70,
       origin: { y: rect.bottom / windowHeight, x: xOrigin },
-      colors: options.colors || [
-        '#e74c3c',
-        '#ff88a1',
-        '#ff5a79',
-        '#ff9494',
-        '#ffc0cb',
-      ],
       zIndex: 1000,
       disableForReducedMotion:
         options.disableForReducedMotion !== undefined
