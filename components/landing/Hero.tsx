@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 
 import Logo from '@/components/Logo';
 import MomentCard from '@/components/moments/MomentCard';
-import { moments } from '@/data/moments';
+import { moments } from '@/data/coreCollection';
 import { ArrowRight, Zap } from 'lucide-react';
 import Link from 'next/link';
 

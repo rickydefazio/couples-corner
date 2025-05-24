@@ -1,5 +1,5 @@
 import DynamicIcon from '@/components/DynamicIcon';
-import { MomentType } from '@/data/moments';
+import { MomentType } from '@/data/coreCollection';
 import { motion } from 'motion/react';
 import Image from 'next/image';
 

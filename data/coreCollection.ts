@@ -11,14 +11,15 @@ export interface MomentType {
   image: string;
   instructions: string[];
   discussionPrompts: string[];
-  spicyOption?: {
+  intimacyOption?: {
     description: string;
     additions: string[];
     note: string;
   };
+  isFeatured: boolean;
 }
 
-export const moments: MomentType[] = [
+export const coreCollection: MomentType[] = [
   {
     id: '1',
     title: 'Sunset Adventure',
@@ -41,7 +42,7 @@ export const moments: MomentType[] = [
       'What would you like to do differently next time?',
       'What other beautiful places would you like to go together?',
     ],
-    spicyOption: {
+    intimacyOption: {
       description:
         'Extend your adventure into the evening for a more intimate experience',
       additions: [
@@ -51,6 +52,7 @@ export const moments: MomentType[] = [
       ],
       note: 'Remember to choose a secluded but safe location, respect public spaces, and prioritize consent and comfort throughout your adventure.',
     },
+    isFeatured: true,
   },
   {
     id: '2',
@@ -74,7 +76,7 @@ export const moments: MomentType[] = [
       'What new places did you discover that you want to return to?',
       'What would you add to the challenge list for next time?',
     ],
-    spicyOption: {
+    intimacyOption: {
       description:
         'Add intimate photo challenges and private moments to your urban adventure',
       additions: [
@@ -86,6 +88,7 @@ export const moments: MomentType[] = [
       ],
       note: 'Keep public displays appropriate and focus on building intimacy through shared adventure and creative expression.',
     },
+    isFeatured: false,
   },
   {
     id: '3',
@@ -109,7 +112,7 @@ export const moments: MomentType[] = [
       'Which dish turned out better than expected?',
       'What cooking skills do you want to learn together next?',
     ],
-    spicyOption: {
+    intimacyOption: {
       description:
         'Heat up the kitchen with playful competition and intimate rewards',
       additions: [
@@ -121,5 +124,6 @@ export const moments: MomentType[] = [
       ],
       note: "Focus on playful competition, teamwork, and celebrating each other's efforts regardless of culinary results.",
     },
+    isFeatured: false,
   },
 ];

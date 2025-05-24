@@ -1,8 +1,8 @@
 'use client';
 
 import InstructionsSection from '@/components/moments/InstructionsSection';
-import SpicyOptionSection from '@/components/moments/SpicyOptionSection';
-import { MomentType } from '@/data/moments';
+import IntimacyOptionSection from '@/components/moments/IntimacyOptionSection';
+import { MomentType } from '@/data/coreCollection';
 import HeroSection from './HeroSection';
 
 interface MomentProps {
@@ -10,7 +10,7 @@ interface MomentProps {
 }
 
 export default function Moment({ moment }: MomentProps) {
-  const { title, tags, image, instructions, spicyOption } = moment;
+  const { title, tags, image, instructions, intimacyOption } = moment;
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -21,7 +21,7 @@ export default function Moment({ moment }: MomentProps) {
           <InstructionsSection instructions={instructions} />
         </div>
 
-        <SpicyOptionSection spicyOption={spicyOption} />
+        <IntimacyOptionSection intimacyOption={intimacyOption} />
       </div>
     </div>
   );

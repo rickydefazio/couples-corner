@@ -3,21 +3,21 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from '@/components/ui/collapsible';
-import { MomentType } from '@/data/moments';
+import { MomentType } from '@/data/coreCollection';
 import { ChevronDown, Heart, Sparkles } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 
-interface SpicyOptionSectionProps {
-  spicyOption?: MomentType['spicyOption'];
+interface IntimacyOptionSectionProps {
+  intimacyOption?: MomentType['intimacyOption'];
 }
 
-export default function SpicyOptionSection({
-  spicyOption,
-}: SpicyOptionSectionProps) {
+export default function IntimacyOptionSection({
+  intimacyOption,
+}: IntimacyOptionSectionProps) {
   const [isOpen, setIsOpen] = useState(false);
 
-  if (!spicyOption) return null;
+  if (!intimacyOption) return null;
 
   return (
     <motion.div
@@ -127,11 +127,11 @@ export default function SpicyOptionSection({
               >
                 <div className="space-y-3 px-4 pb-4">
                   <p className="text-sm leading-relaxed text-pink-100/90">
-                    {spicyOption.description}
+                    {intimacyOption.description}
                   </p>
 
                   <div className="space-y-2">
-                    {spicyOption.additions.map((addition, index) => (
+                    {intimacyOption.additions.map((addition, index) => (
                       <motion.div
                         key={index}
                         initial={{ opacity: 0, x: -10 }}

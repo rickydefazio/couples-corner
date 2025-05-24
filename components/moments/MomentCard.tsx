@@ -2,7 +2,7 @@
 
 import TagList from '@/components/moments/TagList';
 import { Button } from '@/components/ui/button';
-import { MomentType } from '@/data/moments';
+import { MomentType } from '@/data/coreCollection';
 import { useConfettiFireworks } from '@/hooks/useConfettiFireworks';
 import { motion } from 'motion/react';
 
