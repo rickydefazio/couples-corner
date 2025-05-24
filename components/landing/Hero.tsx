@@ -59,7 +59,7 @@ export default function Hero() {
               href="/sign-up"
               className="bg-primary hover:bg-primary-dark focus:ring-primary mx-auto flex h-full w-full items-center justify-center rounded-full px-8 py-3 font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:text-xl"
             >
-              Get Started{' '}
+              Get Started Now{' '}
               <motion.span
                 animate={{ x: [0, 10, 0] }}
                 transition={{
@@ -73,6 +73,20 @@ export default function Hero() {
                 <ArrowRight size={20} />
               </motion.span>
             </Link>
+          </motion.div>
+          {/* Urgency Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: 'easeInOut' }}
+            className="flex items-center"
+          >
+            <div className="flex w-fit items-center justify-center rounded-full font-semibold text-cyan-700 transition-all duration-300 hover:scale-105">
+              <span className="flex items-center justify-center">
+                <Zap className="mr-2 h-4 w-4" fill="currentColor" />
+              </span>
+              <span className="text-sm sm:text-base">{`8 Days Left`}</span>
+            </div>
           </motion.div>
         </div>
 
@@ -133,7 +147,7 @@ export default function Hero() {
                       href="/sign-up"
                       className="bg-primary hover:bg-primary-dark focus:ring-primary inline-flex h-full items-center justify-center rounded-full px-8 py-3 font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:text-xl"
                     >
-                      Get Started{' '}
+                      Get Started Now{' '}
                       <motion.span
                         animate={{ x: [0, 10, 0] }}
                         transition={{
@@ -156,11 +170,11 @@ export default function Hero() {
                     transition={{ duration: 0.5, ease: 'easeInOut' }}
                     className="flex items-center"
                   >
-                    <div className="flex w-fit items-center justify-center rounded-full bg-slate-100 px-3 py-2 font-semibold text-cyan-700 transition-all duration-300 hover:scale-105 sm:px-4">
+                    <div className="flex w-fit items-center justify-center rounded-full font-semibold text-cyan-700 transition-all duration-300 hover:scale-105">
                       <span className="flex items-center justify-center">
                         <Zap className="mr-2 h-4 w-4" fill="currentColor" />
                       </span>
-                      <span className="text-sm sm:text-base">{`8 Days Remaining`}</span>
+                      <span className="text-sm sm:text-base">{`8 Days Left`}</span>
                     </div>
                   </motion.div>
                 </div>

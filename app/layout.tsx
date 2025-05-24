@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   title: 'Couples Corner',
   description: '',
   icons: {
-    icon: '/heart.svg',
+    icon: '/logo.png',
   },
 };
 

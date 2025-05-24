@@ -9,14 +9,13 @@ export default function PricingTierCards() {
     { text: 'One new experience every month' },
     { text: 'Relationship dashboard & stats' },
     { text: 'Monthly newsletter delivery' },
-    { text: 'Community of couples' },
   ];
 
   const premiumFeatures = [
     { text: 'All 45+ curated experiences instantly' },
     { text: 'Sort by mood, budget, & time' },
-    { text: 'Relationship milestone tracking' },
-    { text: 'Priority access to new experiences' },
+    { text: 'Loyalty discounts on future purchases' },
+    { text: 'Priority access to new features' },
   ];
 
   return (
@@ -47,7 +46,7 @@ export default function PricingTierCards() {
       />
       <PricingTierCard
         key={'paid-tier'}
-        title="Full Library Access"
+        title="Core Collection Access"
         price={'$27'}
         description="One-time purchase, lifetime access"
         features={premiumFeatures}

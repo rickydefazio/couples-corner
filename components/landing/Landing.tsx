@@ -53,6 +53,8 @@ export default function Landing() {
         <PricingTierCards />
       </section>
 
+      <Divider />
+
       <LandingCTA />
     </>
   );

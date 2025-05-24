@@ -7,7 +7,8 @@ export default async function NavBar() {
 
   const navigationItems = [
     { name: 'Home', href: userId ? '/dashboard' : '/' },
-    { name: 'Moments', href: '/moments', protected: true },
+    { name: 'Featured', href: '/featured', protected: true },
+    { name: 'Collection', href: '/collection', protected: true },
     { name: 'Contact', href: '/contact' },
   ];
 

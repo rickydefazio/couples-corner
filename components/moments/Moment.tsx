@@ -1,6 +1,5 @@
 'use client';
 
-import BackToMoments from '@/components/moments/BackToMoments';
 import InstructionsSection from '@/components/moments/InstructionsSection';
 import SpicyOptionSection from '@/components/moments/SpicyOptionSection';
 import { MomentType } from '@/data/moments';
@@ -15,8 +14,6 @@ export default function Moment({ moment }: MomentProps) {
 
   return (
     <div className="mx-auto max-w-4xl">
-      <BackToMoments />
-
       <HeroSection title={title} tags={tags} image={image} />
 
       <div className="space-y-6">

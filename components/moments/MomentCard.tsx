@@ -48,8 +48,7 @@ export default function MomentCard({ moment }: MomentCardProps) {
 
             <TagList tags={moment.tags} />
 
-            {/* TODO: The featured moment should be fetched from DB */}
-            <Link href="/moments/1">
+            <Link href="/featured">
               <Button
                 ref={buttonRef}
                 onClick={() => setIsTriggered(true)}
