@@ -29,8 +29,8 @@ export default function Hero() {
             transition={{ duration: 0.8, ease: 'easeInOut' }}
             className="pb-4 text-4xl leading-tight text-slate-700 text-shadow-md sm:text-5xl lg:text-6xl"
           >
-            Turning <span className="text-primary">Moments</span> Into{' '}
-            <span className="text-primary">Memories</span>
+            Turning <span className="text-primary text-shadow-lg">Moments</span>{' '}
+            Into <span className="text-primary text-shadow-lg">Memories</span>
           </motion.h1>
         </div>
 
