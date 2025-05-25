@@ -33,6 +33,7 @@
 - Standardize copy/messaging throughout app
 - Establish consistent color scheme across all pages
 - Improve the feature grid section on landing page
+- Refactor pages and components to be more maintainable
 
 
 ## 📋 Backlog
