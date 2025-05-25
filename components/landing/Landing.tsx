@@ -22,6 +22,8 @@ export default function Landing() {
     <>
       <Hero />
 
+      <Divider />
+
       {/* Features Section */}
       <section className="relative overflow-hidden py-24">
         <div className="relative z-10 container mx-auto px-4">
