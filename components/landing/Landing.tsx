@@ -32,12 +32,12 @@ export default function Landing() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <h2 className="mb-16 text-center text-3xl font-semibold text-slate-700 text-shadow-md sm:text-4xl md:text-5xl">
+              <h2 className="mb-8 text-center text-3xl font-semibold text-slate-700 text-shadow-md sm:text-4xl md:text-5xl">
                 From{' '}
-                <span className="text-slate-500/40 line-through">Routine</span>{' '}
+                <span className="text-slate-500/60 line-through">Routine</span>{' '}
                 to <span className="text-primary underline">Romance</span>
               </h2>
-              <p className="mx-auto max-w-2xl text-gray-400">
+              <p className="mx-auto max-w-2xl text-lg text-slate-400">
                 Everything you need to strengthen your relationship and create
                 lasting memories together.
               </p>
