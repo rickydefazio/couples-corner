@@ -2,7 +2,7 @@ import { getProfile } from '@/app/actions/getProfile';
 import FloatingHearts from '@/components/layout/FloatingHearts';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
-import { MouseFollower } from '@/components/MouseFollower';
+import { MouseFollower } from '@/components/layout/MouseFollower';
 import { ProfileProvider } from '@/contexts/ProfileContext';
 import { ClerkProvider } from '@clerk/nextjs';
 import type { Metadata } from 'next';

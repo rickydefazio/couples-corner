@@ -13,7 +13,7 @@ export default function Hero() {
   const daysUntilNextMonth = getDaysUntilNextMonth();
 
   return (
-    <section className="overflow-hidden py-16">
+    <section className="mb-8 overflow-hidden py-16 sm:mb-12">
       {/* Mobile/Tablet: Single column, center-aligned */}
       <div className="text-center lg:hidden">
         <div className="flex flex-col items-center pb-4 sm:pb-6">

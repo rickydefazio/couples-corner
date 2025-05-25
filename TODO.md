@@ -23,6 +23,8 @@
 - Write user interaction tests
 - Create content for browse page
 - Verify all navigation links work correctly
+- Add a Terms of Service to the footer
+- Add a Privacy Policy to the footer
 
 ## 🐛 Bugs
 - _(empty for now)_
@@ -30,6 +32,7 @@
 ## ✨ Improvements
 - Standardize copy/messaging throughout app
 - Establish consistent color scheme across all pages
+- Improve the feature grid section on landing page
 
 
 ## 📋 Backlog

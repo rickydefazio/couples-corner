@@ -9,19 +9,25 @@ const features = [
     iconName: 'MapPlus',
     title: 'Monthly Date Ideas',
     description:
-      'Fresh, curated experiences delivered every month. No more "what should we do tonight?"',
+      'No more "what should we do tonight?" Get a curated date idea every month that sparks excitement and eliminates decision fatigue.',
   },
   {
     iconName: 'CalendarDays',
-    title: 'Relationship Tracking',
+    title: 'Progress Tracking',
     description:
       "See how long you've been together, upcoming anniversaries, and moments you've shared.",
   },
   {
     iconName: 'BookPlus',
-    title: 'Core Collection Access for Paid Users',
+    title: 'Core Collection Access',
     description:
-      'Save details about your experiences, and create a catalog of memories.',
+      'Instant access to our collection of experiences, from cozy nights in to adventurous outings.',
+  },
+  {
+    iconName: 'BookPlus',
+    title: 'Coming Soon',
+    description:
+      'Instant access to our collection of experiences, from cozy nights in to adventurous outings.',
   },
 ];
 
@@ -37,14 +43,14 @@ export default function FeaturesGrid() {
       transition={{ duration: 0.5, delay: 0.3 }}
       viewport={{ once: true }}
     >
-      <h2 className="font-primary text-primary mb-16 text-center text-3xl text-shadow-md sm:text-4xl md:text-5xl">
-        Capture The Moment, Hold It Forever
+      <h2 className="mb-16 text-center text-3xl font-semibold text-slate-700 text-shadow-md sm:text-4xl md:text-5xl">
+        From <span className="text-slate-500/40 line-through">Routine</span> to{' '}
+        <span className="text-primary font-primary underline">Romance</span>
       </h2>
 
-      <div className="relative grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {/* background glow */}
-        <div className="absolute top-1/2 left-1/2 h-[300px] w-[90%] max-w-3xl -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-red-100/90 via-red-100/60 to-red-100/30 opacity-60 blur-[80px]"></div>
+      <p className="mb-16 text-center text-slate-600">Placeholder text here</p>
 
+      <div className="relative grid gap-8 md:grid-cols-2 xl:grid-cols-4">
         {features.map((feature, index) => (
           <motion.div
             key={index}
