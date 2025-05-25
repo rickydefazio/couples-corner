@@ -1,7 +1,7 @@
 'use client';
 
 import confetti from 'canvas-confetti';
-import { RefObject, useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 
 type ConfettiOptions = {
   particleCount?: number;
@@ -14,27 +14,12 @@ function randomInRange(min: number, max: number) {
   return Math.random() * (max - min) + min;
 }
 
-/**
- * Hook to create a confetti effect when a trigger changes from false to true
- * Can be triggered multiple times by toggling the isTriggered value
- */
 export function useConfettiFireworks(
-  elementRef: RefObject<HTMLElement | null>,
-  isTriggered: boolean,
+  shouldTrigger: boolean,
   options: ConfettiOptions = {}
 ) {
-  const prevTriggeredRef = useRef(false);
-
   useEffect(() => {
-    // Detect rising edge: only trigger when isTriggered transitions from false to true
-    const shouldTriggerConfetti = isTriggered && !prevTriggeredRef.current;
-
-    // Update ref for next render
-    prevTriggeredRef.current = isTriggered;
-
-    // When isTriggered becomes false again, prevTriggeredRef will be updated,
-    // allowing the effect to trigger again next time isTriggered becomes true
-    if (!shouldTriggerConfetti || !elementRef.current) return;
+    if (!shouldTrigger) return;
 
     const duration = 5 * 1000;
     const animationEnd = Date.now() + duration;
@@ -73,5 +58,5 @@ export function useConfettiFireworks(
         origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
       });
     }, 250);
-  }, [isTriggered, elementRef, options]);
+  }, [options]);
 }

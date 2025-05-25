@@ -3,6 +3,8 @@
 import InstructionsSection from '@/components/moment/InstructionsSection';
 import IntimacyOptionSection from '@/components/moment/IntimacyOptionSection';
 import { MomentType } from '@/data/coreCollection';
+import { useConfettiFireworks } from '@/hooks/useConfettiFireworks';
+import { usePathname } from 'next/navigation';
 import HeroSection from './HeroSection';
 
 interface MomentProps {
@@ -11,6 +13,9 @@ interface MomentProps {
 
 export default function Moment({ moment }: MomentProps) {
   const { title, tags, image, instructions, intimacyOption } = moment;
+  const pathname = usePathname();
+
+  useConfettiFireworks(pathname === '/featured');
 
   return (
     <div className="mx-auto max-w-4xl">

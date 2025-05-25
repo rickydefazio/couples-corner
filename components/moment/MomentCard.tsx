@@ -3,22 +3,16 @@
 import TagList from '@/components/moment/TagList';
 import { Button } from '@/components/ui/button';
 import { MomentType } from '@/data/coreCollection';
-import { useConfettiFireworks } from '@/hooks/useConfettiFireworks';
 import { motion } from 'motion/react';
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRef, useState } from 'react';
 
 type MomentCardProps = {
   moment: MomentType;
 };
 
 export default function MomentCard({ moment }: MomentCardProps) {
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const [isTriggered, setIsTriggered] = useState(false);
-  useConfettiFireworks(buttonRef, isTriggered);
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 100 }}
@@ -50,8 +44,6 @@ export default function MomentCard({ moment }: MomentCardProps) {
 
             <Link href="/featured">
               <Button
-                ref={buttonRef}
-                onClick={() => setIsTriggered(true)}
                 size="lg"
                 className="bg-primary hover:bg-primary-dark w-full transform cursor-pointer rounded-lg px-8 py-3 font-semibold text-white shadow-md transition-all hover:scale-105 hover:shadow-lg active:scale-95"
               >
