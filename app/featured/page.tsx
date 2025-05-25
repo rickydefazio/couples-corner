@@ -1,6 +1,6 @@
 import PageContainer from '@/components/layout/PageContainer';
 import Moment from '@/components/moment/Moment';
-import { moments } from '@/data/coreCollection';
+import { coreCollection } from '@/data/coreCollection';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function FeaturedPage() {
   return (
     <PageContainer className="py-12">
-      <Moment moment={moments[0]} />
+      <Moment moment={coreCollection[0]} />
     </PageContainer>
   );
 }
