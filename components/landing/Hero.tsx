@@ -82,14 +82,12 @@ export default function Hero() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: 'easeInOut' }}
-            className="flex items-center"
+            className="flex w-fit items-center justify-center rounded-full font-semibold text-cyan-700"
           >
-            <div className="flex w-fit items-center justify-center rounded-full font-semibold text-cyan-700 transition-all duration-300 hover:scale-105">
-              <span className="flex items-center justify-center">
-                <Zap className="mr-2 h-4 w-4" fill="currentColor" />
-              </span>
-              <span className="text-sm sm:text-base">{`${daysUntilNextMonth} Days Left`}</span>
-            </div>
+            <span className="flex items-center justify-center">
+              <Zap className="mr-2 h-4 w-4" fill="currentColor" />
+            </span>
+            <span className="text-sm sm:text-base">{`${daysUntilNextMonth} Days Left`}</span>
           </motion.div>
         </div>
 
@@ -171,14 +169,12 @@ export default function Hero() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, ease: 'easeInOut' }}
-                    className="flex items-center"
+                    className="flex w-fit items-center justify-center rounded-full font-semibold text-cyan-700"
                   >
-                    <div className="flex w-fit items-center justify-center rounded-full font-semibold text-cyan-700 transition-all duration-300 hover:scale-105">
-                      <span className="flex items-center justify-center">
-                        <Zap className="mr-2 h-4 w-4" fill="currentColor" />
-                      </span>
-                      <span className="text-sm sm:text-base">{`${daysUntilNextMonth} Days Left`}</span>
-                    </div>
+                    <span className="flex items-center justify-center">
+                      <Zap className="mr-2 h-4 w-4" fill="currentColor" />
+                    </span>
+                    <span className="text-sm sm:text-base">{`${daysUntilNextMonth} Days Left`}</span>
                   </motion.div>
                 </div>
               </div>

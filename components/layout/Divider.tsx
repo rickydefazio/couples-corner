@@ -19,7 +19,7 @@ export default function Divider() {
         <div className="border-primary-lighter w-11/12 border-t" />
       </div>
       <div className="relative flex justify-center">
-        <span className="border-primary-lighter bg-primary-lightest rounded-full border-1 p-2">
+        <span className="border-primary-lighter rounded-full border-1 bg-white p-2">
           <Heart />
         </span>
       </div>

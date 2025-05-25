@@ -2,6 +2,7 @@ import { getProfile } from '@/app/actions/getProfile';
 import FloatingHearts from '@/components/layout/FloatingHearts';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
+import { MouseFollower } from '@/components/MouseFollower';
 import { ProfileProvider } from '@/contexts/ProfileContext';
 import { ClerkProvider } from '@clerk/nextjs';
 import type { Metadata } from 'next';
@@ -54,6 +55,7 @@ export default async function RootLayout({
           className="font-secondary flex min-h-screen flex-col overflow-x-hidden text-slate-900 antialiased"
           suppressHydrationWarning
         >
+          <MouseFollower />
           <Header />
 
           <main className="flex-grow bg-gradient-to-b from-white via-slate-50 to-white">
