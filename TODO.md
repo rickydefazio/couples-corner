@@ -1,24 +1,33 @@
 # TODO
 
-<strong>Remember: Done is better than perfect!</strong>
+**Remember: Done is better than perfect!**
 
-## Features
+## 🎯 Features
+- As a couple using the app, I want to see a countdown to our anniversary so I can anticipate and plan for the special day
+- As a user, I want to see how many moments we've captured together so I can feel a sense of our shared history
+- As a user, I want to mark dates as completed and provide feedback so I can rate our experiences and help improve future suggestions
+- As a user, I want to sign up for a newsletter so I can receive date ideas and relationship tips
+- As a user, I want to browse and filter our collection of moments so I can easily find specific memories
+- As a user, I want to see featured moments highlighted so I can discover the most special or popular experiences
 
-- Create Collection page
-- Make Feature Page Dynamic by filtering moments, and finding the isFeatured boolean
-- Create content for collection
+## ⚙️ Tasks
+- Implement dynamic filtering for featured moments page
+- Create Collection page layout and components
+- Setup Posthog or Google Analytics tracking
+- Enable and configure newsletter integration
+- Write automated tests for core business logic
+- Write component rendering tests
+- Write user interaction tests
+- Create content for collection page
+- Verify all navigation links work correctly
 
-## Bugs
--
+## 🐛 Bugs
+- _(empty for now)_
+
+## ✨ Improvements
+- Standardize copy/messaging throughout app
+- Establish consistent color scheme across all pages
 
 
-## Improvements
-- Refine the copy on the landing page
-- Refine the copy on the collections page
--
-
-
-## Testing
-- Write automated tests for core logic
-- Write automated tests for page component rendering
-- Write automated tests for interactivity
+## 📋 Backlog
+- _(Future ideas and nice-to-haves)_
