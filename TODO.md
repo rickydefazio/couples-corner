@@ -9,16 +9,18 @@
 - As a user, I want to sign up for a newsletter so I can receive date ideas and relationship tips
 - As a user, I want to browse and filter our collection of moments so I can easily find specific memories
 - As a user, I want to see featured moments highlighted so I can discover the most special or popular experiences
+- As an admin, I want to see how user's are interacting with my app
+- As an admin, I want to send monthly moments to users
 
 ## ⚙️ Tasks
 - Implement dynamic filtering for featured moments page
-- Create Collection page layout and components
+- Create Browse page layout and components
 - Setup Posthog or Google Analytics tracking
 - Enable and configure newsletter integration
 - Write automated tests for core business logic
 - Write component rendering tests
 - Write user interaction tests
-- Create content for collection page
+- Create content for browse page
 - Verify all navigation links work correctly
 
 ## 🐛 Bugs

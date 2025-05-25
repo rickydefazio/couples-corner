@@ -18,7 +18,7 @@ const navItems: NavItem[] = [
     icon: <Zap size={24} />,
     title: 'Current Moment',
     description: 'View your current moment',
-    href: '/moments/1',
+    href: '/moment/1',
     color: 'bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400',
   },
   {

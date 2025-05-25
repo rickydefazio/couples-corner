@@ -1,7 +1,7 @@
 'use client';
 
-import InstructionsSection from '@/components/moments/InstructionsSection';
-import IntimacyOptionSection from '@/components/moments/IntimacyOptionSection';
+import InstructionsSection from '@/components/moment/InstructionsSection';
+import IntimacyOptionSection from '@/components/moment/IntimacyOptionSection';
 import { MomentType } from '@/data/coreCollection';
 import HeroSection from './HeroSection';
 

@@ -1,6 +1,6 @@
 import PageContainer from '@/components/layout/PageContainer';
-import Moment from '@/components/moments/Moment';
-import { moments } from '@/data/coreCollection';
+import Moment from '@/components/moment/Moment';
+import { coreCollection } from '@/data/coreCollection';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -11,7 +11,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
 
-  const moment = moments.find((m) => m.id === id);
+  const moment = coreCollection.find((m) => m.id === id);
 
   if (!moment) {
     return {
@@ -32,7 +32,7 @@ export default async function MomentPage({
 }) {
   const { id } = await params;
 
-  const moment = moments.find((m) => m.id === id);
+  const moment = coreCollection.find((m) => m.id === id);
 
   if (!moment) notFound();
 

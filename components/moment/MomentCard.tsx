@@ -1,6 +1,6 @@
 'use client';
 
-import TagList from '@/components/moments/TagList';
+import TagList from '@/components/moment/TagList';
 import { Button } from '@/components/ui/button';
 import { MomentType } from '@/data/coreCollection';
 import { useConfettiFireworks } from '@/hooks/useConfettiFireworks';

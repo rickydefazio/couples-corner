@@ -30,3 +30,13 @@ export const getDaysUntilNextAnniversary = (startDate: string) => {
 
   return differenceInDays(nextAnniversary, today);
 };
+
+export const getDaysUntilNextMonth = () => {
+  const today = new Date();
+  const firstOfNextMonth = new Date(
+    today.getFullYear(),
+    today.getMonth() + 1,
+    1
+  );
+  return differenceInDays(firstOfNextMonth, today);
+};

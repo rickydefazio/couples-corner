@@ -4,7 +4,7 @@ import Hero from '@/components/landing/Hero';
 import LandingCTA from '@/components/landing/LandingCTA';
 import Divider from '@/components/layout/Divider';
 
-import PricingTierCards from '@/components/pricing/PricingTierCards';
+import PricingTierCards from '@/components/PricingTierCards';
 import TestimonialGrid from '@/components/TestimonialGrid';
 import { StarIcon } from 'lucide-react';
 

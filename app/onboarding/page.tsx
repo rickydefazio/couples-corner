@@ -5,7 +5,7 @@ import Logo from '@/components/Logo';
 import { useUser } from '@clerk/nextjs';
 import { motion } from 'motion/react';
 import { useRouter } from 'next/navigation';
-import { useActionState, useEffect } from 'react';
+import { useActionState, useEffect, useState } from 'react';
 import { completeOnboarding } from '../actions/completeOnboarding';
 import { INITIAL_STATE } from './constants';
 
@@ -19,18 +19,28 @@ export default function OnboardingPage() {
     INITIAL_STATE
   );
 
+  const [isNavigating, setIsNavigating] = useState(false);
+  const isLoading = isPending || isNavigating;
+
   useEffect(() => {
-    if (state.success) {
+    if (state.success && !isNavigating) {
+      setIsNavigating(true);
       const updateUserAndNavigate = async () => {
-        if (user) {
-          await user.reload();
+        try {
+          if (user) {
+            await user.reload();
+          }
+
+          router.push('/dashboard');
+        } catch (error) {
+          setIsNavigating(false);
+          console.error('Error reloading user:', error);
         }
-        router.push('/dashboard');
       };
 
       updateUserAndNavigate();
     }
-  }, [state.success, router, user]);
+  }, [state.success, router, user, isNavigating]);
 
   return (
     <PageContainer className="px-4 py-6 sm:py-12 md:py-16 lg:py-20">
@@ -40,7 +50,73 @@ export default function OnboardingPage() {
         transition={{ duration: 0.4 }}
         className="mx-auto max-w-xl"
       >
-        <div className="rounded-xl border border-pink-100 bg-white p-5 shadow-lg md:p-10">
+        <div className="relative rounded-xl border border-pink-100 bg-white p-5 shadow-lg md:p-10">
+          {/* Loading Overlay */}
+          {isLoading && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="absolute inset-0 z-10 flex flex-col items-center justify-center rounded-xl bg-white/95 backdrop-blur-sm"
+            >
+              <div className="relative">
+                {/* Central Loading Content */}
+                <div className="flex flex-col items-center space-y-4 pt-8">
+                  <motion.div
+                    animate={{
+                      scale: [1, 1.1, 1],
+                      rotate: [0, 5, -5, 0],
+                    }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                    }}
+                    className="text-4xl"
+                  >
+                    <Logo />
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                    className="text-center"
+                  >
+                    <h3 className="font-primary text-primary text-lg font-semibold">
+                      {isNavigating
+                        ? 'Redirecting to Dashboard...'
+                        : 'Enhancing Your Love Story...'}
+                    </h3>
+                    <p className="mt-1 text-sm text-slate-600">
+                      {isNavigating
+                        ? 'Taking you to your new dashboard'
+                        : 'Just a moment while we set everything up'}
+                    </p>
+                  </motion.div>
+
+                  {/* Animated Progress Dots */}
+                  <div className="flex space-x-1">
+                    {[0, 1, 2].map((i) => (
+                      <motion.div
+                        key={i}
+                        className="bg-primary h-2 w-2 rounded-full"
+                        animate={{
+                          scale: [1, 1.5, 1],
+                          opacity: [0.5, 1, 0.5],
+                        }}
+                        transition={{
+                          duration: 1.5,
+                          repeat: Infinity,
+                          delay: i * 0.2,
+                          ease: 'easeInOut',
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          )}
           <div className="mb-6 flex flex-col items-center md:mb-10">
             <Logo />
           </div>
@@ -71,7 +147,7 @@ export default function OnboardingPage() {
                       className="absolute top-1/2 left-3 -translate-y-1/2 text-lg text-pink-400"
                       aria-hidden="true"
                     >
-                      💖
+                      ♥️
                     </span>
                     <input
                       type="date"
@@ -93,12 +169,12 @@ export default function OnboardingPage() {
             <div className="flex justify-center pt-4">
               <motion.button
                 type="submit"
-                disabled={isPending}
+                disabled={isLoading}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.97 }}
                 className="bg-primary hover:bg-primary/90 w-full cursor-pointer rounded-lg px-6 py-4 font-medium text-white shadow-lg transition-all duration-200 md:mx-auto md:max-w-xs"
               >
-                {isPending ? 'Submitting...' : 'Submit'}
+                {isLoading ? 'Submitting...' : 'Submit'}
               </motion.button>
             </div>
           </form>

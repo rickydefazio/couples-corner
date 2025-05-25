@@ -3,12 +3,15 @@
 import { motion } from 'motion/react';
 
 import Logo from '@/components/Logo';
-import MomentCard from '@/components/moments/MomentCard';
-import { moments } from '@/data/coreCollection';
+import MomentCard from '@/components/moment/MomentCard';
+import { coreCollection } from '@/data/coreCollection';
+import { getDaysUntilNextMonth } from '@/lib/utils';
 import { ArrowRight, Zap } from 'lucide-react';
 import Link from 'next/link';
 
 export default function Hero() {
+  const daysUntilNextMonth = getDaysUntilNextMonth();
+
   return (
     <section className="overflow-hidden py-16">
       {/* Mobile/Tablet: Single column, center-aligned */}
@@ -85,13 +88,13 @@ export default function Hero() {
               <span className="flex items-center justify-center">
                 <Zap className="mr-2 h-4 w-4" fill="currentColor" />
               </span>
-              <span className="text-sm sm:text-base">{`8 Days Left`}</span>
+              <span className="text-sm sm:text-base">{`${daysUntilNextMonth} Days Left`}</span>
             </div>
           </motion.div>
         </div>
 
         <div className="mx-auto max-w-xs flex-1 [@media(min-width:500px)]:max-w-none">
-          <MomentCard moment={moments[0]} />
+          <MomentCard moment={coreCollection[0]} />
         </div>
       </div>
 
@@ -174,7 +177,7 @@ export default function Hero() {
                       <span className="flex items-center justify-center">
                         <Zap className="mr-2 h-4 w-4" fill="currentColor" />
                       </span>
-                      <span className="text-sm sm:text-base">{`8 Days Left`}</span>
+                      <span className="text-sm sm:text-base">{`${daysUntilNextMonth} Days Left`}</span>
                     </div>
                   </motion.div>
                 </div>
@@ -183,7 +186,7 @@ export default function Hero() {
 
             {/* Right Column - Moment Card */}
             <div className="flex-1">
-              <MomentCard moment={moments[0]} />
+              <MomentCard moment={coreCollection[0]} />
             </div>
           </div>
         </div>

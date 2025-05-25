@@ -11,7 +11,7 @@ export default async function Footer() {
     main: [
       { name: 'Home', href: userId ? '/dashboard' : '/' },
       { name: 'Featured', href: '/featured', protected: true },
-      { name: 'Collection', href: '/collection', protected: true },
+      { name: 'Browse', href: '/browse', protected: true },
       { name: 'Contact', href: '/contact' },
     ],
     social: [

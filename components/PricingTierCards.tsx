@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react';
 
-import PricingTierCard from '@/components/pricing/PricingTierCard';
+import PricingTierCard from '@/components/PricingTierCard';
 
 export default function PricingTierCards() {
   const freeFeatures = [

@@ -7,7 +7,7 @@ import { getDaysUntilNextAnniversary } from '@/lib/utils';
 
 interface ProfileContext {
   relationshipStartDate: string;
-  hasLibraryAccess: boolean;
+  hasCoreCollectionAccess: boolean;
   profileId: string | null;
   daysUntilNextAnniversary: number;
 }
@@ -16,7 +16,7 @@ const ProfileContext = createContext<ProfileContext | null>(null);
 
 export type ProfileData = Pick<
   Tables<'profiles'>,
-  'id' | 'relationship_start_date' | 'has_library_access'
+  'id' | 'relationship_start_date' | 'has_core_collection_access'
 >;
 
 export function ProfileProvider({
@@ -30,7 +30,7 @@ export function ProfileProvider({
     profile?.relationship_start_date || new Date().toISOString().split('T')[0];
   const profileId = profile?.id || '';
 
-  const hasLibraryAccess = profile?.has_library_access || false;
+  const hasCoreCollectionAccess = profile?.has_core_collection_access || false;
 
   const daysUntilNextAnniversary = getDaysUntilNextAnniversary(
     relationshipStartDate
@@ -40,7 +40,7 @@ export function ProfileProvider({
     relationshipStartDate,
     profileId,
     daysUntilNextAnniversary,
-    hasLibraryAccess,
+    hasCoreCollectionAccess,
   };
 
   return (

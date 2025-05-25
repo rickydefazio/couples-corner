@@ -13,7 +13,7 @@ export type Database = {
         Row: {
           clerk_id: string
           created_at: string
-          has_library_access: boolean
+          has_core_collection_access: boolean
           id: string
           purchase_date: string | null
           relationship_start_date: string
@@ -21,7 +21,7 @@ export type Database = {
         Insert: {
           clerk_id: string
           created_at?: string
-          has_library_access?: boolean
+          has_core_collection_access?: boolean
           id?: string
           purchase_date?: string | null
           relationship_start_date: string
@@ -29,7 +29,7 @@ export type Database = {
         Update: {
           clerk_id?: string
           created_at?: string
-          has_library_access?: boolean
+          has_core_collection_access?: boolean
           id?: string
           purchase_date?: string | null
           relationship_start_date?: string

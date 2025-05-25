@@ -19,7 +19,7 @@ const features = [
   },
   {
     iconName: 'BookPlus',
-    title: 'Full Library Access for Paid Users',
+    title: 'Core Collection Access for Paid Users',
     description:
       'Save details about your experiences, and create a catalog of memories.',
   },

@@ -1,0 +1,6 @@
+pages/
+  browse/
+    page.tsx                    → /browse
+    [collection]/
+      page.tsx                  → /browse/core
+      [momentId].tsx             → /browse/core/romantic-dinner

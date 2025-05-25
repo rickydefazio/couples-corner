@@ -1,5 +1,5 @@
 import PageContainer from '@/components/layout/PageContainer';
-import Moment from '@/components/moments/Moment';
+import Moment from '@/components/moment/Moment';
 import { moments } from '@/data/coreCollection';
 import { Metadata } from 'next';
 
