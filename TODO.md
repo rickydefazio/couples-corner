@@ -15,6 +15,7 @@
 - As a user, I want to see my partners name and mine displayed with the relationship tracking component. The dashboard should be VERY romantic, and warrant wanting to share with others.
 - As a user, I want to customize the quote/message on my relationship card
 
+
 ## ⚙️ Tasks
 - Implement dynamic filtering for featured moments page
 - Create Browse page layout and components
@@ -27,10 +28,14 @@
 - Verify all navigation links work correctly
 - Add a Terms of Service to the footer
 - Add a Privacy Policy to the footer
-- Make dashboard quote customizable to entice user's to share
+- Make dashboard quote customizable
+- Create table for storing Moments
+- Create table for storing Moment History
+
 
 ## 🐛 Bugs
-- _(empty for now)_
+
+
 
 ## ✨ Improvements
 - Standardize copy/messaging throughout app
@@ -38,8 +43,12 @@
 - Improve the feature grid section on landing page
 - Refactor pages and components to be more maintainable
 - Add a dark mode
+- Make dashboard card colors customizable (pre-defined themes)
+- Add a collection details page
+- Increase size of font for headings on landing page
 
 
 
 ## 📋 Backlog
-- _(Future ideas and nice-to-haves)_
+- As a user, I want to collect badges for moments I've shared with my partner
+- Create a dedicated Pricing page when I have more than 1 collection to purchase
