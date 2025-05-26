@@ -8,10 +8,12 @@
 - As a user, I want to see how many moments we've captured together so I can feel a sense of our shared history
 - As a user, I want to mark dates as completed and provide feedback so I can rate our experiences and help improve future suggestions
 - As a user, I want to sign up for a newsletter so I can receive date ideas and relationship tips
-- As a user, I want to browse and filter our collection of moments so I can easily find specific memories
+- As a user, I want to browse and filter our collection of moments so I can  easily find specific memories
 - As an admin, I want to see how user's are interacting with my app
 - As an admin, I want to send monthly moments to users
 - As a user, I want to know what benefits I get from using this application
+- As a user, I want to see my partners name and mine displayed with the relationship tracking component. The dashboard should be VERY romantic, and warrant wanting to share with others.
+- As a user, I want to customize the quote/message on my relationship card
 
 ## ⚙️ Tasks
 - Implement dynamic filtering for featured moments page
@@ -25,6 +27,7 @@
 - Verify all navigation links work correctly
 - Add a Terms of Service to the footer
 - Add a Privacy Policy to the footer
+- Make dashboard quote customizable to entice user's to share
 
 ## 🐛 Bugs
 - _(empty for now)_
@@ -35,6 +38,7 @@
 - Improve the feature grid section on landing page
 - Refactor pages and components to be more maintainable
 - Add a dark mode
+
 
 
 ## 📋 Backlog

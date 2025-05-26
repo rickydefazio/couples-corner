@@ -17,6 +17,8 @@ export default function AnimatedText({
   text,
   animationVariant = 'popScale',
 }: AnimatedTextProps) {
+  console.log('text', text);
+
   const words = text.split(' ');
 
   // Track overall letter index for consistent animation timing

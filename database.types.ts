@@ -9,28 +9,40 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
-      profiles: {
+      couples: {
         Row: {
           clerk_id: string
+          couple_name: string | null
           created_at: string
+          current_streak: number | null
           has_core_collection_access: boolean
           id: string
+          last_completed_at: string | null
+          longest_streak: number | null
           purchase_date: string | null
           relationship_start_date: string
         }
         Insert: {
           clerk_id: string
+          couple_name?: string | null
           created_at?: string
+          current_streak?: number | null
           has_core_collection_access?: boolean
           id?: string
+          last_completed_at?: string | null
+          longest_streak?: number | null
           purchase_date?: string | null
           relationship_start_date: string
         }
         Update: {
           clerk_id?: string
+          couple_name?: string | null
           created_at?: string
+          current_streak?: number | null
           has_core_collection_access?: boolean
           id?: string
+          last_completed_at?: string | null
+          longest_streak?: number | null
           purchase_date?: string | null
           relationship_start_date?: string
         }

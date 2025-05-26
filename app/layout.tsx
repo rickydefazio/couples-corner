@@ -1,12 +1,17 @@
-import { getProfile } from '@/app/actions/getProfile';
+import { getCouple } from '@/app/actions/getCouple';
 import FloatingHearts from '@/components/layout/FloatingHearts';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import { MouseFollower } from '@/components/layout/MouseFollower';
-import { ProfileProvider } from '@/contexts/ProfileContext';
+import { CoupleProvider } from '@/contexts/CoupleContext';
 import { ClerkProvider } from '@clerk/nextjs';
 import type { Metadata } from 'next';
-import { Give_You_Glory, Pacifico, Poppins } from 'next/font/google';
+import {
+  Give_You_Glory,
+  Love_Light,
+  Pacifico,
+  Poppins,
+} from 'next/font/google';
 import './globals.css';
 
 const pacifico = Pacifico({
@@ -30,6 +35,13 @@ const giveYouGlory = Give_You_Glory({
   display: 'swap',
 });
 
+const loveLight = Love_Light({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-love-light',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
   title: 'Couples Corner',
   description: '',
@@ -43,12 +55,12 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const profile = await getProfile();
+  const couple = await getCouple();
 
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${pacifico.variable} ${giveYouGlory.variable}`}
+      className={`${poppins.variable} ${pacifico.variable} ${giveYouGlory.variable} ${loveLight.variable}`}
     >
       <ClerkProvider>
         <body
@@ -61,7 +73,7 @@ export default async function RootLayout({
           <main className="flex-grow bg-gradient-to-b from-white via-slate-50 to-white">
             <FloatingHearts />
 
-            <ProfileProvider profile={profile}>{children}</ProfileProvider>
+            <CoupleProvider couple={couple}>{children}</CoupleProvider>
           </main>
 
           <Footer />
