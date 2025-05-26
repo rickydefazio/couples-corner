@@ -33,11 +33,11 @@ export default function Hero() {
             className="pb-4 text-4xl leading-tight text-slate-700 text-shadow-md sm:text-5xl lg:text-6xl"
           >
             Turning{' '}
-            <span className="text-primary font-semibold text-shadow-lg">
+            <span className="text-primary font-semibold drop-shadow-lg text-shadow-lg">
               Moments
             </span>{' '}
             Into{' '}
-            <span className="text-primary font-semibold text-shadow-lg">
+            <span className="text-primary font-semibold drop-shadow-lg text-shadow-lg">
               Memories
             </span>
           </motion.h1>
@@ -124,11 +124,11 @@ export default function Hero() {
                 className="pb-4 text-4xl leading-tight text-slate-700 sm:text-5xl lg:text-6xl"
               >
                 Turning{' '}
-                <span className="text-primary font-semibold text-shadow-lg">
+                <span className="text-primary font-semibold drop-shadow-lg text-shadow-lg">
                   Moments
                 </span>{' '}
                 Into{' '}
-                <span className="text-primary font-semibold text-shadow-lg">
+                <span className="text-primary font-semibold drop-shadow-lg text-shadow-lg">
                   Memories
                 </span>
               </motion.h1>

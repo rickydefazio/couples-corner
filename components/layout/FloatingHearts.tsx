@@ -48,7 +48,7 @@ const FloatingHearts: React.FC<FloatingHeartsProps> = ({
       {hearts.map((heart) => (
         <div
           key={heart.id}
-          className="animate-float absolute z-10"
+          className="animate-float absolute"
           style={{
             left: heart.left,
             top: heart.top,
