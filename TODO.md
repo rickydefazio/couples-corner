@@ -2,6 +2,11 @@
 
 **Remember: Done is better than perfect!**
 
+## ⚡️ Up Next
+- Final touches on Feature Grid
+- Improve Pricing component (content and UI)
+- Improve CTA
+
 
 ## 🎯 Features
 - As a couple using the app, I want to see a countdown to our anniversary so I can anticipate and plan for the special day
