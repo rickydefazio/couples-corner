@@ -15,7 +15,7 @@ export type Database = {
           couple_name: string | null
           created_at: string
           current_streak: number | null
-          has_core_collection_access: boolean
+          has_core_access: boolean
           id: string
           last_completed_at: string | null
           longest_streak: number | null
@@ -27,7 +27,7 @@ export type Database = {
           couple_name?: string | null
           created_at?: string
           current_streak?: number | null
-          has_core_collection_access?: boolean
+          has_core_access?: boolean
           id?: string
           last_completed_at?: string | null
           longest_streak?: number | null
@@ -39,7 +39,7 @@ export type Database = {
           couple_name?: string | null
           created_at?: string
           current_streak?: number | null
-          has_core_collection_access?: boolean
+          has_core_access?: boolean
           id?: string
           last_completed_at?: string | null
           longest_streak?: number | null

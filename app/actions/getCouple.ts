@@ -4,7 +4,7 @@ import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { auth } from '@clerk/nextjs/server';
 
 const REQUESTED_COUPLE_FIELDS =
-  'id, relationship_start_date, has_core_collection_access, couple_name, current_streak, longest_streak, last_completed_at';
+  'id, relationship_start_date, has_core_access, couple_name, current_streak, longest_streak, last_completed_at';
 
 export async function getCouple() {
   const { userId } = await auth();

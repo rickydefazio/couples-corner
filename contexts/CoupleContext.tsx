@@ -7,7 +7,7 @@ import { getDaysUntilNextAnniversary } from '@/lib/utils';
 
 interface CoupleContext {
   relationshipStartDate: string;
-  hasCoreCollectionAccess: boolean;
+  hasCoreAccess: boolean;
   coupleId: string | null;
   daysUntilNextAnniversary: number;
   coupleName: string;
@@ -22,7 +22,7 @@ export type CoupleData = Pick<
   Tables<'couples'>,
   | 'id'
   | 'relationship_start_date'
-  | 'has_core_collection_access'
+  | 'has_core_access'
   | 'couple_name'
   | 'current_streak'
   | 'longest_streak'
@@ -40,7 +40,7 @@ export function CoupleProvider({
   const relationshipStartDate =
     couple?.relationship_start_date || new Date().toISOString().split('T')[0];
   const coupleId = couple?.id || '';
-  const hasCoreCollectionAccess = couple?.has_core_collection_access || false;
+  const hasCoreAccess = couple?.has_core_access || false;
   const coupleName = couple?.couple_name || '';
   const currentStreak = couple?.current_streak || 0;
   const longestStreak = couple?.longest_streak || 0;
@@ -53,7 +53,7 @@ export function CoupleProvider({
     relationshipStartDate,
     coupleId,
     daysUntilNextAnniversary,
-    hasCoreCollectionAccess,
+    hasCoreAccess,
     coupleName,
     currentStreak,
     longestStreak,

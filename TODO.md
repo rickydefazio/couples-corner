@@ -6,7 +6,9 @@
 - Final touches on Feature Grid
 - Improve Pricing component (content and UI)
 - Improve CTA
-
+- Rename components where it makes sense
+- Implement better default handling in CoupleContext using Zod safeParse
+- Should I add has_core_access, has... for every new product I sell, or should it be an array? and then I check if user contains that type?
 
 ## 🎯 Features
 - As a couple using the app, I want to see a countdown to our anniversary so I can anticipate and plan for the special day
