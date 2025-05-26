@@ -8,7 +8,8 @@ export type Testimonial = {
 
 export const testimonials: Testimonial[] = [
   {
-    quote: 'Premium tier has been a relationship game-changer for us!',
+    quote:
+      'These experiences have been a game-changer for us. We have tried so many new things and have had so much fun together.',
     author: 'Riccardo & Asmara',
     isPremiumMember: true,
     rating: 5,
@@ -24,7 +25,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      'The connection moments have brought so much joy to our relationship.',
+      'The monthly moment is fire. We even got our friend group to do some of them with us! Double date night!',
     author: 'Renee & Chris',
     isPremiumMember: true,
     rating: 5,
@@ -32,7 +33,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      'We value the event-driven timeline and celebration suggestions. It lets us look back on our relationship and see how far we have come.',
+      'We tried things we never would have thought of on our own. It has been a lot of fun and has brought us closer together.',
     author: 'Jen & Martin',
     isPremiumMember: true,
     rating: 4,
@@ -40,7 +41,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      'We value the event-driven timeline and celebration suggestions. It lets us look back on our relationship and see how far we have come.',
+      'Finally broke our dinner-and-movie routine! The variety of activities has brought so much excitement back into our relationship.',
     author: 'Andrew & Sarah',
     isPremiumMember: true,
     rating: 4,
@@ -48,7 +49,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      'We value the event-driven timeline and celebration suggestions. It lets us look back on our relationship and see how far we have come.',
+      'Saved us from endless "what should we do" conversations. Now we actually look forward to planning our time together!',
     author: 'Brad & Meredith',
     isPremiumMember: true,
     rating: 4,

@@ -34,6 +34,7 @@
 - Establish consistent color scheme across all pages
 - Improve the feature grid section on landing page
 - Refactor pages and components to be more maintainable
+- Add a dark mode
 
 
 ## 📋 Backlog

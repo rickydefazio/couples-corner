@@ -32,8 +32,14 @@ export default function Hero() {
             transition={{ duration: 0.8, ease: 'easeInOut' }}
             className="pb-4 text-4xl leading-tight text-slate-700 text-shadow-md sm:text-5xl lg:text-6xl"
           >
-            Turning <span className="text-primary text-shadow-lg">Moments</span>{' '}
-            Into <span className="text-primary text-shadow-lg">Memories</span>
+            Turning{' '}
+            <span className="text-primary font-semibold text-shadow-lg">
+              Moments
+            </span>{' '}
+            Into{' '}
+            <span className="text-primary font-semibold text-shadow-lg">
+              Memories
+            </span>
           </motion.h1>
         </div>
 
@@ -48,7 +54,7 @@ export default function Hero() {
           <span className="font-bold">
             novelty keeps relationships thriving
           </span>{' '}
-          — we make it easy.
+          — we provide the spark.
         </motion.p>
 
         <div className="mb-32 flex flex-col items-center justify-center gap-4 sm:mb-36">
@@ -118,9 +124,13 @@ export default function Hero() {
                 className="pb-4 text-4xl leading-tight text-slate-700 sm:text-5xl lg:text-6xl"
               >
                 Turning{' '}
-                <span className="text-primary text-shadow-lg">Moments</span>{' '}
+                <span className="text-primary font-semibold text-shadow-lg">
+                  Moments
+                </span>{' '}
                 Into{' '}
-                <span className="text-primary text-shadow-lg">Memories</span>
+                <span className="text-primary font-semibold text-shadow-lg">
+                  Memories
+                </span>
               </motion.h1>
 
               <motion.p
@@ -132,9 +142,9 @@ export default function Hero() {
                 Break out of date night routine with carefully curated
                 experiences. Science shows that{' '}
                 <span className="font-bold">
-                  novelty keeps relationships thriving
+                  novelty is what keeps relationships thriving
                 </span>{' '}
-                — we make it easy.
+                — we provide the spark.
               </motion.p>
 
               <div className="mb-8 flex flex-col gap-4">

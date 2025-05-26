@@ -34,7 +34,7 @@ export default function LandingCTA() {
               className="mb-8 text-base text-slate-600 md:text-lg"
             >
               Join couples who've discovered that novel experiences create
-              lasting memories.
+              lasting memories and stronger bonds.
             </motion.p>
 
             <motion.div

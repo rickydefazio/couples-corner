@@ -12,7 +12,8 @@ export default function PricingTierCards() {
   ];
 
   const premiumFeatures = [
-    { text: 'All 45+ curated experiences instantly' },
+    { text: '45+ experiences ready when you are' },
+    { text: 'No more "what should we do" conversations' },
     { text: 'Sort by mood, budget, & time' },
     { text: 'Loyalty discounts on future purchases' },
     { text: 'Priority access to new features' },
@@ -38,7 +39,7 @@ export default function PricingTierCards() {
       <PricingTierCard
         title="Monthly Explorer"
         price="Free"
-        description="Perfect for getting started"
+        description="Perfect for breaking routine"
         features={freeFeatures}
         buttonText="Get Started Now"
         isPremium={false}
@@ -48,7 +49,7 @@ export default function PricingTierCards() {
         key={'paid-tier'}
         title="Core Collection Access"
         price={'$27'}
-        description="One-time purchase, lifetime access"
+        description="For couples ready to transform their relationship"
         features={premiumFeatures}
         buttonText={'Get Instant Access'}
         isPremium={true}
