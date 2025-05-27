@@ -6,20 +6,16 @@
 - Final touches on Feature Grid
 - Improve Pricing component (content and UI)
 - Improve CTA
-- Rename components where it makes sense
 - Implement better default handling in CoupleContext using Zod safeParse
 - Should I add has_core_access, has... for every new product I sell, or should it be an array? and then I check if user contains that type?
 
 ## 🎯 Features
-- As a couple using the app, I want to see a countdown to our anniversary so I can anticipate and plan for the special day
-- As a user, I want to see how many moments we've captured together so I can feel a sense of our shared history
-- As a user, I want to mark dates as completed and provide feedback so I can rate our experiences and help improve future suggestions
-- As a user, I want to sign up for a newsletter so I can receive date ideas and relationship tips
-- As a user, I want to browse and filter our collection of moments so I can  easily find specific memories
-- As an admin, I want to see how user's are interacting with my app
-- As an admin, I want to send monthly moments to users
-- As a user, I want to know what benefits I get from using this application
-- As a user, I want to see my partners name and mine displayed with the relationship tracking component. The dashboard should be VERY romantic, and warrant wanting to share with others.
+- As a couple, I want to see a countdown to our anniversary so I can anticipate and plan for the special day
+- As a couple, I want to see how many moments we've captured together so I can feel a sense of our shared history
+- As a couple, I want to mark dates as completed and provide feedback so I can rate our experiences and help improve future suggestions
+- As a couple, I want to sign up for a newsletter so I can receive date ideas and relationship tips
+- As an owner, I want to see how user's are interacting with my app
+- As an owner, I want to send monthly moments to users
 - As a user, I want to customize the quote/message on my relationship card
 
 
