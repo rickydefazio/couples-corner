@@ -4,7 +4,7 @@ export default function AuthButton({ onClick }: { onClick?: () => void }) {
   return (
     <div className="flex flex-col items-center gap-2 lg:flex-row">
       <SignedOut>
-        <SignInButton>
+        <SignInButton forceRedirectUrl={'/dashboard'}>
           <button
             onClick={onClick}
             className={`border-primary bg-primary hover:bg-primary-dark inline-flex h-10 w-28 cursor-pointer items-center justify-center rounded-md border text-lg font-bold text-white shadow-sm transition-colors active:scale-95 lg:h-8 lg:w-24 lg:text-base`}

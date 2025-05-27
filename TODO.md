@@ -53,6 +53,7 @@
 - Make dashboard card colors customizable (pre-defined themes)
 - Add a collection details page
 - Increase size of font for headings on landing page
+- Add collection badge to Moment page Hero
 
 
 
