@@ -18,7 +18,7 @@ export async function completeOnboarding(
     return {
       success: false,
       message: 'No Logged In User',
-      coupleId: null,
+      coupleId: '',
     };
   }
 
@@ -37,7 +37,7 @@ export async function completeOnboarding(
       return {
         success: false,
         message: result.error.issues[0].message,
-        coupleId: null,
+        coupleId: '',
         formData: {
           relationshipStartDate: validationData.relationshipStartDate,
           firstName: validationData.firstName,
@@ -65,7 +65,7 @@ export async function completeOnboarding(
       return {
         success: false,
         message: 'Error creating couple',
-        coupleId: null,
+        coupleId: '',
       };
     }
 
@@ -111,7 +111,7 @@ export async function completeOnboarding(
     return {
       success: false,
       message: 'Error Updating User Metadata',
-      coupleId: null,
+      coupleId: '',
     };
   }
 }

@@ -17,7 +17,7 @@ export type OnboardingData = z.infer<typeof onboardingSchema>;
 export type FormState = {
   success: boolean;
   message: string;
-  coupleId: string | null;
+  coupleId: string;
   formData?: {
     relationshipStartDate: string;
     firstName: string;

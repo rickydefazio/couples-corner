@@ -6,7 +6,9 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export const getDaysUntilNextAnniversary = (startDate: string) => {
+export const getDaysUntilNextAnniversary = (
+  startDate: string = new Date().toISOString()
+) => {
   const today = new Date();
   const relationshipStartDate = new Date(startDate);
 
