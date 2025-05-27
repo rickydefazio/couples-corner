@@ -16,9 +16,11 @@ const REQUESTED_COUPLE_FIELDS =
  * @returns Validated couple data in camelCase or null if not found/error
  */
 export async function getCouple(): Promise<CoupleData | null> {
-  const { userId } = await auth();
+  const { userId, sessionClaims } = await auth();
 
   if (!userId) return null;
+
+  if (!sessionClaims?.metadata?.onboardingComplete) return null;
 
   try {
     const supabase = await createServerSupabaseClient();

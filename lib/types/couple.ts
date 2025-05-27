@@ -1,3 +1,4 @@
+import { format } from 'date-fns';
 import { z } from 'zod/v4';
 
 /**
@@ -5,12 +6,8 @@ import { z } from 'zod/v4';
  */
 export const DatabaseCoupleSchema = z.object({
   id: z.uuid().default(''),
-  relationship_start_date: z.iso.datetime().default(new Date().toISOString()),
-  product_access: z
-    .object({
-      coreCollection: z.boolean().default(false),
-    })
-    .default({ coreCollection: false }),
+  relationship_start_date: z.string().default(format(new Date(), 'yyyy-MM-dd')),
+  product_access: z.unknown().default({ coreCollection: false }),
   couple_name: z.string().nullable().default(null),
   current_streak: z.number().int().min(0).default(0),
   longest_streak: z.number().int().min(0).default(0),
@@ -22,12 +19,8 @@ export const DatabaseCoupleSchema = z.object({
  */
 export const ClientCoupleDataSchema = z.object({
   id: z.uuid().default(''),
-  relationshipStartDate: z.iso.datetime().default(new Date().toISOString()),
-  productAccess: z
-    .object({
-      coreCollection: z.boolean().default(false),
-    })
-    .default({ coreCollection: false }),
+  relationshipStartDate: z.string().default(format(new Date(), 'yyyy-MM-dd')),
+  productAccess: z.unknown().default({ coreCollection: false }),
   coupleName: z.string().nullable().default(null),
   currentStreak: z.number().int().min(0).default(0),
   longestStreak: z.number().int().min(0).default(0),
