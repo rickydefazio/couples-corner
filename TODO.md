@@ -56,3 +56,4 @@
 ## 📋 Backlog
 - As a user, I want to collect badges for moments I've shared with my partner
 - Create a dedicated Pricing page when I have more than 1 collection to purchase
+

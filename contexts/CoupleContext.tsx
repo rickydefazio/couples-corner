@@ -5,9 +5,13 @@ import { createContext, ReactNode, useContext } from 'react';
 import { Tables } from '@/database.types';
 import { getDaysUntilNextAnniversary } from '@/lib/utils';
 
+type ProductAccess = {
+  coreCollection: boolean;
+};
+
 interface CoupleContext {
   relationshipStartDate: string;
-  hasCoreAccess: boolean;
+  productAccess: ProductAccess;
   coupleId: string | null;
   daysUntilNextAnniversary: number;
   coupleName: string;
@@ -22,7 +26,7 @@ export type CoupleData = Pick<
   Tables<'couples'>,
   | 'id'
   | 'relationship_start_date'
-  | 'has_core_access'
+  | 'product_access'
   | 'couple_name'
   | 'current_streak'
   | 'longest_streak'
@@ -40,7 +44,9 @@ export function CoupleProvider({
   const relationshipStartDate =
     couple?.relationship_start_date || new Date().toISOString().split('T')[0];
   const coupleId = couple?.id || '';
-  const hasCoreAccess = couple?.has_core_access || false;
+  const productAccess = (couple?.product_access as ProductAccess) || {
+    coreCollection: false,
+  };
   const coupleName = couple?.couple_name || '';
   const currentStreak = couple?.current_streak || 0;
   const longestStreak = couple?.longest_streak || 0;
@@ -49,19 +55,21 @@ export function CoupleProvider({
     relationshipStartDate
   );
 
-  const value = {
-    relationshipStartDate,
-    coupleId,
-    daysUntilNextAnniversary,
-    hasCoreAccess,
-    coupleName,
-    currentStreak,
-    longestStreak,
-    lastCompletedAt,
-  };
-
   return (
-    <CoupleContext.Provider value={value}>{children}</CoupleContext.Provider>
+    <CoupleContext.Provider
+      value={{
+        relationshipStartDate,
+        coupleId,
+        daysUntilNextAnniversary,
+        productAccess,
+        coupleName,
+        currentStreak,
+        longestStreak,
+        lastCompletedAt,
+      }}
+    >
+      {children}
+    </CoupleContext.Provider>
   );
 }
 
