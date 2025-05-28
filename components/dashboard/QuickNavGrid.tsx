@@ -16,16 +16,16 @@ type NavItem = {
 const navItems: NavItem[] = [
   {
     icon: <Zap size={24} />,
-    title: 'Current Moment',
-    description: 'View your current moment',
-    href: '/moment/1',
+    title: 'Active Moment',
+    description: 'View your currently active moment',
+    href: '/browse/core/1', // TODO: Should be dynamic
     color: 'bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400',
   },
   {
     icon: <MapPlus size={24} />,
-    title: 'Monthly Moments',
-    description: 'Go on an adventure together',
-    href: '/moments',
+    title: 'Featured Moment',
+    description: "View this month's featured moment",
+    href: '/featured',
     color:
       'bg-purple-50 text-purple-600 dark:bg-purple-900/20 dark:text-purple-400',
   },

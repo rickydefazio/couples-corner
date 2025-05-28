@@ -16,13 +16,14 @@ function randomInRange(min: number, max: number) {
 
 export function useConfettiFireworks(
   shouldTrigger: boolean,
+  durationInSeconds: number = 3,
   options: ConfettiOptions = {}
 ) {
   useEffect(() => {
     if (!shouldTrigger) return;
 
-    const duration = 5 * 1000;
-    const animationEnd = Date.now() + duration;
+    const durationInMs = durationInSeconds * 1000;
+    const animationEnd = Date.now() + durationInMs;
 
     const interval = setInterval(() => {
       const timeLeft = animationEnd - Date.now();
@@ -31,7 +32,7 @@ export function useConfettiFireworks(
         return clearInterval(interval);
       }
 
-      const particleCount = 50 * (timeLeft / duration);
+      const particleCount = 50 * (timeLeft / durationInMs);
       const scalar = 2;
       const hearts = confetti.shapeFromText({ text: '♥️', scalar });
 

@@ -6,6 +6,7 @@ Every task should be simple enough to implement in 1-2 hours and it should be cl
 
 ## ⚡️ Up Next
 - Add FAQ's to landing page that emphasize things I want user's to know (e.g., how feedback will be incorporated, future plans, loyalty discounts, etc..)
+- Add discussion prompts to Moment page (use collapsible)
 
 
 ## 🎯 Features
