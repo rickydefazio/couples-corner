@@ -7,7 +7,6 @@ Every task should be simple enough to implement in 1-2 hours and it should be cl
 ## ⚡️ Up Next
 - Final touches on Feature Grid
 - Improve Pricing component (content and UI)
-- Improve CTA
 
 
 ## 🎯 Features
