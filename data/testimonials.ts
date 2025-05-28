@@ -44,7 +44,7 @@ export const testimonials: Testimonial[] = [
       'Finally broke our dinner-and-movie routine! The variety of activities has brought so much excitement back into our relationship.',
     author: 'Andrew & Sarah',
     isPremiumMember: true,
-    rating: 4,
+    rating: 5,
     yearsTogether: 12,
   },
   {
@@ -52,7 +52,7 @@ export const testimonials: Testimonial[] = [
       'Saved us from endless "what should we do" conversations. Now we actually look forward to planning our time together!',
     author: 'Brad & Meredith',
     isPremiumMember: true,
-    rating: 4,
+    rating: 5,
     yearsTogether: 12,
   },
 ];
