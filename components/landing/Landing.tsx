@@ -148,7 +148,7 @@ export default function Landing() {
       {/* Testimonials Section */}
       <section className="py-12 sm:py-16 md:py-20">
         <div className="mb-8 sm:mb-12 md:mb-16">
-          <h2 className="mb-6 text-center text-2xl font-semibold text-slate-700 text-shadow-md sm:mb-8 sm:text-3xl md:text-4xl">
+          <h2 className="mb-6 text-center text-3xl font-semibold text-slate-700 text-shadow-md sm:mb-8 sm:text-4xl md:text-5xl">
             Couples Are <span className="text-primary">Loving </span>It
           </h2>
 
@@ -172,7 +172,7 @@ export default function Landing() {
       {/* Pricing Section */}
       <section className="py-12 sm:py-16 md:py-20">
         <div className="mb-8 sm:mb-12 md:mb-16">
-          <h2 className="mb-4 text-center text-2xl font-semibold text-slate-700 text-shadow-md sm:mb-6 sm:text-3xl md:text-4xl">
+          <h2 className="mb-4 text-center text-3xl font-semibold text-slate-700 text-shadow-md sm:mb-6 sm:text-4xl md:text-5xl">
             Simple Pricing
           </h2>
           <p className="text-center text-slate-500 sm:text-lg">
