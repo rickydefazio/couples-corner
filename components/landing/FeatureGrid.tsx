@@ -18,7 +18,7 @@ export default function FeatureGrid() {
           subtitle: 'Fresh ideas, delivered automatically',
           description:
             'Get a curated date idea every month that sparks excitement and eliminates decision fatigue.',
-          badge: 'Free Forever',
+          badge: null,
         },
         {
           icon: <Clock className="h-10 w-10 text-green-500" />,
@@ -26,7 +26,7 @@ export default function FeatureGrid() {
           subtitle: 'Celebrate every day together',
           description:
             'Watch your love story unfold with a beautiful counter that celebrates your journey and upcoming milestones.',
-          badge: 'Free Forever',
+          badge: null,
         },
         {
           icon: <MapPlus className="h-10 w-10 text-yellow-500" />,

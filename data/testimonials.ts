@@ -53,6 +53,6 @@ export const testimonials: Testimonial[] = [
     author: 'Brad & Meredith',
     isPremiumMember: true,
     rating: 5,
-    yearsTogether: 12,
+    yearsTogether: 10,
   },
 ];

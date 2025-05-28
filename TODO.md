@@ -5,8 +5,7 @@
 Every task should be simple enough to implement in 1-2 hours and it should be clear when it's DONE.
 
 ## ⚡️ Up Next
-- Final touches on Feature Grid
-- Improve Pricing component (content and UI)
+- Add FAQ's to landing page that emphasize things I want user's to know (e.g., how feedback will be incorporated, future plans, loyalty discounts, etc..)
 
 
 ## 🎯 Features
@@ -17,6 +16,7 @@ Every task should be simple enough to implement in 1-2 hours and it should be cl
 - As an owner, I want to see how user's are interacting with my app
 - As an owner, I want to send monthly moments to users
 - As a user, I want to customize the quote/message on my relationship card
+- As a user, I want to know what Couples Corner's mission is
 
 
 ## ⚙️ Tasks
