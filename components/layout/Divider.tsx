@@ -14,17 +14,17 @@ export default function Divider() {
         aria-hidden="true"
         className="absolute inset-0 flex items-center justify-center"
       >
-        <div className="border-primary-lighter w-11/12 border-t" />
+        <div className="w-11/12 border-t border-slate-700" />
       </div>
       <div className="relative flex justify-center">
-        <span className="border-primary-lighter rounded-full border-1 bg-white p-2">
+        <span className="rounded-full border-1 border-slate-700/50 bg-slate-700 p-1">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             width="24"
             height="24"
             aria-hidden="true"
-            className="text-red-500"
+            className="text-primary"
           >
             <defs>
               <linearGradient

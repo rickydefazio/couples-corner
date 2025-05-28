@@ -84,12 +84,6 @@ export default function PricingTierCard({
         >
           {price}
         </span>
-
-        {isPremium && (
-          <p className="mt-1 text-xs text-black italic opacity-75">
-            Less than the cost of a movie date
-          </p>
-        )}
       </motion.div>
       <motion.p
         initial={{ opacity: 0 }}
