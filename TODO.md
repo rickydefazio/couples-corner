@@ -5,7 +5,8 @@
 Every task should be simple enough to implement in 1-2 hours and it should be clear when it's DONE.
 
 ## ⚡️ Up Next
-
+- Write component rendering tests for landing page, and featured page
+- Add a completion button with a modal for indicating the completed moment, allowing for rating and feedback
 
 
 ## 🎯 Features
@@ -25,7 +26,7 @@ Every task should be simple enough to implement in 1-2 hours and it should be cl
 - Setup Posthog or Google Analytics tracking
 - Enable and configure newsletter integration
 - Write automated tests for core business logic
-- Write component rendering tests
+
 - Write user interaction tests
 - Create content for browse page
 - Verify all navigation links work correctly
