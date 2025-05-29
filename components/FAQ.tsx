@@ -1,5 +1,6 @@
 'use client';
 
+import { MessageCircleQuestion } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 
@@ -31,13 +32,14 @@ export default function FAQ() {
       transition={{ duration: 0.5 }}
     >
       <motion.h2
-        className="mb-6 text-center text-3xl text-shadow-md sm:text-4xl"
+        className="mb-6 flex items-center justify-center text-center text-3xl text-shadow-md sm:text-4xl"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, amount: 0.5 }}
         transition={{ delay: 0.2, duration: 0.4 }}
       >
-        Frequently Asked Questions
+        Frequently Asked
+        <MessageCircleQuestion className="text-primary ml-2 h-8 w-8 sm:h-10 sm:w-10" />
       </motion.h2>
 
       {faqItems.map((faq, index) => (
