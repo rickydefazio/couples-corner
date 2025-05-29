@@ -1,5 +1,6 @@
 'use client';
 
+import FAQ from '@/components/FAQ';
 import FeatureGrid from '@/components/landing/FeatureGrid';
 import Hero from '@/components/landing/Hero';
 import LandingCTA from '@/components/landing/LandingCTA';
@@ -134,7 +135,7 @@ export default function Landing() {
                   </p>
                   <p className="mt-6 flex items-baseline justify-center gap-x-2">
                     <span className="text-5xl font-semibold tracking-tight text-gray-900">
-                      $19.99
+                      $27
                     </span>
                     <span className="text-sm/6 font-semibold tracking-wide text-gray-600">
                       USD
@@ -156,6 +157,8 @@ export default function Landing() {
       <Divider />
 
       <LandingCTA />
+
+      <FAQ />
     </>
   );
 }

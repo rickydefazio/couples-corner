@@ -52,7 +52,7 @@ export default function LandingCTA() {
                 href="/sign-up"
                 className="bg-primary hover:bg-primary-dark group flex items-center justify-center gap-2 rounded-full px-6 py-3 font-bold text-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl active:scale-95"
               >
-                Create Your Free Account
+                Create Your Account
                 <motion.span
                   animate={{ x: [0, 5, 0] }}
                   transition={{

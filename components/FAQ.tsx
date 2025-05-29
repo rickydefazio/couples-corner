@@ -6,27 +6,9 @@ import { useState } from 'react';
 export default function FAQ() {
   const faqItems = [
     {
-      question: 'Do you offer any discounts?',
-      answer:
-        'Yes! We currently offer a 30% discount for the first year of our Premium subscription. This is automatically applied at checkout.',
-    },
-    {
-      question: 'How do I switch between Free and Premium?',
-      answer:
-        'You can upgrade or downgrade at any time from your account settings page, or by resubscribing to the plan you want from the pricing page.',
-    },
-    {
-      question: 'What payment methods do you accept?',
-      answer: 'We accept all major credit cards, PayPal, and Apple Pay.',
-    },
-    {
       question: 'Can we use this on our mobile devices?',
       answer:
         'Yes! We are fully responsive and work on all devices (including mobile).',
-    },
-    {
-      question: 'Can I cancel my subscription at any time?',
-      answer: 'Yes! You can cancel your Premium subscription at any time.',
     },
   ];
 
@@ -49,7 +31,7 @@ export default function FAQ() {
       transition={{ duration: 0.5 }}
     >
       <motion.h2
-        className="font-primary text-primary mb-6 text-center text-3xl text-shadow-md sm:text-4xl"
+        className="mb-6 text-center text-3xl text-shadow-md sm:text-4xl"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, amount: 0.5 }}

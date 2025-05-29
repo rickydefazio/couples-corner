@@ -25,7 +25,7 @@ export default function MomentCard({ moment }: MomentCardProps) {
             Monthly Moment
           </h2>
 
-          <div className="mx-auto max-w-md transform rounded-xl border border-rose-100 bg-white p-6 shadow-md transition-all hover:shadow-lg sm:p-8 sm:shadow-xl sm:hover:shadow-2xl lg:mx-0 lg:ml-auto lg:p-10">
+          <div className="mx-auto max-w-md transform rounded-xl border border-rose-100 bg-white p-6 shadow-md transition-all hover:shadow-lg sm:p-8 sm:shadow-lg sm:hover:shadow-xl lg:mx-0 lg:ml-auto lg:p-10">
             <Image
               src="/picnic.png"
               alt="Monthly Moment"
