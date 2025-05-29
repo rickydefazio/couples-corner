@@ -1,83 +1,157 @@
-import { motion } from 'motion/react';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
+import { ChevronDown, MessageCircle, Sparkles } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useState } from 'react';
 
 export default function DiscussionPrompts({
   discussionPrompts,
 }: {
   discussionPrompts: string[];
 }) {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
     <motion.div
-      className="rounded-lg bg-slate-50 p-4 sm:p-6"
+      className="relative overflow-hidden rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-900/90 to-emerald-800/90 shadow-lg"
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: '-100px' }}
+      viewport={{ once: true }}
       variants={{
-        hidden: { opacity: 0, y: 30 },
+        hidden: { opacity: 0, y: 20 },
         visible: {
           opacity: 1,
           y: 0,
           transition: {
-            duration: 0.5,
+            duration: 0.4,
             when: 'beforeChildren',
           },
         },
       }}
     >
-      <motion.h2
-        className="font-primary text-primary mb-4 text-2xl tracking-wide"
-        variants={{
-          hidden: { opacity: 0, y: 10 },
-          visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
-        }}
-      >
-        Discussion Prompts
-      </motion.h2>
-      <motion.ul
-        className="space-y-3"
-        variants={{
-          hidden: { opacity: 0 },
-          visible: {
-            opacity: 1,
-            transition: { staggerChildren: 0.15, delayChildren: 0.2 },
-          },
-        }}
-      >
-        {discussionPrompts.map((prompt, index) => (
-          <motion.li
-            key={index}
-            className="border-primary rounded-lg border-l-4 bg-white p-5 shadow-md hover:shadow-lg"
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: {
-                  duration: 0.4,
-                  type: 'spring',
-                  stiffness: 70,
-                },
-              },
-            }}
-            whileHover={{
-              scale: 1.02,
-              transition: { duration: 0.2 },
-            }}
+      <Collapsible open={isOpen} onOpenChange={setIsOpen}>
+        {/* Header */}
+        <CollapsibleTrigger asChild>
+          <motion.div
+            className="w-full cursor-pointer p-3 sm:p-4"
+            whileHover={{ scale: 1.01 }}
+            transition={{ duration: 0.2 }}
           >
-            <motion.p
-              className="leading-relaxed text-slate-700 italic"
-              variants={{
-                hidden: { opacity: 0 },
-                visible: {
-                  opacity: 1,
-                  transition: { delay: 0.1, duration: 0.3 },
-                },
-              }}
-            >
-              &quot;{prompt}&quot;
-            </motion.p>
-          </motion.li>
-        ))}
-      </motion.ul>
+            <div className="flex flex-col space-y-2 sm:flex-row sm:items-center sm:justify-between sm:space-y-0">
+              <div className="flex items-center gap-3">
+                <div className="from-coral-400 via-peach-500 shadow-coral-500/20 flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br to-teal-500 shadow-md sm:h-10 sm:w-10">
+                  <MessageCircle
+                    className="h-4 w-4 text-white sm:h-5 sm:w-5"
+                    fill="currentColor"
+                  />
+                </div>
+                <div>
+                  <motion.h3
+                    className="font-medium text-teal-100"
+                    variants={{
+                      hidden: { opacity: 0, y: 10 },
+                      visible: {
+                        opacity: 1,
+                        y: 0,
+                        transition: { duration: 0.3 },
+                      },
+                    }}
+                  >
+                    Discussion Prompts
+                  </motion.h3>
+                  <motion.p
+                    className="text-xs text-teal-200/80 sm:text-sm"
+                    variants={{
+                      hidden: { opacity: 0, y: 10 },
+                      visible: {
+                        opacity: 1,
+                        y: 0,
+                        transition: { duration: 0.3 },
+                      },
+                    }}
+                  >
+                    Deepen your connection after the experience
+                  </motion.p>
+                </div>
+              </div>
+              <div className="mt-2 flex items-center justify-between gap-2 sm:mt-0 sm:justify-end">
+                <motion.div
+                  className="flex items-center rounded-full bg-teal-800/50 px-2 py-1 sm:px-3"
+                  variants={{
+                    hidden: { opacity: 0, y: 10 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.3 },
+                    },
+                  }}
+                >
+                  <Sparkles className="mr-1 h-3 w-3 text-white" />
+                  <span className="text-xs font-medium text-white">
+                    Reflection
+                  </span>
+                </motion.div>
+                <motion.div
+                  className="text-coral-300"
+                  animate={{ rotate: isOpen ? 180 : 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <ChevronDown className="h-5 w-5" />
+                </motion.div>
+              </div>
+            </div>
+          </motion.div>
+        </CollapsibleTrigger>
+
+        {/* Expandable Content */}
+        <AnimatePresence>
+          {isOpen && (
+            <CollapsibleContent forceMount>
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{
+                  height: { duration: 0.3, ease: 'easeInOut' },
+                  opacity: { duration: 0.2, ease: 'easeInOut' },
+                }}
+                className="overflow-hidden"
+              >
+                <div className="space-y-3 px-4 pb-4">
+                  <p className="text-sm leading-relaxed text-teal-100/90">
+                    Use these conversation starters to reflect on your
+                    experience together and strengthen your bond.
+                  </p>
+
+                  <div className="space-y-3">
+                    {discussionPrompts.map((prompt, index) => (
+                      <motion.div
+                        key={index}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -10 }}
+                        transition={{ delay: index * 0.1, duration: 0.3 }}
+                        className="rounded-lg border border-teal-500/30 bg-teal-900/40 p-3 backdrop-blur-sm"
+                        whileHover={{
+                          scale: 1.02,
+                          transition: { duration: 0.2 },
+                        }}
+                      >
+                        <p className="text-sm leading-relaxed text-teal-200/90 italic">
+                          &quot;{prompt}&quot;
+                        </p>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            </CollapsibleContent>
+          )}
+        </AnimatePresence>
+      </Collapsible>
     </motion.div>
   );
 }

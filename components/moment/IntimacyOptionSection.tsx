@@ -94,9 +94,9 @@ export default function IntimacyOptionSection({
                     },
                   }}
                 >
-                  <Sparkles className="mr-1 h-3 w-3 text-pink-300" />
-                  <span className="text-xs font-medium text-pink-200">
-                    After Dark
+                  <Sparkles className="mr-1 h-3 w-3 text-white" />
+                  <span className="text-xs font-medium text-white">
+                    Romance
                   </span>
                 </motion.div>
                 <motion.div

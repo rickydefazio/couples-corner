@@ -1,5 +1,6 @@
 'use client';
 
+import DiscussionPrompts from '@/components/moment/DiscussionPrompts';
 import InstructionsSection from '@/components/moment/InstructionsSection';
 import IntimacyOptionSection from '@/components/moment/IntimacyOptionSection';
 import { MomentType } from '@/data/coreCollection';
@@ -12,7 +13,14 @@ interface MomentProps {
 }
 
 export default function Moment({ moment }: MomentProps) {
-  const { title, tags, image, instructions, intimacyOption } = moment;
+  const {
+    title,
+    tags,
+    image,
+    instructions,
+    intimacyOption,
+    discussionPrompts,
+  } = moment;
   const pathname = usePathname();
 
   useConfettiFireworks(pathname === '/featured');
@@ -26,7 +34,10 @@ export default function Moment({ moment }: MomentProps) {
           <InstructionsSection instructions={instructions} />
         </div>
 
-        <IntimacyOptionSection intimacyOption={intimacyOption} />
+        <div className="space-y-2">
+          <IntimacyOptionSection intimacyOption={intimacyOption} />
+          <DiscussionPrompts discussionPrompts={discussionPrompts} />
+        </div>
       </div>
     </div>
   );

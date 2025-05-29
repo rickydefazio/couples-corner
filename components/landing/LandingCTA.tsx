@@ -14,7 +14,7 @@ export default function LandingCTA() {
       className="relative overflow-hidden px-2 py-8 sm:py-12 md:py-16"
     >
       <div className="relative mx-auto max-w-5xl">
-        <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-8 shadow-2xl sm:p-12 md:p-16">
+        <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-8 shadow-xl sm:p-12 md:p-16">
           <div className="text-center">
             <motion.h2
               initial={{ opacity: 0, y: 10 }}
