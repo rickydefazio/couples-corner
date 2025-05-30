@@ -1,5 +1,11 @@
 import { clsx, type ClassValue } from 'clsx';
-import { differenceInDays, isBefore } from 'date-fns';
+import {
+  addMonths,
+  differenceInDays,
+  isBefore,
+  startOfMonth,
+  startOfToday,
+} from 'date-fns';
 import { twMerge } from 'tailwind-merge';
 
 export function cn(...inputs: ClassValue[]) {
@@ -33,12 +39,11 @@ export const getDaysUntilNextAnniversary = (
   return differenceInDays(nextAnniversary, today);
 };
 
-export const getDaysUntilNextMonth = () => {
-  const today = new Date();
-  const firstOfNextMonth = new Date(
-    today.getFullYear(),
-    today.getMonth() + 1,
-    1
-  );
-  return differenceInDays(firstOfNextMonth, today);
+// TODO: This should be standardized to use the same timezone as the server hosting the app (America/New_York)
+export const daysUntilNextFeaturedMoment = () => {
+  const today = startOfToday();
+  const nextMonth = addMonths(today, 1);
+  const startOfNextMonth = startOfMonth(nextMonth);
+
+  return differenceInDays(startOfNextMonth, today);
 };

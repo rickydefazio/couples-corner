@@ -1,11 +1,18 @@
 'use client';
 
-import { getDaysUntilNextMonth } from '@/lib/utils';
 import { Zap } from 'lucide-react';
 import { motion } from 'motion/react';
 
-export default function UrgencyBadge() {
-  const daysUntilNextMonth = getDaysUntilNextMonth();
+export default function UrgencyBadge({
+  daysRemaining,
+}: {
+  daysRemaining: number;
+}) {
+  const renderTimeRemaining = () => {
+    if (daysRemaining > 1) return `${daysRemaining} Days Left`;
+
+    return `< 24 Hours Left`;
+  };
 
   return (
     <motion.div
@@ -15,13 +22,14 @@ export default function UrgencyBadge() {
       className="flex w-fit items-center justify-center rounded-full font-semibold text-cyan-700"
     >
       <span className="flex items-center justify-center">
-        <Zap className="mr-2 h-4 w-4" fill="currentColor" />
+        <Zap
+          aria-label="Zap"
+          role="img"
+          className="mr-2 h-4 w-4"
+          fill="currentColor"
+        />
       </span>
-      <span className="text-sm sm:text-base">
-        {daysUntilNextMonth > 1
-          ? `${daysUntilNextMonth} Days Left`
-          : '1 Day Left'}
-      </span>
+      <span className="text-sm sm:text-base">{renderTimeRemaining()}</span>
     </motion.div>
   );
 }

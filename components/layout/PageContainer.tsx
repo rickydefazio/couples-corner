@@ -10,7 +10,7 @@ export default function PageContainer({
   return (
     <div
       className={cn(
-        'container mx-auto max-w-7xl overflow-hidden p-4 sm:p-6 md:p-8 lg:p-10 xl:p-12',
+        'container mx-auto max-w-7xl overflow-hidden p-4 sm:px-6 md:px-8 lg:px-10 xl:px-12',
         className
       )}
     >

@@ -1,11 +1,12 @@
 # TODO
 
-**Remember: Done is better than perfect!**
+**Done is better than perfect!**
 
-Every task should be simple enough to implement in 1-2 hours and it should be clear when it's DONE.
+Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Up Next
-- Write component rendering tests for landing page, and featured page
+- daysUntilNextFeaturedMoment should be standardized to show the same time remaining for all users (regardless of timezone specific)
+- Unit test daysUntilNextFeaturedMoment
 - Add a completion button with a modal for indicating the completed moment, allowing for rating and feedback
 
 
@@ -26,7 +27,6 @@ Every task should be simple enough to implement in 1-2 hours and it should be cl
 - Setup Posthog or Google Analytics tracking
 - Enable and configure newsletter integration
 - Write automated tests for core business logic
-
 - Write user interaction tests
 - Create content for browse page
 - Verify all navigation links work correctly
