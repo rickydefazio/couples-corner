@@ -4,14 +4,12 @@ import { motion } from 'motion/react';
 
 import Logo from '@/components/Logo';
 import MomentCard from '@/components/moment/MomentCard';
+import UrgencyBadge from '@/components/UrgencyBadge';
 import { coreCollection } from '@/data/coreCollection';
-import { getDaysUntilNextMonth } from '@/lib/utils';
-import { ArrowRight, Zap } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 export default function Hero() {
-  const daysUntilNextMonth = getDaysUntilNextMonth();
-
   return (
     <section className="mb-8 overflow-hidden py-16 sm:mb-12">
       {/* Mobile/Tablet: Single column, center-aligned */}
@@ -83,18 +81,8 @@ export default function Hero() {
               </motion.span>
             </Link>
           </motion.div>
-          {/* Urgency Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: 'easeInOut' }}
-            className="flex w-fit items-center justify-center rounded-full font-semibold text-cyan-700"
-          >
-            <span className="flex items-center justify-center">
-              <Zap className="mr-2 h-4 w-4" fill="currentColor" />
-            </span>
-            <span className="text-sm sm:text-base">{`${daysUntilNextMonth} Days Left`}</span>
-          </motion.div>
+
+          <UrgencyBadge />
         </div>
 
         <div className="mx-auto max-w-xs flex-1 [@media(min-width:500px)]:max-w-none">
@@ -174,18 +162,7 @@ export default function Hero() {
                     </Link>
                   </motion.div>
 
-                  {/* Urgency Badge */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, ease: 'easeInOut' }}
-                    className="flex w-fit items-center justify-center rounded-full font-semibold text-cyan-700"
-                  >
-                    <span className="flex items-center justify-center">
-                      <Zap className="mr-2 h-4 w-4" fill="currentColor" />
-                    </span>
-                    <span className="text-sm sm:text-base">{`${daysUntilNextMonth} Days Left`}</span>
-                  </motion.div>
+                  <UrgencyBadge />
                 </div>
               </div>
             </div>
