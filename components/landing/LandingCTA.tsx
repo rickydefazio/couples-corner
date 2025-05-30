@@ -46,7 +46,7 @@ export default function LandingCTA() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.5 }}
               viewport={{ once: true, amount: 0.5 }}
-              className="flex flex-col justify-center space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4"
+              className="mx-auto flex w-fit flex-col justify-center space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4"
             >
               <Link
                 href="/sign-up"
