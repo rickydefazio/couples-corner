@@ -17,13 +17,13 @@ export default function TimeTrackerCard() {
         <div className="relative flex flex-col items-center justify-center p-2">
           <section className="text-center">
             <h1 className="font-love text-5xl leading-tight text-slate-800 drop-shadow-lg text-shadow-lg sm:text-8xl">
-              <AnimatedText text={coupleName} />
+              <AnimatedText text={coupleName ?? 'Time in Love'} />
             </h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.5 }}
-              className="p-2 text-lg text-slate-500 italic sm:text-xl md:max-w-2xl"
+              className="p-2 text-slate-500 italic sm:text-lg md:max-w-2xl md:text-lg"
             >
               <span className="font-bold">A lifetime in love</span> is a
               collection of ordinary days made extraordinary by the person we

@@ -1,14 +1,14 @@
 'use client';
 
 import {
+  addDays,
+  addMonths,
+  addYears,
   differenceInDays,
-  differenceInHours,
-  differenceInMinutes,
   differenceInMonths,
   differenceInSeconds,
   differenceInYears,
   isValid,
-  parseISO,
   startOfDay,
 } from 'date-fns';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -34,12 +34,19 @@ interface TimeData {
   seconds: number;
 }
 
+const parseLocalDate = (dateString: string): Date => {
+  const [year, month, day] = dateString.split('-').map(Number);
+  return new Date(year, month - 1, day);
+};
+
 export function useTimeTracking(relationshipStartDate: string) {
   const [dateData, setDateData] = useState<DateData | null>(null);
   const [timeData, setTimeData] = useState<TimeData | null>(null);
 
   // Parse the date only once and memoize
-  const startDate = useRef<Date>(startOfDay(parseISO(relationshipStartDate)));
+  const startDate = useRef<Date>(
+    startOfDay(parseLocalDate(relationshipStartDate))
+  );
 
   // Store interval references
   const secondsIntervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -48,18 +55,17 @@ export function useTimeTracking(relationshipStartDate: string) {
   // Memoize the date components calculation (years, months, days)
   const updateDateData = useCallback(() => {
     const now = new Date();
+    const start = startDate.current;
 
-    // Get full years difference
-    const years = differenceInYears(now, startDate.current);
+    // Calculate full years
+    const years = differenceInYears(now, start);
 
-    // Get months difference after subtracting years
-    const afterYears = new Date(startDate.current);
-    afterYears.setFullYear(afterYears.getFullYear() + years);
+    // Calculate remaining months after subtracting full years
+    const afterYears = addYears(start, years);
     const months = differenceInMonths(now, afterYears);
 
-    // Get days difference after subtracting years and months
-    const afterMonths = new Date(afterYears);
-    afterMonths.setMonth(afterMonths.getMonth() + months);
+    // Calculate remaining days after subtracting years and months
+    const afterMonths = addMonths(afterYears, months);
     const days = differenceInDays(now, afterMonths);
 
     setDateData({ years, months, days });
@@ -71,22 +77,17 @@ export function useTimeTracking(relationshipStartDate: string) {
     const todayStart = startOfDay(now);
 
     // Direct calculation of hours, minutes, seconds within the current day
-    const hours = differenceInHours(now, todayStart);
-
-    const hoursStart = new Date(now);
-    hoursStart.setMinutes(0, 0, 0);
-    const minutes = differenceInMinutes(now, hoursStart);
-
-    const minutesStart = new Date(now);
-    minutesStart.setSeconds(0, 0);
-    const seconds = differenceInSeconds(now, minutesStart);
+    const totalSeconds = differenceInSeconds(now, todayStart);
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
 
     setTimeData({ hours, minutes, seconds });
   }, []);
 
   useEffect(() => {
     // Parse and set date to start of day when startDateStr changes
-    const parsedDate = parseISO(relationshipStartDate);
+    const parsedDate = parseLocalDate(relationshipStartDate);
 
     // Validate the start date
     if (!isValid(parsedDate)) {
@@ -114,15 +115,13 @@ export function useTimeTracking(relationshipStartDate: string) {
     // Schedule update at midnight for date changes
     const setupMidnightUpdate = () => {
       const now = new Date();
-      const tomorrow = startOfDay(new Date(now));
-      tomorrow.setDate(tomorrow.getDate() + 1);
+      const tomorrow = startOfDay(addDays(now, 1));
 
       const msTillMidnight = tomorrow.getTime() - now.getTime();
 
       midnightTimeoutRef.current = setTimeout(() => {
-        // Update date components at midnight
+        // Update both date and time components at midnight
         updateDateData();
-        // Also update time components
         updateTimeData();
 
         // Recursively setup for the next midnight
