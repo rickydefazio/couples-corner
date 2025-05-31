@@ -1,3 +1,4 @@
+import { TZDate } from '@date-fns/tz';
 import { clsx, type ClassValue } from 'clsx';
 import {
   addMonths,
@@ -5,7 +6,6 @@ import {
   isBefore,
   startOfDay,
   startOfMonth,
-  startOfToday,
 } from 'date-fns';
 import { twMerge } from 'tailwind-merge';
 
@@ -18,6 +18,7 @@ export const parseLocalDate = (dateString: string): Date => {
   return new Date(year, month - 1, day);
 };
 
+// Calculate based on user's local time
 export const getDaysUntilNextAnniversary = (startDate?: string) => {
   if (!startDate) return 0;
 
@@ -48,11 +49,13 @@ export const getDaysUntilNextAnniversary = (startDate?: string) => {
   return differenceInDays(nextAnniversary, today);
 };
 
-// TODO: This should be standardized to use the same timezone as the server hosting the app (America/New_York)
+// All users should see the same time remaining for the featured moment (America/New_York)
 export const daysUntilNextFeaturedMoment = () => {
-  const today = startOfToday();
-  const nextMonth = addMonths(today, 1);
+  const now = new TZDate(new Date(), 'America/New_York');
+
+  const todayInNY = startOfDay(now);
+  const nextMonth = addMonths(todayInNY, 1);
   const startOfNextMonth = startOfMonth(nextMonth);
 
-  return differenceInDays(startOfNextMonth, today);
+  return differenceInDays(startOfNextMonth, todayInNY);
 };

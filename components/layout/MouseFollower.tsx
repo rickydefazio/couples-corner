@@ -131,26 +131,6 @@ export function MouseFollower() {
               />
             </svg>
           </motion.div>
-
-          {/* Pulsing ring for hover state */}
-          <AnimatePresence>
-            {isHovering && (
-              <motion.div
-                className="absolute inset-0 rounded-full border-2 border-pink-300"
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{
-                  scale: [0.8, 1.4, 0.8],
-                  opacity: [0.8, 0.2, 0],
-                }}
-                exit={{ scale: 0.8, opacity: 0 }}
-                transition={{
-                  duration: 1.5,
-                  repeat: Infinity,
-                  ease: 'easeOut',
-                }}
-              />
-            )}
-          </AnimatePresence>
         </div>
       </motion.div>
 
