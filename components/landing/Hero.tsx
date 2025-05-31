@@ -23,9 +23,9 @@ export default function Hero() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="pb-3 md:pb-4"
+            className="pb-4 sm:pb-6"
           >
-            <Logo />
+            <Logo className="w-36" />
           </motion.div>
 
           <motion.h1
@@ -104,9 +104,9 @@ export default function Hero() {
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: 'easeOut' }}
-                className="pb-3 md:pb-4"
+                className="pb-4"
               >
-                <Logo />
+                <Logo className="w-36" />
               </motion.div>
 
               <motion.h1

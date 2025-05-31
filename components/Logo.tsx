@@ -1,8 +1,8 @@
 import Image from 'next/image';
 
 export default function Logo({
-  width = 100,
-  height = 100,
+  width = 150,
+  height = 150,
   className = 'h-auto w-auto',
 }) {
   return (

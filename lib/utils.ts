@@ -49,11 +49,13 @@ export const getDaysUntilNextAnniversary = (startDate?: string) => {
   return differenceInDays(nextAnniversary, today);
 };
 
+export const getDateInNY = (date: Date = new Date()) => {
+  return new TZDate(date, 'America/New_York');
+};
+
 // All users should see the same time remaining for the featured moment (America/New_York)
 export const daysUntilNextFeaturedMoment = () => {
-  const now = new TZDate(new Date(), 'America/New_York');
-
-  const todayInNY = startOfDay(now);
+  const todayInNY = startOfDay(getDateInNY());
   const nextMonth = addMonths(todayInNY, 1);
   const startOfNextMonth = startOfMonth(nextMonth);
 
