@@ -3,6 +3,7 @@ import {
   addMonths,
   differenceInDays,
   isBefore,
+  startOfDay,
   startOfMonth,
   startOfToday,
 } from 'date-fns';
@@ -12,29 +13,37 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export const getDaysUntilNextAnniversary = (
-  startDate: string = new Date().toISOString()
-) => {
-  const today = new Date();
-  const relationshipStartDate = new Date(startDate);
+export const parseLocalDate = (dateString: string): Date => {
+  const [year, month, day] = dateString.split('-').map(Number);
+  return new Date(year, month - 1, day);
+};
 
-  const anniversaryMonth = relationshipStartDate.getMonth();
-  const anniversaryDay = relationshipStartDate.getDate();
+export const getDaysUntilNextAnniversary = (startDate?: string) => {
+  if (!startDate) return 0;
 
-  let nextAnniversary = new Date(
-    today.getFullYear(),
-    anniversaryMonth,
-    anniversaryDay
+  const today = startOfDay(new Date());
+
+  const relationshipStart = parseLocalDate(startDate);
+
+  const currentYear = today.getFullYear();
+  const anniversaryThisYear = startOfDay(
+    new Date(
+      currentYear,
+      relationshipStart.getMonth(),
+      relationshipStart.getDate()
+    )
   );
 
-  // If this year's anniversary has already passed, set to next year
-  if (isBefore(nextAnniversary, today)) {
-    nextAnniversary = new Date(
-      today.getFullYear() + 1,
-      anniversaryMonth,
-      anniversaryDay
-    );
-  }
+  // Determine the next anniversary
+  const nextAnniversary = isBefore(anniversaryThisYear, today)
+    ? startOfDay(
+        new Date(
+          currentYear + 1,
+          relationshipStart.getMonth(),
+          relationshipStart.getDate()
+        )
+      )
+    : anniversaryThisYear;
 
   return differenceInDays(nextAnniversary, today);
 };

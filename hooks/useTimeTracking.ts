@@ -1,5 +1,6 @@
 'use client';
 
+import { parseLocalDate } from '@/lib/utils';
 import {
   addDays,
   addMonths,
@@ -33,11 +34,6 @@ interface TimeData {
   minutes: number;
   seconds: number;
 }
-
-const parseLocalDate = (dateString: string): Date => {
-  const [year, month, day] = dateString.split('-').map(Number);
-  return new Date(year, month - 1, day);
-};
 
 export function useTimeTracking(relationshipStartDate: string) {
   const [dateData, setDateData] = useState<DateData | null>(null);
