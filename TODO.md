@@ -5,9 +5,9 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Up Next
-- daysUntilNextFeaturedMoment should be standardized to show the same time remaining for all users (regardless of timezone specific)
+- Anniversary calculations should be in local time, and feature moment should be in UTC but standardized on EST
 - Unit test utils file
-- Add a completion button with a modal for indicating the completed moment, allowing for rating and feedback
+
 
 
 ## 🎯 Features
@@ -35,6 +35,7 @@ Every task should be simple enough to implement in 1-2 hours
 - Make dashboard quote customizable
 - Create table for storing Moments
 - Create table for storing Moment History
+- Add a completion button with a modal for indicating the completed moment, allowing for rating and feedback
 
 
 ## 🐛 Bugs
