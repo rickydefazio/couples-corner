@@ -6,7 +6,7 @@ Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Up Next
 - daysUntilNextFeaturedMoment should be standardized to show the same time remaining for all users (regardless of timezone specific)
-- Unit test daysUntilNextFeaturedMoment
+- Unit test utils file
 - Add a completion button with a modal for indicating the completed moment, allowing for rating and feedback
 
 
