@@ -4,9 +4,10 @@
 
 Every task should be simple enough to implement in 1-2 hours
 
-## ⚡️ Up Next
-- Anniversary calculations should be in local time, and feature moment should be in UTC but standardized on EST
-- Unit test utils file
+## ⚡️ Current
+- Use V0 to create initial Browse page showing various moments in collection
+- Create simple horizontal card for showing moments in grid
+
 
 
 
