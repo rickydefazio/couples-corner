@@ -95,7 +95,7 @@ export default function DiscussionPrompts({
                   </span>
                 </motion.div>
                 <motion.div
-                  className="text-coral-300"
+                  className="text-white"
                   animate={{ rotate: isOpen ? 180 : 0 }}
                   transition={{ duration: 0.3 }}
                 >
