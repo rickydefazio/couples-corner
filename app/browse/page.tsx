@@ -71,8 +71,8 @@ function MomentCollectionPage() {
     <div className="min-h-screen p-6">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 space-y-4">
-          <h1 className="text-primary font-primary text-4xl font-bold sm:text-5xl">
-            Browse Core Collection
+          <h1 className="text-primary font-primary text-4xl font-bold tracking-wider sm:text-5xl">
+            Core Collection
           </h1>
           <p className="text-lg text-slate-600">
             Find the perfect moment for you and your partner
@@ -315,19 +315,19 @@ function MomentCollectionPage() {
           </div>
         </div>
 
-        {/* Activity Grid */}
+        {/* Moment Grid */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {filteredMoments.map((activity) => (
+          {filteredMoments.map((moment) => (
             <Card
-              key={activity.id}
+              key={moment.id}
               className="group border-primary cursor-pointer gap-0 overflow-hidden bg-white p-0 transition-all duration-300 hover:shadow-xl"
             >
               <CardContent className="relative p-0">
                 {/* Image Section with Title Overlay */}
                 <div className="relative h-48 overflow-hidden">
                   <Image
-                    src={activity.image || '/placeholder.svg'}
-                    alt={activity.title}
+                    src={moment.image || '/placeholder.svg'}
+                    alt={moment.title}
                     fill
                     className="object-cover transition-transform duration-300 group-hover:scale-110"
                   />
@@ -335,17 +335,17 @@ function MomentCollectionPage() {
                   {/* Title Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                   <div className="absolute right-0 bottom-0 left-0 p-3">
-                    <h3 className="font-glory text-2xl font-bold text-white drop-shadow-lg transition-colors group-hover:text-white/90 sm:text-3xl">
-                      {activity.title}
+                    <h3 className="font-glory text-2xl font-bold text-white drop-shadow-lg transition-colors group-hover:text-white/90">
+                      {moment.title}
                     </h3>
                   </div>
                 </div>
 
                 {/* Content Section with Tags and Description */}
-                <div className="p-4">
+                <div className="bg-white p-4">
                   {/* Tags */}
                   <div className="mb-3 flex flex-wrap gap-2">
-                    {activity.tags.map((tag, index) => (
+                    {moment.tags.map((tag, index) => (
                       <div
                         key={index}
                         className="flex items-center rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600"
@@ -358,7 +358,7 @@ function MomentCollectionPage() {
 
                   {/* Description */}
                   <p className="line-clamp-3 text-sm leading-relaxed text-slate-700">
-                    {activity.description}
+                    {moment.description}
                   </p>
                 </div>
 
