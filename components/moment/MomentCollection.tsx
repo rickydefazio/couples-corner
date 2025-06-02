@@ -100,7 +100,7 @@ export default function MomentCollection() {
         <div
           className={`mb-8 overflow-hidden transition-all duration-300 ease-out ${
             isFiltersExpanded
-              ? 'max-h-96 opacity-100'
+              ? 'max-h-none opacity-100'
               : 'max-h-0 opacity-0 lg:max-h-none lg:opacity-100'
           }`}
         >
@@ -155,7 +155,7 @@ export default function MomentCollection() {
                   <label className="font-semibold text-slate-700">Budget</label>
                 </div>
                 <Select value={budgetFilter} onValueChange={setBudgetFilter}>
-                  <SelectTrigger className="focus:border-primary focus:ring-primary/20 h-12 border-slate-200 bg-white/80 transition-all duration-200 hover:border-slate-300 hover:bg-white hover:shadow-sm focus:ring-2">
+                  <SelectTrigger className="focus:border-primary focus:ring-primary/20 h-12 w-38 border-slate-200 bg-white/80 transition-all duration-200 hover:border-slate-300 hover:bg-white hover:shadow-sm focus:ring-2">
                     <SelectValue placeholder="Any Budget" />
                   </SelectTrigger>
                   <SelectContent>
@@ -182,7 +182,7 @@ export default function MomentCollection() {
                   value={durationFilter}
                   onValueChange={setDurationFilter}
                 >
-                  <SelectTrigger className="focus:border-primary focus:ring-primary/20 h-12 border-slate-200 bg-white/80 transition-all duration-200 hover:border-slate-300 hover:bg-white hover:shadow-sm focus:ring-2">
+                  <SelectTrigger className="focus:border-primary focus:ring-primary/20 h-12 w-38 border-slate-200 bg-white/80 transition-all duration-200 hover:border-slate-300 hover:bg-white hover:shadow-sm focus:ring-2">
                     <SelectValue placeholder="Any Duration" />
                   </SelectTrigger>
                   <SelectContent>
@@ -210,7 +210,7 @@ export default function MomentCollection() {
                   value={locationFilter}
                   onValueChange={setLocationFilter}
                 >
-                  <SelectTrigger className="focus:border-primary focus:ring-primary/20 h-12 border-slate-200 bg-white/80 transition-all duration-200 hover:border-slate-300 hover:bg-white hover:shadow-sm focus:ring-2">
+                  <SelectTrigger className="focus:border-primary focus:ring-primary/20 h-12 w-38 border-slate-200 bg-white/80 transition-all duration-200 hover:border-slate-300 hover:bg-white hover:shadow-sm focus:ring-2">
                     <SelectValue placeholder="Any Location" />
                   </SelectTrigger>
                   <SelectContent>
@@ -232,7 +232,7 @@ export default function MomentCollection() {
                   </label>
                 </div>
                 <Select value={timeFilter} onValueChange={setTimeFilter}>
-                  <SelectTrigger className="focus:border-primary focus:ring-primary/20 h-12 border-slate-200 bg-white/80 transition-all duration-200 hover:border-slate-300 hover:bg-white hover:shadow-sm focus:ring-2">
+                  <SelectTrigger className="focus:border-primary focus:ring-primary/20 h-12 w-38 border-slate-200 bg-white/80 transition-all duration-200 hover:border-slate-300 hover:bg-white hover:shadow-sm focus:ring-2">
                     <SelectValue placeholder="Any Time" />
                   </SelectTrigger>
                   <SelectContent>

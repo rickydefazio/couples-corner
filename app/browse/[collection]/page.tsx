@@ -32,10 +32,8 @@ export default async function CollectionPage({
   if (collection !== 'core') notFound();
 
   return (
-    <PageContainer>
-      <div className="mx-auto py-12">
-        <MomentCollection />
-      </div>
+    <PageContainer className="py-12">
+      <MomentCollection />
     </PageContainer>
   );
 }
