@@ -54,6 +54,7 @@ Every task should be simple enough to implement in 1-2 hours
 - Increase size of font for headings on landing page
 - Add collection badge to Moment page Hero
 - Collect FAQ's from friends using app
+- Instead of storing tags in the DB, create the tags on the fly given the other data
 
 
 

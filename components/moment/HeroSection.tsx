@@ -3,6 +3,32 @@ import { MomentType } from '@/data/coreCollection';
 import { motion } from 'motion/react';
 import Image from 'next/image';
 
+// Function to get tag border colors based on the label (subtle accent for hero)
+const getTagBorderColors = (label: string) => {
+  // Budget tags
+  if (['Free', 'Low', 'Medium', 'High'].includes(label)) {
+    return 'border-green-300/60';
+  }
+  // Duration tags
+  if (
+    ['1-2 Hours', '2-3 Hours', '3-4 Hours', 'Half Day', 'Full Day'].includes(
+      label
+    )
+  ) {
+    return 'border-blue-300/60';
+  }
+  // Location tags
+  if (['Indoor', 'Outdoor'].includes(label)) {
+    return 'border-purple-300/60';
+  }
+  // Time tags
+  if (['Daytime', 'Nighttime', 'Any Time'].includes(label)) {
+    return 'border-orange-300/60';
+  }
+  // Special glowing border for type tags
+  return 'border-purple-400/80 shadow-lg shadow-purple-500/30';
+};
+
 export default function HeroSection({
   title,
   tags,
@@ -54,7 +80,7 @@ export default function HeroSection({
           {tags.map((tag, index) => (
             <motion.div
               key={index}
-              className="flex items-center rounded-full border border-white/20 bg-white/20 px-3 py-1.5 text-xs text-white backdrop-blur-sm sm:text-sm"
+              className={`flex items-center rounded-full border ${getTagBorderColors(tag.label)} bg-white/20 px-3 py-1.5 text-xs text-white backdrop-blur-sm sm:text-sm`}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.5 + index * 0.1, duration: 0.3 }}

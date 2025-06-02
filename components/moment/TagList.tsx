@@ -1,6 +1,7 @@
 'use client';
 
 import { DynamicIcon } from '@/components/DynamicIcon';
+import { getTagColors } from '@/lib/utils';
 import { motion } from 'motion/react';
 
 interface Tag {
@@ -30,7 +31,7 @@ export default function TagList({ tags }: TagListProps) {
         <motion.div
           variants={tagVariants}
           key={index}
-          className="flex cursor-default items-center gap-1 rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-600"
+          className={`flex cursor-default items-center gap-1 rounded-full px-2 py-1 text-xs ${getTagColors(tag.label)}`}
           whileHover="hover"
           initial="initial"
         >

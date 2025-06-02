@@ -1,6 +1,6 @@
 'use client';
 
-import { DynamicIcon } from '@/components/DynamicIcon';
+import DynamicIcon from '@/components/DynamicIcon';
 import PageContainer from '@/components/layout/PageContainer';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -11,6 +11,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { coreCollection } from '@/data/coreCollection';
+import { getTagColors } from '@/lib/utils';
 import {
   Clock,
   DollarSign,
@@ -341,25 +342,25 @@ function MomentCollectionPage() {
                   </div>
                 </div>
 
-                {/* Content Section with Tags and Description */}
-                <div className="bg-white p-4">
+                {/* Content Section with description */}
+                <div className="space-y-4 bg-white p-4">
+                  {/* Description */}
+                  <p className="line-clamp-5 text-sm leading-relaxed text-slate-700">
+                    {moment.description}
+                  </p>
+
                   {/* Tags */}
-                  <div className="mb-3 flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2">
                     {moment.tags.map((tag, index) => (
                       <div
                         key={index}
-                        className="flex items-center rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600"
+                        className={`flex items-center rounded-full px-2.5 py-1 text-xs ${getTagColors(tag.label)}`}
                       >
                         <DynamicIcon name={tag.iconName} className="h-3 w-3" />
                         <span className="ml-1 font-medium">{tag.label}</span>
                       </div>
                     ))}
                   </div>
-
-                  {/* Description */}
-                  <p className="line-clamp-3 text-sm leading-relaxed text-slate-700">
-                    {moment.description}
-                  </p>
                 </div>
 
                 {/* Hover Overlay */}
