@@ -48,11 +48,23 @@ export default function Landing() {
       {/* Testimonials Section */}
       <section className="py-12 sm:py-16 md:py-20">
         <div className="mb-8 sm:mb-12 md:mb-16">
-          <h2 className="mb-6 text-center text-3xl font-semibold text-slate-700 drop-shadow-md text-shadow-md sm:mb-8 sm:text-4xl md:text-5xl">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="mb-6 text-center text-3xl font-semibold text-slate-700 drop-shadow-md text-shadow-md sm:mb-8 sm:text-4xl md:text-5xl"
+          >
             Couples Are <span className="text-primary">Loving </span>It
-          </h2>
+          </motion.h2>
 
-          <div className="flex items-center justify-center gap-1 sm:text-lg">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="flex items-center justify-center gap-1 sm:text-lg"
+          >
             <div className="flex">
               <StarIcon fill="currentColor" className="text-primary h-4 w-4" />
               <StarIcon fill="currentColor" className="text-primary h-4 w-4" />
@@ -61,7 +73,7 @@ export default function Landing() {
               <StarIcon fill="currentColor" className="text-primary h-4 w-4" />
             </div>
             <p className="text-slate-500">4.9/5 from early users</p>
-          </div>
+          </motion.div>
         </div>
 
         <TestimonialGrid />
