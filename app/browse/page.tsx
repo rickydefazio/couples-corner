@@ -321,7 +321,7 @@ function MomentCollectionPage() {
           {filteredMoments.map((moment) => (
             <Card
               key={moment.id}
-              className="group border-primary cursor-pointer gap-0 overflow-hidden bg-white p-0 transition-all duration-300 hover:shadow-xl"
+              className="group cursor-pointer gap-0 overflow-hidden border-slate-200 bg-white p-0 transition-all duration-300 hover:shadow-xl"
             >
               <CardContent className="relative p-0">
                 {/* Image Section with Title Overlay */}
@@ -335,7 +335,7 @@ function MomentCollectionPage() {
 
                   {/* Title Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                  <div className="absolute right-0 bottom-0 left-0 p-3">
+                  <div className="absolute right-0 bottom-0 left-0 p-2 px-4">
                     <h3 className="font-glory text-2xl font-bold text-white drop-shadow-lg transition-colors group-hover:text-white/90">
                       {moment.title}
                     </h3>
