@@ -22,6 +22,7 @@ import {
   X,
 } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function MomentCollection() {
   const [budgetFilter, setBudgetFilter] = useState<string>('any');
@@ -308,58 +309,60 @@ export default function MomentCollection() {
         {/* Moment Grid */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {filteredMoments.map((moment) => (
-            <Card
-              key={moment.id}
-              className="group cursor-pointer gap-0 overflow-hidden border-slate-200 bg-white p-0 transition-all duration-300 hover:shadow-xl"
-            >
-              <CardContent className="relative p-0">
-                {/* Image Section with Title Overlay */}
-                <div className="relative h-48 overflow-hidden">
-                  <Image
-                    src={moment.image || '/placeholder.svg'}
-                    alt={moment.title}
-                    fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-110"
-                  />
+            <Link key={moment.id} href={`/browse/core/${moment.id}`}>
+              <Card className="group cursor-pointer gap-0 overflow-hidden border-slate-200 bg-white p-0 transition-all duration-300 hover:shadow-xl">
+                <CardContent className="relative p-0">
+                  {/* Image Section with Title Overlay */}
+                  <div className="relative h-48 overflow-hidden">
+                    <Image
+                      src={moment.image || '/placeholder.svg'}
+                      alt={moment.title}
+                      fill
+                      className="object-cover transition-transform duration-300 group-hover:scale-110"
+                    />
 
-                  {/* Title Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                  <div className="absolute right-0 bottom-0 left-0 p-2 px-4">
-                    <h3 className="font-glory text-2xl font-bold text-white drop-shadow-lg transition-colors group-hover:text-white/90">
-                      {moment.title}
-                    </h3>
+                    {/* Title Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                    <div className="absolute right-0 bottom-0 left-0 p-2 px-4">
+                      <h3 className="font-glory text-2xl font-bold text-white drop-shadow-lg transition-colors group-hover:text-white/90">
+                        {moment.title}
+                      </h3>
+                    </div>
                   </div>
-                </div>
 
-                {/* Content Section with description */}
-                <div className="space-y-4 bg-white p-4">
-                  {/* Description */}
-                  <p className="line-clamp-5 text-sm leading-relaxed text-slate-700">
-                    {moment.description}
-                  </p>
+                  {/* Content Section with description */}
+                  <div className="space-y-4 bg-white p-4">
+                    {/* Description */}
+                    <p className="line-clamp-5 text-sm leading-relaxed text-slate-700">
+                      {moment.description}
+                    </p>
 
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2">
-                    {moment.tags.map((tag, index) => (
-                      <div
-                        key={index}
-                        className={`flex items-center rounded-full px-2.5 py-1 text-xs ${getTagColors(tag.label)}`}
-                      >
-                        <DynamicIcon name={tag.iconName} className="h-3 w-3" />
-                        <span className="ml-1 font-medium">{tag.label}</span>
-                      </div>
-                    ))}
+                    {/* Tags */}
+                    <div className="flex flex-wrap gap-2">
+                      {moment.tags.map((tag, index) => (
+                        <div
+                          key={index}
+                          className={`flex items-center rounded-full px-2.5 py-1 text-xs ${getTagColors(tag.label)}`}
+                        >
+                          <DynamicIcon
+                            name={tag.iconName}
+                            className="h-3 w-3"
+                          />
+                          <span className="ml-1 font-medium">{tag.label}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
 
-                {/* Hover Overlay */}
-                <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
-                  <div className="bg-primary hover:bg-primary-dark scale-95 transform rounded-lg px-8 py-3 text-lg font-semibold text-white shadow-lg transition-transform duration-300 group-hover:scale-100">
-                    View Details
+                  {/* Hover Overlay */}
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+                    <div className="bg-primary hover:bg-primary-dark scale-95 transform rounded-lg px-8 py-3 text-lg font-semibold text-white shadow-lg transition-transform duration-300 group-hover:scale-100">
+                      View Details
+                    </div>
                   </div>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </Link>
           ))}
         </div>
 

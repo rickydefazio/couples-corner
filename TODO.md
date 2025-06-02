@@ -5,9 +5,7 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Current
-- Organize code in Browse page appropriately (keep it simple)
-- Clicking on View Details takes you to that moment's detail page
-- The core collection page should be dynamic (browse/[core]/)
+
 
 
 ## 🎯 Features
