@@ -1,7 +1,7 @@
 'use client';
+import { useMemo, useState } from 'react';
 
 import DynamicIcon from '@/components/DynamicIcon';
-import PageContainer from '@/components/layout/PageContainer';
 import { Card, CardContent } from '@/components/ui/card';
 import {
   Select,
@@ -22,19 +22,8 @@ import {
   X,
 } from 'lucide-react';
 import Image from 'next/image';
-import { useMemo, useState } from 'react';
 
-export default function BrowsePage() {
-  return (
-    <PageContainer>
-      <div className="mx-auto py-12">
-        <MomentCollectionPage />
-      </div>
-    </PageContainer>
-  );
-}
-
-function MomentCollectionPage() {
+export default function MomentCollection() {
   const [budgetFilter, setBudgetFilter] = useState<string>('any');
   const [durationFilter, setDurationFilter] = useState<string>('any');
   const [locationFilter, setLocationFilter] = useState<string>('any');
