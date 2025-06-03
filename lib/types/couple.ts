@@ -2,12 +2,19 @@ import { format } from 'date-fns';
 import { z } from 'zod/v4';
 
 /**
+ * Schema for product access permissions
+ */
+export const ProductAccessSchema = z.object({
+  coreCollection: z.boolean().default(false),
+});
+
+/**
  * Database schema (snake_case) - mirrors the actual DB structure
  */
 export const DatabaseCoupleSchema = z.object({
   id: z.uuid().default(''),
   relationship_start_date: z.string().default(format(new Date(), 'yyyy-MM-dd')),
-  product_access: z.unknown().default({ coreCollection: false }),
+  product_access: ProductAccessSchema.default({ coreCollection: false }),
   couple_name: z.string().nullable().default(null),
   current_streak: z.number().int().min(0).default(0),
   longest_streak: z.number().int().min(0).default(0),
@@ -20,7 +27,7 @@ export const DatabaseCoupleSchema = z.object({
 export const ClientCoupleDataSchema = z.object({
   id: z.uuid().default(''),
   relationshipStartDate: z.string().default(format(new Date(), 'yyyy-MM-dd')),
-  productAccess: z.unknown().default({ coreCollection: false }),
+  productAccess: ProductAccessSchema.default({ coreCollection: false }),
   coupleName: z.string().nullable().default(null),
   currentStreak: z.number().int().min(0).default(0),
   longestStreak: z.number().int().min(0).default(0),
@@ -33,7 +40,7 @@ export type CoupleData = z.infer<typeof ClientCoupleDataSchema>;
 /**
  * Transforms database snake_case to client camelCase
  */
-export function transformCoupleData(dbData: DatabaseCoupleData): CoupleData {
+export function transformCoupleData(dbData: DatabaseCoupleData) {
   return {
     id: dbData.id,
     relationshipStartDate: dbData.relationship_start_date,

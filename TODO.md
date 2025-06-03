@@ -38,7 +38,7 @@ Every task should be simple enough to implement in 1-2 hours
 
 
 ## 🐛 Bugs
-
+- When user onboards and is redirected to the dashboard, the year, month, day is wrong because the ref is storing the default date and not the correct date. It's fixed on reload.
 
 
 ## ✨ Improvements

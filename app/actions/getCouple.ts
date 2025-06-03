@@ -1,11 +1,7 @@
 'use server';
 
 import { createServerSupabaseClient } from '@/lib/supabase/server';
-import {
-  CoupleData,
-  DatabaseCoupleSchema,
-  transformCoupleData,
-} from '@/lib/types/couple';
+import { DatabaseCoupleSchema, transformCoupleData } from '@/lib/types/couple';
 import { auth } from '@clerk/nextjs/server';
 
 const REQUESTED_COUPLE_FIELDS =
@@ -15,7 +11,7 @@ const REQUESTED_COUPLE_FIELDS =
  * Fetches and validates couple data for the authenticated user
  * @returns Validated couple data in camelCase or null if not found/error
  */
-export async function getCouple(): Promise<CoupleData | null> {
+export async function getCouple() {
   const { userId, sessionClaims } = await auth();
 
   if (!userId) return null;
