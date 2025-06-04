@@ -3,7 +3,6 @@
 import { safeSubscribeToKit } from '@/lib/kit/safeSubscribeToKit';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { auth, clerkClient } from '@clerk/nextjs/server';
-import { revalidatePath } from 'next/cache';
 import { FormState, onboardingSchema } from '../onboarding/schema';
 
 export async function completeOnboarding(
@@ -97,9 +96,6 @@ export async function completeOnboarding(
         onboardingComplete: true,
       },
     });
-
-    // Revalidate cache at root level to ensure the couple data is updated
-    revalidatePath('/', 'layout');
 
     return {
       success: true,
