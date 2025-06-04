@@ -110,8 +110,7 @@ export default function Landing() {
                 Core Collection Access
               </h3>
               <p className="mt-6 text-base/7 text-slate-600">
-                For couples ready to escape the routine and rediscover how fun
-                dating can be
+                For couples who want to choose their own adventure
               </p>
               <div className="mt-10 flex items-center gap-x-4">
                 <h4 className="text-primary flex-none text-sm/6 font-semibold">
@@ -147,7 +146,7 @@ export default function Landing() {
                   </p>
                   <p className="mt-6 flex items-baseline justify-center gap-x-2">
                     <span className="text-5xl font-semibold tracking-tight text-gray-900">
-                      $27
+                      $19.99
                     </span>
                     <span className="text-sm/6 font-semibold tracking-wide text-gray-600">
                       USD

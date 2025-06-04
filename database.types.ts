@@ -15,10 +15,10 @@ export type Database = {
           couple_name: string | null
           created_at: string
           current_streak: number
+          has_core_collection: boolean
           id: string
           last_completed_at: string | null
           longest_streak: number
-          product_access: Json
           purchase_date: string | null
           relationship_start_date: string
         }
@@ -27,10 +27,10 @@ export type Database = {
           couple_name?: string | null
           created_at?: string
           current_streak?: number
+          has_core_collection?: boolean
           id?: string
           last_completed_at?: string | null
           longest_streak?: number
-          product_access?: Json
           purchase_date?: string | null
           relationship_start_date: string
         }
@@ -39,10 +39,10 @@ export type Database = {
           couple_name?: string | null
           created_at?: string
           current_streak?: number
+          has_core_collection?: boolean
           id?: string
           last_completed_at?: string | null
           longest_streak?: number
-          product_access?: Json
           purchase_date?: string | null
           relationship_start_date?: string
         }

@@ -19,9 +19,7 @@ export const parseLocalDate = (dateString: string): Date => {
 };
 
 // Calculate based on user's local time
-export const getDaysUntilNextAnniversary = (startDate?: string) => {
-  if (!startDate) return 0;
-
+export const getDaysUntilNextAnniversary = (startDate: string) => {
   const today = startOfDay(new Date());
 
   const relationshipStart = parseLocalDate(startDate);

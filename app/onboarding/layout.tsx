@@ -13,8 +13,9 @@ export default async function OnboardingLayout({
 }) {
   const { sessionClaims } = await auth();
 
-  if (sessionClaims?.metadata?.onboardingComplete === true)
+  if (sessionClaims?.metadata?.onboardingComplete === true) {
     redirect('/dashboard');
+  }
 
   return <>{children}</>;
 }

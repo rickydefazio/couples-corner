@@ -5,6 +5,7 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Current
+- Fix bug where user redirected to dashboard without the right year/month/day
 - Browse / Core Collection Page / Individual Moment Pages should NOT be accessible to users who haven't paid
 - Nav Links to Browse page should still be in the protected styling if a user hasn't paid
 
@@ -38,7 +39,7 @@ Every task should be simple enough to implement in 1-2 hours
 
 
 ## 🐛 Bugs
-- When user onboards and is redirected to the dashboard, the year, month, day is wrong because the ref is storing the default date and not the correct date. It's fixed on reload.
+- When user onboards and is redirected to the dashboard, the year, month, day is wrong because the ref is storing the default date and not the correct date. It's fixed on reload. Solution is going to be to NOT provide defaults when context isn't ready.
 
 
 ## ✨ Improvements
