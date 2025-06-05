@@ -21,7 +21,6 @@ Every task should be simple enough to implement in 1-2 hours
 
 
 ## ⚙️ Tasks
-- Implement dynamic filtering for featured moments page
 - Create Browse page layout and components
 - Setup Posthog or Google Analytics tracking
 - Enable and configure newsletter integration
@@ -53,7 +52,6 @@ Every task should be simple enough to implement in 1-2 hours
 - Add collection badge to Moment page Hero
 - Collect FAQ's from friends using app
 - Instead of storing tags in the DB, create the tags on the fly given the other data
-
 
 
 ## 📋 Backlog

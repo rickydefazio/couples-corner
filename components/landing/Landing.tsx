@@ -120,7 +120,7 @@ export default function Landing() {
               </div>
               <ul
                 role="list"
-                className="mt-8 grid grid-cols-1 gap-4 text-sm/6 text-gray-600 sm:grid-cols-2 sm:gap-6"
+                className="mt-8 grid grid-cols-1 gap-4 text-sm/6 text-slate-600 sm:grid-cols-2 sm:gap-6"
               >
                 {[
                   '45+ curated adventures',
@@ -139,16 +139,16 @@ export default function Landing() {
               </ul>
             </div>
             <div className="-mt-2 p-2 lg:mt-0 lg:w-full lg:max-w-md lg:shrink-0">
-              <div className="h-full rounded-2xl bg-gray-50 py-10 text-center ring-1 ring-gray-900/5 ring-inset lg:flex lg:flex-col lg:justify-center lg:py-16">
+              <div className="h-full rounded-2xl bg-slate-50 py-10 text-center ring-1 ring-slate-900/5 ring-inset lg:flex lg:flex-col lg:justify-center lg:py-16">
                 <div className="mx-auto max-w-xs px-8">
-                  <p className="text-base font-semibold text-gray-600">
+                  <p className="text-base font-semibold text-slate-600">
                     Pay once, own it forever
                   </p>
                   <p className="mt-6 flex items-baseline justify-center gap-x-2">
-                    <span className="text-5xl font-semibold tracking-tight text-gray-900">
+                    <span className="text-5xl font-semibold tracking-tight text-slate-900">
                       $19.99
                     </span>
-                    <span className="text-sm/6 font-semibold tracking-wide text-gray-600">
+                    <span className="text-sm/6 font-semibold tracking-wide text-slate-600">
                       USD
                     </span>
                   </p>
