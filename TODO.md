@@ -5,7 +5,6 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Current
-- Fix bug where user redirected to dashboard without the right year/month/day
 - Browse / Core Collection Page / Individual Moment Pages should NOT be accessible to users who haven't paid
 - Nav Links to Browse page should still be in the protected styling if a user hasn't paid
 

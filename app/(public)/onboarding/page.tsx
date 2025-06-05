@@ -1,12 +1,12 @@
 'use client';
 
+import { completeOnboarding } from '@/app/actions/completeOnboarding';
 import PageContainer from '@/components/layout/PageContainer';
 import Logo from '@/components/Logo';
 import { useUser } from '@clerk/nextjs';
 import { motion } from 'motion/react';
 import { useRouter } from 'next/navigation';
 import { useActionState, useEffect, useState } from 'react';
-import { completeOnboarding } from '../actions/completeOnboarding';
 import { INITIAL_STATE } from './constants';
 
 export default function OnboardingPage() {

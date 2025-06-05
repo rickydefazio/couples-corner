@@ -12,38 +12,35 @@ export type Database = {
       couples: {
         Row: {
           clerk_id: string
-          couple_name: string | null
+          couple_name: string
           created_at: string
           current_streak: number
           has_core_collection: boolean
           id: string
           last_completed_at: string | null
           longest_streak: number
-          purchase_date: string | null
           relationship_start_date: string
         }
         Insert: {
           clerk_id: string
-          couple_name?: string | null
+          couple_name: string
           created_at?: string
           current_streak?: number
           has_core_collection?: boolean
           id?: string
           last_completed_at?: string | null
           longest_streak?: number
-          purchase_date?: string | null
           relationship_start_date: string
         }
         Update: {
           clerk_id?: string
-          couple_name?: string | null
+          couple_name?: string
           created_at?: string
           current_streak?: number
           has_core_collection?: boolean
           id?: string
           last_completed_at?: string | null
           longest_streak?: number
-          purchase_date?: string | null
           relationship_start_date?: string
         }
         Relationships: []

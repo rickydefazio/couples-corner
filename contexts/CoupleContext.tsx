@@ -1,27 +1,26 @@
 'use client';
 
-import { createContext, ReactNode, useContext } from 'react';
-
 import { ClientCoupleDataSchema, CoupleData } from '@/lib/types/couple';
 import { getDaysUntilNextAnniversary } from '@/lib/utils';
+import { createContext, ReactNode, useContext } from 'react';
 
 type CoupleContextData = CoupleData & {
   daysUntilNextAnniversary: number;
 };
 
-const CoupleContext = createContext<CoupleContextData | null>(null);
+const CoupleContext = createContext<CoupleContextData | undefined>(undefined);
 
 export function CoupleProvider({
   children,
   couple,
 }: {
   children: ReactNode;
-  couple: CoupleData | null;
+  couple: CoupleData;
 }) {
-  const safeCouple = ClientCoupleDataSchema.parse(couple ?? {});
+  const safeCouple = ClientCoupleDataSchema.parse(couple);
 
   const daysUntilNextAnniversary = getDaysUntilNextAnniversary(
-    couple?.relationshipStartDate
+    couple.relationshipStartDate
   );
 
   const contextData = {
@@ -40,7 +39,7 @@ export const useCoupleContext = () => {
   const context = useContext(CoupleContext);
 
   if (!context) {
-    throw new Error('useCouple must be used within a CoupleProvider');
+    throw new Error('useCoupleContext must be used within a CoupleProvider');
   }
 
   return context;
