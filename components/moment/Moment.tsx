@@ -1,5 +1,6 @@
 'use client';
 
+import CompletionSection from '@/components/moment/CompletionSection';
 import DiscussionPrompts from '@/components/moment/DiscussionPrompts';
 import InstructionsSection from '@/components/moment/InstructionsSection';
 import IntimacyOptionSection from '@/components/moment/IntimacyOptionSection';
@@ -38,6 +39,8 @@ export default function Moment({ moment }: MomentProps) {
           <IntimacyOptionSection intimacyOption={intimacyOption} />
           <DiscussionPrompts discussionPrompts={discussionPrompts} />
         </div>
+
+        <CompletionSection />
       </div>
     </div>
   );

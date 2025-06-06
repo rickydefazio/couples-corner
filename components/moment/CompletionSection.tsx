@@ -115,7 +115,7 @@ export default function CompletionSection() {
           {/* Button content */}
           <div className="relative z-10 flex items-center">
             <span className="relative">
-              Capture It
+              We Finished Our Date!
               <motion.span
                 className="absolute -bottom-1 left-0 h-0.5 bg-white/60"
                 initial={{ width: 0 }}

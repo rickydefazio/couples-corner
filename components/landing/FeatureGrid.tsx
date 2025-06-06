@@ -15,7 +15,7 @@ export default function FeatureGrid() {
         {
           icon: <Zap className="h-10 w-10 text-cyan-500" />,
           title: 'Monthly Moments',
-          subtitle: 'Fresh ideas, delivered automatically',
+          subtitle: 'Fresh ideas, every month',
           description:
             'Get a curated date idea every month that sparks excitement and eliminates decision fatigue.',
           badge: null,
