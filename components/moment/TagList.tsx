@@ -1,7 +1,7 @@
 'use client';
 
 import { DynamicIcon } from '@/components/DynamicIcon';
-import { getTagColors } from '@/lib/utils';
+import { getTagColors } from '@/utils';
 import { motion } from 'motion/react';
 
 interface Tag {

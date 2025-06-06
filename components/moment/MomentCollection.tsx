@@ -11,7 +11,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { coreCollection } from '@/data/coreCollection';
-import { getTagColors } from '@/lib/utils';
+import { getTagColors } from '@/utils';
 import {
   Clock,
   DollarSign,

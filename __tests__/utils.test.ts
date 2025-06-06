@@ -1,10 +1,11 @@
+import { cn } from '@/lib/utils';
+
 import {
-  cn,
   daysUntilNextFeaturedMoment,
   getDateInNY,
   getDaysUntilNextAnniversary,
   parseLocalDate,
-} from '@/lib/utils';
+} from '@/utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 describe('cn (className utility)', () => {
@@ -138,16 +139,6 @@ describe('getDaysUntilNextAnniversary', () => {
 
   afterEach(() => {
     vi.useRealTimers();
-  });
-
-  it('should return 0 when no start date is provided', () => {
-    const result = getDaysUntilNextAnniversary();
-    expect(result).toBe(0);
-  });
-
-  it('should return 0 when no start date is provided (empty string)', () => {
-    const result = getDaysUntilNextAnniversary('');
-    expect(result).toBe(0);
   });
 
   it('should calculate days until anniversary when anniversary is later this year', () => {

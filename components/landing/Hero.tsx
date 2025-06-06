@@ -6,7 +6,7 @@ import Logo from '@/components/Logo';
 import MomentCard from '@/components/moment/MomentCard';
 import UrgencyBadge from '@/components/UrgencyBadge';
 import { coreCollection } from '@/data/coreCollection';
-import { daysUntilNextFeaturedMoment } from '@/lib/utils';
+import { daysUntilNextFeaturedMoment } from '@/utils';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useMemo } from 'react';

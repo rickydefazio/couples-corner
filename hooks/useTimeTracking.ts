@@ -1,6 +1,6 @@
 'use client';
 
-import { parseLocalDate } from '@/lib/utils';
+import { parseLocalDate } from '@/utils';
 import {
   addDays,
   addMonths,
