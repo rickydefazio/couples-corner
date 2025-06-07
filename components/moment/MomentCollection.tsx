@@ -10,6 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useCoupleContext } from '@/contexts/CoupleContext';
 import { coreCollection } from '@/data/coreCollection';
 import { getTagColors } from '@/utils';
 import {
@@ -25,6 +26,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 export default function MomentCollection() {
+  const { hasCoreCollection } = useCoupleContext();
+
   const [budgetFilter, setBudgetFilter] = useState<string>('any');
   const [durationFilter, setDurationFilter] = useState<string>('any');
   const [locationFilter, setLocationFilter] = useState<string>('any');
@@ -57,6 +60,111 @@ export default function MomentCollection() {
     setLocationFilter('any');
     setTimeFilter('any');
   };
+
+  // TODO: Refine this
+  if (!hasCoreCollection) {
+    return (
+      <div className="min-h-screen p-6">
+        <div className="mx-auto max-w-4xl">
+          {/* Purchase Prompt Card */}
+          <div className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 via-white to-slate-50/50 p-8 shadow-lg backdrop-blur-sm sm:p-12">
+            <div className="flex flex-col items-center text-center">
+              {/* Icon */}
+              <div className="bg-primary/10 mx-auto mb-6 w-fit rounded-full p-4">
+                <div className="bg-primary/20 rounded-full p-3">
+                  <DollarSign className="text-primary h-8 w-8" />
+                </div>
+              </div>
+
+              {/* Heading */}
+              <h2 className="mb-4 text-2xl font-bold text-slate-800 sm:text-3xl">
+                Unlock the Core Collection
+              </h2>
+
+              {/* Description */}
+              <p className="mb-8 max-w-2xl text-base text-slate-600 sm:text-lg">
+                To view and explore all the amazing moments in our Core
+                Collection, you'll need to purchase the Core Collection Pack.
+                Get access to carefully curated experiences designed to bring
+                you and your partner closer together.
+              </p>
+
+              {/* Features List */}
+              <div className="mx-auto mb-8 max-w-2xl">
+                <div className="grid gap-6 sm:grid-cols-2 sm:gap-8">
+                  <div className="flex items-center gap-4 text-left">
+                    <div className="flex-shrink-0 rounded-full bg-green-100 p-2">
+                      <div className="h-3 w-3 rounded-full bg-green-500"></div>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-slate-800">
+                        45+ Curated Moments
+                      </h3>
+                      <p className="text-sm text-slate-600">
+                        Handpicked experiences for every couple
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-4 text-left">
+                    <div className="flex-shrink-0 rounded-full bg-blue-100 p-2">
+                      <div className="h-3 w-3 rounded-full bg-blue-500"></div>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-slate-800">
+                        All Budget Ranges
+                      </h3>
+                      <p className="text-sm text-slate-600">
+                        From free activities to special splurges
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-4 text-left">
+                    <div className="flex-shrink-0 rounded-full bg-purple-100 p-2">
+                      <div className="h-3 w-3 rounded-full bg-purple-500"></div>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-slate-800">
+                        Detailed Guides
+                      </h3>
+                      <p className="text-sm text-slate-600">
+                        Step-by-step instructions for every moment
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-4 text-left">
+                    <div className="flex-shrink-0 rounded-full bg-orange-100 p-2">
+                      <div className="h-3 w-3 rounded-full bg-orange-500"></div>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-slate-800">
+                        Lifetime Access
+                      </h3>
+                      <p className="text-sm text-slate-600">
+                        Use and revisit moments anytime
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* CTA Button */}
+              <button className="bg-primary hover:bg-primary-dark transform rounded-xl px-8 py-4 text-lg font-semibold text-white shadow-lg transition-all duration-200 hover:scale-105 active:scale-95">
+                Purchase Core Collection Pack
+              </button>
+
+              {/* Additional Info */}
+              <p className="mt-6 text-sm text-slate-500">
+                One-time purchase • Instant access • 30-day money-back guarantee
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen p-6">
@@ -309,6 +417,7 @@ export default function MomentCollection() {
         {/* Moment Grid */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {filteredMoments.map((moment) => (
+            // TODO: Make this dynamic based on the collection
             <Link key={moment.id} href={`/browse/core/${moment.id}`}>
               <Card className="group cursor-pointer gap-0 overflow-hidden border-slate-200 bg-white p-0 transition-all duration-300 hover:shadow-xl">
                 <CardContent className="relative p-0">

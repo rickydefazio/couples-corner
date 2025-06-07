@@ -5,19 +5,19 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Current
-- Browse / Core Collection Page / Individual Moment Pages should NOT be accessible to users who haven't paid
-- Nav Links to Browse page should still be in the protected styling if a user hasn't paid
+- Make collections dynamic
+- Make links out to moments and collections dynamic
+- Protect routing for collections and moments based on dynamic values provided
 
 
 ## 🎯 Features
-- As a couple, I want to see a countdown to our anniversary so I can anticipate and plan for the special day
+- As a couple, I want to to know how long until our anniversary so I can anticipate and plan for the special day
 - As a couple, I want to see how many moments we've captured together so I can feel a sense of our shared history
 - As a couple, I want to mark dates as completed and provide feedback so I can rate our experiences and help improve future suggestions
 - As a couple, I want to sign up for a newsletter so I can receive date ideas and relationship tips
 - As an owner, I want to see how user's are interacting with my app
 - As an owner, I want to send monthly moments to users
 - As a user, I want to customize the quote/message on my relationship card
-- As a user, I want to know what Couples Corner's mission is
 
 
 ## ⚙️ Tasks
@@ -37,18 +37,16 @@ Every task should be simple enough to implement in 1-2 hours
 
 
 ## 🐛 Bugs
-- When user onboards and is redirected to the dashboard, the year, month, day is wrong because the ref is storing the default date and not the correct date. It's fixed on reload. Solution is going to be to NOT provide defaults when context isn't ready.
+-
 
 
 ## ✨ Improvements
 - Standardize copy/messaging throughout app
 - Establish consistent color scheme across all pages
-- Improve the feature grid section on landing page
 - Refactor pages and components to be more maintainable
 - Add a dark mode
 - Make dashboard card colors customizable (pre-defined themes)
 - Add a collection details page
-- Increase size of font for headings on landing page
 - Add collection badge to Moment page Hero
 - Collect FAQ's from friends using app
 - Instead of storing tags in the DB, create the tags on the fly given the other data
