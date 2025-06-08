@@ -5,7 +5,7 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Current
-- Add one moment to DB
+- Add days remaining until next anniversary to dashboard
 
 
 ## 🎯 Features
@@ -19,12 +19,10 @@ Every task should be simple enough to implement in 1-2 hours
 
 
 ## ⚙️ Tasks
-- Create Browse page layout and components
 - Setup Posthog or Google Analytics tracking
 - Enable and configure newsletter integration
 - Write automated tests for core business logic
 - Write user interaction tests
-- Create content for browse page
 - Verify all navigation links work correctly
 - Add a Terms of Service to the footer
 - Add a Privacy Policy to the footer

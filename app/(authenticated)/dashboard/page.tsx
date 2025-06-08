@@ -1,6 +1,5 @@
 import { Metadata } from 'next/types';
 
-import QuickNavGrid from '@/components/dashboard/QuickNavGrid';
 import TimeTrackerCard from '@/components/dashboard/TimeTrackerCard';
 import PageContainer from '@/components/layout/PageContainer';
 
@@ -13,7 +12,6 @@ export default async function DashboardPage() {
   return (
     <PageContainer className="py-10 sm:py-16 md:py-20 lg:py-24">
       <TimeTrackerCard />
-      <QuickNavGrid />
     </PageContainer>
   );
 }
