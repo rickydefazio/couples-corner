@@ -28,9 +28,11 @@ export async function generateMetadata({
 export default async function MomentPage({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ collection: string; id: string }>;
 }) {
-  const { id } = await params;
+  const { collection, id } = await params;
+
+  if (collection !== 'core') notFound();
 
   const moment = coreCollection.find((m) => m.id === id);
 

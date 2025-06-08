@@ -5,9 +5,7 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Current
-- Make collections dynamic
-- Make links out to moments and collections dynamic
-- Protect routing for collections and moments based on dynamic values provided
+- Add one moment to DB
 
 
 ## 🎯 Features

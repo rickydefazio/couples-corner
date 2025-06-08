@@ -33,7 +33,7 @@ export default async function CollectionPage({
 
   return (
     <PageContainer className="py-12">
-      <MomentCollection />
+      <MomentCollection collection={collection} />
     </PageContainer>
   );
 }

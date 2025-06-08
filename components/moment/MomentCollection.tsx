@@ -25,7 +25,11 @@ import {
 import Image from 'next/image';
 import Link from 'next/link';
 
-export default function MomentCollection() {
+export default function MomentCollection({
+  collection,
+}: {
+  collection: string;
+}) {
   const { hasCoreCollection } = useCoupleContext();
 
   const [budgetFilter, setBudgetFilter] = useState<string>('any');
@@ -347,7 +351,6 @@ export default function MomentCollection() {
                     <SelectItem value="any">Any Time</SelectItem>
                     <SelectItem value="Daytime">Daytime</SelectItem>
                     <SelectItem value="Nighttime">Nighttime</SelectItem>
-                    <SelectItem value="Any Time">Flexible</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -417,8 +420,7 @@ export default function MomentCollection() {
         {/* Moment Grid */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {filteredMoments.map((moment) => (
-            // TODO: Make this dynamic based on the collection
-            <Link key={moment.id} href={`/browse/core/${moment.id}`}>
+            <Link key={moment.id} href={`/browse/${collection}/${moment.id}`}>
               <Card className="group cursor-pointer gap-0 overflow-hidden border-slate-200 bg-white p-0 transition-all duration-300 hover:shadow-xl">
                 <CardContent className="relative p-0">
                   {/* Image Section with Title Overlay */}
