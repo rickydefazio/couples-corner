@@ -5,6 +5,7 @@ import FeatureGrid from '@/components/landing/FeatureGrid';
 import Hero from '@/components/landing/Hero';
 import LandingCTA from '@/components/landing/LandingCTA';
 import Divider from '@/components/layout/Divider';
+import PageContainer from '@/components/layout/PageContainer';
 
 import TestimonialGrid from '@/components/TestimonialGrid';
 import { CheckCircle, StarIcon } from 'lucide-react';
@@ -12,7 +13,7 @@ import { motion } from 'motion/react';
 
 export default function Landing() {
   return (
-    <>
+    <PageContainer className="py-20 sm:py-26">
       <Hero />
 
       <Divider />
@@ -168,6 +169,6 @@ export default function Landing() {
       <LandingCTA />
 
       <FAQ />
-    </>
+    </PageContainer>
   );
 }

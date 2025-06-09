@@ -1,4 +1,3 @@
-import PageContainer from '@/components/layout/PageContainer';
 import MomentCollection from '@/components/moment/MomentCollection';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next/types';
@@ -31,9 +30,5 @@ export default async function CollectionPage({
 
   if (collection !== 'core') notFound();
 
-  return (
-    <PageContainer className="py-12">
-      <MomentCollection collection={collection} />
-    </PageContainer>
-  );
+  return <MomentCollection collection={collection} />;
 }

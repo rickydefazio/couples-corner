@@ -1,7 +1,7 @@
-import PageContainer from '@/components/layout/PageContainer';
 import Moment from '@/components/moment/Moment';
 import { coreCollection } from '@/data/coreCollection';
 import { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 
 export const metadata: Metadata = {
   title: 'Featured | Couples Corner',
@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function FeaturedPage() {
-  return (
-    <PageContainer className="py-12">
-      <Moment moment={coreCollection[0]} />
-    </PageContainer>
-  );
+  const featuredMoment = coreCollection.find((m) => m.isFeatured);
+
+  if (!featuredMoment) return notFound();
+
+  return <Moment moment={featuredMoment} />;
 }

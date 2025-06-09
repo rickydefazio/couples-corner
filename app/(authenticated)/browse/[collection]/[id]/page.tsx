@@ -1,4 +1,3 @@
-import PageContainer from '@/components/layout/PageContainer';
 import Moment from '@/components/moment/Moment';
 import { coreCollection } from '@/data/coreCollection';
 import { Metadata } from 'next';
@@ -38,9 +37,5 @@ export default async function MomentPage({
 
   if (!moment) notFound();
 
-  return (
-    <PageContainer className="py-12">
-      <Moment moment={moment} />
-    </PageContainer>
-  );
+  return <Moment moment={moment} />;
 }

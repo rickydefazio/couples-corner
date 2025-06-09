@@ -1,13 +1,8 @@
-'use client';
-
 import PageContainer from '@/components/layout/PageContainer';
 import Logo from '@/components/Logo';
-import { useUser } from '@clerk/nextjs';
 import Link from 'next/link';
 
 export default function NotFoundPage() {
-  const { isSignedIn } = useUser();
-
   return (
     <PageContainer className="py-20 sm:py-26 md:py-32 lg:py-36 xl:py-40">
       <section className="flex flex-col items-center justify-center">
@@ -24,7 +19,7 @@ export default function NotFoundPage() {
           own love adventure.
         </p>
         <Link
-          href={isSignedIn ? '/dashboard' : '/'}
+          href="/"
           className="bg-primary hover:bg-primary-dark flex max-w-xs items-center justify-center rounded-full px-8 py-3 text-center font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:outline active:scale-95 sm:mx-0"
         >
           Return to Home
