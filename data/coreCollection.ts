@@ -320,7 +320,7 @@ export const coreCollection: MomentType[] = [
     location: 'Indoor',
     timeOfDay: 'Nighttime',
     type: 'Learning & Growth',
-    image: '',
+    image: '/skill-swap.png',
     instructions: [
       'Pick a skill you can share in 30 minutes or less.',
       'Take turns teaching and being the student.',
@@ -359,7 +359,7 @@ export const coreCollection: MomentType[] = [
     location: 'Indoor',
     timeOfDay: 'Any Time',
     type: 'Home Projects',
-    image: '',
+    image: '/DIY.png',
     instructions: [
       'Gather photos, ticket stubs, and small keepsakes.',
       'Lay everything out and design the arrangement together.',

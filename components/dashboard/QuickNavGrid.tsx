@@ -3,41 +3,42 @@
 import { MapPlus, MessageCircle, Zap } from 'lucide-react';
 import { motion } from 'motion/react';
 
+import { CoupleContextData } from '@/contexts/CoupleContext';
 import Link from 'next/link';
 
-type NavItem = {
-  icon: React.ReactNode;
-  title: string;
-  description: string;
-  href: string;
-  color: string;
-};
+export default function QuickNavGrid({
+  couple,
+}: {
+  couple: CoupleContextData;
+}) {
+  const navItems = [
+    ...(couple.hasCoreCollection
+      ? [
+          {
+            icon: <Zap size={24} />,
+            title: 'Core Collection',
+            description: 'View your currently active moment',
+            href: '/browse/core',
+            color: 'bg-blue-50 text-blue-600',
+          },
+        ]
+      : []),
+    {
+      icon: <MapPlus size={24} />,
+      title: 'Featured Moment',
+      description: "View this month's featured moment",
+      href: '/featured',
+      color: 'bg-purple-50 text-purple-600',
+    },
+    {
+      icon: <MessageCircle size={24} />,
+      title: 'Feedback',
+      description: 'Leave us feedback',
+      href: '/feedback',
+      color: 'bg-green-50 text-green-600',
+    },
+  ];
 
-const navItems: NavItem[] = [
-  {
-    icon: <Zap size={24} />,
-    title: 'Active Moment',
-    description: 'View your currently active moment',
-    href: '/browse/core/1', // TODO: Should be dynamic
-    color: 'bg-blue-50 text-blue-600',
-  },
-  {
-    icon: <MapPlus size={24} />,
-    title: 'Featured Moment',
-    description: "View this month's featured moment",
-    href: '/featured',
-    color: 'bg-purple-50 text-purple-600',
-  },
-  {
-    icon: <MessageCircle size={24} />,
-    title: 'Feedback',
-    description: 'Leave us feedback',
-    href: '/feedback',
-    color: 'bg-green-50 text-green-600',
-  },
-];
-
-export default function QuickNavGrid() {
   return (
     <div className="relative grid grid-cols-1 gap-4 sm:grid-cols-3">
       {navItems.map((item, index) => (

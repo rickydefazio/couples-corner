@@ -2,12 +2,14 @@
 
 import AnimatedText from '@/components/AnimatedText';
 import TimeBoxContainer from '@/components/dashboard/TimeBoxContainer';
-import { useCoupleContext } from '@/contexts/CoupleContext';
+import { CoupleContextData } from '@/contexts/CoupleContext';
 import { motion } from 'motion/react';
 
-export default function TimeTrackerCard() {
-  const couple = useCoupleContext();
-
+export default function TimeTrackerCard({
+  couple,
+}: {
+  couple: CoupleContextData;
+}) {
   return (
     <div className="flex w-full justify-center">
       <div className="relative mb-14 overflow-hidden rounded-3xl bg-gradient-to-br from-white to-rose-50 p-8 shadow-lg sm:mb-16 md:mb-18 md:p-12 lg:mb-20 xl:mb-22">

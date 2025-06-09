@@ -1,7 +1,5 @@
+import Dashboard from '@/components/dashboard/Dashboard';
 import { Metadata } from 'next/types';
-
-import TimeTrackerCard from '@/components/dashboard/TimeTrackerCard';
-import PageContainer from '@/components/layout/PageContainer';
 
 export const metadata: Metadata = {
   title: 'Dashboard | Couples Corner',
@@ -9,9 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default async function DashboardPage() {
-  return (
-    <PageContainer className="py-10 sm:py-16 md:py-20 lg:py-24">
-      <TimeTrackerCard />
-    </PageContainer>
-  );
+  return <Dashboard />;
 }
