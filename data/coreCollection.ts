@@ -132,6 +132,16 @@ export const coreCollection: MomentType[] = [
       'If your sketch had a soundtrack, what would it be?',
       'How did it feel to slow down together?',
     ],
+    intimacyOption: {
+      description:
+        'Turn your artistic exploration into a sensual, mindful experience',
+      additions: [
+        'Take turns sketching each other in comfortable poses, focusing on gentle eye contact',
+        'Find a secluded spot and give each other relaxing shoulder massages between sketching sessions',
+        'Create "love sketches" - draw abstract representations of how your partner makes you feel',
+      ],
+      note: 'Let nature inspire both artistic expression and physical closeness. Focus on being present with each other.',
+    },
     isFeatured: false,
   },
   {
@@ -201,6 +211,16 @@ export const coreCollection: MomentType[] = [
       'Where do you feel most relaxed and grounded?',
       'What healthy habit could we try together for a week?',
     ],
+    intimacyOption: {
+      description:
+        'Deepen your physical and spiritual connection through mindful touch',
+      additions: [
+        'Practice partner breathing exercises while maintaining gentle physical contact',
+        'End with a sensual cool-down massage using natural oils',
+        'Try more advanced partner poses that require trust and communication',
+      ],
+      note: 'Focus on synchronizing your movements and breath. Let the wellness practice strengthen your bond on multiple levels.',
+    },
     isFeatured: false,
   },
   {
@@ -231,6 +251,16 @@ export const coreCollection: MomentType[] = [
       'How does kindness affect relationships?',
       'What tradition of giving could we start together?',
     ],
+    intimacyOption: {
+      description:
+        'Channel the positive energy from giving into deeper connection',
+      additions: [
+        'After each act of kindness, share a passionate kiss or embrace',
+        'End the day by writing love notes to each other about the kindness you witnessed',
+        'Create a private ritual where you express gratitude for your partner through touch',
+      ],
+      note: 'Let the joy of giving to others inspire you to give deeply to each other. Kindness is contagious.',
+    },
     isFeatured: false,
   },
   {
@@ -261,6 +291,16 @@ export const coreCollection: MomentType[] = [
       'What makes a story powerful or memorable to you?',
       'Would you ever make a short film together?',
     ],
+    intimacyOption: {
+      description:
+        'Transform your living room into a private screening room for two',
+      additions: [
+        'Create a cozy fort with blankets and pillows for cuddling during screenings',
+        'Take intimate "intermission breaks" between films for kissing and connection',
+        'End the night slow dancing to the soundtrack from your favorite film',
+      ],
+      note: 'Let the emotions from the films inspire deeper conversations and physical closeness between you.',
+    },
     isFeatured: false,
   },
   {
@@ -291,6 +331,15 @@ export const coreCollection: MomentType[] = [
       'What would you love to master together in the future?',
       'What’s something surprising you realized about your partner?',
     ],
+    intimacyOption: {
+      description: 'Make learning an intimate, hands-on experience',
+      additions: [
+        'Teach through gentle, guiding touch - hand-over-hand instruction',
+        'Celebrate each small success with kisses and physical affection',
+        'Create a "reward system" where progress is celebrated with intimate moments',
+      ],
+      note: 'Being vulnerable while learning creates natural opportunities for closeness and encouragement.',
+    },
     isFeatured: false,
   },
   {
@@ -321,6 +370,15 @@ export const coreCollection: MomentType[] = [
       'What new memory should we add to the wall next?',
       'What’s something you want to experience again together?',
     ],
+    intimacyOption: {
+      description: 'Turn memory-making into an intimate bonding experience',
+      additions: [
+        'Take breaks to recreate romantic poses from your favorite photos',
+        'Write love letters to hide behind certain photos for future discovery',
+        'End by creating a new intimate memory to add to your collection',
+      ],
+      note: 'Let nostalgia inspire new moments of connection and affection between you.',
+    },
     isFeatured: false,
   },
   {
@@ -351,6 +409,15 @@ export const coreCollection: MomentType[] = [
       'If we created a board game, what would it be about?',
       'What’s something we could compete in as a team?',
     ],
+    intimacyOption: {
+      description: 'Turn playful competition into romantic connection',
+      additions: [
+        'Create "intimate challenges" like sensual charades or romantic trivia',
+        'Winner gets to choose the next intimate activity for the evening',
+        'Take victory celebration breaks with passionate kisses and embraces',
+      ],
+      note: 'Let the competitive spirit fuel passion and playfulness in your relationship.',
+    },
     isFeatured: false,
   },
   {
@@ -420,6 +487,15 @@ export const coreCollection: MomentType[] = [
       'What’s the most powerful book you’ve ever read?',
       'If our love story were a novel, what genre would it be?',
     ],
+    intimacyOption: {
+      description: 'Create a sensual literary experience together',
+      additions: [
+        'Read romantic passages aloud to each other in intimate positions',
+        'Act out favorite romantic scenes from the books you chose',
+        'End by writing love poems or steamy short stories for each other',
+      ],
+      note: 'Let literature inspire both intellectual and physical intimacy between you.',
+    },
     isFeatured: false,
   },
   {
@@ -450,6 +526,15 @@ export const coreCollection: MomentType[] = [
       'Do you think competition brings us closer or apart?',
       'What’s another sport or game we should try together?',
     ],
+    intimacyOption: {
+      description: 'Turn friendly competition into flirty connection',
+      additions: [
+        'Make playful bets with romantic consequences for each hole',
+        'Celebrate great shots with victory kisses and playful touches',
+        'Find a secluded spot after the game for some private celebration time',
+      ],
+      note: 'Let the competitive energy translate into passionate chemistry between you.',
+    },
     isFeatured: false,
   },
 ];
