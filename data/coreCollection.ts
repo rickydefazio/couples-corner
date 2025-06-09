@@ -171,7 +171,7 @@ export const coreCollection: MomentType[] = [
       ],
       note: 'It’s all about spontaneity—let the journey spark the chemistry.',
     },
-    isFeatured: true,
+    isFeatured: false,
   },
   {
     id: '5',
@@ -261,7 +261,7 @@ export const coreCollection: MomentType[] = [
       'What makes a story powerful or memorable to you?',
       'Would you ever make a short film together?',
     ],
-    isFeatured: true,
+    isFeatured: false,
   },
   {
     id: '8',
@@ -321,7 +321,7 @@ export const coreCollection: MomentType[] = [
       'What new memory should we add to the wall next?',
       'What’s something you want to experience again together?',
     ],
-    isFeatured: true,
+    isFeatured: false,
   },
   {
     id: '10',
@@ -390,7 +390,7 @@ export const coreCollection: MomentType[] = [
       ],
       note: 'Keep communication open and always prioritize emotional and physical safety.',
     },
-    isFeatured: true,
+    isFeatured: false,
   },
   {
     id: '12',
