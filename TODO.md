@@ -6,6 +6,7 @@ Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Current
 - Add days remaining until next anniversary to dashboard
+- Add images to all 13 experiences I have
 
 
 ## 🎯 Features

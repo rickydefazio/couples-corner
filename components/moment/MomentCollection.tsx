@@ -102,7 +102,7 @@ export default function MomentCollection({
                     </div>
                     <div>
                       <h3 className="font-semibold text-slate-800">
-                        45+ Curated Moments
+                        24+ Curated Moments
                       </h3>
                       <p className="text-sm text-slate-600">
                         Handpicked experiences for every couple

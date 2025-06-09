@@ -31,7 +31,7 @@ export default function FeatureGrid() {
         {
           icon: <MapPlus className="h-10 w-10 text-yellow-500" />,
           title: 'Core Collection',
-          subtitle: 'Unlock 45+ curated experiences',
+          subtitle: 'Unlock 24+ curated experiences',
           description:
             'Skip the planning with our carefully crafted collection of proven date ideas. One purchase, yours forever.',
           badge: 'One-Time Purchase',
