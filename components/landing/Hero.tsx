@@ -12,6 +12,7 @@ import Link from 'next/link';
 import { useMemo } from 'react';
 
 export default function Hero() {
+  const featuredMoment = coreCollection.find((m) => m.isFeatured);
   const daysRemaining = useMemo(() => daysUntilNextFeaturedMoment(), []);
 
   return (
@@ -90,7 +91,7 @@ export default function Hero() {
         </div>
 
         <div className="mx-auto max-w-xs flex-1 [@media(min-width:500px)]:max-w-none">
-          <MomentCard moment={coreCollection[0]} />
+          <MomentCard moment={featuredMoment!} />
         </div>
       </div>
 
@@ -173,7 +174,7 @@ export default function Hero() {
 
             {/* Right Column - Moment Card */}
             <div className="flex-1">
-              <MomentCard moment={coreCollection[0]} />
+              <MomentCard moment={featuredMoment!} />
             </div>
           </div>
         </div>
