@@ -82,7 +82,7 @@ export const coreCollection: MomentType[] = [
     location: 'Indoor',
     timeOfDay: 'Nighttime',
     type: 'Food & Cooking',
-    image: '/global-tasting.png',
+    image: '/candle-dinner.png',
     instructions: [
       'Pick 3 countries and assign a course to each (appetizer, main, dessert).',
       'Take turns cooking or collaborate on each dish.',
@@ -121,7 +121,7 @@ export const coreCollection: MomentType[] = [
     location: 'Outdoor',
     timeOfDay: 'Daytime',
     type: 'Outdoor Recreation',
-    image: '/nature-sketch.png',
+    image: '/park-drawing.png',
     instructions: [
       'Pack sketchbooks, pencils, and light snacks.',
       'Wander until you find a peaceful spot, then sketch what you see or feel.',
@@ -190,7 +190,7 @@ export const coreCollection: MomentType[] = [
     location: 'Indoor',
     timeOfDay: 'Daytime',
     type: 'Wellness & Fitness',
-    image: '/partner-yoga.png',
+    image: '',
     instructions: [
       'Find a beginner partner yoga video online and follow along together.',
       'Focus on laughter, balance, and communication—not perfection.',
@@ -220,7 +220,7 @@ export const coreCollection: MomentType[] = [
     location: 'Outdoor',
     timeOfDay: 'Daytime',
     type: 'Social & Community',
-    image: '/kindness-hunt.png',
+    image: '',
     instructions: [
       'Write down 10 simple acts of kindness (e.g., pay for someone’s coffee, leave a note on a stranger’s windshield).',
       'Head out and complete as many as you can together.',
@@ -250,7 +250,7 @@ export const coreCollection: MomentType[] = [
     location: 'Indoor',
     timeOfDay: 'Nighttime',
     type: 'Arts & Entertainment',
-    image: '/film-festival.png',
+    image: '',
     instructions: [
       'Each of you selects a unique or meaningful short film or indie movie.',
       'Decorate the living room and print mini “tickets.”',
@@ -280,7 +280,7 @@ export const coreCollection: MomentType[] = [
     location: 'Indoor',
     timeOfDay: 'Nighttime',
     type: 'Learning & Growth',
-    image: '/skill-swap.png',
+    image: '',
     instructions: [
       'Pick a skill you can share in 30 minutes or less.',
       'Take turns teaching and being the student.',
@@ -310,7 +310,7 @@ export const coreCollection: MomentType[] = [
     location: 'Indoor',
     timeOfDay: 'Any Time',
     type: 'Home Projects',
-    image: '/memory-wall.png',
+    image: '',
     instructions: [
       'Gather photos, ticket stubs, and small keepsakes.',
       'Lay everything out and design the arrangement together.',
@@ -370,7 +370,7 @@ export const coreCollection: MomentType[] = [
     location: 'Indoor',
     timeOfDay: 'Nighttime',
     type: 'Intimacy & Connection',
-    image: '/sensory-connection.png',
+    image: '',
     instructions: [
       'Dim the lights, light candles or incense, and play soft music.',
       'Take turns guiding each other through simple mindful touch or massage.',
@@ -409,7 +409,7 @@ export const coreCollection: MomentType[] = [
     location: 'Indoor',
     timeOfDay: 'Any Time',
     type: 'Reading & Literature',
-    image: '/blind-book.png',
+    image: '',
     instructions: [
       'Each wrap a book in paper and write a “dating profile” (genre, vibe, emotional tone).',
       'Unwrap and read the first chapter aloud to each other.',
