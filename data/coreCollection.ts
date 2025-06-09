@@ -240,7 +240,7 @@ export const coreCollection: MomentType[] = [
     location: 'Outdoor',
     timeOfDay: 'Daytime',
     type: 'Social & Community',
-    image: '',
+    image: '/kindness-hunt.png',
     instructions: [
       'Write down 10 simple acts of kindness (e.g., pay for someone’s coffee, leave a note on a stranger’s windshield).',
       'Head out and complete as many as you can together.',
@@ -280,7 +280,7 @@ export const coreCollection: MomentType[] = [
     location: 'Indoor',
     timeOfDay: 'Nighttime',
     type: 'Arts & Entertainment',
-    image: '',
+    image: '/movie-night.png',
     instructions: [
       'Each of you selects a unique or meaningful short film or indie movie.',
       'Decorate the living room and print mini “tickets.”',
