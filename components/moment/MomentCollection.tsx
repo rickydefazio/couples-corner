@@ -444,7 +444,7 @@ export default function MomentCollection({
                   {/* Content Section with description */}
                   <div className="space-y-4 bg-white p-4">
                     {/* Description */}
-                    <p className="line-clamp-5 text-sm leading-relaxed text-slate-700">
+                    <p className="line-clamp-3 text-sm leading-relaxed text-slate-700">
                       {moment.description}
                     </p>
 

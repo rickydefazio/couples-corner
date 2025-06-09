@@ -42,7 +42,7 @@ export const coreCollection: MomentType[] = [
     location: 'Outdoor',
     timeOfDay: 'Daytime',
     type: 'Outdoor',
-    image: '/picnic.png',
+    image: '/sunset-picnic.png',
     instructions: [
       'Find a scenic spot and pack your favorite snacks for a golden hour picnic.',
       'Arrive 30 minutes before sunset, share some treats, and watch the day end together.',
@@ -175,7 +175,7 @@ export const coreCollection: MomentType[] = [
   },
   {
     id: '5',
-    title: 'Partner Yoga & Juice Bar Date',
+    title: 'Get Loose With Yoga & Juice',
     description:
       'Stretch your bodies and your connection with a partner yoga flow, then refuel with fresh smoothies or juices.',
     tags: [
@@ -190,7 +190,7 @@ export const coreCollection: MomentType[] = [
     location: 'Indoor',
     timeOfDay: 'Daytime',
     type: 'Wellness & Fitness',
-    image: '',
+    image: '/yoga.png',
     instructions: [
       'Find a beginner partner yoga video online and follow along together.',
       'Focus on laughter, balance, and communication—not perfection.',

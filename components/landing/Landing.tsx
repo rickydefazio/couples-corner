@@ -123,10 +123,8 @@ export default function Landing() {
                 className="mt-8 grid grid-cols-1 gap-4 text-sm/6 text-slate-600 sm:grid-cols-2 sm:gap-6"
               >
                 {[
-                  '45+ curated adventures',
-                  'Filter by mood, budget, & time',
-                  'Built-in opportunities for intimacy',
-                  'Early access to new experiences',
+                  'Instant lifetime access to all 45+ curated adventures',
+                  'Filter by budget, duration, location, and time of day',
                 ].map((feature) => (
                   <li key={feature} className="flex gap-x-3">
                     <CheckCircle
