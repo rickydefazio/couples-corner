@@ -437,7 +437,7 @@ export const coreCollection: MomentType[] = [
     location: 'Indoor',
     timeOfDay: 'Nighttime',
     type: 'Intimacy & Connection',
-    image: '',
+    image: '/sensory-connection.png',
     instructions: [
       'Dim the lights, light candles or incense, and play soft music.',
       'Take turns guiding each other through simple mindful touch or massage.',
@@ -476,7 +476,7 @@ export const coreCollection: MomentType[] = [
     location: 'Indoor',
     timeOfDay: 'Any Time',
     type: 'Reading & Literature',
-    image: '',
+    image: '/library.png',
     instructions: [
       'Each wrap a book in paper and write a “dating profile” (genre, vibe, emotional tone).',
       'Unwrap and read the first chapter aloud to each other.',
