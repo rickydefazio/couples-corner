@@ -7,8 +7,6 @@ Every task should be simple enough to implement in 1-2 hours
 ## ⚡️ Current
 - Add 2 more images to core collection
 - Determine dashboard layout, and what it will contain at launch
-- Add days remaining until next anniversary to dashboard
-- Add current streak and total moments completed to dashboard
 - Refine the content for the 15 core moments
 
 
