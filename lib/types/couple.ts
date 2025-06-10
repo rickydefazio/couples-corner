@@ -9,7 +9,7 @@ export const DatabaseCoupleSchema = z.object({
   has_core_collection: z.boolean().default(false),
   couple_name: z.string(),
   current_streak: z.number().int().min(0).default(0),
-  longest_streak: z.number().int().min(0).default(0),
+  moments_completed: z.number().int().min(0).default(0),
   last_completed_at: z.iso.datetime().nullable().default(null),
 });
 
@@ -22,7 +22,7 @@ export const ClientCoupleDataSchema = z.object({
   hasCoreCollection: z.boolean().default(false),
   coupleName: z.string(),
   currentStreak: z.number().int().min(0).default(0),
-  longestStreak: z.number().int().min(0).default(0),
+  momentsCompleted: z.number().int().min(0).default(0),
   lastCompletedAt: z.iso.datetime().nullable(),
 });
 
@@ -39,7 +39,7 @@ export function transformCoupleData(dbData: DatabaseCoupleData) {
     hasCoreCollection: dbData.has_core_collection,
     coupleName: dbData.couple_name,
     currentStreak: dbData.current_streak,
-    longestStreak: dbData.longest_streak,
+    momentsCompleted: dbData.moments_completed,
     lastCompletedAt: dbData.last_completed_at,
   };
 }

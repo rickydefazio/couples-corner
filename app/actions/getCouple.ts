@@ -5,7 +5,7 @@ import { DatabaseCoupleSchema, transformCoupleData } from '@/lib/types/couple';
 import { auth } from '@clerk/nextjs/server';
 
 const REQUESTED_COUPLE_FIELDS =
-  'id, relationship_start_date, has_core_collection, couple_name, current_streak, longest_streak, last_completed_at' as const;
+  'id, relationship_start_date, has_core_collection, couple_name, current_streak, moments_completed, last_completed_at' as const;
 
 /**
  * Fetches and validates couple data for the authenticated user

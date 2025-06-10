@@ -1,5 +1,6 @@
 import { DynamicIcon } from '@/components/DynamicIcon';
 import { Card, CardContent } from '@/components/ui/card';
+import { CoupleContextData } from '@/contexts/CoupleContext';
 
 interface StatBoxProps {
   icon: string;
@@ -9,7 +10,7 @@ interface StatBoxProps {
 }
 
 interface StatsGridProps {
-  stats?: StatBoxProps[];
+  couple: CoupleContextData;
   className?: string;
 }
 
@@ -36,31 +37,30 @@ function StatBox({ icon, title, value, className }: StatBoxProps) {
  * Responsive grid component that displays 3 stat boxes
  * Mobile-first approach: stacked on mobile, 3 columns on larger screens
  */
-export function StatsGrid({ stats, className }: StatsGridProps) {
-  // Default placeholder data
-  const defaultStats: StatBoxProps[] = [
-    {
-      icon: 'Heart',
-      title: 'Total Memories',
-      value: '42',
-    },
-    {
-      icon: 'Users',
-      title: 'Shared Moments',
-      value: '28',
-    },
+export function StatsGrid({ couple, className }: StatsGridProps) {
+  const { daysUntilNextAnniversary, currentStreak, momentsCompleted } = couple;
+
+  const statsToDisplay = [
     {
       icon: 'CalendarDays',
-      title: 'Days Together',
-      value: '365',
+      title: 'Days Until Next Anniversary',
+      value: daysUntilNextAnniversary,
+    },
+    {
+      icon: 'Trophy',
+      title: 'Current Streak',
+      value: currentStreak,
+    },
+    {
+      icon: 'Heart',
+      title: 'Shared Moments',
+      value: momentsCompleted,
     },
   ];
 
-  const statsToDisplay = stats || defaultStats;
-
   return (
     <div
-      className={`grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 ${className || ''}`}
+      className={`mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 ${className || ''}`}
     >
       {statsToDisplay.map((stat, index) => (
         <StatBox

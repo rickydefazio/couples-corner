@@ -18,7 +18,7 @@ export type Database = {
           has_core_collection: boolean
           id: string
           last_completed_at: string | null
-          longest_streak: number
+          moments_completed: number | null
           relationship_start_date: string
         }
         Insert: {
@@ -29,7 +29,7 @@ export type Database = {
           has_core_collection?: boolean
           id?: string
           last_completed_at?: string | null
-          longest_streak?: number
+          moments_completed?: number | null
           relationship_start_date: string
         }
         Update: {
@@ -40,7 +40,7 @@ export type Database = {
           has_core_collection?: boolean
           id?: string
           last_completed_at?: string | null
-          longest_streak?: number
+          moments_completed?: number | null
           relationship_start_date?: string
         }
         Relationships: []
