@@ -1,5 +1,3 @@
-'use client';
-
 import AnimatedText from '@/components/AnimatedText';
 import TimeBoxContainer from '@/components/dashboard/TimeBoxContainer';
 import { CoupleContextData } from '@/contexts/CoupleContext';

@@ -1,6 +1,6 @@
 'use client';
 
-import { MapPlus, MessageCircle, Zap } from 'lucide-react';
+import { Folder, MapPlus, MessageCircle, MountainSnow } from 'lucide-react';
 import { motion } from 'motion/react';
 
 import { CoupleContextData } from '@/contexts/CoupleContext';
@@ -12,17 +12,22 @@ export default function QuickNavGrid({
   couple: CoupleContextData;
 }) {
   const navItems = [
-    ...(couple.hasCoreCollection
-      ? [
-          {
-            icon: <Zap size={24} />,
+    {
+      color: 'bg-blue-50 text-blue-600',
+      ...(couple.hasCoreCollection
+        ? {
+            icon: <MountainSnow size={24} />,
             title: 'Core Collection',
             description: 'View your currently active moment',
             href: '/browse/core',
-            color: 'bg-blue-50 text-blue-600',
-          },
-        ]
-      : []),
+          }
+        : {
+            icon: <Folder size={24} />,
+            title: 'Explore Collections',
+            description: 'View all collections',
+            href: '/browse',
+          }),
+    },
     {
       icon: <MapPlus size={24} />,
       title: 'Featured Moment',
