@@ -5,6 +5,7 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Current
+- Determine dashboard layout, and what it will contain at launch
 - Add days remaining until next anniversary to dashboard
 - Refine the content for the 13 core moments
 
