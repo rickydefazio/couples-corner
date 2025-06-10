@@ -7,9 +7,16 @@ import { useUser } from '@clerk/nextjs';
 import { motion } from 'motion/react';
 import { useRouter } from 'next/navigation';
 import { useActionState, useEffect, useState } from 'react';
-import { INITIAL_STATE } from './constants';
 
-export default function OnboardingPage() {
+import { FormState } from '@/app/onboarding/schema';
+
+export const INITIAL_STATE: FormState = {
+  success: false,
+  message: '',
+  coupleId: '',
+};
+
+export default function OnboardingForm() {
   const today = new Date().toISOString().split('T')[0];
   const router = useRouter();
   const { user } = useUser();

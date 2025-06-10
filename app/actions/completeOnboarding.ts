@@ -1,6 +1,6 @@
 'use server';
 
-import { FormState, onboardingSchema } from '@/app/(public)/onboarding/schema';
+import { FormState, onboardingSchema } from '@/app/onboarding/schema';
 import { safeSubscribeToKit } from '@/lib/kit/safeSubscribeToKit';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { auth, clerkClient } from '@clerk/nextjs/server';

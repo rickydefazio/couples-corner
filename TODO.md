@@ -5,9 +5,11 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Current
+- Add 2 more images to core collection
 - Determine dashboard layout, and what it will contain at launch
 - Add days remaining until next anniversary to dashboard
-- Refine the content for the 13 core moments
+- Add current streak and total moments completed to dashboard
+- Refine the content for the 15 core moments
 
 
 ## 🎯 Features
@@ -25,13 +27,11 @@ Every task should be simple enough to implement in 1-2 hours
 - Enable and configure newsletter integration
 - Write automated tests for core business logic
 - Write user interaction tests
-- Verify all navigation links work correctly
 - Add a Terms of Service to the footer
 - Add a Privacy Policy to the footer
-- Make dashboard quote customizable
 - Create table for storing Moments
 - Create table for storing Moment History
-- Add a completion button with a modal for indicating the completed moment, allowing for rating and feedback
+- Automate the ability to update the featured moment each month
 
 
 ## 🐛 Bugs
@@ -48,6 +48,7 @@ Every task should be simple enough to implement in 1-2 hours
 - Add collection badge to Moment page Hero
 - Collect FAQ's from friends using app
 - Instead of storing tags in the DB, create the tags on the fly given the other data
+- Make dashboard quote customizable
 
 
 ## 📋 Backlog

@@ -537,4 +537,82 @@ export const coreCollection: MomentType[] = [
     },
     isFeatured: false,
   },
+  {
+    id: '14',
+    title: 'Luxury Spa Sanctuary',
+    description:
+      'Escape to a world of pure relaxation with a premium couples spa experience. Professional massages, private saunas, and champagne await.',
+    tags: [
+      { iconName: 'CircleDollarSign', label: 'High' },
+      { iconName: 'Clock', label: 'Half Day' },
+      { iconName: 'Home', label: 'Indoor' },
+      { iconName: 'AnyTime', label: 'Any Time' },
+      { iconName: 'HeartPulse', label: 'Wellness' },
+    ],
+    budget: 'High',
+    duration: 'Half Day',
+    location: 'Indoor',
+    timeOfDay: 'Any Time',
+    type: 'Wellness & Luxury',
+    image: '/spa.png',
+    instructions: [
+      'Book a couples spa package at a high-end resort or day spa.',
+      'Arrive early to enjoy amenities like steam rooms, saunas, or hot tubs together.',
+      'Indulge in side-by-side massages and finish with champagne and chocolate.',
+    ],
+    discussionPrompts: [
+      'When do you feel most relaxed and stress-free?',
+      'What would your perfect self-care routine look like?',
+      'How can we better support each other during stressful times?',
+    ],
+    intimacyOption: {
+      description: 'Transform the spa experience into sensual connection',
+      additions: [
+        'Book a private couples suite with extended time for intimate bonding',
+        'Practice mindful touch techniques you learned from the massage therapists',
+        'Create a romantic atmosphere in your hotel room with rose petals and candles',
+      ],
+      note: 'Let the relaxation and pampering naturally lead to deeper physical and emotional intimacy.',
+    },
+    isFeatured: true,
+  },
+  {
+    id: '15',
+    title: 'Private Wine Discovery',
+    description:
+      'Embark on an exclusive wine journey with a personal sommelier. Taste rare vintages, learn proper pairing techniques, and create your own blend.',
+    tags: [
+      { iconName: 'CircleDollarSign', label: 'High' },
+      { iconName: 'Clock', label: '3-4 Hours' },
+      { iconName: 'MapPin', label: 'Outdoor' },
+      { iconName: 'Sun', label: 'Daytime' },
+      { iconName: 'GlassWater', label: 'Drinks' },
+    ],
+    budget: 'High',
+    duration: '3-4 Hours',
+    location: 'Outdoor',
+    timeOfDay: 'Daytime',
+    type: 'Culinary & Luxury',
+    image: '/wine.png',
+    instructions: [
+      'Book a private wine tasting experience at a premium vineyard or wine bar.',
+      'Learn about wine regions, tasting notes, and proper pairing techniques.',
+      'Create your own custom wine blend to commemorate the experience.',
+    ],
+    discussionPrompts: [
+      'What flavors or experiences remind you most of our relationship?',
+      'If we could travel to any wine region in the world, where would we go?',
+      'What traditions would you like us to create together?',
+    ],
+    intimacyOption: {
+      description: 'Let the wine and romance flow together naturally',
+      additions: [
+        'Book a private tasting room with a fireplace or scenic vineyard views',
+        'Feed each other paired chocolates and fruits between tastings',
+        'End the evening slow dancing among the grapevines or in your private space',
+      ],
+      note: 'Enjoy responsibly and let the sophistication of the experience inspire elegant romance.',
+    },
+    isFeatured: false,
+  },
 ];

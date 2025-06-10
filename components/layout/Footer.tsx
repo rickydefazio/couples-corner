@@ -1,18 +1,18 @@
+'use client';
+
 import NavLink from '@/components/NavLink';
-import { SignedIn, SignedOut } from '@clerk/nextjs';
-import { auth } from '@clerk/nextjs/server';
+import { SignedIn, SignedOut, useUser } from '@clerk/nextjs';
 import { LockIcon } from 'lucide-react';
 import { Fragment } from 'react';
 
-export default async function Footer() {
-  const { userId } = await auth();
+export default function Footer() {
+  const { user } = useUser();
 
   const navigation = {
     main: [
-      { name: 'Home', href: userId ? '/dashboard' : '/' },
+      { name: 'Home', href: user ? '/dashboard' : '/' },
       { name: 'Featured', href: '/featured', protected: true },
       { name: 'Browse', href: '/browse', protected: true },
-      { name: 'Contact', href: '/contact' },
     ],
     social: [
       {
