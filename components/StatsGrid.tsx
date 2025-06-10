@@ -14,9 +14,6 @@ interface StatsGridProps {
   className?: string;
 }
 
-/**
- * Individual stat box component with centered content
- */
 function StatBox({ icon, title, value, className }: StatBoxProps) {
   return (
     <Card className={`${className || ''}`}>
@@ -33,12 +30,8 @@ function StatBox({ icon, title, value, className }: StatBoxProps) {
   );
 }
 
-/**
- * Responsive grid component that displays 3 stat boxes
- * Mobile-first approach: stacked on mobile, 3 columns on larger screens
- */
 export function StatsGrid({ couple, className }: StatsGridProps) {
-  const { daysUntilNextAnniversary, currentStreak, momentsCompleted } = couple;
+  const { daysUntilNextAnniversary, momentsCompleted } = couple;
 
   const statsToDisplay = [
     {
@@ -46,11 +39,7 @@ export function StatsGrid({ couple, className }: StatsGridProps) {
       title: 'Days Until Next Anniversary',
       value: daysUntilNextAnniversary,
     },
-    {
-      icon: 'Trophy',
-      title: 'Current Streak',
-      value: currentStreak,
-    },
+
     {
       icon: 'Heart',
       title: 'Shared Moments',
@@ -60,7 +49,7 @@ export function StatsGrid({ couple, className }: StatsGridProps) {
 
   return (
     <div
-      className={`relative mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 ${className || ''}`}
+      className={`relative mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2 ${className || ''}`}
     >
       {statsToDisplay.map((stat, index) => (
         <StatBox

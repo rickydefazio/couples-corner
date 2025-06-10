@@ -14,7 +14,6 @@ export type Database = {
           clerk_id: string
           couple_name: string
           created_at: string
-          current_streak: number
           has_core_collection: boolean
           id: string
           last_completed_at: string | null
@@ -25,7 +24,6 @@ export type Database = {
           clerk_id: string
           couple_name: string
           created_at?: string
-          current_streak?: number
           has_core_collection?: boolean
           id?: string
           last_completed_at?: string | null
@@ -36,7 +34,6 @@ export type Database = {
           clerk_id?: string
           couple_name?: string
           created_at?: string
-          current_streak?: number
           has_core_collection?: boolean
           id?: string
           last_completed_at?: string | null

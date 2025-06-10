@@ -30,6 +30,7 @@ Every task should be simple enough to implement in 1-2 hours
 - Create table for storing Moments
 - Create table for storing Moment History
 - Automate the ability to update the featured moment each month
+- Show recent completed moments in dashboard (similar to my wellness tracker)
 
 
 ## 🐛 Bugs
@@ -47,6 +48,7 @@ Every task should be simple enough to implement in 1-2 hours
 - Collect FAQ's from friends using app
 - Instead of storing tags in the DB, create the tags on the fly given the other data
 - Make dashboard quote customizable
+- Add the ability for users to track streaks
 
 
 ## 📋 Backlog
