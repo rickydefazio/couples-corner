@@ -4,9 +4,6 @@ import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { DatabaseCoupleSchema, transformCoupleData } from '@/lib/types/couple';
 import { auth } from '@clerk/nextjs/server';
 
-const REQUESTED_COUPLE_FIELDS =
-  'id, relationship_start_date, has_core_collection, couple_name, current_streak, moments_completed, last_completed_at' as const;
-
 /**
  * Fetches and validates couple data for the authenticated user
  * @returns Validated couple data in camelCase or null if not found/error
@@ -14,16 +11,22 @@ const REQUESTED_COUPLE_FIELDS =
 export async function getCouple() {
   const { userId, sessionClaims } = await auth();
 
-  if (!userId) return null;
+  if (!userId) {
+    console.warn('No user exists');
+    return null;
+  }
 
-  if (!sessionClaims?.metadata?.onboardingComplete) return null;
+  if (!sessionClaims?.metadata?.onboardingComplete) {
+    console.warn('Onboarding not complete');
+    return null;
+  }
 
   try {
     const supabase = await createServerSupabaseClient();
 
     const { data: couple, error } = await supabase
       .from('couples')
-      .select(REQUESTED_COUPLE_FIELDS)
+      .select('*')
       .eq('clerk_id', userId)
       .single();
 
