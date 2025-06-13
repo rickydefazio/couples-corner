@@ -13,7 +13,7 @@ import { motion } from 'motion/react';
 
 export default function Landing() {
   return (
-    <PageContainer className="py-20 sm:py-26">
+    <PageContainer className="py-20">
       <Hero />
 
       <Divider />
