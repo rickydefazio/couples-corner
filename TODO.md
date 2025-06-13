@@ -7,10 +7,10 @@ Every task should be simple enough to implement in 1-2 hours
 ## ⚡️ Current
 - Determine dashboard layout, and what it will contain at launch
 - Refine the content for the 15 core moments
+- Add ability for user to rate and complete challenge (wire up to backend)
 
 
 ## 🎯 Features
-- As a couple, I want to to know how long until our anniversary so I can anticipate and plan for the special day
 - As a couple, I want to see how many moments we've captured together so I can feel a sense of our shared history
 - As a couple, I want to mark dates as completed and provide feedback so I can rate our experiences and help improve future suggestions
 - As a couple, I want to sign up for a newsletter so I can receive date ideas and relationship tips
