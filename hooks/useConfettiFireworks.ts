@@ -1,7 +1,7 @@
 'use client';
 
 import confetti from 'canvas-confetti';
-import { useEffect } from 'react';
+import { RefObject, useCallback } from 'react';
 
 type ConfettiOptions = {
   particleCount?: number;
@@ -15,12 +15,12 @@ function randomInRange(min: number, max: number) {
 }
 
 export function useConfettiFireworks(
-  shouldTrigger: boolean,
+  buttonRef: RefObject<HTMLButtonElement | null>,
   durationInSeconds: number = 3,
   options: ConfettiOptions = {}
 ) {
-  useEffect(() => {
-    if (!shouldTrigger) return;
+  const triggerConfetti = useCallback(() => {
+    if (!buttonRef.current) return;
 
     const durationInMs = durationInSeconds * 1000;
     const animationEnd = Date.now() + durationInMs;
@@ -59,5 +59,7 @@ export function useConfettiFireworks(
         origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
       });
     }, 250);
-  }, [options]);
+  }, [buttonRef, durationInSeconds, options]);
+
+  return triggerConfetti;
 }

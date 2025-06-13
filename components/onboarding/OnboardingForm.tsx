@@ -32,6 +32,7 @@ export default function OnboardingForm() {
   useEffect(() => {
     if (state.success && !isNavigating) {
       setIsNavigating(true);
+
       const updateUserAndNavigate = async () => {
         try {
           if (user) {

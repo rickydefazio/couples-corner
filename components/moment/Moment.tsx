@@ -6,8 +6,6 @@ import DiscussionPrompts from '@/components/moment/DiscussionPrompts';
 import InstructionsSection from '@/components/moment/InstructionsSection';
 import IntimacyOptionSection from '@/components/moment/IntimacyOptionSection';
 import { MomentType } from '@/data/coreCollection';
-import { useConfettiFireworks } from '@/hooks/useConfettiFireworks';
-import { usePathname } from 'next/navigation';
 import HeroSection from './HeroSection';
 
 interface MomentProps {
@@ -23,9 +21,6 @@ export default function Moment({ moment }: MomentProps) {
     intimacyOption,
     discussionPrompts,
   } = moment;
-  const pathname = usePathname();
-
-  useConfettiFireworks(pathname === '/featured');
 
   return (
     <PageContainer className="py-12">
