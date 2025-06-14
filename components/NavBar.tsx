@@ -1,14 +1,10 @@
-'use client';
-
 import DesktopNavigation from '@/components/DesktopNavigation';
 import MobileNavigation from '@/components/MobileNavigation';
-import { useUser } from '@clerk/nextjs';
 
 export default function NavBar() {
-  const { user } = useUser();
-
   const navigationItems = [
-    { name: 'Home', href: user ? '/dashboard' : '/' },
+    { name: 'Home', href: '/' },
+    { name: 'Dashboard', href: '/dashboard', protected: true },
     { name: 'Featured', href: '/featured', protected: true },
     { name: 'Browse', href: '/browse', protected: true },
   ];

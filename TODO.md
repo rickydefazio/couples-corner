@@ -30,6 +30,7 @@ Every task should be simple enough to implement in 1-2 hours
 - Create table for storing Moment History
 - Automate the ability to update the featured moment each month
 - Show recent completed moments in dashboard (similar to my wellness tracker)
+- Make sure all icons display as intended
 
 
 ## 🐛 Bugs
