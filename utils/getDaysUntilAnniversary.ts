@@ -2,7 +2,7 @@ import { differenceInDays, isBefore, startOfDay } from 'date-fns';
 import { parseLocalDate } from './parseLocalDate';
 
 // Calculate based on user's local time
-export const getDaysUntilNextAnniversary = (startDate: string) => {
+export const getDaysUntilAnniversary = (startDate: string) => {
   const today = startOfDay(new Date());
 
   const relationshipStart = parseLocalDate(startDate);

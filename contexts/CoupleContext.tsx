@@ -1,11 +1,11 @@
 'use client';
 
 import { ClientCoupleDataSchema, CoupleData } from '@/lib/types/couple';
-import { getDaysUntilNextAnniversary } from '@/utils';
+import { getDaysUntilAnniversary } from '@/utils';
 import { createContext, ReactNode, useContext } from 'react';
 
 export type CoupleContextData = CoupleData & {
-  daysUntilNextAnniversary: number;
+  daysUntilAnniversary: number;
 };
 
 const CoupleContext = createContext<CoupleContextData | undefined>(undefined);
@@ -19,13 +19,13 @@ export function CoupleProvider({
 }) {
   const safeCouple = ClientCoupleDataSchema.parse(couple);
 
-  const daysUntilNextAnniversary = getDaysUntilNextAnniversary(
+  const daysUntilAnniversary = getDaysUntilAnniversary(
     couple.relationshipStartDate
   );
 
   const contextData = {
     ...safeCouple,
-    daysUntilNextAnniversary,
+    daysUntilAnniversary,
   };
 
   return (

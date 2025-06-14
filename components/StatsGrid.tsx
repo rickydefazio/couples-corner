@@ -31,13 +31,13 @@ function StatBox({ icon, title, value, className }: StatBoxProps) {
 }
 
 export function StatsGrid({ couple, className }: StatsGridProps) {
-  const { daysUntilNextAnniversary, momentsCompleted } = couple;
+  const { daysUntilAnniversary, momentsCompleted } = couple;
 
   const statsToDisplay = [
     {
       icon: 'CalendarDays',
-      title: 'Days Until Next Anniversary',
-      value: daysUntilNextAnniversary,
+      title: 'Days Until Anniversary',
+      value: daysUntilAnniversary,
     },
 
     {
