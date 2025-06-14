@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 
 import TimeBox from '@/components/dashboard/TimeBox';
 import { useTimeTracking } from '@/hooks/useTimeTracking';
+import { cn } from '@/lib/utils';
 
 export default function TimeBoxContainer({
   relationshipStartDate,
@@ -13,15 +14,11 @@ export default function TimeBoxContainer({
   const { dateTimeData } = useTimeTracking(relationshipStartDate);
 
   const timeBoxes = [
-    { value: dateTimeData?.years, label: 'Years', hideOnSmallScreens: false },
-    { value: dateTimeData?.months, label: 'Months', hideOnSmallScreens: false },
-    { value: dateTimeData?.days, label: 'Days', hideOnSmallScreens: false },
-    { value: dateTimeData?.hours, label: 'Hours', hideOnSmallScreens: false },
-    {
-      value: dateTimeData?.minutes,
-      label: 'Minutes',
-      hideOnSmallScreens: true,
-    },
+    { value: dateTimeData?.years, label: 'Years' },
+    { value: dateTimeData?.months, label: 'Months' },
+    { value: dateTimeData?.days, label: 'Days' },
+    { value: dateTimeData?.hours, label: 'Hours' },
+    { value: dateTimeData?.minutes, label: 'Minutes' },
   ];
 
   return (
@@ -34,7 +31,10 @@ export default function TimeBoxContainer({
       {timeBoxes.map((box, index) => (
         <div
           key={box.label}
-          className={box.hideOnSmallScreens ? 'hidden lg:block' : ''}
+          className={cn({
+            'hidden lg:block': box.label === 'Minutes',
+            'hidden sm:block': box.label === 'Hours',
+          })}
         >
           <TimeBox value={box.value} label={box.label} index={index} />
         </div>
