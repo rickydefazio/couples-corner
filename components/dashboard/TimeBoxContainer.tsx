@@ -13,28 +13,27 @@ export default function TimeBoxContainer({
   const { dateTimeData } = useTimeTracking(relationshipStartDate);
 
   const timeBoxes = [
-    { value: dateTimeData?.years, label: 'Years' },
-    { value: dateTimeData?.months, label: 'Months' },
-    { value: dateTimeData?.days, label: 'Days' },
-    { value: dateTimeData?.hours, label: 'Hours' },
-    { value: dateTimeData?.minutes, label: 'Minutes' },
-    { value: dateTimeData?.seconds, label: 'Seconds' },
+    { value: dateTimeData?.years, label: 'Years', hideOnMobile: false },
+    { value: dateTimeData?.months, label: 'Months', hideOnMobile: false },
+    { value: dateTimeData?.days, label: 'Days', hideOnMobile: false },
+    { value: dateTimeData?.hours, label: 'Hours', hideOnMobile: false },
+    { value: dateTimeData?.minutes, label: 'Minutes', hideOnMobile: true },
   ];
 
   return (
     <motion.div
-      className="flex flex-wrap justify-center gap-2 p-4 sm:gap-3 md:gap-4 xl:gap-2"
+      className="flex justify-center gap-2 p-4 sm:gap-3 sm:p-6 md:gap-4 md:p-8 lg:gap-6 lg:p-10 xl:gap-8 xl:p-12"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
     >
       {timeBoxes.map((box, index) => (
-        <TimeBox
+        <div
           key={box.label}
-          value={box.value}
-          label={box.label}
-          index={index}
-        />
+          className={box.hideOnMobile ? 'hidden sm:block' : ''}
+        >
+          <TimeBox value={box.value} label={box.label} index={index} />
+        </div>
       ))}
     </motion.div>
   );

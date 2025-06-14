@@ -6,8 +6,8 @@ import {
   addMonths,
   addYears,
   differenceInDays,
+  differenceInMinutes,
   differenceInMonths,
-  differenceInSeconds,
   differenceInYears,
   isValid,
   startOfDay,
@@ -20,7 +20,6 @@ interface DateTimeData {
   days: number;
   hours: number;
   minutes: number;
-  seconds: number;
 }
 
 interface DateData {
@@ -32,7 +31,6 @@ interface DateData {
 interface TimeData {
   hours: number;
   minutes: number;
-  seconds: number;
 }
 
 export function useTimeTracking(relationshipStartDate: string) {
@@ -45,7 +43,7 @@ export function useTimeTracking(relationshipStartDate: string) {
   );
 
   // Store interval references
-  const secondsIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const minutesIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const midnightTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Memoize the date components calculation (years, months, days)
@@ -67,18 +65,17 @@ export function useTimeTracking(relationshipStartDate: string) {
     setDateData({ years, months, days });
   }, []);
 
-  // Memoize the time components calculation (hours, minutes, seconds)
+  // Memoize the time components calculation (hours, minutes)
   const updateTimeData = useCallback(() => {
     const now = new Date();
     const todayStart = startOfDay(now);
 
-    // Direct calculation of hours, minutes, seconds within the current day
-    const totalSeconds = differenceInSeconds(now, todayStart);
-    const hours = Math.floor(totalSeconds / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
+    // Direct calculation of hours, minutes within the current day
+    const totalMinutes = differenceInMinutes(now, todayStart);
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
 
-    setTimeData({ hours, minutes, seconds });
+    setTimeData({ hours, minutes });
   }, []);
 
   useEffect(() => {
@@ -102,11 +99,11 @@ export function useTimeTracking(relationshipStartDate: string) {
     updateTimeData();
 
     // Clean up previous intervals if they exist
-    if (secondsIntervalRef.current) clearInterval(secondsIntervalRef.current);
+    if (minutesIntervalRef.current) clearInterval(minutesIntervalRef.current);
     if (midnightTimeoutRef.current) clearTimeout(midnightTimeoutRef.current);
 
-    // Update time components every second for real-time tracking
-    secondsIntervalRef.current = setInterval(updateTimeData, 1000);
+    // Update time components every minute for real-time tracking
+    minutesIntervalRef.current = setInterval(updateTimeData, 1000 * 60);
 
     // Schedule update at midnight for date changes
     const setupMidnightUpdate = () => {
@@ -129,7 +126,7 @@ export function useTimeTracking(relationshipStartDate: string) {
 
     // Cleanup all intervals and timeouts
     return () => {
-      if (secondsIntervalRef.current) clearInterval(secondsIntervalRef.current);
+      if (minutesIntervalRef.current) clearInterval(minutesIntervalRef.current);
       if (midnightTimeoutRef.current) clearTimeout(midnightTimeoutRef.current);
     };
   }, [relationshipStartDate, updateDateData, updateTimeData]);
