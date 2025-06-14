@@ -13,11 +13,15 @@ export default function TimeBoxContainer({
   const { dateTimeData } = useTimeTracking(relationshipStartDate);
 
   const timeBoxes = [
-    { value: dateTimeData?.years, label: 'Years', hideOnMobile: false },
-    { value: dateTimeData?.months, label: 'Months', hideOnMobile: false },
-    { value: dateTimeData?.days, label: 'Days', hideOnMobile: false },
-    { value: dateTimeData?.hours, label: 'Hours', hideOnMobile: false },
-    { value: dateTimeData?.minutes, label: 'Minutes', hideOnMobile: true },
+    { value: dateTimeData?.years, label: 'Years', hideOnSmallScreens: false },
+    { value: dateTimeData?.months, label: 'Months', hideOnSmallScreens: false },
+    { value: dateTimeData?.days, label: 'Days', hideOnSmallScreens: false },
+    { value: dateTimeData?.hours, label: 'Hours', hideOnSmallScreens: false },
+    {
+      value: dateTimeData?.minutes,
+      label: 'Minutes',
+      hideOnSmallScreens: true,
+    },
   ];
 
   return (
@@ -30,7 +34,7 @@ export default function TimeBoxContainer({
       {timeBoxes.map((box, index) => (
         <div
           key={box.label}
-          className={box.hideOnMobile ? 'hidden sm:block' : ''}
+          className={box.hideOnSmallScreens ? 'hidden lg:block' : ''}
         >
           <TimeBox value={box.value} label={box.label} index={index} />
         </div>

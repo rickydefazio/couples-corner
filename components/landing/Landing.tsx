@@ -124,7 +124,7 @@ export default function Landing() {
                 className="mt-8 grid grid-cols-1 gap-4 text-sm/6 text-slate-600 sm:grid-cols-2 sm:gap-6"
               >
                 {[
-                  'Instant lifetime access to all 24+ curated adventures',
+                  'Instant lifetime access to all 30+ curated adventures',
                   'Filter by budget, duration, location, and time of day',
                 ].map((feature) => (
                   <li key={feature} className="flex gap-x-3">
