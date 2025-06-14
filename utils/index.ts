@@ -1,13 +1,13 @@
 import { daysUntilNextFeaturedMoment } from './daysUntilNextFeatureMoment';
 import { getDateInNY } from './getDateInNY';
-import { getDaysUntilNextAnniversary } from './getDaysUntilNextAnniversary';
+import { getDaysUntilAnniversary } from './getDaysUntilAnniversary';
 import { getTagColors } from './getTagColors';
 import { parseLocalDate } from './parseLocalDate';
 
 export {
   daysUntilNextFeaturedMoment,
   getDateInNY,
-  getDaysUntilNextAnniversary,
+  getDaysUntilAnniversary,
   getTagColors,
   parseLocalDate,
 };

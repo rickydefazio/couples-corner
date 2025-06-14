@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 import {
   daysUntilNextFeaturedMoment,
   getDateInNY,
-  getDaysUntilNextAnniversary,
+  getDaysUntilAnniversary,
   parseLocalDate,
 } from '@/utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -132,7 +132,7 @@ describe('getDateInNY', () => {
   });
 });
 
-describe('getDaysUntilNextAnniversary', () => {
+describe('getDaysUntilAnniversary', () => {
   beforeEach(() => {
     vi.useFakeTimers();
   });
@@ -143,43 +143,43 @@ describe('getDaysUntilNextAnniversary', () => {
 
   it('should calculate days until anniversary when anniversary is later this year', () => {
     vi.setSystemTime(new Date(parseLocalDate('2025-01-01')));
-    const result = getDaysUntilNextAnniversary('2024-06-15');
+    const result = getDaysUntilAnniversary('2024-06-15');
     expect(result).toBe(165);
   });
 
   it('should calculate days until next year anniversary when anniversary has passed', () => {
     vi.setSystemTime(new Date(parseLocalDate('2025-07-01')));
-    const result = getDaysUntilNextAnniversary('2024-06-15');
+    const result = getDaysUntilAnniversary('2024-06-15');
     expect(result).toBe(349);
   });
 
   it('should return 0 when today is the anniversary', () => {
     vi.setSystemTime(new Date(parseLocalDate('2025-06-15')));
-    const result = getDaysUntilNextAnniversary('2024-06-15');
+    const result = getDaysUntilAnniversary('2024-06-15');
     expect(result).toBe(0);
   });
 
   it('should handle leap year anniversaries in non-leap years (Feb 29 → March 1)', () => {
     vi.setSystemTime(new Date(parseLocalDate('2025-01-01')));
-    const result = getDaysUntilNextAnniversary('2024-02-29');
+    const result = getDaysUntilAnniversary('2024-02-29');
     expect(result).toBe(59); // Should celebrate on March 1 in non-leap years
   });
 
   it('should handle leap year anniversaries in leap years', () => {
     vi.setSystemTime(new Date(parseLocalDate('2028-01-01')));
-    const result = getDaysUntilNextAnniversary('2024-02-29');
+    const result = getDaysUntilAnniversary('2024-02-29');
     expect(result).toBe(59);
   });
 
   it('should handle anniversary at the beginning of the year', () => {
     vi.setSystemTime(new Date(parseLocalDate('2025-06-01')));
-    const result = getDaysUntilNextAnniversary('2024-01-15');
+    const result = getDaysUntilAnniversary('2024-01-15');
     expect(result).toBe(228);
   });
 
   it('should handle anniversary at the end of the year', () => {
     vi.setSystemTime(new Date(parseLocalDate('2025-01-01')));
-    const result = getDaysUntilNextAnniversary('2024-12-31');
+    const result = getDaysUntilAnniversary('2024-12-31');
     expect(result).toBe(364);
   });
 });
