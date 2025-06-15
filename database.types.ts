@@ -16,9 +16,8 @@ export type Database = {
           created_at: string
           has_core_collection: boolean
           id: string
-          last_completed_at: string | null
-          moments_completed: number | null
           relationship_start_date: string
+          total_moments_completed: number
         }
         Insert: {
           clerk_id: string
@@ -26,9 +25,8 @@ export type Database = {
           created_at?: string
           has_core_collection?: boolean
           id?: string
-          last_completed_at?: string | null
-          moments_completed?: number | null
           relationship_start_date: string
+          total_moments_completed?: number
         }
         Update: {
           clerk_id?: string
@@ -36,11 +34,48 @@ export type Database = {
           created_at?: string
           has_core_collection?: boolean
           id?: string
-          last_completed_at?: string | null
-          moments_completed?: number | null
           relationship_start_date?: string
+          total_moments_completed?: number
         }
         Relationships: []
+      }
+      moment_history: {
+        Row: {
+          couple_id: string
+          created_at: string
+          feedback: string | null
+          id: string
+          moment_id: string
+          rating: number | null
+          times_completed: number
+        }
+        Insert: {
+          couple_id: string
+          created_at?: string
+          feedback?: string | null
+          id?: string
+          moment_id: string
+          rating?: number | null
+          times_completed?: number
+        }
+        Update: {
+          couple_id?: string
+          created_at?: string
+          feedback?: string | null
+          id?: string
+          moment_id?: string
+          rating?: number | null
+          times_completed?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "moment_history_couple_id_fkey"
+            columns: ["couple_id"]
+            isOneToOne: true
+            referencedRelation: "couples"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {

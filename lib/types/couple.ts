@@ -8,8 +8,7 @@ export const DatabaseCoupleSchema = z.object({
   relationship_start_date: z.string(),
   has_core_collection: z.boolean().default(false),
   couple_name: z.string(),
-  moments_completed: z.number().int().min(0).default(0),
-  last_completed_at: z.iso.datetime().nullable().default(null),
+  total_moments_completed: z.number().int().min(0).default(0),
 });
 
 /**
@@ -20,8 +19,7 @@ export const ClientCoupleDataSchema = z.object({
   relationshipStartDate: z.string(),
   hasCoreCollection: z.boolean().default(false),
   coupleName: z.string(),
-  momentsCompleted: z.number().int().min(0).default(0),
-  lastCompletedAt: z.iso.datetime().nullable(),
+  totalMomentsCompleted: z.number().int().min(0).default(0),
 });
 
 export type DatabaseCoupleData = z.infer<typeof DatabaseCoupleSchema>;
@@ -36,7 +34,6 @@ export function transformCoupleData(dbData: DatabaseCoupleData) {
     relationshipStartDate: dbData.relationship_start_date,
     hasCoreCollection: dbData.has_core_collection,
     coupleName: dbData.couple_name,
-    momentsCompleted: dbData.moments_completed,
-    lastCompletedAt: dbData.last_completed_at,
+    totalMomentsCompleted: dbData.total_moments_completed,
   };
 }

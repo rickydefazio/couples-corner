@@ -8,6 +8,8 @@ Every task should be simple enough to implement in 1-2 hours
 - Determine dashboard layout, and what it will contain at launch
 - Refine the content for the 15 core moments
 - Add ability for user to rate and complete challenge (wire up to backend)
+- If a user has completed a featured moment, I want to hide the completed button.
+- Add types and schemas for moment_history table queries
 
 
 ## 🎯 Features
@@ -43,7 +45,6 @@ Every task should be simple enough to implement in 1-2 hours
 - Refactor pages and components to be more maintainable
 - Add a dark mode
 - Make dashboard card colors customizable (pre-defined themes)
-- Add a collection details page
 - Add collection badge to Moment page Hero
 - Collect FAQ's from friends using app
 - Instead of storing tags in the DB, create the tags on the fly given the other data

@@ -31,7 +31,7 @@ function StatBox({ icon, title, value, className }: StatBoxProps) {
 }
 
 export function StatsGrid({ couple, className }: StatsGridProps) {
-  const { daysUntilAnniversary, momentsCompleted } = couple;
+  const { daysUntilAnniversary, totalMomentsCompleted } = couple;
 
   const statsToDisplay = [
     {
@@ -43,7 +43,7 @@ export function StatsGrid({ couple, className }: StatsGridProps) {
     {
       icon: 'Heart',
       title: 'Shared Moments',
-      value: momentsCompleted,
+      value: totalMomentsCompleted,
     },
   ];
 
