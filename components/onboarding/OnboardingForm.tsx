@@ -1,6 +1,9 @@
 'use client';
 
-import { completeOnboarding } from '@/app/actions/completeOnboarding';
+import {
+  completeOnboarding,
+  OnboardingFormState,
+} from '@/app/actions/completeOnboarding';
 import PageContainer from '@/components/layout/PageContainer';
 import Logo from '@/components/Logo';
 import { useUser } from '@clerk/nextjs';
@@ -8,9 +11,7 @@ import { motion } from 'motion/react';
 import { useRouter } from 'next/navigation';
 import { useActionState, useEffect, useState } from 'react';
 
-import { FormState } from '@/app/onboarding/schema';
-
-export const INITIAL_STATE: FormState = {
+export const INITIAL_STATE: OnboardingFormState = {
   success: false,
   message: '',
   coupleId: '',

@@ -1,14 +1,38 @@
 'use server';
 
-import { FormState, onboardingSchema } from '@/app/onboarding/schema';
+import { z } from 'zod/v4';
+
 import { safeSubscribeToKit } from '@/lib/kit/safeSubscribeToKit';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { auth, clerkClient } from '@clerk/nextjs/server';
 
+export const onboardingSchema = z.object({
+  relationshipStartDate: z.string().nonempty({
+    error: 'A relationship start date is required.',
+  }),
+  firstName: z.string().nonempty({
+    error: 'Please enter your first name.',
+  }),
+  partnerFirstName: z.string().nonempty({
+    error: "Please enter your partner's first name.",
+  }),
+});
+
+export type OnboardingFormState = {
+  success: boolean;
+  message: string;
+  coupleId: string;
+  formData?: {
+    relationshipStartDate: string;
+    firstName: string;
+    partnerFirstName: string;
+  };
+};
+
 export async function completeOnboarding(
-  prevState: FormState,
+  prevState: OnboardingFormState,
   formData: FormData
-): Promise<FormState> {
+): Promise<OnboardingFormState> {
   const client = await clerkClient();
   const { userId } = await auth();
 
