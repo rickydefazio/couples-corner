@@ -5,11 +5,9 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Current
-- Determine dashboard layout, and what it will contain at launch
 - Refine the content for the 15 core moments
-- Add ability for user to rate and complete challenge (wire up to backend)
 - If a user has completed a featured moment, I want to hide the completed button.
-- Add types and schemas for moment_history table queries
+- Refactor and refine code around moment_history and completing moments
 
 
 ## 🎯 Features
