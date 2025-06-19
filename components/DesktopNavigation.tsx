@@ -46,7 +46,7 @@ export default function DesktopNavigation({ items }: DesktopNavigationProps) {
   };
 
   return (
-    <div className="hidden items-center space-x-6 md:flex">
+    <div className="hidden items-center space-x-6 lg:flex">
       {renderLinks()}
       <AuthButton />
     </div>
