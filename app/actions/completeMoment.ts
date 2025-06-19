@@ -34,8 +34,6 @@ export async function completeMoment(
   prevState: CompleteMomentFormState,
   formData: FormData
 ): Promise<CompleteMomentFormState> {
-  console.log('completeMoment fired');
-
   const { userId } = await auth();
 
   if (!userId) {
