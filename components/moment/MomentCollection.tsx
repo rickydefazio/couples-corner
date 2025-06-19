@@ -66,7 +66,6 @@ export default function MomentCollection({
     setTimeFilter('any');
   };
 
-  // TODO: Refine this
   if (!hasCoreCollection) {
     return (
       <PageContainer className="py-12">
@@ -90,9 +89,7 @@ export default function MomentCollection({
                 {/* Description */}
                 <p className="mb-8 max-w-2xl text-base text-slate-600 sm:text-lg">
                   To view and explore all the amazing moments in our Core
-                  Collection, you'll need to purchase the Core Collection Pack.
-                  Get access to carefully curated experiences designed to bring
-                  you and your partner closer together.
+                  Collection, you'll need to purchase the Core Collection.
                 </p>
 
                 {/* Features List */}
@@ -106,9 +103,6 @@ export default function MomentCollection({
                         <h3 className="font-semibold text-slate-800">
                           30+ Curated Moments
                         </h3>
-                        <p className="text-sm text-slate-600">
-                          Handpicked experiences for every couple
-                        </p>
                       </div>
                     </div>
 
@@ -120,9 +114,6 @@ export default function MomentCollection({
                         <h3 className="font-semibold text-slate-800">
                           All Budget Ranges
                         </h3>
-                        <p className="text-sm text-slate-600">
-                          From free activities to special splurges
-                        </p>
                       </div>
                     </div>
 
@@ -134,9 +125,6 @@ export default function MomentCollection({
                         <h3 className="font-semibold text-slate-800">
                           Detailed Guides
                         </h3>
-                        <p className="text-sm text-slate-600">
-                          Step-by-step instructions for every moment
-                        </p>
                       </div>
                     </div>
 
@@ -148,9 +136,6 @@ export default function MomentCollection({
                         <h3 className="font-semibold text-slate-800">
                           Lifetime Access
                         </h3>
-                        <p className="text-sm text-slate-600">
-                          Use and revisit moments anytime
-                        </p>
                       </div>
                     </div>
                   </div>
@@ -158,13 +143,12 @@ export default function MomentCollection({
 
                 {/* CTA Button */}
                 <button className="bg-primary hover:bg-primary-dark transform rounded-xl px-8 py-4 text-lg font-semibold text-white shadow-lg transition-all duration-200 hover:scale-105 active:scale-95">
-                  Purchase Core Collection Pack
+                  Purchase Core Collection
                 </button>
 
                 {/* Additional Info */}
                 <p className="mt-6 text-sm text-slate-500">
-                  One-time purchase • Instant access • 30-day money-back
-                  guarantee
+                  One-time purchase • Instant access
                 </p>
               </div>
             </div>

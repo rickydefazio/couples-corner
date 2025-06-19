@@ -5,14 +5,10 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Current
-- Refine the content for the 15 core moments
-- If a user has completed a featured moment, I want to hide the completed button.
-- Refactor and refine code around moment_history and completing moments
+-
 
 
 ## 🎯 Features
-- As a couple, I want to see how many moments we've captured together so I can feel a sense of our shared history
-- As a couple, I want to mark dates as completed and provide feedback so I can rate our experiences and help improve future suggestions
 - As a couple, I want to sign up for a newsletter so I can receive date ideas and relationship tips
 - As an owner, I want to see how user's are interacting with my app
 - As an owner, I want to send monthly moments to users
@@ -27,10 +23,10 @@ Every task should be simple enough to implement in 1-2 hours
 - Add a Terms of Service to the footer
 - Add a Privacy Policy to the footer
 - Create table for storing Moments
-- Create table for storing Moment History
 - Automate the ability to update the featured moment each month
 - Show recent completed moments in dashboard (similar to my wellness tracker)
 - Make sure all icons display as intended
+- Refine the content for the 15 core moments
 
 
 ## 🐛 Bugs
