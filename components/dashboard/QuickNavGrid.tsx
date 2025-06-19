@@ -7,18 +7,18 @@ import { CoupleContextData } from '@/contexts/CoupleContext';
 import Link from 'next/link';
 
 export default function QuickNavGrid({
-  couple,
+  coupleContext,
 }: {
-  couple: CoupleContextData;
+  coupleContext: CoupleContextData;
 }) {
   const navItems = [
     {
       color: 'bg-blue-50 text-blue-600',
-      ...(couple.hasCoreCollection
+      ...(coupleContext.hasCoreCollection
         ? {
             icon: <MountainSnow size={24} />,
             title: 'Core Collection',
-            description: 'View your currently active moment',
+            description: 'View moments from your core collection',
             href: '/browse/core',
           }
         : {

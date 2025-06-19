@@ -6,7 +6,7 @@ import { safeSubscribeToKit } from '@/lib/kit/safeSubscribeToKit';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { auth, clerkClient } from '@clerk/nextjs/server';
 
-export const onboardingSchema = z.object({
+const onboardingSchema = z.object({
   relationshipStartDate: z.string().nonempty({
     error: 'A relationship start date is required.',
   }),

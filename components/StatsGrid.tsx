@@ -10,7 +10,7 @@ interface StatBoxProps {
 }
 
 interface StatsGridProps {
-  couple: CoupleContextData;
+  coupleContext: CoupleContextData;
   className?: string;
 }
 
@@ -30,8 +30,8 @@ function StatBox({ icon, title, value, className }: StatBoxProps) {
   );
 }
 
-export function StatsGrid({ couple, className }: StatsGridProps) {
-  const { daysUntilAnniversary, totalMomentsCompleted } = couple;
+export function StatsGrid({ coupleContext, className }: StatsGridProps) {
+  const { daysUntilAnniversary, totalMomentsCompleted } = coupleContext;
 
   const statsToDisplay = [
     {

@@ -27,7 +27,7 @@ export default async function AuthenticatedLayout({
             please contact support.
           </p>
           <Link
-            href="/sign-in"
+            href="/onboarding"
             className="bg-primary hover:bg-primary-dark rounded-lg px-6 py-2 text-white transition-colors"
           >
             Sign In Again

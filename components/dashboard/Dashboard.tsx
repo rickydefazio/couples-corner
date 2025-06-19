@@ -8,14 +8,14 @@ import { StatsGrid } from '@/components/StatsGrid';
 import { useCoupleContext } from '@/contexts/CoupleContext';
 
 export default function Dashboard() {
-  const couple = useCoupleContext();
+  const coupleContext = useCoupleContext();
 
   return (
     <PageContainer className="py-10 sm:py-16 md:py-20 lg:py-24">
-      <TimeTrackerCard couple={couple} />
+      <TimeTrackerCard coupleContext={coupleContext} />
       <QuoteSection />
-      <StatsGrid couple={couple} />
-      <QuickNavGrid couple={couple} />
+      <StatsGrid coupleContext={coupleContext} />
+      <QuickNavGrid coupleContext={coupleContext} />
     </PageContainer>
   );
 }

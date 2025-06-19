@@ -46,7 +46,7 @@ export type Database = {
           feedback: string | null
           id: string
           moment_id: string
-          rating: number | null
+          rating: number
           times_completed: number
         }
         Insert: {
@@ -55,7 +55,7 @@ export type Database = {
           feedback?: string | null
           id?: string
           moment_id: string
-          rating?: number | null
+          rating: number
           times_completed?: number
         }
         Update: {
@@ -64,14 +64,14 @@ export type Database = {
           feedback?: string | null
           id?: string
           moment_id?: string
-          rating?: number | null
+          rating?: number
           times_completed?: number
         }
         Relationships: [
           {
             foreignKeyName: "moment_history_couple_id_fkey"
             columns: ["couple_id"]
-            isOneToOne: true
+            isOneToOne: false
             referencedRelation: "couples"
             referencedColumns: ["id"]
           },
