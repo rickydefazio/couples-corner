@@ -1,6 +1,6 @@
 'use client';
 
-import { ClientCoupleDataSchema, CoupleData } from '@/lib/types/couple';
+import { ClientCoupleDataSchema, CoupleData } from '@/lib/models/couple';
 import { getDaysUntilAnniversary } from '@/utils';
 import { createContext, ReactNode, useContext } from 'react';
 

@@ -1,7 +1,7 @@
 'use server';
 
+import { DatabaseCoupleSchema, transformCoupleData } from '@/lib/models/couple';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { DatabaseCoupleSchema, transformCoupleData } from '@/lib/types/couple';
 import { auth } from '@clerk/nextjs/server';
 
 /**
