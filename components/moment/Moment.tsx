@@ -37,7 +37,7 @@ export default function Moment({ moment }: MomentProps) {
             <DiscussionPrompts discussionPrompts={discussionPrompts} />
           </div>
 
-          <CompletionSection />
+          <CompletionSection momentId={moment.id} />
         </div>
       </div>
     </PageContainer>
