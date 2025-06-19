@@ -5,7 +5,9 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Current
--
+- Make sure all icons display as intended
+- Automate the ability to update the featured moment each month
+- Show recent completed moments in dashboard (similar to my wellness tracker)
 
 
 ## 🎯 Features
@@ -23,9 +25,6 @@ Every task should be simple enough to implement in 1-2 hours
 - Add a Terms of Service to the footer
 - Add a Privacy Policy to the footer
 - Create table for storing Moments
-- Automate the ability to update the featured moment each month
-- Show recent completed moments in dashboard (similar to my wellness tracker)
-- Make sure all icons display as intended
 - Refine the content for the 15 core moments
 
 
