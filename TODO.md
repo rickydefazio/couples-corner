@@ -5,7 +5,6 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Current
-- Make sure all icons display as intended
 - Automate the ability to update the featured moment each month
 - Show recent completed moments in dashboard (similar to my wellness tracker)
 
