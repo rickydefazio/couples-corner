@@ -45,26 +45,26 @@ describe('useTimeTracking', () => {
     expect(typeof dateTimeData?.days).toBe('number');
     expect(typeof dateTimeData?.hours).toBe('number');
     expect(typeof dateTimeData?.minutes).toBe('number');
-    expect(typeof dateTimeData?.seconds).toBe('number');
   });
 
-  it('should update time components every second but not date components', () => {
+  it('should update time components after a minute has passed', () => {
     const { result } = renderHook(() => useTimeTracking(startDateStr));
 
-    const initialSeconds = result.current.dateTimeData?.seconds;
-    const initialDays = result.current.dateTimeData?.days;
-    const initialMonths = result.current.dateTimeData?.months;
-    const initialYears = result.current.dateTimeData?.years;
+    const initialData = result.current.dateTimeData;
 
+    // Advance time by 60 seconds to ensure the next 'tick' is triggered
     act(() => {
-      vi.advanceTimersByTime(1000);
+      vi.advanceTimersByTime(60 * 1000); // ✅ Advance by a full minute
     });
 
-    expect(result.current.dateTimeData?.seconds).not.toBe(initialSeconds);
+    // Date components should not have changed (unless we crossed midnight)
+    expect(result.current.dateTimeData?.days).toBe(initialData?.days);
+    expect(result.current.dateTimeData?.months).toBe(initialData?.months);
+    expect(result.current.dateTimeData?.years).toBe(initialData?.years);
 
-    expect(result.current.dateTimeData?.days).toBe(initialDays);
-    expect(result.current.dateTimeData?.months).toBe(initialMonths);
-    expect(result.current.dateTimeData?.years).toBe(initialYears);
+    // Time components should have been updated
+    expect(result.current.dateTimeData?.minutes).toBe(1);
+    expect(result.current.dateTimeData?.hours).toBe(0);
   });
 
   it('should update both date and time components at midnight', () => {
@@ -106,32 +106,18 @@ describe('useTimeTracking', () => {
     // Time components should reflect early morning (close to 00:00:01)
     expect(result.current.dateTimeData?.hours).toBe(0);
     expect(result.current.dateTimeData?.minutes).toBe(0);
-    expect(result.current.dateTimeData?.seconds).toBe(1);
   });
 
   it('should handle invalid start date', () => {
     renderHook(() => useTimeTracking('invalid-date'));
 
     expect(consoleSpy).toHaveBeenCalledWith(
-      'Invalid start date provided to useTimeTracking:',
+      'Invalid start date provided:',
       'invalid-date'
     );
   });
 
-  it('should set up interval and clean up on unmount', () => {
-    const setIntervalSpy = vi.spyOn(global, 'setInterval');
-    const clearIntervalSpy = vi.spyOn(global, 'clearInterval');
-
-    const { unmount } = renderHook(() => useTimeTracking(startDateStr));
-
-    expect(setIntervalSpy).toHaveBeenCalledWith(expect.any(Function), 1000);
-
-    unmount();
-
-    expect(clearIntervalSpy).toHaveBeenCalled();
-  });
-
-  it('should set up midnight update timeout and clean up on unmount', () => {
+  it('should set up timeout and clean up on unmount', () => {
     const setTimeoutSpy = vi.spyOn(global, 'setTimeout');
     const clearTimeoutSpy = vi.spyOn(global, 'clearTimeout');
 
@@ -142,6 +128,22 @@ describe('useTimeTracking', () => {
     unmount();
 
     expect(clearTimeoutSpy).toHaveBeenCalled();
+  });
+
+  it('should schedule timeout for next minute boundary', () => {
+    const setTimeoutSpy = vi.spyOn(global, 'setTimeout');
+
+    renderHook(() => useTimeTracking(startDateStr));
+
+    // Should be called once for the initial tick setup
+    expect(setTimeoutSpy).toHaveBeenCalledTimes(1);
+
+    // Check that the timeout is scheduled for the correct time until next minute
+    const call = setTimeoutSpy.mock.calls[0];
+    expect(call[0]).toBeInstanceOf(Function); // First arg should be the tick function
+    expect(typeof call[1]).toBe('number'); // Second arg should be the timeout duration
+    expect(call[1]).toBeGreaterThan(0); // Should be a positive number
+    expect(call[1]).toBeLessThanOrEqual(60000); // Should not exceed 1 minute
   });
 
   it('should update all data when startDateStr changes', () => {
@@ -160,13 +162,13 @@ describe('useTimeTracking', () => {
     expect(result.current.dateTimeData?.hours).toEqual(initialHours); // Hours should be the same (time of day)
   });
 
-  it('should recursively set up midnight updates', () => {
+  it('should recursively set up minute-based timeouts', () => {
     const setTimeoutSpy = vi.spyOn(global, 'setTimeout');
     renderHook(() => useTimeTracking(startDateStr));
 
     expect(setTimeoutSpy).toHaveBeenCalledTimes(1);
 
-    // Calculate milliseconds until midnight
+    // Calculate milliseconds until next minute
     const now = new Date(
       mockTodayYear,
       mockTodayMonth,
@@ -175,21 +177,60 @@ describe('useTimeTracking', () => {
       mockTodayMinute,
       mockTodaySecond
     );
-    const tomorrow = new Date(
-      mockTodayYear,
-      mockTodayMonth,
-      mockTodayDay + 1,
-      mockTodayHour,
-      mockTodayMinute,
-      mockTodaySecond
-    );
-    const msTillMidnight = tomorrow.getTime() - now.getTime();
+    const msUntilNextMinute =
+      60000 - (now.getSeconds() * 1000 + now.getMilliseconds());
 
-    // Advance time to just past midnight
+    // Advance time to the next minute
     act(() => {
-      vi.advanceTimersByTime(msTillMidnight + 100);
+      vi.advanceTimersByTime(msUntilNextMinute + 100);
     });
 
     expect(setTimeoutSpy).toHaveBeenCalledTimes(2);
+  });
+
+  it('should set up and clean up visibility change listener', () => {
+    const addEventListenerSpy = vi.spyOn(document, 'addEventListener');
+    const removeEventListenerSpy = vi.spyOn(document, 'removeEventListener');
+
+    const { unmount } = renderHook(() => useTimeTracking(startDateStr));
+
+    expect(addEventListenerSpy).toHaveBeenCalledWith(
+      'visibilitychange',
+      expect.any(Function)
+    );
+
+    unmount();
+
+    expect(removeEventListenerSpy).toHaveBeenCalledWith(
+      'visibilitychange',
+      expect.any(Function)
+    );
+  });
+
+  it('should restart timer when page becomes visible', () => {
+    const setTimeoutSpy = vi.spyOn(global, 'setTimeout');
+    const clearTimeoutSpy = vi.spyOn(global, 'clearTimeout');
+
+    // Mock document.visibilityState
+    Object.defineProperty(document, 'visibilityState', {
+      writable: true,
+      value: 'visible',
+    });
+
+    const { result } = renderHook(() => useTimeTracking(startDateStr));
+
+    // Clear the spy call counts from initial setup
+    setTimeoutSpy.mockClear();
+    clearTimeoutSpy.mockClear();
+
+    // Simulate visibility change event
+    act(() => {
+      const visibilityChangeEvent = new Event('visibilitychange');
+      document.dispatchEvent(visibilityChangeEvent);
+    });
+
+    // Should clear existing timeout and set up a new one
+    expect(clearTimeoutSpy).toHaveBeenCalled();
+    expect(setTimeoutSpy).toHaveBeenCalled();
   });
 });

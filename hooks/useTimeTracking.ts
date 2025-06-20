@@ -2,7 +2,6 @@
 
 import { parseLocalDate } from '@/utils';
 import {
-  addDays,
   addMonths,
   addYears,
   differenceInDays,
@@ -13,14 +12,6 @@ import {
   startOfDay,
 } from 'date-fns';
 import { useCallback, useEffect, useRef, useState } from 'react';
-
-interface DateTimeData {
-  years: number;
-  months: number;
-  days: number;
-  hours: number;
-  minutes: number;
-}
 
 interface DateData {
   years: number;
@@ -33,44 +24,36 @@ interface TimeData {
   minutes: number;
 }
 
+interface DateTimeData extends DateData, TimeData {}
+
 export function useTimeTracking(relationshipStartDate: string) {
   const [dateData, setDateData] = useState<DateData | null>(null);
   const [timeData, setTimeData] = useState<TimeData | null>(null);
 
-  // Parse the date only once and memoize
-  const startDate = useRef<Date>(
-    startOfDay(parseLocalDate(relationshipStartDate))
-  );
+  // Storing the start date and timer reference
+  const startDate = useRef<Date | null>(null);
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  // Ref to track the current day to detect when we cross midnight
+  const lastUpdatedDayRef = useRef<number | null>(null);
 
-  // Store interval references
-  const minutesIntervalRef = useRef<NodeJS.Timeout | null>(null);
-  const midnightTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-
-  // Memoize the date components calculation (years, months, days)
   const updateDateData = useCallback(() => {
+    if (!startDate.current) return;
     const now = new Date();
     const start = startDate.current;
 
-    // Calculate full years
     const years = differenceInYears(now, start);
-
-    // Calculate remaining months after subtracting full years
     const afterYears = addYears(start, years);
     const months = differenceInMonths(now, afterYears);
-
-    // Calculate remaining days after subtracting years and months
     const afterMonths = addMonths(afterYears, months);
     const days = differenceInDays(now, afterMonths);
 
     setDateData({ years, months, days });
   }, []);
 
-  // Memoize the time components calculation (hours, minutes)
   const updateTimeData = useCallback(() => {
     const now = new Date();
     const todayStart = startOfDay(now);
 
-    // Direct calculation of hours, minutes within the current day
     const totalMinutes = differenceInMinutes(now, todayStart);
     const hours = Math.floor(totalMinutes / 60);
     const minutes = totalMinutes % 60;
@@ -79,59 +62,60 @@ export function useTimeTracking(relationshipStartDate: string) {
   }, []);
 
   useEffect(() => {
-    // Parse and set date to start of day when startDateStr changes
-    const parsedDate = parseLocalDate(relationshipStartDate);
+    // Cleanup previous timers if the hook re-runs
+    if (timerRef.current) clearTimeout(timerRef.current);
 
-    // Validate the start date
+    const parsedDate = parseLocalDate(relationshipStartDate);
     if (!isValid(parsedDate)) {
-      console.error(
-        'Invalid start date provided to useTimeTracking:',
-        relationshipStartDate
-      );
+      console.error('Invalid start date provided:', relationshipStartDate);
       return;
     }
 
-    // Always ensure we're using start of day (00:00:00)
     startDate.current = startOfDay(parsedDate);
+    lastUpdatedDayRef.current = new Date().getDate();
 
-    // Initial calculations
-    updateDateData();
-    updateTimeData();
-
-    // Clean up previous intervals if they exist
-    if (minutesIntervalRef.current) clearInterval(minutesIntervalRef.current);
-    if (midnightTimeoutRef.current) clearTimeout(midnightTimeoutRef.current);
-
-    // Update time components every minute for real-time tracking
-    minutesIntervalRef.current = setInterval(updateTimeData, 1000 * 60);
-
-    // Schedule update at midnight for date changes
-    const setupMidnightUpdate = () => {
+    // A single, self-correcting timer loop
+    const tick = () => {
       const now = new Date();
-      const tomorrow = startOfDay(addDays(now, 1));
 
-      const msTillMidnight = tomorrow.getTime() - now.getTime();
-
-      midnightTimeoutRef.current = setTimeout(() => {
-        // Update both date and time components at midnight
+      // If the day has changed since the last tick, update the date component
+      if (lastUpdatedDayRef.current !== now.getDate()) {
         updateDateData();
-        updateTimeData();
+        lastUpdatedDayRef.current = now.getDate();
+      }
 
-        // Recursively setup for the next midnight
-        setupMidnightUpdate();
-      }, msTillMidnight);
+      // Always update the time component
+      updateTimeData();
+
+      // Schedule the next tick precisely at the start of the next minute
+      const msUntilNextMinute =
+        60000 - (now.getSeconds() * 1000 + now.getMilliseconds());
+      timerRef.current = setTimeout(tick, msUntilNextMinute);
     };
 
-    setupMidnightUpdate();
+    // Perform initial calculations and start the timer loop
+    updateDateData();
+    tick();
 
-    // Cleanup all intervals and timeouts
+    // Add a listener to re-sync when the tab becomes visible again
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        if (timerRef.current) clearTimeout(timerRef.current);
+        // On returning to the tab, do a full data refresh and restart the timer
+        // to ensure data is fresh and correct any "sleep" issues.
+        updateDateData();
+        tick();
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
     return () => {
-      if (minutesIntervalRef.current) clearInterval(minutesIntervalRef.current);
-      if (midnightTimeoutRef.current) clearTimeout(midnightTimeoutRef.current);
+      if (timerRef.current) clearTimeout(timerRef.current);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, [relationshipStartDate, updateDateData, updateTimeData]);
 
-  // Combine the date and time components for the return value
   const dateTimeData: DateTimeData | null =
     dateData && timeData ? { ...dateData, ...timeData } : null;
 
