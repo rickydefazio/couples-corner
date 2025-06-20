@@ -37,7 +37,9 @@ import {
   Swords,
   Trophy,
   Users,
+  Utensils,
   UtensilsCrossed,
+  Wine,
 } from 'lucide-react';
 
 const iconComponents: Record<string, LucideIcon> = {
@@ -79,6 +81,8 @@ const iconComponents: Record<string, LucideIcon> = {
   Trophy,
   GlassWater,
   ArrowUpDown,
+  Utensils,
+  Wine,
 };
 
 interface IconProps extends LucideProps {

@@ -24,7 +24,7 @@ export interface MomentType {
   isFeatured: boolean;
 }
 
-export const coreCollection: MomentType[] = [
+export const coreCollection: readonly MomentType[] = [
   {
     id: '1',
     title: 'Sunset Adventure',
@@ -35,13 +35,13 @@ export const coreCollection: MomentType[] = [
       { iconName: 'Clock', label: '2-3 Hours' },
       { iconName: 'MapPin', label: 'Outdoor' },
       { iconName: 'Sun', label: 'Daytime' },
-      { iconName: 'Mountain', label: 'Nature' },
+      { iconName: 'Leaf', label: 'Nature' },
     ],
     budget: 'Low',
     duration: '2-3 Hours',
     location: 'Outdoor',
     timeOfDay: 'Daytime',
-    type: 'Outdoor',
+    type: 'Nature',
     image: '/sunset-picnic.png',
     instructions: [
       'Find a scenic spot and pack your favorite snacks for a golden hour picnic.',
@@ -81,7 +81,7 @@ export const coreCollection: MomentType[] = [
     duration: '3-4 Hours',
     location: 'Indoor',
     timeOfDay: 'Nighttime',
-    type: 'Food & Cooking',
+    type: 'Cooking',
     image: '/candle-dinner.png',
     instructions: [
       'Pick 3 countries and assign a course to each (appetizer, main, dessert).',
@@ -114,13 +114,13 @@ export const coreCollection: MomentType[] = [
       { iconName: 'Clock', label: '2-3 Hours' },
       { iconName: 'MapPin', label: 'Outdoor' },
       { iconName: 'Sun', label: 'Daytime' },
-      { iconName: 'Leaf', label: 'Recreation' },
+      { iconName: 'Sketch', label: 'Recreation' },
     ],
     budget: 'Free',
     duration: '2-3 Hours',
     location: 'Outdoor',
     timeOfDay: 'Daytime',
-    type: 'Outdoor Recreation',
+    type: 'Recreation',
     image: '/park-drawing.png',
     instructions: [
       'Pack sketchbooks, pencils, and light snacks.',
@@ -154,13 +154,13 @@ export const coreCollection: MomentType[] = [
       { iconName: 'Clock', label: 'Half Day' },
       { iconName: 'MapPin', label: 'Outdoor' },
       { iconName: 'Sun', label: 'Daytime' },
-      { iconName: 'Car', label: 'Travel' },
+      { iconName: 'Car', label: 'Adventure' },
     ],
     budget: 'Low',
     duration: 'Half Day',
     location: 'Outdoor',
     timeOfDay: 'Daytime',
-    type: 'Travel & Adventure',
+    type: 'Adventure',
     image: '/road-trip.png',
     instructions: [
       'Set a timer for 1 hour—drive in a random direction until it goes off.',
@@ -199,7 +199,7 @@ export const coreCollection: MomentType[] = [
     duration: '1-2 Hours',
     location: 'Indoor',
     timeOfDay: 'Daytime',
-    type: 'Wellness & Fitness',
+    type: 'Wellness',
     image: '/yoga.png',
     instructions: [
       'Find a beginner partner yoga video online and follow along together.',
@@ -239,7 +239,7 @@ export const coreCollection: MomentType[] = [
     duration: '2-3 Hours',
     location: 'Outdoor',
     timeOfDay: 'Daytime',
-    type: 'Social & Community',
+    type: 'Community',
     image: '/kindness-hunt.png',
     instructions: [
       'Write down 10 simple acts of kindness (e.g., pay for someone’s coffee, leave a note on a stranger’s windshield).',
@@ -279,7 +279,7 @@ export const coreCollection: MomentType[] = [
     duration: '2-3 Hours',
     location: 'Indoor',
     timeOfDay: 'Nighttime',
-    type: 'Arts & Entertainment',
+    type: 'Entertainment',
     image: '/movie-night.png',
     instructions: [
       'Each of you selects a unique or meaningful short film or indie movie.',
@@ -319,7 +319,7 @@ export const coreCollection: MomentType[] = [
     duration: '1-2 Hours',
     location: 'Indoor',
     timeOfDay: 'Nighttime',
-    type: 'Learning & Growth',
+    type: 'Learning',
     image: '/skill-swap.png',
     instructions: [
       'Pick a skill you can share in 30 minutes or less.',
@@ -352,13 +352,13 @@ export const coreCollection: MomentType[] = [
       { iconName: 'Clock', label: '3-4 Hours' },
       { iconName: 'Home', label: 'Indoor' },
       { iconName: 'ArrowUpDown', label: 'Any Time' },
-      { iconName: 'Hammer', label: 'DIY' },
+      { iconName: 'Hammer', label: 'Projects' },
     ],
     budget: 'Low',
     duration: '3-4 Hours',
     location: 'Indoor',
     timeOfDay: 'Any Time',
-    type: 'Home Projects',
+    type: 'Projects',
     image: '/DIY.png',
     instructions: [
       'Gather photos, ticket stubs, and small keepsakes.',
@@ -397,7 +397,7 @@ export const coreCollection: MomentType[] = [
     duration: '2-3 Hours',
     location: 'Indoor',
     timeOfDay: 'Nighttime',
-    type: 'Hobbies & Games',
+    type: 'Games',
     image: '/board-game.png',
     instructions: [
       'Choose 5 games (e.g., Uno, Mario Kart, charades, trivia, or mini golf indoors).',
@@ -436,7 +436,7 @@ export const coreCollection: MomentType[] = [
     duration: '1-2 Hours',
     location: 'Indoor',
     timeOfDay: 'Nighttime',
-    type: 'Intimacy & Connection',
+    type: 'Intimacy',
     image: '/sensory-connection.png',
     instructions: [
       'Dim the lights, light candles or incense, and play soft music.',
@@ -475,7 +475,7 @@ export const coreCollection: MomentType[] = [
     duration: '2-3 Hours',
     location: 'Indoor',
     timeOfDay: 'Any Time',
-    type: 'Reading & Literature',
+    type: 'Reading',
     image: '/library.png',
     instructions: [
       'Each wrap a book in paper and write a “dating profile” (genre, vibe, emotional tone).',
@@ -508,13 +508,13 @@ export const coreCollection: MomentType[] = [
       { iconName: 'Clock', label: '2-3 Hours' },
       { iconName: 'MapPin', label: 'Outdoor' },
       { iconName: 'Sun', label: 'Daytime' },
-      { iconName: 'Trophy', label: 'Competition' },
+      { iconName: 'Trophy', label: 'Sports' },
     ],
     budget: 'Medium',
     duration: '2-3 Hours',
     location: 'Outdoor',
     timeOfDay: 'Daytime',
-    type: 'Sports & Competition',
+    type: 'Sports',
     image: '/mini-golf.png',
     instructions: [
       'Find a fun or quirky mini golf course.',
@@ -553,7 +553,7 @@ export const coreCollection: MomentType[] = [
     duration: 'Half Day',
     location: 'Indoor',
     timeOfDay: 'Any Time',
-    type: 'Wellness & Luxury',
+    type: 'Wellness',
     image: '/spa.png',
     instructions: [
       'Book a couples spa package at a high-end resort or day spa.',
@@ -586,13 +586,13 @@ export const coreCollection: MomentType[] = [
       { iconName: 'Clock', label: '3-4 Hours' },
       { iconName: 'MapPin', label: 'Outdoor' },
       { iconName: 'Sun', label: 'Daytime' },
-      { iconName: 'GlassWater', label: 'Drinks' },
+      { iconName: 'Wine', label: 'Drinks' },
     ],
     budget: 'High',
     duration: '3-4 Hours',
     location: 'Outdoor',
     timeOfDay: 'Daytime',
-    type: 'Culinary & Luxury',
+    type: 'Drinks',
     image: '/wine.png',
     instructions: [
       'Book a private wine tasting experience at a premium vineyard or wine bar.',
@@ -615,4 +615,4 @@ export const coreCollection: MomentType[] = [
     },
     isFeatured: false,
   },
-];
+] as const;
