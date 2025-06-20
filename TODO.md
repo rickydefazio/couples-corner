@@ -11,6 +11,7 @@ Every task should be simple enough to implement in 1-2 hours
 
 
 ## 🎯 Features
+- As a user, I should be able to pay for the core collection.
 - As a couple, I want to sign up for a newsletter so I can receive date ideas and relationship tips
 - As an owner, I want to see how user's are interacting with my app
 - As an owner, I want to send monthly moments to users
@@ -34,6 +35,7 @@ Every task should be simple enough to implement in 1-2 hours
 
 ## ✨ Improvements
 - Standardize copy/messaging throughout app
+- Integrate with Stripe to take one-time payments
 - Establish consistent color scheme across all pages
 - Refactor pages and components to be more maintainable
 - Add a dark mode
