@@ -1,12 +1,6 @@
-export type Testimonial = {
-  quote: string;
-  author: string;
-  isPremiumMember: boolean;
-  rating: number; // Out of 5
-  yearsTogether: number;
-};
+import { type Testimonial } from '@/lib/data/types';
 
-export const testimonials: Testimonial[] = [
+export const testimonials: readonly Testimonial[] = [
   {
     quote:
       'These experiences have been a game-changer for us. We have tried so many new things and have had so much fun together.',

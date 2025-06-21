@@ -2,7 +2,7 @@
 
 import TagList from '@/components/moment/TagList';
 import { Button } from '@/components/ui/button';
-import { MomentType } from '@/data/coreCollection';
+import { type MomentType } from '@/lib/data/types';
 import { motion } from 'motion/react';
 
 import Image from 'next/image';

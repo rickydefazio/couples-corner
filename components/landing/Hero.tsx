@@ -5,14 +5,17 @@ import { motion } from 'motion/react';
 import Logo from '@/components/Logo';
 import MomentCard from '@/components/moment/MomentCard';
 import UrgencyBadge from '@/components/UrgencyBadge';
-import { coreCollection } from '@/data/coreCollection';
+import { type MomentType } from '@/lib/data/types';
 import { daysUntilNextFeaturedMoment } from '@/utils';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useMemo } from 'react';
 
-export default function Hero() {
-  const featuredMoment = coreCollection.find((m) => m.isFeatured);
+export default function Hero({
+  featuredMoment,
+}: {
+  featuredMoment: MomentType;
+}) {
   const daysRemaining = useMemo(() => daysUntilNextFeaturedMoment(), []);
 
   return (

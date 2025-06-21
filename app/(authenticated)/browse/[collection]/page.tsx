@@ -1,4 +1,5 @@
 import MomentCollection from '@/components/moment/MomentCollection';
+import { collections } from '@/lib/data/collections';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next/types';
 
@@ -9,15 +10,17 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { collection } = await params;
 
-  if (collection !== 'core') {
+  const isCollectionValid = collections.some((c) => c.name === collection);
+
+  if (!isCollectionValid) {
     return {
       title: 'Collection Not Found | Couples Corner',
     };
   }
 
   return {
-    title: `Core Collection | Couples Corner`,
-    description: 'Core Collection',
+    title: `${collection.charAt(0).toUpperCase() + collection.slice(1)} Collection | Couples Corner`,
+    description: `${collection.charAt(0).toUpperCase() + collection.slice(1)} Collection`,
   };
 }
 
@@ -28,7 +31,11 @@ export default async function CollectionPage({
 }) {
   const { collection } = await params;
 
-  if (collection !== 'core') notFound();
+  const collectionData = collections.find((c) => c.name === collection);
 
-  return <MomentCollection collection={collection} />;
+  if (!collectionData) notFound();
+
+  return (
+    <MomentCollection data={collectionData.data} collection={collection} />
+  );
 }

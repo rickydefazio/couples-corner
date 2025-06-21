@@ -1,6 +1,6 @@
 'use client';
 
-import { testimonials } from '@/data/testimonials';
+import { testimonials } from '@/lib/data/testimonials';
 import { Star, StarHalf } from 'lucide-react';
 import { motion } from 'motion/react';
 

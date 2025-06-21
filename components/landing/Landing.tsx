@@ -8,13 +8,18 @@ import Divider from '@/components/layout/Divider';
 import PageContainer from '@/components/layout/PageContainer';
 
 import TestimonialGrid from '@/components/TestimonialGrid';
+import { type MomentType } from '@/lib/data/types';
 import { CheckCircle, StarIcon } from 'lucide-react';
 import { motion } from 'motion/react';
 
-export default function Landing() {
+export default function Landing({
+  featuredMoment,
+}: {
+  featuredMoment: MomentType;
+}) {
   return (
     <PageContainer className="py-20">
-      <Hero />
+      <Hero featuredMoment={featuredMoment} />
 
       <Divider />
 

@@ -1,16 +1,17 @@
 import Moment from '@/components/moment/Moment';
-import { coreCollection } from '@/data/coreCollection';
+import { collections } from '@/lib/data/collections';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ collection: string; id: string }>;
 }): Promise<Metadata> {
-  const { id } = await params;
+  const { collection, id } = await params;
 
-  const moment = coreCollection.find((m) => m.id === id);
+  const collectionData = collections.find((c) => c.name === collection);
+  const moment = collectionData?.data.find((m) => m.id === id);
 
   if (!moment) {
     return {
@@ -31,11 +32,10 @@ export default async function MomentPage({
 }) {
   const { collection, id } = await params;
 
-  if (collection !== 'core') notFound();
+  const collectionData = collections.find((c) => c.name === collection);
+  const moment = collectionData?.data.find((m) => m.id === id);
 
-  const moment = coreCollection.find((m) => m.id === id);
-
-  if (!moment) notFound();
+  if (!collectionData || !moment) notFound();
 
   return <Moment moment={moment} />;
 }

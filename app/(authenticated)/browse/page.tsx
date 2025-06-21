@@ -22,7 +22,6 @@ export default async function BrowsePage() {
             </p>
           </div>
 
-          {/* 3-column grid for collections */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {/* Core Collection */}
             <Link href="/browse/core">
@@ -32,9 +31,7 @@ export default async function BrowsePage() {
                     <div className="bg-primary h-8 w-8 rounded-full"></div>
                   </div>
                   <h3 className="text-xl font-semibold text-slate-900">Core</h3>
-                  <p className="text-sm text-slate-600">
-                    Essential moments and memories
-                  </p>
+                  <p className="text-sm text-slate-600">Essential moments</p>
                 </div>
               </div>
             </Link>

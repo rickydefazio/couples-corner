@@ -5,7 +5,7 @@ import CompletionSection from '@/components/moment/CompletionSection';
 import DiscussionPrompts from '@/components/moment/DiscussionPrompts';
 import InstructionsSection from '@/components/moment/InstructionsSection';
 import IntimacyOptionSection from '@/components/moment/IntimacyOptionSection';
-import { MomentType } from '@/data/coreCollection';
+import { type MomentType } from '@/lib/data/types';
 import HeroSection from './HeroSection';
 
 interface MomentProps {

@@ -1,5 +1,4 @@
 'use client';
-import { useMemo, useState } from 'react';
 
 import DynamicIcon from '@/components/DynamicIcon';
 import PageContainer from '@/components/layout/PageContainer';
@@ -12,7 +11,10 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useCoupleContext } from '@/contexts/CoupleContext';
-import { coreCollection } from '@/data/coreCollection';
+import { usePathname } from 'next/navigation';
+import { useMemo, useState } from 'react';
+
+import { type MomentType } from '@/lib/data/types';
 import { getTagColors } from '@/utils';
 import {
   Clock,
@@ -28,9 +30,12 @@ import Link from 'next/link';
 
 export default function MomentCollection({
   collection,
+  data,
 }: {
   collection: string;
+  data: readonly MomentType[];
 }) {
+  const pathname = usePathname();
   const { hasCoreCollection } = useCoupleContext();
 
   const [budgetFilter, setBudgetFilter] = useState<string>('any');
@@ -40,7 +45,7 @@ export default function MomentCollection({
   const [isFiltersExpanded, setIsFiltersExpanded] = useState(false);
 
   const filteredMoments = useMemo(() => {
-    return coreCollection.filter((moment) => {
+    return data.filter((moment) => {
       if (budgetFilter !== 'any' && moment.budget !== budgetFilter)
         return false;
       if (durationFilter !== 'any' && moment.duration !== durationFilter)
@@ -66,7 +71,8 @@ export default function MomentCollection({
     setTimeFilter('any');
   };
 
-  if (!hasCoreCollection) {
+  // TODO: Should eventually handle other collections
+  if (!hasCoreCollection && pathname === '/browse/core') {
     return (
       <PageContainer className="py-12">
         <div className="min-h-screen p-6">
