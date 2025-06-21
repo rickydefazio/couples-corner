@@ -4,7 +4,7 @@ import { type MomentType } from '@/lib/data/types';
 
 export const coreCollection: readonly MomentType[] = [
   {
-    id: '1',
+    id: 'sunset-adventure',
     title: 'Sunset Adventure',
     description:
       "The day's final light guides you to a secret destination. Pack a blanket and follow the map to where the horizon meets your wildest dreams...",
@@ -44,7 +44,7 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: true,
   },
   {
-    id: '2',
+    id: 'global-tasting-tour',
     title: 'Global Tasting Tour',
     description:
       'Take your taste buds on a world tour—without leaving your kitchen. Each course comes from a different country you both want to visit.',
@@ -69,21 +69,21 @@ export const coreCollection: readonly MomentType[] = [
     discussionPrompts: [
       'What country would you travel to tomorrow if you could?',
       'What food surprised you the most?',
-      'Where do you think we’d have the best vacation as a couple?',
+      "Where do you think we'd have the best vacation as a couple?",
     ],
     intimacyOption: {
       description: 'Transform the kitchen into a romantic escape.',
       additions: [
         'Dress up in outfits inspired by each country.',
         'End the night slow dancing in candlelight.',
-        'Share travel-themed “Would you rather?” questions with intimate twists.',
+        'Share travel-themed "Would you rather?" questions with intimate twists.',
       ],
       note: 'Be playful and imaginative—this date is about escape and indulgence.',
     },
     isFeatured: false,
   },
   {
-    id: '3',
+    id: 'nature-sketch-stroll',
     title: 'Nature Sketch & Stroll',
     description:
       'Head to a local park, botanical garden, or trail and bring simple sketchbooks. Capture what inspires you, no artistic talent required.',
@@ -103,7 +103,7 @@ export const coreCollection: readonly MomentType[] = [
     instructions: [
       'Pack sketchbooks, pencils, and light snacks.',
       'Wander until you find a peaceful spot, then sketch what you see or feel.',
-      'Share your drawings and thoughts—it’s about expression, not perfection.',
+      "Share your drawings and thoughts—it's about expression, not perfection.",
     ],
     discussionPrompts: [
       'What did you notice in nature today that you usually overlook?',
@@ -123,7 +123,7 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: '4',
+    id: 'mystery-road-trip',
     title: 'Mystery Road Trip',
     description:
       'Surprise your partner with a spontaneous drive. You pick the direction, they pick the vibe—no GPS, just curiosity and good company.',
@@ -146,7 +146,7 @@ export const coreCollection: readonly MomentType[] = [
       'Stop somewhere new: small town, roadside attraction, or scenic overlook.',
     ],
     discussionPrompts: [
-      'What’s the weirdest or coolest place you’ve ever been?',
+      "What's the weirdest or coolest place you've ever been?",
       'What kind of traveler are you—wanderer or planner?',
       'What road trip tradition should we start?',
     ],
@@ -155,14 +155,14 @@ export const coreCollection: readonly MomentType[] = [
       additions: [
         'Park somewhere secluded and share a playlist and slow dance under the stars.',
         'Bring a cozy blanket and make out under the open sky.',
-        'Play “kiss at every stop sign” or a flirty scavenger hunt.',
+        'Play "kiss at every stop sign" or a flirty scavenger hunt.',
       ],
-      note: 'It’s all about spontaneity—let the journey spark the chemistry.',
+      note: "It's all about spontaneity—let the journey spark the chemistry.",
     },
     isFeatured: false,
   },
   {
-    id: '5',
+    id: 'get-loose-with-yoga-juice',
     title: 'Get Loose With Yoga & Juice',
     description:
       'Stretch your bodies and your connection with a partner yoga flow, then refuel with fresh smoothies or juices.',
@@ -202,7 +202,7 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: '6',
+    id: 'kindness-scavenger-hunt',
     title: 'Kindness Scavenger Hunt',
     description:
       'Spread some unexpected joy as a couple. Complete random acts of kindness around your community together.',
@@ -220,7 +220,7 @@ export const coreCollection: readonly MomentType[] = [
     type: 'Community',
     image: '/kindness-hunt.png',
     instructions: [
-      'Write down 10 simple acts of kindness (e.g., pay for someone’s coffee, leave a note on a stranger’s windshield).',
+      "Write down 10 simple acts of kindness (e.g., pay for someone's coffee, leave a note on a stranger's windshield).",
       'Head out and complete as many as you can together.',
       'Celebrate your favorites with a treat afterward.',
     ],
@@ -242,10 +242,10 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: '7',
+    id: 'living-room-film-festival',
     title: 'Living Room Film Festival',
     description:
-      'Roll out the red carpet at home. Each of you picks one short film or indie feature and hosts your own “screening.”',
+      'Roll out the red carpet at home. Each of you picks one short film or indie feature and hosts your own "screening."',
     tags: [
       { iconName: 'CircleDollarSign', label: 'Free' },
       { iconName: 'Clock', label: '2-3 Hours' },
@@ -261,7 +261,7 @@ export const coreCollection: readonly MomentType[] = [
     image: '/movie-night.png',
     instructions: [
       'Each of you selects a unique or meaningful short film or indie movie.',
-      'Decorate the living room and print mini “tickets.”',
+      'Decorate the living room and print mini "tickets."',
       'After each screening, discuss like film critics!',
     ],
     discussionPrompts: [
@@ -282,7 +282,7 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: '8',
+    id: 'skill-swap-night',
     title: 'Skill Swap Night',
     description:
       'Each of you teaches the other something you are good at. You might learn to draw, code, play guitar, or mix a cocktail.',
@@ -302,12 +302,12 @@ export const coreCollection: readonly MomentType[] = [
     instructions: [
       'Pick a skill you can share in 30 minutes or less.',
       'Take turns teaching and being the student.',
-      'End with a little “talent show” moment for fun!',
+      'End with a little "talent show" moment for fun!',
     ],
     discussionPrompts: [
       'What did you enjoy most about learning from each other?',
       'What would you love to master together in the future?',
-      'What’s something surprising you realized about your partner?',
+      "What's something surprising you realized about your partner?",
     ],
     intimacyOption: {
       description: 'Make learning an intimate, hands-on experience',
@@ -321,7 +321,7 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: '9',
+    id: 'diy-memory-wall',
     title: 'DIY Memory Wall',
     description:
       'Turn a blank wall into a visual love story. Print favorite photos, add mementos, and decorate together.',
@@ -346,7 +346,7 @@ export const coreCollection: readonly MomentType[] = [
     discussionPrompts: [
       'Which memory makes you laugh the most?',
       'What new memory should we add to the wall next?',
-      'What’s something you want to experience again together?',
+      "What's something you want to experience again together?",
     ],
     intimacyOption: {
       description: 'Turn memory-making into an intimate bonding experience',
@@ -360,7 +360,7 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: '10',
+    id: 'diy-game-night-olympics',
     title: 'DIY Game Night Olympics',
     description:
       'Create a custom competition—mix board games, video games, and silly physical challenges. Winner picks dessert.',
@@ -385,7 +385,7 @@ export const coreCollection: readonly MomentType[] = [
     discussionPrompts: [
       'What was your favorite challenge?',
       'If we created a board game, what would it be about?',
-      'What’s something we could compete in as a team?',
+      "What's something we could compete in as a team?",
     ],
     intimacyOption: {
       description: 'Turn playful competition into romantic connection',
@@ -399,7 +399,7 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: '11',
+    id: 'sensory-connection-ritual',
     title: 'Sensory Connection Ritual',
     description:
       'Create an intentional evening of touch, scent, sound, and presence. Designed to deepen intimacy and comfort.',
@@ -424,7 +424,7 @@ export const coreCollection: readonly MomentType[] = [
     discussionPrompts: [
       'What helped you feel most connected?',
       'What does intimacy mean to you right now?',
-      'Is there something new you’d like to try next time?',
+      "Is there something new you'd like to try next time?",
     ],
     intimacyOption: {
       description: 'Make it a ritual you return to regularly.',
@@ -438,7 +438,7 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: '12',
+    id: 'blind-date-with-a-book',
     title: 'Blind Date With a Book',
     description:
       'Each of you wraps a book you love, writes a clue on the cover, and swaps them for a cozy reading date.',
@@ -456,13 +456,13 @@ export const coreCollection: readonly MomentType[] = [
     type: 'Reading',
     image: '/library.png',
     instructions: [
-      'Each wrap a book in paper and write a “dating profile” (genre, vibe, emotional tone).',
+      'Each wrap a book in paper and write a "dating profile" (genre, vibe, emotional tone).',
       'Unwrap and read the first chapter aloud to each other.',
       'Talk about your favorites and what books shaped your worldview.',
     ],
     discussionPrompts: [
       'Which character did you relate to most?',
-      'What’s the most powerful book you’ve ever read?',
+      "What's the most powerful book you've ever read?",
       'If our love story were a novel, what genre would it be?',
     ],
     intimacyOption: {
@@ -477,7 +477,7 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: '13',
+    id: 'mini-golf-showdown',
     title: 'Mini Golf Showdown',
     description:
       'A playful battle on the putting green—score cards, goofy bets, and lots of cheering encouraged.',
@@ -497,12 +497,12 @@ export const coreCollection: readonly MomentType[] = [
     instructions: [
       'Find a fun or quirky mini golf course.',
       'Make friendly bets (loser plans next date or buys ice cream).',
-      'Play up the rivalry with funny “hype names” and team colors.',
+      'Play up the rivalry with funny "hype names" and team colors.',
     ],
     discussionPrompts: [
       'What was your funniest or luckiest shot?',
       'Do you think competition brings us closer or apart?',
-      'What’s another sport or game we should try together?',
+      "What's another sport or game we should try together?",
     ],
     intimacyOption: {
       description: 'Turn friendly competition into flirty connection',
@@ -516,7 +516,7 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: '14',
+    id: 'luxury-spa-sanctuary',
     title: 'Luxury Spa Sanctuary',
     description:
       'Escape to a world of pure relaxation with a premium couples spa experience. Professional massages, private saunas, and champagne await.',
@@ -555,7 +555,7 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: true,
   },
   {
-    id: '15',
+    id: 'private-wine-discovery',
     title: 'Private Wine Discovery',
     description:
       'Embark on an exclusive wine journey with a personal sommelier. Taste rare vintages, learn proper pairing techniques, and create your own blend.',
