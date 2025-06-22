@@ -5,8 +5,6 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Current
-- Should moments have an 'id' or a 'slug' or both? Can the id field be the slug?
-- Make sure coreCollection is always served server-side (add to DB or use server-only)
 - Automate the ability to update the featured moment each month
 - Show recent completed moments in dashboard (similar to my wellness tracker)
 
