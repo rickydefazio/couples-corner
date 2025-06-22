@@ -4,7 +4,8 @@ import { type MomentType } from '@/lib/data/types';
 
 export const coreCollection: readonly MomentType[] = [
   {
-    id: 'sunset-adventure',
+    id: 'c1a7b1b0-7d6f-4c31-9a84-7a6e6e662c38',
+    slug: 'sunset-adventure',
     title: 'Sunset Adventure',
     description:
       "The day's final light guides you to a secret destination. Pack a blanket and follow the map to where the horizon meets your wildest dreams...",
@@ -44,7 +45,8 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: true,
   },
   {
-    id: 'global-tasting-tour',
+    id: 'f8b1b5a2-3c3d-4e9b-8e1a-5a6b7c8d9e0f',
+    slug: 'global-tasting-tour',
     title: 'Global Tasting Tour',
     description:
       'Take your taste buds on a world tour—without leaving your kitchen. Each course comes from a different country you both want to visit.',
@@ -83,7 +85,8 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: 'nature-sketch-stroll',
+    id: 'a2c3d4e5-6f7a-4b8c-9d0e-1f2a3b4c5d6e',
+    slug: 'nature-sketch-stroll',
     title: 'Nature Sketch & Stroll',
     description:
       'Head to a local park, botanical garden, or trail and bring simple sketchbooks. Capture what inspires you, no artistic talent required.',
@@ -123,7 +126,8 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: 'mystery-road-trip',
+    id: 'd5e6f7a8-9b0c-4d1e-8f2a-3b4c5d6e7f89',
+    slug: 'mystery-road-trip',
     title: 'Mystery Road Trip',
     description:
       'Surprise your partner with a spontaneous drive. You pick the direction, they pick the vibe—no GPS, just curiosity and good company.',
@@ -162,7 +166,8 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: 'get-loose-with-yoga-juice',
+    id: '1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d',
+    slug: 'get-loose-with-yoga-juice',
     title: 'Get Loose With Yoga & Juice',
     description:
       'Stretch your bodies and your connection with a partner yoga flow, then refuel with fresh smoothies or juices.',
@@ -202,7 +207,8 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: 'kindness-scavenger-hunt',
+    id: '6e7f8a9b-0c1d-4e2f-8a3b-4c5d6e7f8a9b',
+    slug: 'kindness-scavenger-hunt',
     title: 'Kindness Scavenger Hunt',
     description:
       'Spread some unexpected joy as a couple. Complete random acts of kindness around your community together.',
@@ -242,7 +248,8 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: 'living-room-film-festival',
+    id: 'b4c5d6e7-f8a9-4b0c-8d1e-2f3a4b5c6d7e',
+    slug: 'living-room-film-festival',
     title: 'Living Room Film Festival',
     description:
       'Roll out the red carpet at home. Each of you picks one short film or indie feature and hosts your own "screening."',
@@ -282,7 +289,8 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: 'skill-swap-night',
+    id: 'e9f0a1b2-c3d4-4e5f-8a6b-7c8d9e0f1a2b',
+    slug: 'skill-swap-night',
     title: 'Skill Swap Night',
     description:
       'Each of you teaches the other something you are good at. You might learn to draw, code, play guitar, or mix a cocktail.',
@@ -321,7 +329,8 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: 'diy-memory-wall',
+    id: '3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f',
+    slug: 'diy-memory-wall',
     title: 'DIY Memory Wall',
     description:
       'Turn a blank wall into a visual love story. Print favorite photos, add mementos, and decorate together.',
@@ -360,7 +369,8 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: 'diy-game-night-olympics',
+    id: '8d9e0f1a-2b3c-4d4e-8f5a-6b7c8d9e0f1a',
+    slug: 'diy-game-night-olympics',
     title: 'DIY Game Night Olympics',
     description:
       'Create a custom competition—mix board games, video games, and silly physical challenges. Winner picks dessert.',
@@ -399,7 +409,8 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: 'sensory-connection-ritual',
+    id: 'f1a2b3c4-d5e6-4f7a-8b8c-9d0e1f2a3b4c',
+    slug: 'sensory-connection-ritual',
     title: 'Sensory Connection Ritual',
     description:
       'Create an intentional evening of touch, scent, sound, and presence. Designed to deepen intimacy and comfort.',
@@ -438,7 +449,8 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: 'blind-date-with-a-book',
+    id: '4d5e6f7a-8b9c-4d0e-8f1a-2b3c4d5e6f7a',
+    slug: 'blind-date-with-a-book',
     title: 'Blind Date With a Book',
     description:
       'Each of you wraps a book you love, writes a clue on the cover, and swaps them for a cozy reading date.',
@@ -477,7 +489,8 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: 'mini-golf-showdown',
+    id: 'a8b9c0d1-e2f3-4a4b-8c5d-6e7f8a9b0c1d',
+    slug: 'mini-golf-showdown',
     title: 'Mini Golf Showdown',
     description:
       'A playful battle on the putting green—score cards, goofy bets, and lots of cheering encouraged.',
@@ -516,7 +529,8 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: false,
   },
   {
-    id: 'luxury-spa-sanctuary',
+    id: '5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b',
+    slug: 'luxury-spa-sanctuary',
     title: 'Luxury Spa Sanctuary',
     description:
       'Escape to a world of pure relaxation with a premium couples spa experience. Professional massages, private saunas, and champagne await.',
@@ -555,7 +569,8 @@ export const coreCollection: readonly MomentType[] = [
     isFeatured: true,
   },
   {
-    id: 'private-wine-discovery',
+    id: 'c7d8e9f0-a1b2-4c3d-8e4f-5a6b7c8d9e0f',
+    slug: 'private-wine-discovery',
     title: 'Private Wine Discovery',
     description:
       'Embark on an exclusive wine journey with a personal sommelier. Taste rare vintages, learn proper pairing techniques, and create your own blend.',

@@ -6,12 +6,12 @@ import { notFound } from 'next/navigation';
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ collection: string; id: string }>;
+  params: Promise<{ collection: string; slug: string }>;
 }): Promise<Metadata> {
-  const { collection, id } = await params;
+  const { collection, slug } = await params;
 
   const collectionData = collections.find((c) => c.name === collection);
-  const moment = collectionData?.data.find((m) => m.id === id);
+  const moment = collectionData?.data.find((m) => m.slug === slug);
 
   if (!moment) {
     return {
@@ -28,12 +28,12 @@ export async function generateMetadata({
 export default async function MomentPage({
   params,
 }: {
-  params: Promise<{ collection: string; id: string }>;
+  params: Promise<{ collection: string; slug: string }>;
 }) {
-  const { collection, id } = await params;
+  const { collection, slug } = await params;
 
   const collectionData = collections.find((c) => c.name === collection);
-  const moment = collectionData?.data.find((m) => m.id === id);
+  const moment = collectionData?.data.find((m) => m.slug === slug);
 
   if (!collectionData || !moment) notFound();
 

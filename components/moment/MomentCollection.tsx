@@ -417,7 +417,10 @@ export default function MomentCollection({
           {/* Moment Grid */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
             {filteredMoments.map((moment) => (
-              <Link key={moment.id} href={`/browse/${collection}/${moment.id}`}>
+              <Link
+                key={moment.id}
+                href={`/browse/${collection}/${moment.slug}`}
+              >
                 <Card className="group cursor-pointer gap-0 overflow-hidden border-slate-200 bg-white p-0 transition-all duration-300 hover:shadow-xl">
                   <CardContent className="relative p-0">
                     {/* Image Section with Title Overlay */}
