@@ -5,7 +5,6 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Current
-- Show recent completed moments in dashboard (similar to my wellness tracker)
 - Automate the ability to update the featured moment each month
 - Testing of core business logic
 
@@ -49,6 +48,7 @@ Every task should be simple enough to implement in 1-2 hours
 
 
 ## 📋 Backlog
+- Show recent completed moments in dashboard
 - As a user, I want to collect badges for moments I've shared with my partner
 - Create a dedicated Pricing page when I have more than 1 collection to purchase
 
