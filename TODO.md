@@ -5,10 +5,10 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Current
-- Automate the ability to update the featured moment each month
-- Testing of core business logic
-
-
+- Review recent changes
+- Refine the content for the 15 core moments
+- Integration: Add Stripe for one-time payments
+- Add 15 more core moments
 
 ## 🎯 Features
 - As a user, I should be able to pay for the core collection.
@@ -21,12 +21,12 @@ Every task should be simple enough to implement in 1-2 hours
 ## ⚙️ Tasks
 - Setup Posthog or Google Analytics tracking
 - Enable and configure newsletter integration
-- Write automated tests for core business logic
-- Write user interaction tests
 - Add a Terms of Service to the footer
-- Add a Privacy Policy to the footer
+- Add a Privacy Policy to the footer?
+  - Currently not tracking whether or not couples have done the intimacy
 - Create table for storing Moments
-- Refine the content for the 15 core moments
+- Add Moments to DB
+- Automate the ability to update the featured moment each month
 
 
 ## 🐛 Bugs
