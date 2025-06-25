@@ -6,6 +6,7 @@ import DiscussionPrompts from '@/components/moment/DiscussionPrompts';
 import InstructionsSection from '@/components/moment/InstructionsSection';
 import IntimacyOptionSection from '@/components/moment/IntimacyOptionSection';
 import { type MomentType } from '@/lib/data/types';
+import { generateTags } from '@/utils/generateTags';
 import HeroSection from './HeroSection';
 
 interface MomentProps {
@@ -13,19 +14,13 @@ interface MomentProps {
 }
 
 export default function Moment({ moment }: MomentProps) {
-  const {
-    title,
-    tags,
-    image,
-    instructions,
-    intimacyOption,
-    discussionPrompts,
-  } = moment;
+  const { title, image, instructions, intimacyOption, discussionPrompts } =
+    moment;
 
   return (
     <PageContainer className="py-12">
       <div className="mx-auto max-w-4xl">
-        <HeroSection title={title} tags={tags} image={image} />
+        <HeroSection title={title} tags={generateTags(moment)} image={image} />
 
         <div className="space-y-6">
           <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-6">

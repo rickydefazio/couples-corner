@@ -16,6 +16,7 @@ import { useMemo, useState } from 'react';
 
 import { type MomentType } from '@/lib/data/types';
 import { getTagColors } from '@/utils';
+import { generateTags } from '@/utils/generateTags';
 import {
   Clock,
   DollarSign,
@@ -451,7 +452,7 @@ export default function MomentCollection({
 
                       {/* Tags */}
                       <div className="flex flex-wrap gap-2">
-                        {moment.tags.map((tag, index) => (
+                        {generateTags(moment).map((tag, index) => (
                           <div
                             key={index}
                             className={`flex items-center rounded-full px-2.5 py-1 text-xs ${getTagColors(tag.label)}`}

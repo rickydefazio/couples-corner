@@ -1,11 +1,16 @@
 import { cn } from '@/lib/utils';
 
+import { type MomentType } from '@/lib/data/types';
 import {
   daysUntilNextFeaturedMoment,
   getDateInNY,
   getDaysUntilAnniversary,
   parseLocalDate,
 } from '@/utils';
+import { generateTags } from '@/utils/generateTags';
+import { getCurrentFeaturedMoment } from '@/utils/getCurrentFeaturedMoment';
+import { getLabelIcon } from '@/utils/getLabelIcon';
+import { getTagColors } from '@/utils/getTagColors';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 describe('cn (className utility)', () => {
@@ -227,5 +232,472 @@ describe('daysUntilNextFeaturedMoment', () => {
     vi.setSystemTime(new Date('2025-12-01T05:00:00.000Z'));
     const result = daysUntilNextFeaturedMoment();
     expect(result).toBe(31);
+  });
+});
+
+describe('getCurrentFeaturedMoment', () => {
+  const createMockMoment = (
+    id: string,
+    isFeatured: boolean = false
+  ): MomentType => ({
+    id: id as any,
+    slug: `moment-${id}`,
+    title: `Test Moment ${id}`,
+    budget: 'Low',
+    duration: '1-2 Hours',
+    location: 'Indoor',
+    timeOfDay: 'Any Time',
+    type: 'test',
+    description: 'Test description',
+    image: 'test.jpg',
+    instructions: ['Step 1'],
+    discussionPrompts: ['Prompt 1'],
+    isFeatured,
+  });
+
+  it('should return null for empty array', () => {
+    const result = getCurrentFeaturedMoment([]);
+    expect(result).toBeNull();
+  });
+
+  it('should return null when no moments are featured', () => {
+    const moments = [
+      createMockMoment('1', false),
+      createMockMoment('2', false),
+      createMockMoment('3', false),
+    ];
+    const result = getCurrentFeaturedMoment(moments);
+    expect(result).toBeNull();
+  });
+
+  it('should return the featured moment when only one is featured', () => {
+    const featuredMoment = createMockMoment('2', true);
+    const moments = [
+      createMockMoment('1', false),
+      featuredMoment,
+      createMockMoment('3', false),
+    ];
+    const result = getCurrentFeaturedMoment(moments);
+    expect(result).toBe(featuredMoment);
+    expect(result?.id).toBe('2');
+  });
+
+  it('should handle array with only one moment that is featured', () => {
+    const featuredMoment = createMockMoment('1', true);
+    const result = getCurrentFeaturedMoment([featuredMoment]);
+    expect(result).toBe(featuredMoment);
+  });
+
+  it('should handle array with only one moment that is not featured', () => {
+    const nonFeaturedMoment = createMockMoment('1', false);
+    const result = getCurrentFeaturedMoment([nonFeaturedMoment]);
+    expect(result).toBeNull();
+  });
+});
+
+describe('getTagColors', () => {
+  describe('Budget tags', () => {
+    it('should return green colors for Free budget', () => {
+      const result = getTagColors('Free');
+      expect(result).toBe('bg-green-100 text-green-700');
+    });
+
+    it('should return green colors for Low budget', () => {
+      const result = getTagColors('Low');
+      expect(result).toBe('bg-green-100 text-green-700');
+    });
+
+    it('should return green colors for Medium budget', () => {
+      const result = getTagColors('Medium');
+      expect(result).toBe('bg-green-100 text-green-700');
+    });
+
+    it('should return green colors for High budget', () => {
+      const result = getTagColors('High');
+      expect(result).toBe('bg-green-100 text-green-700');
+    });
+  });
+
+  describe('Duration tags', () => {
+    it('should return blue colors for 1-2 Hours duration', () => {
+      const result = getTagColors('1-2 Hours');
+      expect(result).toBe('bg-blue-100 text-blue-700');
+    });
+
+    it('should return blue colors for 2-3 Hours duration', () => {
+      const result = getTagColors('2-3 Hours');
+      expect(result).toBe('bg-blue-100 text-blue-700');
+    });
+
+    it('should return blue colors for 3-4 Hours duration', () => {
+      const result = getTagColors('3-4 Hours');
+      expect(result).toBe('bg-blue-100 text-blue-700');
+    });
+
+    it('should return blue colors for Half Day duration', () => {
+      const result = getTagColors('Half Day');
+      expect(result).toBe('bg-blue-100 text-blue-700');
+    });
+
+    it('should return blue colors for Full Day duration', () => {
+      const result = getTagColors('Full Day');
+      expect(result).toBe('bg-blue-100 text-blue-700');
+    });
+  });
+
+  describe('Location tags', () => {
+    it('should return purple colors for Indoor location', () => {
+      const result = getTagColors('Indoor');
+      expect(result).toBe('bg-purple-100 text-purple-700');
+    });
+
+    it('should return purple colors for Outdoor location', () => {
+      const result = getTagColors('Outdoor');
+      expect(result).toBe('bg-purple-100 text-purple-700');
+    });
+  });
+
+  describe('Time tags', () => {
+    it('should return orange colors for Daytime', () => {
+      const result = getTagColors('Daytime');
+      expect(result).toBe('bg-orange-100 text-orange-700');
+    });
+
+    it('should return orange colors for Nighttime', () => {
+      const result = getTagColors('Nighttime');
+      expect(result).toBe('bg-orange-100 text-orange-700');
+    });
+
+    it('should return orange colors for Any Time', () => {
+      const result = getTagColors('Any Time');
+      expect(result).toBe('bg-orange-100 text-orange-700');
+    });
+  });
+
+  describe('Default/Unknown tags', () => {
+    it('should return gradient purple for unknown tags', () => {
+      const expectedColors =
+        'bg-gradient-to-r from-violet-500 via-purple-500 to-indigo-500 text-white shadow-lg shadow-purple-500/25 ring-1 ring-white/20';
+
+      const result = getTagColors('UnknownTag');
+      expect(result).toBe(expectedColors);
+    });
+
+    it('should return gradient purple for type tags', () => {
+      const expectedColors =
+        'bg-gradient-to-r from-violet-500 via-purple-500 to-indigo-500 text-white shadow-lg shadow-purple-500/25 ring-1 ring-white/20';
+
+      const result = getTagColors('Adventure');
+      expect(result).toBe(expectedColors);
+    });
+  });
+
+  describe('Edge cases', () => {
+    it('should handle empty string', () => {
+      const expectedColors =
+        'bg-gradient-to-r from-violet-500 via-purple-500 to-indigo-500 text-white shadow-lg shadow-purple-500/25 ring-1 ring-white/20';
+
+      const result = getTagColors('');
+      expect(result).toBe(expectedColors);
+    });
+
+    it('should be case sensitive (lowercase should use default)', () => {
+      const expectedColors =
+        'bg-gradient-to-r from-violet-500 via-purple-500 to-indigo-500 text-white shadow-lg shadow-purple-500/25 ring-1 ring-white/20';
+
+      const result = getTagColors('free'); // lowercase 'free' instead of 'Free'
+      expect(result).toBe(expectedColors);
+    });
+
+    it('should handle whitespace variations', () => {
+      const expectedColors =
+        'bg-gradient-to-r from-violet-500 via-purple-500 to-indigo-500 text-white shadow-lg shadow-purple-500/25 ring-1 ring-white/20';
+
+      const result = getTagColors(' Free '); // spaces around 'Free'
+      expect(result).toBe(expectedColors);
+    });
+  });
+});
+
+describe('getLabelIcon', () => {
+  describe('Budget tags', () => {
+    it('should return CircleDollarSign for Free budget', () => {
+      const result = getLabelIcon('Free');
+      expect(result).toBe('CircleDollarSign');
+    });
+
+    it('should return CircleDollarSign for Low budget', () => {
+      const result = getLabelIcon('Low');
+      expect(result).toBe('CircleDollarSign');
+    });
+
+    it('should return CircleDollarSign for Medium budget', () => {
+      const result = getLabelIcon('Medium');
+      expect(result).toBe('CircleDollarSign');
+    });
+
+    it('should return CircleDollarSign for High budget', () => {
+      const result = getLabelIcon('High');
+      expect(result).toBe('CircleDollarSign');
+    });
+  });
+
+  describe('Duration tags', () => {
+    it('should return Clock for 1-2 Hours duration', () => {
+      const result = getLabelIcon('1-2 Hours');
+      expect(result).toBe('Clock');
+    });
+
+    it('should return Clock for 2-3 Hours duration', () => {
+      const result = getLabelIcon('2-3 Hours');
+      expect(result).toBe('Clock');
+    });
+
+    it('should return Clock for 3-4 Hours duration', () => {
+      const result = getLabelIcon('3-4 Hours');
+      expect(result).toBe('Clock');
+    });
+
+    it('should return Clock for Half Day duration', () => {
+      const result = getLabelIcon('Half Day');
+      expect(result).toBe('Clock');
+    });
+
+    it('should return Clock for Full Day duration', () => {
+      const result = getLabelIcon('Full Day');
+      expect(result).toBe('Clock');
+    });
+  });
+
+  describe('Location tags', () => {
+    it('should return Home for Indoor location', () => {
+      const result = getLabelIcon('Indoor');
+      expect(result).toBe('Home');
+    });
+
+    it('should return MapPin for Outdoor location', () => {
+      const result = getLabelIcon('Outdoor');
+      expect(result).toBe('MapPin');
+    });
+  });
+
+  describe('Time tags', () => {
+    it('should return Sun for Daytime', () => {
+      const result = getLabelIcon('Daytime');
+      expect(result).toBe('Sun');
+    });
+
+    it('should return Moon for Nighttime', () => {
+      const result = getLabelIcon('Nighttime');
+      expect(result).toBe('Moon');
+    });
+
+    it('should return ArrowUpDown for Any Time', () => {
+      const result = getLabelIcon('Any Time');
+      expect(result).toBe('ArrowUpDown');
+    });
+  });
+
+  describe('Type tags', () => {
+    it('should return Leaf for Nature type', () => {
+      const result = getLabelIcon('Nature');
+      expect(result).toBe('Leaf');
+    });
+
+    it('should return UtensilsCrossed for Cooking type', () => {
+      const result = getLabelIcon('Cooking');
+      expect(result).toBe('UtensilsCrossed');
+    });
+
+    it('should return Palette for Recreation type', () => {
+      const result = getLabelIcon('Recreation');
+      expect(result).toBe('Palette');
+    });
+
+    it('should return Car for Adventure type', () => {
+      const result = getLabelIcon('Adventure');
+      expect(result).toBe('Car');
+    });
+
+    it('should return HeartPulse for Wellness type', () => {
+      const result = getLabelIcon('Wellness');
+      expect(result).toBe('HeartPulse');
+    });
+
+    it('should return HelpingHand for Community type', () => {
+      const result = getLabelIcon('Community');
+      expect(result).toBe('HelpingHand');
+    });
+
+    it('should return Film for Entertainment type', () => {
+      const result = getLabelIcon('Entertainment');
+      expect(result).toBe('Film');
+    });
+
+    it('should return BookOpen for Learning type', () => {
+      const result = getLabelIcon('Learning');
+      expect(result).toBe('BookOpen');
+    });
+
+    it('should return Hammer for Projects type', () => {
+      const result = getLabelIcon('Projects');
+      expect(result).toBe('Hammer');
+    });
+
+    it('should return Gamepad2 for Games type', () => {
+      const result = getLabelIcon('Games');
+      expect(result).toBe('Gamepad2');
+    });
+
+    it('should return Heart for Intimacy type', () => {
+      const result = getLabelIcon('Intimacy');
+      expect(result).toBe('Heart');
+    });
+
+    it('should return Book for Reading type', () => {
+      const result = getLabelIcon('Reading');
+      expect(result).toBe('Book');
+    });
+
+    it('should return Trophy for Sports type', () => {
+      const result = getLabelIcon('Sports');
+      expect(result).toBe('Trophy');
+    });
+
+    it('should return Wine for Drinks type', () => {
+      const result = getLabelIcon('Drinks');
+      expect(result).toBe('Wine');
+    });
+  });
+
+  describe('Default/Unknown tags', () => {
+    it('should return Heart for unknown tags', () => {
+      const result = getLabelIcon('UnknownType');
+      expect(result).toBe('Heart');
+    });
+
+    it('should return Heart for empty string', () => {
+      const result = getLabelIcon('');
+      expect(result).toBe('Heart');
+    });
+
+    it('should be case sensitive (lowercase should use default)', () => {
+      const result = getLabelIcon('nature'); // lowercase 'nature' instead of 'Nature'
+      expect(result).toBe('Heart');
+    });
+
+    it('should handle whitespace variations', () => {
+      const result = getLabelIcon(' Nature '); // spaces around 'Nature'
+      expect(result).toBe('Heart');
+    });
+  });
+});
+
+describe('generateTags', () => {
+  const createMockMoment = (
+    overrides: Partial<MomentType> = {}
+  ): MomentType => ({
+    id: 'test-moment' as any,
+    slug: 'test-moment',
+    title: 'Test Moment',
+    budget: 'Low',
+    duration: '1-2 Hours',
+    location: 'Indoor',
+    timeOfDay: 'Daytime',
+    type: 'Nature',
+    description: 'Test description',
+    image: 'test.jpg',
+    instructions: ['Step 1'],
+    discussionPrompts: ['Prompt 1'],
+    isFeatured: false,
+    ...overrides,
+  });
+
+  it('should generate tags for all moment properties', () => {
+    const moment = createMockMoment();
+    const result = generateTags(moment);
+
+    expect(result).toHaveLength(5);
+    expect(result[0]).toEqual({ iconName: 'CircleDollarSign', label: 'Low' });
+    expect(result[1]).toEqual({ iconName: 'Clock', label: '1-2 Hours' });
+    expect(result[2]).toEqual({ iconName: 'Home', label: 'Indoor' });
+    expect(result[3]).toEqual({ iconName: 'Sun', label: 'Daytime' });
+    expect(result[4]).toEqual({ iconName: 'Leaf', label: 'Nature' });
+  });
+
+  it('should handle different budget values', () => {
+    const moment = createMockMoment({ budget: 'High' });
+    const result = generateTags(moment);
+
+    expect(result[0]).toEqual({ iconName: 'CircleDollarSign', label: 'High' });
+  });
+
+  it('should handle different duration values', () => {
+    const moment = createMockMoment({ duration: 'Full Day' });
+    const result = generateTags(moment);
+
+    expect(result[1]).toEqual({ iconName: 'Clock', label: 'Full Day' });
+  });
+
+  it('should handle different location values', () => {
+    const moment = createMockMoment({ location: 'Outdoor' });
+    const result = generateTags(moment);
+
+    expect(result[2]).toEqual({ iconName: 'MapPin', label: 'Outdoor' });
+  });
+
+  it('should handle different time of day values', () => {
+    const moment = createMockMoment({ timeOfDay: 'Nighttime' });
+    const result = generateTags(moment);
+
+    expect(result[3]).toEqual({ iconName: 'Moon', label: 'Nighttime' });
+  });
+
+  it('should handle different type values', () => {
+    const moment = createMockMoment({ type: 'Adventure' });
+    const result = generateTags(moment);
+
+    expect(result[4]).toEqual({ iconName: 'Car', label: 'Adventure' });
+  });
+
+  it('should handle unknown type values with default icon', () => {
+    const moment = createMockMoment({ type: 'UnknownType' });
+    const result = generateTags(moment);
+
+    expect(result[4]).toEqual({ iconName: 'Heart', label: 'UnknownType' });
+  });
+
+  it('should maintain correct order of tags', () => {
+    const moment = createMockMoment({
+      budget: 'Free',
+      duration: '2-3 Hours',
+      location: 'Outdoor',
+      timeOfDay: 'Any Time',
+      type: 'Cooking',
+    });
+    const result = generateTags(moment);
+
+    expect(result[0].label).toBe('Free');
+    expect(result[1].label).toBe('2-3 Hours');
+    expect(result[2].label).toBe('Outdoor');
+    expect(result[3].label).toBe('Any Time');
+    expect(result[4].label).toBe('Cooking');
+  });
+
+  it('should generate correct icons for all properties', () => {
+    const moment = createMockMoment({
+      budget: 'Medium',
+      duration: 'Half Day',
+      location: 'Indoor',
+      timeOfDay: 'Daytime',
+      type: 'Entertainment',
+    });
+    const result = generateTags(moment);
+
+    expect(result[0].iconName).toBe('CircleDollarSign');
+    expect(result[1].iconName).toBe('Clock');
+    expect(result[2].iconName).toBe('Home');
+    expect(result[3].iconName).toBe('Sun');
+    expect(result[4].iconName).toBe('Film');
   });
 });

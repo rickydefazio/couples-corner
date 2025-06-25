@@ -9,13 +9,6 @@ export const coreCollection: readonly MomentType[] = [
     title: 'Sunset Adventure',
     description:
       "The day's final light guides you to a secret destination. Pack a blanket and follow the map to where the horizon meets your wildest dreams...",
-    tags: [
-      { iconName: 'CircleDollarSign', label: 'Low' },
-      { iconName: 'Clock', label: '2-3 Hours' },
-      { iconName: 'MapPin', label: 'Outdoor' },
-      { iconName: 'Sun', label: 'Daytime' },
-      { iconName: 'Leaf', label: 'Nature' },
-    ],
     budget: 'Low',
     duration: '2-3 Hours',
     location: 'Outdoor',
@@ -50,13 +43,6 @@ export const coreCollection: readonly MomentType[] = [
     title: 'Global Tasting Tour',
     description:
       'Take your taste buds on a world tour—without leaving your kitchen. Each course comes from a different country you both want to visit.',
-    tags: [
-      { iconName: 'CircleDollarSign', label: 'Medium' },
-      { iconName: 'Clock', label: '3-4 Hours' },
-      { iconName: 'Home', label: 'Indoor' },
-      { iconName: 'Moon', label: 'Nighttime' },
-      { iconName: 'UtensilsCrossed', label: 'Cooking' },
-    ],
     budget: 'Medium',
     duration: '3-4 Hours',
     location: 'Indoor',
@@ -90,13 +76,6 @@ export const coreCollection: readonly MomentType[] = [
     title: 'Nature Sketch & Stroll',
     description:
       'Head to a local park, botanical garden, or trail and bring simple sketchbooks. Capture what inspires you, no artistic talent required.',
-    tags: [
-      { iconName: 'CircleDollarSign', label: 'Free' },
-      { iconName: 'Clock', label: '2-3 Hours' },
-      { iconName: 'MapPin', label: 'Outdoor' },
-      { iconName: 'Sun', label: 'Daytime' },
-      { iconName: 'Sketch', label: 'Recreation' },
-    ],
     budget: 'Free',
     duration: '2-3 Hours',
     location: 'Outdoor',
@@ -131,13 +110,6 @@ export const coreCollection: readonly MomentType[] = [
     title: 'Mystery Road Trip',
     description:
       'Surprise your partner with a spontaneous drive. You pick the direction, they pick the vibe—no GPS, just curiosity and good company.',
-    tags: [
-      { iconName: 'CircleDollarSign', label: 'Low' },
-      { iconName: 'Clock', label: 'Half Day' },
-      { iconName: 'MapPin', label: 'Outdoor' },
-      { iconName: 'Sun', label: 'Daytime' },
-      { iconName: 'Car', label: 'Adventure' },
-    ],
     budget: 'Low',
     duration: 'Half Day',
     location: 'Outdoor',
@@ -171,13 +143,6 @@ export const coreCollection: readonly MomentType[] = [
     title: 'Get Loose With Yoga & Juice',
     description:
       'Stretch your bodies and your connection with a partner yoga flow, then refuel with fresh smoothies or juices.',
-    tags: [
-      { iconName: 'CircleDollarSign', label: 'Low' },
-      { iconName: 'Clock', label: '1-2 Hours' },
-      { iconName: 'Home', label: 'Indoor' },
-      { iconName: 'Sun', label: 'Daytime' },
-      { iconName: 'HeartPulse', label: 'Wellness' },
-    ],
     budget: 'Low',
     duration: '1-2 Hours',
     location: 'Indoor',
@@ -212,13 +177,6 @@ export const coreCollection: readonly MomentType[] = [
     title: 'Kindness Scavenger Hunt',
     description:
       'Spread some unexpected joy as a couple. Complete random acts of kindness around your community together.',
-    tags: [
-      { iconName: 'CircleDollarSign', label: 'Low' },
-      { iconName: 'Clock', label: '2-3 Hours' },
-      { iconName: 'MapPin', label: 'Outdoor' },
-      { iconName: 'Sun', label: 'Daytime' },
-      { iconName: 'HelpingHand', label: 'Community' },
-    ],
     budget: 'Low',
     duration: '2-3 Hours',
     location: 'Outdoor',
@@ -253,13 +211,6 @@ export const coreCollection: readonly MomentType[] = [
     title: 'Living Room Film Festival',
     description:
       'Roll out the red carpet at home. Each of you picks one short film or indie feature and hosts your own "screening."',
-    tags: [
-      { iconName: 'CircleDollarSign', label: 'Free' },
-      { iconName: 'Clock', label: '2-3 Hours' },
-      { iconName: 'Home', label: 'Indoor' },
-      { iconName: 'Moon', label: 'Nighttime' },
-      { iconName: 'Film', label: 'Entertainment' },
-    ],
     budget: 'Free',
     duration: '2-3 Hours',
     location: 'Indoor',
@@ -294,13 +245,6 @@ export const coreCollection: readonly MomentType[] = [
     title: 'Skill Swap Night',
     description:
       'Each of you teaches the other something you are good at. You might learn to draw, code, play guitar, or mix a cocktail.',
-    tags: [
-      { iconName: 'CircleDollarSign', label: 'Free' },
-      { iconName: 'Clock', label: '1-2 Hours' },
-      { iconName: 'Home', label: 'Indoor' },
-      { iconName: 'Moon', label: 'Nighttime' },
-      { iconName: 'BookOpen', label: 'Learning' },
-    ],
     budget: 'Free',
     duration: '1-2 Hours',
     location: 'Indoor',
@@ -334,13 +278,6 @@ export const coreCollection: readonly MomentType[] = [
     title: 'DIY Memory Wall',
     description:
       'Turn a blank wall into a visual love story. Print favorite photos, add mementos, and decorate together.',
-    tags: [
-      { iconName: 'CircleDollarSign', label: 'Low' },
-      { iconName: 'Clock', label: '3-4 Hours' },
-      { iconName: 'Home', label: 'Indoor' },
-      { iconName: 'ArrowUpDown', label: 'Any Time' },
-      { iconName: 'Hammer', label: 'Projects' },
-    ],
     budget: 'Low',
     duration: '3-4 Hours',
     location: 'Indoor',
@@ -374,13 +311,6 @@ export const coreCollection: readonly MomentType[] = [
     title: 'DIY Game Night Olympics',
     description:
       'Create a custom competition—mix board games, video games, and silly physical challenges. Winner picks dessert.',
-    tags: [
-      { iconName: 'CircleDollarSign', label: 'Free' },
-      { iconName: 'Clock', label: '2-3 Hours' },
-      { iconName: 'Home', label: 'Indoor' },
-      { iconName: 'Moon', label: 'Nighttime' },
-      { iconName: 'Gamepad2', label: 'Games' },
-    ],
     budget: 'Free',
     duration: '2-3 Hours',
     location: 'Indoor',
@@ -414,13 +344,6 @@ export const coreCollection: readonly MomentType[] = [
     title: 'Sensory Connection Ritual',
     description:
       'Create an intentional evening of touch, scent, sound, and presence. Designed to deepen intimacy and comfort.',
-    tags: [
-      { iconName: 'CircleDollarSign', label: 'Low' },
-      { iconName: 'Clock', label: '1-2 Hours' },
-      { iconName: 'Home', label: 'Indoor' },
-      { iconName: 'Moon', label: 'Nighttime' },
-      { iconName: 'Heart', label: 'Intimacy' },
-    ],
     budget: 'Low',
     duration: '1-2 Hours',
     location: 'Indoor',
@@ -454,13 +377,6 @@ export const coreCollection: readonly MomentType[] = [
     title: 'Blind Date With a Book',
     description:
       'Each of you wraps a book you love, writes a clue on the cover, and swaps them for a cozy reading date.',
-    tags: [
-      { iconName: 'CircleDollarSign', label: 'Free' },
-      { iconName: 'Clock', label: '2-3 Hours' },
-      { iconName: 'Home', label: 'Indoor' },
-      { iconName: 'ArrowUpDown', label: 'Any Time' },
-      { iconName: 'Book', label: 'Reading' },
-    ],
     budget: 'Free',
     duration: '2-3 Hours',
     location: 'Indoor',
@@ -494,13 +410,6 @@ export const coreCollection: readonly MomentType[] = [
     title: 'Mini Golf Showdown',
     description:
       'A playful battle on the putting green—score cards, goofy bets, and lots of cheering encouraged.',
-    tags: [
-      { iconName: 'CircleDollarSign', label: 'Medium' },
-      { iconName: 'Clock', label: '2-3 Hours' },
-      { iconName: 'MapPin', label: 'Outdoor' },
-      { iconName: 'Sun', label: 'Daytime' },
-      { iconName: 'Trophy', label: 'Sports' },
-    ],
     budget: 'Medium',
     duration: '2-3 Hours',
     location: 'Outdoor',
@@ -534,13 +443,6 @@ export const coreCollection: readonly MomentType[] = [
     title: 'Luxury Spa Sanctuary',
     description:
       'Escape to a world of pure relaxation with a premium couples spa experience. Professional massages, private saunas, and champagne await.',
-    tags: [
-      { iconName: 'CircleDollarSign', label: 'High' },
-      { iconName: 'Clock', label: 'Half Day' },
-      { iconName: 'Home', label: 'Indoor' },
-      { iconName: 'ArrowUpDown', label: 'Any Time' },
-      { iconName: 'HeartPulse', label: 'Wellness' },
-    ],
     budget: 'High',
     duration: 'Half Day',
     location: 'Indoor',
@@ -574,13 +476,6 @@ export const coreCollection: readonly MomentType[] = [
     title: 'Private Wine Discovery',
     description:
       'Embark on an exclusive wine journey with a personal sommelier. Taste rare vintages, learn proper pairing techniques, and create your own blend.',
-    tags: [
-      { iconName: 'CircleDollarSign', label: 'High' },
-      { iconName: 'Clock', label: '3-4 Hours' },
-      { iconName: 'MapPin', label: 'Outdoor' },
-      { iconName: 'Sun', label: 'Daytime' },
-      { iconName: 'Wine', label: 'Drinks' },
-    ],
     budget: 'High',
     duration: '3-4 Hours',
     location: 'Outdoor',

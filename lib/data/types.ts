@@ -10,10 +10,6 @@ export interface MomentType {
   timeOfDay: 'Daytime' | 'Nighttime' | 'Any Time';
   type: string;
   description: string;
-  tags: {
-    iconName: string;
-    label: string;
-  }[];
   image: string;
   instructions: string[];
   discussionPrompts: string[];

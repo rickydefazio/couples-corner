@@ -3,6 +3,7 @@
 import TagList from '@/components/moment/TagList';
 import { Button } from '@/components/ui/button';
 import { type MomentType } from '@/lib/data/types';
+import { generateTags } from '@/utils/generateTags';
 import { motion } from 'motion/react';
 
 import Image from 'next/image';
@@ -40,7 +41,7 @@ export default function MomentCard({ moment }: MomentCardProps) {
               {moment.description}
             </p>
 
-            <TagList tags={moment.tags} />
+            <TagList tags={generateTags(moment)} />
 
             <Link href="/featured">
               <Button

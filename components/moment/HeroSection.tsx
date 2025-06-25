@@ -1,5 +1,4 @@
 import DynamicIcon from '@/components/DynamicIcon';
-import { type MomentType } from '@/lib/data/types';
 import { motion } from 'motion/react';
 import Image from 'next/image';
 
@@ -35,7 +34,7 @@ export default function HeroSection({
   image,
 }: {
   title: string;
-  tags: MomentType['tags'];
+  tags: { iconName: string; label: string }[];
   image: string;
 }) {
   return (
