@@ -7,7 +7,6 @@ export const metadata: Metadata = {
   description: 'Browse moment collections',
 };
 
-// TODO: Refine this
 export default async function BrowsePage() {
   return (
     <PageContainer className="py-12">
