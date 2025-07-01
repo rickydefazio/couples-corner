@@ -281,7 +281,7 @@ export const coreCollection: readonly MomentType[] = [
     budget: 'Low',
     duration: '3-4 Hours',
     location: 'Indoor',
-    timeOfDay: 'Any Time',
+    timeOfDay: 'Flexible',
     type: 'Projects',
     image: '/DIY.png',
     instructions: [
@@ -380,7 +380,7 @@ export const coreCollection: readonly MomentType[] = [
     budget: 'Free',
     duration: '2-3 Hours',
     location: 'Indoor',
-    timeOfDay: 'Any Time',
+    timeOfDay: 'Flexible',
     type: 'Reading',
     image: '/library.png',
     instructions: [
@@ -446,7 +446,7 @@ export const coreCollection: readonly MomentType[] = [
     budget: 'High',
     duration: 'Half Day',
     location: 'Indoor',
-    timeOfDay: 'Any Time',
+    timeOfDay: 'Flexible',
     type: 'Wellness',
     image: '/spa.png',
     instructions: [

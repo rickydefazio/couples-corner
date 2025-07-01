@@ -1,6 +1,5 @@
 'use client';
 
-import QuickNavGrid from '@/components/dashboard/QuickNavGrid';
 import QuoteSection from '@/components/dashboard/QuoteSection';
 import TimeTrackerCard from '@/components/dashboard/TimeTrackerCard';
 import PageContainer from '@/components/layout/PageContainer';
@@ -15,7 +14,6 @@ export default function Dashboard() {
       <TimeTrackerCard coupleContext={coupleContext} />
       <QuoteSection />
       <StatsGrid coupleContext={coupleContext} />
-      <QuickNavGrid coupleContext={coupleContext} />
     </PageContainer>
   );
 }

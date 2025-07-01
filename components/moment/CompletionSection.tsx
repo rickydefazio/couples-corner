@@ -3,10 +3,9 @@
 import {
   completeMoment,
   CompleteMomentFormState,
-} from '@/app/actions/completeMoment';
+} from '@/app/_actions/completeMoment';
 import CompletionButton from '@/components/moment/CompletionButton';
 import CompletionModal from '@/components/moment/CompletionModal';
-import { useCoupleContext } from '@/contexts/CoupleContext';
 import { useConfettiFireworks } from '@/hooks/useConfettiFireworks';
 import { useActionState, useRef, useState } from 'react';
 
@@ -16,7 +15,6 @@ const INITIAL_STATE: CompleteMomentFormState = {
 };
 
 export default function CompletionSection({ momentId }: { momentId: string }) {
-  const coupleContext = useCoupleContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [rating, setRating] = useState(0);
   const [feedback, setFeedback] = useState('');
@@ -31,7 +29,7 @@ export default function CompletionSection({ momentId }: { momentId: string }) {
 
   const [state, formAction, isPending] = useActionState(
     (prevState: CompleteMomentFormState, formData: FormData) =>
-      completeMoment(coupleContext, momentId, prevState, formData),
+      completeMoment(momentId, prevState, formData),
     INITIAL_STATE
   );
 

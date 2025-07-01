@@ -5,17 +5,17 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Current
-- Review recent changes
-- Refine the content for the 15 core moments
 - Integration: Add Stripe for one-time payments
-- Add 15 more core moments
+- Add RLS policies for orders table in Supabase
+- Create a Supabase Edge Function for my Stripe Webhook
+
+
 
 ## 🎯 Features
 - As a user, I should be able to pay for the core collection.
-- As a couple, I want to sign up for a newsletter so I can receive date ideas and relationship tips
-- As an owner, I want to see how user's are interacting with my app
+- As a couple, I want to sign up for a newsletter
 - As an owner, I want to send monthly moments to users
-- As a user, I want to customize the quote/message on my relationship card
+
 
 
 ## ⚙️ Tasks
@@ -27,6 +27,8 @@ Every task should be simple enough to implement in 1-2 hours
 - Create table for storing Moments
 - Add Moments to DB
 - Automate the ability to update the featured moment each month
+- Add 15 more core moments
+- Refine core moment content
 
 
 ## 🐛 Bugs
@@ -35,7 +37,6 @@ Every task should be simple enough to implement in 1-2 hours
 
 ## ✨ Improvements
 - Standardize copy/messaging throughout app
-- Integrate with Stripe to take one-time payments
 - Establish consistent color scheme across all pages
 - Refactor pages and components to be more maintainable
 - Add a dark mode
@@ -50,8 +51,16 @@ Every task should be simple enough to implement in 1-2 hours
 - Don't let user resubmit moment capture more than once in a day
 
 
+
 ## 📋 Backlog
 - Show recent completed moments in dashboard
 - As a user, I want to collect badges for moments I've shared with my partner
 - Create a dedicated Pricing page when I have more than 1 collection to purchase
+- As an owner, I want to see how user's are interacting with my app
+- As a user, I want to customize the quote/message on my relationship card
 
+
+
+## Questions for Users
+- What is the weakest part of my application?
+- Do you find value in having a dashboard?

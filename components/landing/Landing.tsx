@@ -11,6 +11,7 @@ import TestimonialGrid from '@/components/TestimonialGrid';
 import { type MomentType } from '@/lib/data/types';
 import { CheckCircle, StarIcon } from 'lucide-react';
 import { motion } from 'motion/react';
+import Link from 'next/link';
 
 export default function Landing({
   featuredMoment,
@@ -156,12 +157,12 @@ export default function Landing({
                       USD
                     </span>
                   </p>
-                  <a
-                    href="#"
+                  <Link
+                    href="/checkout"
                     className="bg-primary focus-visible:outline-primary hover:bg-primary/90 mt-10 block w-full rounded-md px-3 py-2 text-center text-sm font-semibold text-white shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2"
                   >
                     Get access
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

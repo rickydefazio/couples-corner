@@ -7,7 +7,7 @@ export interface MomentType {
   budget: 'Free' | 'Low' | 'Medium' | 'High';
   duration: '1-2 Hours' | '2-3 Hours' | '3-4 Hours' | 'Half Day' | 'Full Day';
   location: 'Indoor' | 'Outdoor';
-  timeOfDay: 'Daytime' | 'Nighttime' | 'Any Time';
+  timeOfDay: 'Daytime' | 'Nighttime' | 'Flexible';
   type: string;
   description: string;
   image: string;

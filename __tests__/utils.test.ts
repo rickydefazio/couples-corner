@@ -246,7 +246,7 @@ describe('getCurrentFeaturedMoment', () => {
     budget: 'Low',
     duration: '1-2 Hours',
     location: 'Indoor',
-    timeOfDay: 'Any Time',
+    timeOfDay: 'Flexible',
     type: 'test',
     description: 'Test description',
     image: 'test.jpg',
@@ -368,8 +368,8 @@ describe('getTagColors', () => {
       expect(result).toBe('bg-orange-100 text-orange-700');
     });
 
-    it('should return orange colors for Any Time', () => {
-      const result = getTagColors('Any Time');
+    it('should return orange colors for Flexible', () => {
+      const result = getTagColors('Flexible');
       expect(result).toBe('bg-orange-100 text-orange-700');
     });
   });
@@ -492,8 +492,8 @@ describe('getLabelIcon', () => {
       expect(result).toBe('Moon');
     });
 
-    it('should return ArrowUpDown for Any Time', () => {
-      const result = getLabelIcon('Any Time');
+    it('should return ArrowUpDown for Flexible', () => {
+      const result = getLabelIcon('Flexible');
       expect(result).toBe('ArrowUpDown');
     });
   });
@@ -672,7 +672,7 @@ describe('generateTags', () => {
       budget: 'Free',
       duration: '2-3 Hours',
       location: 'Outdoor',
-      timeOfDay: 'Any Time',
+      timeOfDay: 'Flexible',
       type: 'Cooking',
     });
     const result = generateTags(moment);
@@ -680,7 +680,7 @@ describe('generateTags', () => {
     expect(result[0].label).toBe('Free');
     expect(result[1].label).toBe('2-3 Hours');
     expect(result[2].label).toBe('Outdoor');
-    expect(result[3].label).toBe('Any Time');
+    expect(result[3].label).toBe('Flexible');
     expect(result[4].label).toBe('Cooking');
   });
 

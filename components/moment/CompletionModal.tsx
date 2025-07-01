@@ -1,6 +1,6 @@
 'use client';
 
-import { CompleteMomentFormState } from '@/app/actions/completeMoment';
+import { CompleteMomentFormState } from '@/app/_actions/completeMoment';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,

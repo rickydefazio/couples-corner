@@ -1,0 +1,500 @@
+import { getCouple } from '@/app/_actions/getCouple';
+import { DatabaseCoupleSchema, transformCoupleData } from '@/lib/models/couple';
+import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { auth } from '@clerk/nextjs/server';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+// Mock external dependencies
+vi.mock('@clerk/nextjs/server', () => ({
+  auth: vi.fn(),
+}));
+
+vi.mock('@/lib/supabase/server', () => ({
+  createServerSupabaseClient: vi.fn(),
+}));
+
+vi.mock('@/lib/models/couple', () => ({
+  DatabaseCoupleSchema: {
+    safeParse: vi.fn(),
+  },
+  transformCoupleData: vi.fn(),
+}));
+
+describe('getCouple', () => {
+  const mockSupabaseClient = {
+    from: vi.fn(),
+  };
+
+  const mockDatabaseCouple = {
+    id: 'couple-123',
+    relationship_start_date: '2023-01-01',
+    has_core_collection: true,
+    couple_name: 'John & Jane',
+    total_moments_completed: 5,
+    clerk_id: 'user-123',
+    created_at: '2023-01-01T00:00:00Z',
+    updated_at: '2023-01-01T00:00:00Z',
+  };
+
+  const mockTransformedCouple = {
+    id: 'couple-123',
+    relationshipStartDate: '2023-01-01',
+    hasCoreCollection: true,
+    coupleName: 'John & Jane',
+    totalMomentsCompleted: 5,
+  };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    (createServerSupabaseClient as any).mockResolvedValue(mockSupabaseClient);
+  });
+
+  afterEach(() => {
+    vi.clearAllMocks();
+  });
+
+  describe('Authentication Checks', () => {
+    it('should return null when user is not authenticated', async () => {
+      (auth as any).mockResolvedValue({ userId: null });
+
+      const result = await getCouple();
+
+      expect(result).toBeNull();
+      expect(createServerSupabaseClient).not.toHaveBeenCalled();
+    });
+
+    it('should return null when onboarding is not complete', async () => {
+      (auth as any).mockResolvedValue({
+        userId: 'user-123',
+        sessionClaims: {
+          metadata: {
+            onboardingComplete: false,
+          },
+        },
+      });
+
+      const result = await getCouple();
+
+      expect(result).toBeNull();
+      expect(createServerSupabaseClient).not.toHaveBeenCalled();
+    });
+
+    it('should return null when onboarding metadata is missing', async () => {
+      (auth as any).mockResolvedValue({
+        userId: 'user-123',
+        sessionClaims: {
+          metadata: {},
+        },
+      });
+
+      const result = await getCouple();
+
+      expect(result).toBeNull();
+      expect(createServerSupabaseClient).not.toHaveBeenCalled();
+    });
+
+    it('should return null when sessionClaims is missing', async () => {
+      (auth as any).mockResolvedValue({
+        userId: 'user-123',
+        sessionClaims: null,
+      });
+
+      const result = await getCouple();
+
+      expect(result).toBeNull();
+      expect(createServerSupabaseClient).not.toHaveBeenCalled();
+    });
+
+    it('should proceed when user is authenticated and onboarding is complete', async () => {
+      (auth as any).mockResolvedValue({
+        userId: 'user-123',
+        sessionClaims: {
+          metadata: {
+            onboardingComplete: true,
+          },
+        },
+      });
+
+      const mockSelect = vi.fn().mockReturnValue({
+        eq: vi.fn().mockReturnValue({
+          single: vi.fn().mockResolvedValue({
+            data: mockDatabaseCouple,
+            error: null,
+          }),
+        }),
+      });
+
+      mockSupabaseClient.from.mockReturnValue({
+        select: mockSelect,
+      });
+
+      (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
+        success: true,
+        data: mockDatabaseCouple,
+      });
+
+      (transformCoupleData as any).mockReturnValue(mockTransformedCouple);
+
+      const result = await getCouple();
+
+      expect(createServerSupabaseClient).toHaveBeenCalled();
+      expect(result).toEqual(mockTransformedCouple);
+    });
+  });
+
+  describe('Database Operations', () => {
+    beforeEach(() => {
+      (auth as any).mockResolvedValue({
+        userId: 'user-123',
+        sessionClaims: {
+          metadata: {
+            onboardingComplete: true,
+          },
+        },
+      });
+      // Clear mock returns for each test
+      (DatabaseCoupleSchema.safeParse as any).mockClear();
+      (transformCoupleData as any).mockClear();
+    });
+
+    it('should query couples table with correct parameters', async () => {
+      const mockSelect = vi.fn().mockReturnValue({
+        eq: vi.fn().mockReturnValue({
+          single: vi.fn().mockResolvedValue({
+            data: mockDatabaseCouple,
+            error: null,
+          }),
+        }),
+      });
+
+      const mockEq = vi.fn().mockReturnValue({
+        single: vi.fn().mockResolvedValue({
+          data: mockDatabaseCouple,
+          error: null,
+        }),
+      });
+
+      mockSupabaseClient.from.mockReturnValue({
+        select: mockSelect,
+      });
+
+      mockSelect.mockReturnValue({
+        eq: mockEq,
+      });
+
+      (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
+        success: true,
+        data: mockDatabaseCouple,
+      });
+
+      (transformCoupleData as any).mockReturnValue(mockTransformedCouple);
+
+      await getCouple();
+
+      expect(mockSupabaseClient.from).toHaveBeenCalledWith('couples');
+      expect(mockSelect).toHaveBeenCalledWith('*');
+      expect(mockEq).toHaveBeenCalledWith('clerk_id', 'user-123');
+    });
+
+    it('should return null when database query fails', async () => {
+      const mockSelect = vi.fn().mockReturnValue({
+        eq: vi.fn().mockReturnValue({
+          single: vi.fn().mockResolvedValue({
+            data: null,
+            error: { message: 'Database error' },
+          }),
+        }),
+      });
+
+      mockSupabaseClient.from.mockReturnValue({
+        select: mockSelect,
+      });
+
+      const result = await getCouple();
+
+      expect(result).toBeNull();
+      expect(DatabaseCoupleSchema.safeParse).not.toHaveBeenCalled();
+    });
+
+    it('should return null when no couple is found', async () => {
+      const mockSelect = vi.fn().mockReturnValue({
+        eq: vi.fn().mockReturnValue({
+          single: vi.fn().mockResolvedValue({
+            data: null,
+            error: null,
+          }),
+        }),
+      });
+
+      mockSupabaseClient.from.mockReturnValue({
+        select: mockSelect,
+      });
+
+      // Mock safeParse to return failure when called with null
+      (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
+        success: false,
+        error: { issues: [{ message: 'Invalid data' }] },
+      });
+
+      const result = await getCouple();
+
+      expect(result).toBeNull();
+      // The function DOES call safeParse even with null data, so this expectation was wrong
+      expect(DatabaseCoupleSchema.safeParse).toHaveBeenCalledWith(null);
+    });
+  });
+
+  describe('Data Validation and Transformation', () => {
+    beforeEach(() => {
+      (auth as any).mockResolvedValue({
+        userId: 'user-123',
+        sessionClaims: {
+          metadata: {
+            onboardingComplete: true,
+          },
+        },
+      });
+
+      const mockSelect = vi.fn().mockReturnValue({
+        eq: vi.fn().mockReturnValue({
+          single: vi.fn().mockResolvedValue({
+            data: mockDatabaseCouple,
+            error: null,
+          }),
+        }),
+      });
+
+      mockSupabaseClient.from.mockReturnValue({
+        select: mockSelect,
+      });
+    });
+
+    it('should validate database data before transformation', async () => {
+      (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
+        success: true,
+        data: mockDatabaseCouple,
+      });
+
+      (transformCoupleData as any).mockReturnValue(mockTransformedCouple);
+
+      await getCouple();
+
+      expect(DatabaseCoupleSchema.safeParse).toHaveBeenCalledWith(
+        mockDatabaseCouple
+      );
+    });
+
+    it('should return null when database validation fails', async () => {
+      (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
+        success: false,
+        error: {
+          issues: [{ message: 'Invalid data format' }],
+        },
+      });
+
+      const result = await getCouple();
+
+      expect(result).toBeNull();
+      expect(transformCoupleData).not.toHaveBeenCalled();
+    });
+
+    it('should transform validated data to client format', async () => {
+      (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
+        success: true,
+        data: mockDatabaseCouple,
+      });
+
+      (transformCoupleData as any).mockReturnValue(mockTransformedCouple);
+
+      const result = await getCouple();
+
+      expect(transformCoupleData).toHaveBeenCalledWith(mockDatabaseCouple);
+      expect(result).toEqual(mockTransformedCouple);
+    });
+
+    it('should handle transformation edge cases', async () => {
+      const invalidDatabaseData = {
+        ...mockDatabaseCouple,
+        relationship_start_date: null,
+      };
+
+      (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
+        success: false,
+        error: {
+          issues: [{ message: 'relationship_start_date is required' }],
+        },
+      });
+
+      const mockSelect = vi.fn().mockReturnValue({
+        eq: vi.fn().mockReturnValue({
+          single: vi.fn().mockResolvedValue({
+            data: invalidDatabaseData,
+            error: null,
+          }),
+        }),
+      });
+
+      mockSupabaseClient.from.mockReturnValue({
+        select: mockSelect,
+      });
+
+      const result = await getCouple();
+
+      expect(result).toBeNull();
+      expect(transformCoupleData).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('Error Handling', () => {
+    beforeEach(() => {
+      (auth as any).mockResolvedValue({
+        userId: 'user-123',
+        sessionClaims: {
+          metadata: {
+            onboardingComplete: true,
+          },
+        },
+      });
+    });
+
+    it('should handle auth service errors', async () => {
+      (auth as any).mockRejectedValue(new Error('Auth service error'));
+
+      // The auth() call will throw since it's outside the try-catch block
+      await expect(getCouple()).rejects.toThrow('Auth service error');
+      expect(createServerSupabaseClient).not.toHaveBeenCalled();
+    });
+
+    it('should handle supabase client creation errors', async () => {
+      (createServerSupabaseClient as any).mockRejectedValue(
+        new Error('Failed to create client')
+      );
+
+      const result = await getCouple();
+
+      expect(result).toBeNull();
+    });
+
+    it('should handle database connection errors', async () => {
+      mockSupabaseClient.from.mockImplementation(() => {
+        throw new Error('Database connection failed');
+      });
+
+      const result = await getCouple();
+
+      expect(result).toBeNull();
+    });
+
+    it('should handle transformation errors', async () => {
+      const mockSelect = vi.fn().mockReturnValue({
+        eq: vi.fn().mockReturnValue({
+          single: vi.fn().mockResolvedValue({
+            data: mockDatabaseCouple,
+            error: null,
+          }),
+        }),
+      });
+
+      mockSupabaseClient.from.mockReturnValue({
+        select: mockSelect,
+      });
+
+      (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
+        success: true,
+        data: mockDatabaseCouple,
+      });
+
+      (transformCoupleData as any).mockImplementation(() => {
+        throw new Error('Transformation failed');
+      });
+
+      const result = await getCouple();
+
+      expect(result).toBeNull();
+    });
+  });
+
+  describe('Integration Scenarios', () => {
+    it('should handle complete happy path', async () => {
+      (auth as any).mockResolvedValue({
+        userId: 'user-123',
+        sessionClaims: {
+          metadata: {
+            onboardingComplete: true,
+          },
+        },
+      });
+
+      const mockSelect = vi.fn().mockReturnValue({
+        eq: vi.fn().mockReturnValue({
+          single: vi.fn().mockResolvedValue({
+            data: mockDatabaseCouple,
+            error: null,
+          }),
+        }),
+      });
+
+      mockSupabaseClient.from.mockReturnValue({
+        select: mockSelect,
+      });
+
+      (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
+        success: true,
+        data: mockDatabaseCouple,
+      });
+
+      (transformCoupleData as any).mockReturnValue(mockTransformedCouple);
+
+      const result = await getCouple();
+
+      // Verify the complete flow
+      expect(auth).toHaveBeenCalled();
+      expect(createServerSupabaseClient).toHaveBeenCalled();
+      expect(mockSupabaseClient.from).toHaveBeenCalledWith('couples');
+      expect(DatabaseCoupleSchema.safeParse).toHaveBeenCalledWith(
+        mockDatabaseCouple
+      );
+      expect(transformCoupleData).toHaveBeenCalledWith(mockDatabaseCouple);
+      expect(result).toEqual(mockTransformedCouple);
+    });
+
+    it('should handle edge case with different user ID formats', async () => {
+      const specialUserId = 'user_2abc123def456';
+
+      (auth as any).mockResolvedValue({
+        userId: specialUserId,
+        sessionClaims: {
+          metadata: {
+            onboardingComplete: true,
+          },
+        },
+      });
+
+      const mockEq = vi.fn().mockReturnValue({
+        single: vi.fn().mockResolvedValue({
+          data: mockDatabaseCouple,
+          error: null,
+        }),
+      });
+
+      const mockSelect = vi.fn().mockReturnValue({
+        eq: mockEq,
+      });
+
+      mockSupabaseClient.from.mockReturnValue({
+        select: mockSelect,
+      });
+
+      (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
+        success: true,
+        data: mockDatabaseCouple,
+      });
+
+      (transformCoupleData as any).mockReturnValue(mockTransformedCouple);
+
+      await getCouple();
+
+      expect(mockEq).toHaveBeenCalledWith('clerk_id', specialUserId);
+    });
+  });
+});

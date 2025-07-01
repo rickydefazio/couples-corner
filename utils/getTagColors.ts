@@ -17,7 +17,7 @@ export const getTagColors = (label: string) => {
     return 'bg-purple-100 text-purple-700';
   }
   // Time tags
-  if (['Daytime', 'Nighttime', 'Any Time'].includes(label)) {
+  if (['Daytime', 'Nighttime', 'Flexible'].includes(label)) {
     return 'bg-orange-100 text-orange-700';
   }
   // Special gradient effect for type tags (anything else)

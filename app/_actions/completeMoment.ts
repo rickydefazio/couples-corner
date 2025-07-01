@@ -1,8 +1,7 @@
 'use server';
 
-import { CoupleContextData } from '@/contexts/CoupleContext';
+import { getCouple } from '@/app/_actions/getCouple';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { auth } from '@clerk/nextjs/server';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod/v4';
@@ -29,22 +28,21 @@ export type CompleteMomentFormState = {
 };
 
 export async function completeMoment(
-  coupleContext: CoupleContextData,
   momentId: string,
   prevState: CompleteMomentFormState,
   formData: FormData
 ): Promise<CompleteMomentFormState> {
-  const { userId } = await auth();
-
-  if (!userId) {
-    console.warn('No Logged In User');
-    return {
-      success: false,
-      message: 'No Logged In User',
-    };
-  }
-
   try {
+    const couple = await getCouple();
+
+    if (!couple) {
+      console.warn('No couple found');
+      return {
+        success: false,
+        message: 'No couple found',
+      };
+    }
+
     const validationData = {
       rating: formData.get('rating') as string,
       feedback: (formData.get('feedback') as string) || '',
@@ -70,7 +68,7 @@ export async function completeMoment(
     const { data: existingEntry } = await supabase
       .from('moment_history')
       .select('times_completed')
-      .eq('couple_id', coupleContext.id)
+      .eq('couple_id', couple.id)
       .eq('moment_id', momentId)
       .single();
 
@@ -79,11 +77,11 @@ export async function completeMoment(
       : 1;
 
     // If the entry exists, update it. If it doesn't, create it.
-    const { data: momentHistory, error } = await supabase
+    const { error } = await supabase
       .from('moment_history')
       .upsert(
         {
-          couple_id: coupleContext.id,
+          couple_id: couple.id,
           moment_id: momentId,
           rating: rating,
           feedback: feedback,
@@ -108,9 +106,9 @@ export async function completeMoment(
     const { error: updatedCoupleError } = await supabase
       .from('couples')
       .update({
-        total_moments_completed: coupleContext.totalMomentsCompleted + 1,
+        total_moments_completed: couple.totalMomentsCompleted + 1,
       })
-      .eq('id', coupleContext.id)
+      .eq('id', couple.id)
       .single();
 
     if (updatedCoupleError) {

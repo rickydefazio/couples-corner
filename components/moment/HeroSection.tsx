@@ -21,7 +21,7 @@ const getTagBorderColors = (label: string) => {
     return 'border-purple-300/60';
   }
   // Time tags
-  if (['Daytime', 'Nighttime', 'Any Time'].includes(label)) {
+  if (['Daytime', 'Nighttime', 'Flexible'].includes(label)) {
     return 'border-orange-300/60';
   }
   // Special glowing border for type tags

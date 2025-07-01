@@ -39,21 +39,21 @@ export default function MomentCollection({
   const pathname = usePathname();
   const { hasCoreCollection } = useCoupleContext();
 
-  const [budgetFilter, setBudgetFilter] = useState<string>('any');
-  const [durationFilter, setDurationFilter] = useState<string>('any');
-  const [locationFilter, setLocationFilter] = useState<string>('any');
-  const [timeFilter, setTimeFilter] = useState<string>('any');
+  const [budgetFilter, setBudgetFilter] = useState<string>('all');
+  const [durationFilter, setDurationFilter] = useState<string>('all');
+  const [locationFilter, setLocationFilter] = useState<string>('all');
+  const [timeFilter, setTimeFilter] = useState<string>('all');
   const [isFiltersExpanded, setIsFiltersExpanded] = useState(false);
 
   const filteredMoments = useMemo(() => {
     return data.filter((moment) => {
-      if (budgetFilter !== 'any' && moment.budget !== budgetFilter)
+      if (budgetFilter !== 'all' && moment.budget !== budgetFilter)
         return false;
-      if (durationFilter !== 'any' && moment.duration !== durationFilter)
+      if (durationFilter !== 'all' && moment.duration !== durationFilter)
         return false;
-      if (locationFilter !== 'any' && moment.location !== locationFilter)
+      if (locationFilter !== 'all' && moment.location !== locationFilter)
         return false;
-      if (timeFilter !== 'any' && moment.timeOfDay !== timeFilter) return false;
+      if (timeFilter !== 'all' && moment.timeOfDay !== timeFilter) return false;
       return true;
     });
   }, [budgetFilter, durationFilter, locationFilter, timeFilter]);
@@ -63,13 +63,13 @@ export default function MomentCollection({
     durationFilter,
     locationFilter,
     timeFilter,
-  ].filter((filter) => filter !== 'any').length;
+  ].filter((filter) => filter !== 'all').length;
 
   const clearAllFilters = () => {
-    setBudgetFilter('any');
-    setDurationFilter('any');
-    setLocationFilter('any');
-    setTimeFilter('any');
+    setBudgetFilter('all');
+    setDurationFilter('all');
+    setLocationFilter('all');
+    setTimeFilter('all');
   };
 
   // TODO: Should eventually handle other collections
@@ -149,9 +149,12 @@ export default function MomentCollection({
                 </div>
 
                 {/* CTA Button */}
-                <button className="bg-primary hover:bg-primary-dark transform rounded-xl px-8 py-4 text-lg font-semibold text-white shadow-lg transition-all duration-200 hover:scale-105 active:scale-95">
+                <Link
+                  href="/checkout"
+                  className="bg-primary hover:bg-primary-dark transform rounded-xl px-8 py-4 text-lg font-semibold text-white shadow-lg transition-all duration-200 hover:scale-105 active:scale-95"
+                >
                   Purchase Core Collection
-                </button>
+                </Link>
 
                 {/* Additional Info */}
                 <p className="mt-6 text-sm text-slate-500">
@@ -266,10 +269,10 @@ export default function MomentCollection({
                   </div>
                   <Select value={budgetFilter} onValueChange={setBudgetFilter}>
                     <SelectTrigger className="focus:border-primary focus:ring-primary/20 h-12 w-38 border-slate-200 bg-white/80 transition-all duration-200 hover:border-slate-300 hover:bg-white hover:shadow-sm focus:ring-2">
-                      <SelectValue placeholder="Any Budget" />
+                      <SelectValue placeholder="All" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="any">Any Budget</SelectItem>
+                      <SelectItem value="all">All</SelectItem>
                       <SelectItem value="Free">Free</SelectItem>
                       <SelectItem value="Low">Low ($)</SelectItem>
                       <SelectItem value="Medium">Medium ($$)</SelectItem>
@@ -293,10 +296,10 @@ export default function MomentCollection({
                     onValueChange={setDurationFilter}
                   >
                     <SelectTrigger className="focus:border-primary focus:ring-primary/20 h-12 w-38 border-slate-200 bg-white/80 transition-all duration-200 hover:border-slate-300 hover:bg-white hover:shadow-sm focus:ring-2">
-                      <SelectValue placeholder="Any Duration" />
+                      <SelectValue placeholder="Choose Duration" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="any">Any Duration</SelectItem>
+                      <SelectItem value="all">All</SelectItem>
                       <SelectItem value="1-2 Hours">1-2 Hours</SelectItem>
                       <SelectItem value="2-3 Hours">2-3 Hours</SelectItem>
                       <SelectItem value="3-4 Hours">3-4 Hours</SelectItem>
@@ -321,10 +324,10 @@ export default function MomentCollection({
                     onValueChange={setLocationFilter}
                   >
                     <SelectTrigger className="focus:border-primary focus:ring-primary/20 h-12 w-38 border-slate-200 bg-white/80 transition-all duration-200 hover:border-slate-300 hover:bg-white hover:shadow-sm focus:ring-2">
-                      <SelectValue placeholder="Any Location" />
+                      <SelectValue placeholder="Choose Location" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="any">Any Location</SelectItem>
+                      <SelectItem value="all">All</SelectItem>
                       <SelectItem value="Indoor">Indoor</SelectItem>
                       <SelectItem value="Outdoor">Outdoor</SelectItem>
                     </SelectContent>
@@ -343,12 +346,13 @@ export default function MomentCollection({
                   </div>
                   <Select value={timeFilter} onValueChange={setTimeFilter}>
                     <SelectTrigger className="focus:border-primary focus:ring-primary/20 h-12 w-38 border-slate-200 bg-white/80 transition-all duration-200 hover:border-slate-300 hover:bg-white hover:shadow-sm focus:ring-2">
-                      <SelectValue placeholder="Any Time" />
+                      <SelectValue placeholder="Choose Time" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="any">Any Time</SelectItem>
+                      <SelectItem value="all">All</SelectItem>
                       <SelectItem value="Daytime">Daytime</SelectItem>
                       <SelectItem value="Nighttime">Nighttime</SelectItem>
+                      <SelectItem value="Flexible">Flexible</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -358,38 +362,38 @@ export default function MomentCollection({
               {activeFiltersCount > 0 && (
                 <div className="mt-6 lg:hidden">
                   <div className="flex flex-wrap gap-2">
-                    {budgetFilter !== 'any' && (
+                    {budgetFilter !== 'all' && (
                       <div className="flex items-center gap-1 rounded-full bg-green-100 px-3 py-1 text-sm text-green-700">
                         <DollarSign className="h-3 w-3" />
                         {budgetFilter}
-                        <button onClick={() => setBudgetFilter('any')}>
+                        <button onClick={() => setBudgetFilter('all')}>
                           <X className="h-3 w-3 hover:text-green-900" />
                         </button>
                       </div>
                     )}
-                    {durationFilter !== 'any' && (
+                    {durationFilter !== 'all' && (
                       <div className="flex items-center gap-1 rounded-full bg-blue-100 px-3 py-1 text-sm text-blue-700">
                         <Clock name="Clock" className="h-3 w-3" />
                         {durationFilter}
-                        <button onClick={() => setDurationFilter('any')}>
+                        <button onClick={() => setDurationFilter('all')}>
                           <X className="h-3 w-3 hover:text-blue-900" />
                         </button>
                       </div>
                     )}
-                    {locationFilter !== 'any' && (
+                    {locationFilter !== 'all' && (
                       <div className="flex items-center gap-1 rounded-full bg-purple-100 px-3 py-1 text-sm text-purple-700">
                         <MapPin className="h-3 w-3" />
                         {locationFilter}
-                        <button onClick={() => setLocationFilter('any')}>
+                        <button onClick={() => setLocationFilter('all')}>
                           <X className="h-3 w-3 hover:text-purple-900" />
                         </button>
                       </div>
                     )}
-                    {timeFilter !== 'any' && (
+                    {timeFilter !== 'all' && (
                       <div className="flex items-center gap-1 rounded-full bg-orange-100 px-3 py-1 text-sm text-orange-700">
                         <Sun name="Sun" className="h-3 w-3" />
                         {timeFilter}
-                        <button onClick={() => setTimeFilter('any')}>
+                        <button onClick={() => setTimeFilter('all')}>
                           <X className="h-3 w-3 hover:text-orange-900" />
                         </button>
                       </div>

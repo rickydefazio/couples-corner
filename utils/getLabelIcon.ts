@@ -18,7 +18,7 @@ export const getLabelIcon = (label: string): string => {
     return 'MapPin';
   }
   // Time tags
-  if (['Daytime', 'Nighttime', 'Any Time'].includes(label)) {
+  if (['Daytime', 'Nighttime', 'Flexible'].includes(label)) {
     if (label === 'Daytime') return 'Sun';
     if (label === 'Nighttime') return 'Moon';
     return 'ArrowUpDown';

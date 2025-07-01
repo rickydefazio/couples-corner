@@ -3,7 +3,7 @@
 import {
   completeOnboarding,
   OnboardingFormState,
-} from '@/app/actions/completeOnboarding';
+} from '@/app/_actions/completeOnboarding';
 import PageContainer from '@/components/layout/PageContainer';
 import Logo from '@/components/Logo';
 import { useUser } from '@clerk/nextjs';

@@ -1,4 +1,4 @@
-import { getCouple } from '@/app/actions/getCouple';
+import { getCouple } from '@/app/_actions/getCouple';
 import { CoupleProvider } from '@/contexts/CoupleContext';
 import Link from 'next/link';
 

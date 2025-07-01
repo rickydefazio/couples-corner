@@ -14,7 +14,7 @@ interface MomentProps {
 }
 
 export default function Moment({ moment }: MomentProps) {
-  const { title, image, instructions, intimacyOption, discussionPrompts } =
+  const { id, title, image, instructions, intimacyOption, discussionPrompts } =
     moment;
 
   return (
@@ -32,7 +32,7 @@ export default function Moment({ moment }: MomentProps) {
             <DiscussionPrompts discussionPrompts={discussionPrompts} />
           </div>
 
-          <CompletionSection momentId={moment.id} />
+          <CompletionSection momentId={id} />
         </div>
       </div>
     </PageContainer>
