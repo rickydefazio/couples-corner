@@ -5,8 +5,7 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Current
-- Integration: Add Stripe for one-time payments
-- Add RLS policies for orders table in Supabase
+- Review Stripe changes, and test them manually
 - Create a Supabase Edge Function for my Stripe Webhook
 
 
