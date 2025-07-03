@@ -14,6 +14,7 @@ import { useCoupleContext } from '@/contexts/CoupleContext';
 import { usePathname } from 'next/navigation';
 import { useMemo, useState } from 'react';
 
+import { createCheckoutSession } from '@/app/_actions/createCheckoutSession';
 import { type MomentType } from '@/lib/data/types';
 import { getTagColors } from '@/utils';
 import { generateTags } from '@/utils/generateTags';
@@ -149,12 +150,21 @@ export default function MomentCollection({
                 </div>
 
                 {/* CTA Button */}
-                <Link
-                  href="/checkout"
-                  className="bg-primary hover:bg-primary-dark transform rounded-xl px-8 py-4 text-lg font-semibold text-white shadow-lg transition-all duration-200 hover:scale-105 active:scale-95"
-                >
-                  Purchase Core Collection
-                </Link>
+                <form action={createCheckoutSession}>
+                  <input type="hidden" name="price" value={19.99} />
+                  <input type="hidden" name="name" value="Core Collection" />
+                  <input
+                    type="hidden"
+                    name="description"
+                    value="Access to all moments in the Core Collection"
+                  />
+                  <button
+                    type="submit"
+                    className="bg-primary hover:bg-primary-dark transform rounded-xl px-8 py-4 text-lg font-semibold text-white shadow-lg transition-all duration-200 hover:scale-105 active:scale-95"
+                  >
+                    Purchase Core Collection
+                  </button>
+                </form>
 
                 {/* Additional Info */}
                 <p className="mt-6 text-sm text-slate-500">

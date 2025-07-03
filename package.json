@@ -14,7 +14,7 @@
     "format:check": "prettier --check .",
     "supabase:login": "supabase login",
     "supabase:generate-types": "dotenv -e .env supabase gen types typescript --project-id $SUPABASE_PROJECT_ID --schema public --config-file ./lib/supabase/config.toml > database.types.ts",
-    "stripe:test-webhook": "stripe listen --forward-to localhost:3000/api/stripe-webhook"
+    "stripe:test-webhook": "stripe listen --forward-to localhost:3000/api/webhooks/stripe"
   },
   "dependencies": {
     "@clerk/nextjs": "^6.19.2",

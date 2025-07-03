@@ -23,7 +23,7 @@ export default function Moment({ moment }: MomentProps) {
         <HeroSection title={title} tags={generateTags(moment)} image={image} />
 
         <div className="space-y-6">
-          <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-6">
+          <div className="relative rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-6">
             <InstructionsSection instructions={instructions} />
           </div>
 
