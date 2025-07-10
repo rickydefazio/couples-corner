@@ -1,5 +1,6 @@
 'use client';
 
+import { createCheckoutSession } from '@/app/_actions/createCheckoutSession';
 import FAQ from '@/components/FAQ';
 import FeatureGrid from '@/components/landing/FeatureGrid';
 import Hero from '@/components/landing/Hero';
@@ -9,15 +10,43 @@ import PageContainer from '@/components/layout/PageContainer';
 
 import TestimonialGrid from '@/components/TestimonialGrid';
 import { type MomentType } from '@/lib/data/types';
-import { CheckCircle, StarIcon } from 'lucide-react';
-import { motion } from 'motion/react';
-import Link from 'next/link';
+import { CheckCircle, Loader2, StarIcon } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useActionState } from 'react';
+
+type CheckoutFormState = {
+  success: boolean;
+  message: string;
+};
+
+const INITIAL_STATE: CheckoutFormState = {
+  success: false,
+  message: '',
+};
 
 export default function Landing({
   featuredMoment,
 }: {
   featuredMoment: MomentType;
 }) {
+  const [state, formAction, isPending] = useActionState(
+    async (prevState: CheckoutFormState, formData: FormData) => {
+      try {
+        await createCheckoutSession(formData);
+        return { success: true, message: '' };
+      } catch (error) {
+        return {
+          success: false,
+          message:
+            error instanceof Error
+              ? error.message
+              : 'Something went wrong. Please try again.',
+        };
+      }
+    },
+    INITIAL_STATE
+  );
+
   return (
     <PageContainer className="py-20">
       <Hero featuredMoment={featuredMoment} />
@@ -144,7 +173,44 @@ export default function Landing({
               </ul>
             </div>
             <div className="-mt-2 p-2 lg:mt-0 lg:w-full lg:max-w-md lg:shrink-0">
-              <div className="h-full rounded-2xl bg-slate-50 py-10 text-center ring-1 ring-slate-900/5 ring-inset lg:flex lg:flex-col lg:justify-center lg:py-16">
+              <div className="relative h-full rounded-2xl bg-slate-50 py-10 text-center ring-1 ring-slate-900/5 ring-inset lg:flex lg:flex-col lg:justify-center lg:py-16">
+                {/* Loading Overlay */}
+                <AnimatePresence>
+                  {isPending && (
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="absolute inset-0 z-10 flex flex-col items-center justify-center rounded-2xl bg-white/95 backdrop-blur-sm"
+                    >
+                      <motion.div
+                        className="flex flex-col items-center space-y-4"
+                        initial={{ scale: 0.8, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ delay: 0.1, duration: 0.3 }}
+                      >
+                        <motion.div
+                          animate={{ rotate: 360 }}
+                          transition={{
+                            duration: 1,
+                            repeat: Infinity,
+                            ease: 'linear',
+                          }}
+                          className="border-primary/20 border-t-primary h-8 w-8 rounded-full border-2"
+                        />
+                        <div className="text-center">
+                          <h3 className="text-lg font-semibold text-slate-800">
+                            Redirecting to Checkout...
+                          </h3>
+                          <p className="mt-1 text-sm text-slate-600">
+                            Please wait while we prepare your purchase
+                          </p>
+                        </div>
+                      </motion.div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
                 <div className="mx-auto max-w-xs px-8">
                   <p className="text-base font-semibold text-slate-600">
                     Pay once, own it forever
@@ -157,12 +223,49 @@ export default function Landing({
                       USD
                     </span>
                   </p>
-                  <Link
-                    href="/checkout"
-                    className="bg-primary focus-visible:outline-primary hover:bg-primary/90 mt-10 block w-full rounded-md px-3 py-2 text-center text-sm font-semibold text-white shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2"
-                  >
-                    Get access
-                  </Link>
+
+                  {/* Error Message */}
+                  <AnimatePresence>
+                    {!state.success && state.message && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        className="mt-4 rounded-md bg-red-50 p-3 text-sm text-red-700"
+                        role="alert"
+                        aria-live="polite"
+                      >
+                        {state.message}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  <form action={formAction}>
+                    <input type="hidden" name="price" value={1999} />
+                    <input type="hidden" name="name" value="Core Collection" />
+                    <input
+                      type="hidden"
+                      name="description"
+                      value="Instant lifetime access to all 30+ curated adventures"
+                    />
+                    <button
+                      type="submit"
+                      disabled={isPending}
+                      className="bg-primary focus-visible:outline-primary hover:bg-primary/90 mt-4 block w-full rounded-md px-3 py-2 text-center text-sm font-semibold text-white shadow-xs transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
+                      aria-describedby={
+                        state.message ? 'error-message' : undefined
+                      }
+                    >
+                      {isPending ? (
+                        <div className="flex items-center justify-center gap-2">
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                          <span>Redirecting...</span>
+                        </div>
+                      ) : (
+                        'Get Access'
+                      )}
+                    </button>
+                  </form>
                 </div>
               </div>
             </div>

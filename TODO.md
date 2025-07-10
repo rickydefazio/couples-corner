@@ -5,9 +5,9 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Current
-- Review Stripe changes, and test them manually
+- Add 15 more experiences
 - Create a Supabase Edge Function for my Stripe Webhook
-
+- Add an error.tsx
 
 
 ## 🎯 Features
@@ -28,6 +28,8 @@ Every task should be simple enough to implement in 1-2 hours
 - Automate the ability to update the featured moment each month
 - Add 15 more core moments
 - Refine core moment content
+- Handle loading states on pages
+- Create production environment using production env keys for each service
 
 
 ## 🐛 Bugs

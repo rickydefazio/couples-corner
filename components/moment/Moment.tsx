@@ -11,9 +11,10 @@ import HeroSection from './HeroSection';
 
 interface MomentProps {
   moment: MomentType;
+  hasExperienced: boolean;
 }
 
-export default function Moment({ moment }: MomentProps) {
+export default function Moment({ moment, hasExperienced }: MomentProps) {
   const { id, title, image, instructions, intimacyOption, discussionPrompts } =
     moment;
 
@@ -32,7 +33,7 @@ export default function Moment({ moment }: MomentProps) {
             <DiscussionPrompts discussionPrompts={discussionPrompts} />
           </div>
 
-          <CompletionSection momentId={id} />
+          {!hasExperienced && <CompletionSection momentId={id} />}
         </div>
       </div>
     </PageContainer>

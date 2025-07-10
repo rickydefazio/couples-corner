@@ -72,7 +72,7 @@ export default function Hero({
           >
             <Link
               href="/sign-up"
-              className="bg-primary hover:bg-primary-dark focus:ring-primary mx-auto flex h-full w-full shrink-0 items-center justify-center rounded-full px-8 py-3 font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:text-xl"
+              className="bg-primary hover:bg-primary-dark focus:ring-primary relative mx-auto flex h-full w-full shrink-0 items-center justify-center rounded-full px-8 py-3 font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:text-xl"
             >
               Get Started Now{' '}
               <motion.span
@@ -152,7 +152,7 @@ export default function Hero({
                   >
                     <Link
                       href="/sign-up"
-                      className="bg-primary hover:bg-primary-dark focus:ring-primary inline-flex h-full items-center justify-center rounded-full px-8 py-3 font-bold text-nowrap text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:text-xl"
+                      className="bg-primary hover:bg-primary-dark focus:ring-primary relative inline-flex h-full items-center justify-center rounded-full px-8 py-3 font-bold text-nowrap text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl focus:ring-2 focus:ring-offset-2 focus:outline-none active:scale-95 sm:text-xl"
                     >
                       Get Started Now{' '}
                       <motion.span

@@ -1,22 +1,6 @@
 # Couples Corner
 
 
-
-
-## ✨ Features
-
-
-
-## 💎 Pricing Plans
-
-### First Spark (Free)
-
-
-
-### Eternal Flame (Premium)
-
-
-
 ## 🚀 Getting Started
 
 ### Prerequisites
@@ -43,14 +27,21 @@
    Create a `.env.local` file in the root directory with the following variables:
 
    ```
-   # Clerk Authentication
+   # Clerk
    NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_********
    CLERK_SECRET_KEY=sk_test_********
 
    # Supabase
    NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
    NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+
+   # Kit
+
+
+   # Stripe
    ```
+
+
 
 4. Run the development server:
 
@@ -71,7 +62,6 @@
 - [Supabase](https://supabase.com/) - Database, storage, and backend services
 - [lucide-react](https://github.com/lucide-icons/lucide/tree/main/packages/lucide-react) - Icon library
 - [Canvas Confetti](https://www.npmjs.com/package/canvas-confetti) - Celebration effects
-- [Embla Carousel](https://www.embla-carousel.com/) - Carousel/slider component
 - [Vitest](https://vitest.dev/) - Testing framework
 - [date-fns](https://date-fns.org/) - Date manipulation library
 

@@ -6,19 +6,18 @@ import { auth } from '@clerk/nextjs/server';
 
 /**
  * Fetches and validates couple data for the authenticated user
- * @returns Validated couple data in camelCase or null if not found/error
+ * @returns Validated couple data in camelCase
  */
 export async function getCouple() {
   const { userId, sessionClaims } = await auth();
 
+  // Fail-fast checks for authentication and onboarding
   if (!userId) {
-    console.warn('No user exists');
-    return null;
+    throw new Error('Authentication failed: No user ID found.');
   }
 
   if (!sessionClaims?.metadata?.onboardingComplete) {
-    console.warn('Onboarding not complete');
-    return null;
+    throw new Error('User has not completed onboarding.');
   }
 
   try {
@@ -30,28 +29,33 @@ export async function getCouple() {
       .eq('clerk_id', userId)
       .single();
 
+    // Throw specific errors for cleaner debugging
     if (error) {
-      console.error('Error fetching couple:', error);
-      return null;
+      throw new Error(`Supabase query failed: ${error.message}`);
     }
 
-    // Validate database format first
+    if (!couple) {
+      throw new Error(
+        `Data integrity issue: No couple record found for user ${userId}.`
+      );
+    }
+
     const dbValidationResult = DatabaseCoupleSchema.safeParse(couple);
-
     if (!dbValidationResult.success) {
-      console.error('Database couple data validation failed:', {
-        errors: dbValidationResult.error.issues,
-        receivedData: couple,
+      throw new Error('Couple data validation failed.', {
+        // ✨ Chain the original Zod error for better debugging!
+        cause: dbValidationResult.error,
       });
-      return null;
     }
 
-    // Transform to client format
-    const transformedData = transformCoupleData(dbValidationResult.data);
-
-    return transformedData;
+    return transformCoupleData(dbValidationResult.data);
   } catch (error) {
-    console.error('Failed to fetch couple:', error);
-    return null;
+    // Log the detailed error and throw a new, more generic error
+    // to avoid leaking implementation details to the client boundary.
+    // Chaining with `cause` preserves the original stack trace.
+    console.error('Failed to get couple:', error);
+    throw new Error('An unexpected error occurred while fetching user data.', {
+      cause: error,
+    });
   }
 }

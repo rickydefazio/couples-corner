@@ -33,6 +33,7 @@ export default function MomentCard({ moment }: MomentCardProps) {
               className="mb-6 h-64 w-full rounded-lg object-cover shadow-md"
               width={400}
               height={300}
+              priority
             />
             <h2 className="font-primary text-primary mb-3 text-2xl sm:text-3xl">
               {moment.title}
