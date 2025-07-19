@@ -33,7 +33,8 @@
 
    # Supabase
    NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-anon-key
+   SUPABASE_SECRET_KEY=your-secret-key
 
    # Kit
 
