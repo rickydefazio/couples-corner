@@ -1,17 +1,19 @@
 'use client';
 
-import { CheckCircle } from 'lucide-react';
+import { CheckCircle, Loader2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { RefObject } from 'react';
 
 interface CompletionButtonProps {
   onComplete: () => void;
   buttonRef: RefObject<HTMLButtonElement | null>;
+  isCompleting?: boolean;
 }
 
 export default function CompletionButton({
   onComplete,
   buttonRef,
+  isCompleting = false,
 }: CompletionButtonProps) {
   return (
     <motion.div
@@ -34,7 +36,7 @@ export default function CompletionButton({
     >
       <motion.button
         ref={buttonRef}
-        className="group relative my-2 flex w-fit cursor-pointer items-center justify-center overflow-hidden rounded-full bg-gradient-to-r from-rose-400 via-pink-500 to-rose-500 px-8 py-4 font-bold text-white shadow-lg hover:shadow-xl"
+        className="group relative my-2 flex w-fit cursor-pointer items-center justify-center overflow-hidden rounded-full bg-gradient-to-r from-rose-400 via-pink-500 to-rose-500 px-8 py-4 font-bold text-white shadow-lg hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-75"
         variants={{
           hidden: { opacity: 0 },
           visible: {
@@ -45,19 +47,28 @@ export default function CompletionButton({
             },
           },
         }}
-        whileHover={{
-          scale: 1.05,
-          transition: { duration: 0.2 },
-        }}
-        whileTap={{
-          scale: 0.95,
-          transition: { duration: 0.2 },
-        }}
+        whileHover={
+          !isCompleting
+            ? {
+                scale: 1.05,
+                transition: { duration: 0.2 },
+              }
+            : {}
+        }
+        whileTap={
+          !isCompleting
+            ? {
+                scale: 0.95,
+                transition: { duration: 0.2 },
+              }
+            : {}
+        }
         onClick={onComplete}
+        disabled={isCompleting}
       >
         <div className="relative z-10 flex items-center">
           <span className="relative">
-            Moment Captured!
+            {isCompleting ? 'Capturing...' : 'Moment Captured!'}
             <motion.span
               className="absolute -bottom-1 left-0 h-0.5 bg-white/60"
               initial={{ width: 0 }}
@@ -66,7 +77,11 @@ export default function CompletionButton({
             />
           </span>
 
-          <CheckCircle className="ml-3 h-5 w-5" />
+          {isCompleting ? (
+            <Loader2 className="ml-3 h-5 w-5 animate-spin" />
+          ) : (
+            <CheckCircle className="ml-3 h-5 w-5" />
+          )}
         </div>
       </motion.button>
     </motion.div>

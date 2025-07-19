@@ -53,7 +53,7 @@ export function StatsGrid({ coupleContext, className }: StatsGridProps) {
 
     {
       icon: 'HeartPulse',
-      title: 'Shared Moments',
+      title: 'Captured Moments',
       value: totalMomentsCompleted,
     },
   ];

@@ -1,5 +1,3 @@
-import { getCouple } from '@/app/_actions/getCouple';
-import { getMomentExperienceStatus } from '@/app/_actions/getMomentExperienceStatus';
 import Moment from '@/components/moment/Moment';
 import { coreCollection } from '@/lib/data/coreCollection';
 import { getCurrentFeaturedMoment } from '@/utils/getCurrentFeaturedMoment';
@@ -18,16 +16,5 @@ export default async function FeaturedPage() {
   const featuredMoment = getCurrentFeaturedMoment(coreCollection);
   if (!featuredMoment) return notFound();
 
-  // The page will fail if getCouple fails (e.g., auth error),
-  // which is appropriate and will be caught by an error.tsx boundary.
-  const couple = await getCouple();
-
-  // The hasExperienced check gracefully degrades to `false` on failure,
-  // preventing the page from crashing for non-critical data.
-  const hasExperienced = await getMomentExperienceStatus(
-    couple.id,
-    featuredMoment.id
-  );
-
-  return <Moment moment={featuredMoment} hasExperienced={hasExperienced} />;
+  return <Moment moment={featuredMoment} />;
 }
