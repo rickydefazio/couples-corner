@@ -468,7 +468,7 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Let the relaxation and pampering naturally lead to deeper physical and emotional intimacy.',
     },
-    isFeatured: true,
+    isFeatured: false,
   },
   {
     id: 'c7d8e9f0-a1b2-4c3d-8e4f-5a6b7c8d9e0f',
@@ -669,7 +669,7 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Respect the geocaching rules and environment. The real treasure is the shared adventure.',
     },
-    isFeatured: true,
+    isFeatured: false,
   },
   {
     id: 'b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e',
@@ -941,7 +941,7 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Laughter and physical support naturally bring you closer. Embrace the silliness and let your guard down together.',
     },
-    isFeatured: true,
+    isFeatured: false,
   },
   {
     id: '8a9b0c1d-2e3f-4a5b-8c6d-7e8f9a0b1c2d',
