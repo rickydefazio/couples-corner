@@ -5,7 +5,6 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Before Launch
-- Pick the best 30+ moments and refine them
 - Create a Supabase Edge Function for my Stripe Webhook
 - Refine all experiences
 - Add Terms and Conditions
