@@ -39,6 +39,7 @@ export const getLabelIcon = (label: string): string => {
     Reading: 'Book',
     Sports: 'Trophy',
     Drinks: 'Wine',
+    Playful: 'Smile',
   };
 
   return typeIconMap[label] || 'Heart'; // Default fallback

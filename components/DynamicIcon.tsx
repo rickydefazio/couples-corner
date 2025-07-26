@@ -34,6 +34,7 @@ import {
   NotebookPen,
   Palette,
   Plane,
+  Smile,
   Sun,
   Swords,
   Trophy,
@@ -85,6 +86,7 @@ const iconComponents: Record<string, LucideIcon> = {
   Utensils,
   Wine,
   Palette,
+  Smile,
 };
 
 interface IconProps extends LucideProps {
