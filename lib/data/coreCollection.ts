@@ -307,8 +307,8 @@ export const coreCollection: readonly MomentType[] = [
   },
   {
     id: '8d9e0f1a-2b3c-4d4e-8f5a-6b7c8d9e0f1a',
-    slug: 'diy-game-night-olympics',
-    title: 'DIY Game Night Olympics',
+    slug: 'game-night-olympics',
+    title: 'Game Night Olympics',
     description:
       'Create a custom competition—mix board games, video games, and silly physical challenges. Winner picks dessert.',
     budget: 'Free',
