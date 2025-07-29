@@ -12,6 +12,7 @@ Every task should be simple enough to implement in 1-2 hours
 - Add Feedback page
 - Deploy to Vercel
 - Consider removing the tally of completed moments, and/or the feedback modal (and any other unnecessary potential point of failure)
+- Add a back button for traversing browse tab
 
 
 ## 🎯 Features
@@ -54,6 +55,8 @@ Every task should be simple enough to implement in 1-2 hours
 - When moment capture modal closes, reset error state
 - Remove error state when user choose a rating
 - Don't let user resubmit moment capture more than once in a day
+- Add a completed badge to the date
+- Don't show capture moment button if moment has been completed already?
 
 
 
