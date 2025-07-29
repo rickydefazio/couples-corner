@@ -876,8 +876,8 @@ export const coreCollection: readonly MomentType[] = [
   },
   {
     id: '2a3b4c5d-6e7f-4a8b-9c0d-1e2f3a4b5c6d',
-    slug: '36-questions-experiment',
-    title: 'The "36 Questions" Experiment',
+    slug: 'talk-into-the-night',
+    title: 'Talk Into the Night',
     description:
       'Explore the famous psychological study designed to create closeness. Ask and answer the 36 questions that lead to love, and see where the conversation takes you.',
     budget: 'Free',
