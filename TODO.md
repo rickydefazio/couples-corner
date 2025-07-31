@@ -11,8 +11,8 @@ Every task should be simple enough to implement in 1-2 hours
 - Add Privacy Policy
 - Add Feedback page
 - Deploy to Vercel
-- Consider removing the tally of completed moments, and/or the feedback modal (and any other unnecessary potential point of failure)
 - Add a back button for traversing browse tab
+- Add ability to change featured moment each month
 
 
 ## 🎯 Features
@@ -31,7 +31,6 @@ Every task should be simple enough to implement in 1-2 hours
 - Create table for storing Moments
 - Add Moments to DB
 - Automate the ability to update the featured moment each month
-- Add 15 more core moments
 - Refine core moment content
 - Handle loading states on pages
 - Create production environment using production env keys for each service
