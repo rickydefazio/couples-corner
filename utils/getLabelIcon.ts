@@ -5,11 +5,7 @@ export const getLabelIcon = (label: string): string => {
     return 'CircleDollarSign';
   }
   // Duration tags
-  if (
-    ['1-2 Hours', '2-3 Hours', '3-4 Hours', 'Half Day', 'Full Day'].includes(
-      label
-    )
-  ) {
+  if (['1-2 Hours', '2-3 Hours', '3-4 Hours', 'Half Day'].includes(label)) {
     return 'Clock';
   }
   // Location tags

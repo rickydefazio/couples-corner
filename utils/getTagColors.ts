@@ -5,11 +5,7 @@ export const getTagColors = (label: string) => {
     return 'bg-green-100 text-green-700';
   }
   // Duration tags
-  if (
-    ['1-2 Hours', '2-3 Hours', '3-4 Hours', 'Half Day', 'Full Day'].includes(
-      label
-    )
-  ) {
+  if (['1-2 Hours', '2-3 Hours', '3-4 Hours', 'Half Day'].includes(label)) {
     return 'bg-blue-100 text-blue-700';
   }
   // Location tags

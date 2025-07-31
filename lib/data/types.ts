@@ -5,7 +5,7 @@ export interface MomentType {
   slug: string;
   title: string;
   budget: 'Free' | 'Low' | 'Medium' | 'High';
-  duration: '1-2 Hours' | '2-3 Hours' | '3-4 Hours' | 'Half Day' | 'Full Day';
+  duration: '1-2 Hours' | '2-3 Hours' | '3-4 Hours' | 'Half Day';
   location: 'Indoor' | 'Outdoor';
   timeOfDay: 'Daytime' | 'Nighttime' | 'Flexible';
   type: string;

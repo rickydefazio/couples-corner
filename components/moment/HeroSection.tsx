@@ -9,11 +9,7 @@ const getTagBorderColors = (label: string) => {
     return 'border-green-300/60';
   }
   // Duration tags
-  if (
-    ['1-2 Hours', '2-3 Hours', '3-4 Hours', 'Half Day', 'Full Day'].includes(
-      label
-    )
-  ) {
+  if (['1-2 Hours', '2-3 Hours', '3-4 Hours', 'Half Day'].includes(label)) {
     return 'border-blue-300/60';
   }
   // Location tags

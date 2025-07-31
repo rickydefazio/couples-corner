@@ -366,7 +366,6 @@ export default function MomentCollection({
                       <SelectItem value="2-3 Hours">2-3 Hours</SelectItem>
                       <SelectItem value="3-4 Hours">3-4 Hours</SelectItem>
                       <SelectItem value="Half Day">Half Day</SelectItem>
-                      <SelectItem value="Full Day">Full Day</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>

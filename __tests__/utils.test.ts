@@ -338,11 +338,6 @@ describe('getTagColors', () => {
       const result = getTagColors('Half Day');
       expect(result).toBe('bg-blue-100 text-blue-700');
     });
-
-    it('should return blue colors for Full Day duration', () => {
-      const result = getTagColors('Full Day');
-      expect(result).toBe('bg-blue-100 text-blue-700');
-    });
   });
 
   describe('Location tags', () => {
@@ -460,11 +455,6 @@ describe('getLabelIcon', () => {
 
     it('should return Clock for Half Day duration', () => {
       const result = getLabelIcon('Half Day');
-      expect(result).toBe('Clock');
-    });
-
-    it('should return Clock for Full Day duration', () => {
-      const result = getLabelIcon('Full Day');
       expect(result).toBe('Clock');
     });
   });
@@ -633,10 +623,10 @@ describe('generateTags', () => {
   });
 
   it('should handle different duration values', () => {
-    const moment = createMockMoment({ duration: 'Full Day' });
+    const moment = createMockMoment({ duration: 'Half Day' });
     const result = generateTags(moment);
 
-    expect(result[1]).toEqual({ iconName: 'Clock', label: 'Full Day' });
+    expect(result[1]).toEqual({ iconName: 'Clock', label: 'Half Day' });
   });
 
   it('should handle different location values', () => {
