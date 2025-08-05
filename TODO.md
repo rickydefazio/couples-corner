@@ -6,13 +6,14 @@ Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Before Launch
 - Create a Supabase Edge Function for my Stripe Webhook
-- Refine all experiences
 - Add Terms and Conditions
 - Add Privacy Policy
 - Add Feedback page
 - Deploy to Vercel
 - Add a back button for traversing browse tab
 - Add ability to change featured moment each month
+- If user already purchase a moment pack, don't let them purchase it again.
+
 
 
 ## 🎯 Features
@@ -27,7 +28,7 @@ Every task should be simple enough to implement in 1-2 hours
 - Enable and configure newsletter integration
 - Add a Terms of Service to the footer
 - Add a Privacy Policy to the footer?
-  - Currently not tracking whether or not couples have done the intimacy
+- Currently not tracking whether or not couples have done the intimacy
 - Create table for storing Moments
 - Add Moments to DB
 - Automate the ability to update the featured moment each month

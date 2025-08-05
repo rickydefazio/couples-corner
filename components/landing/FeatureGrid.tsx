@@ -41,7 +41,7 @@ export default function FeatureGrid() {
           title: 'Progress Tracking',
           subtitle: 'Build momentum together',
           description:
-            'Track completed Moments and build streaks that make investing in your relationship feel rewarding.',
+            'Track completed Moments and celebrate your progress as you invest in your relationship together.',
           badge: null,
         },
         {
