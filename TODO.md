@@ -9,15 +9,15 @@ Every task should be simple enough to implement in 1-2 hours
 - Add Terms and Conditions
 - Add Privacy Policy
 - Add Feedback page
+- Create an LLC
+- Create a business bank account
+- If user already purchase a moment pack, don't let them purchase it again
+- Make sure I have a dev and prod environment to continue working on project after launch
 - Deploy to Vercel
-- Add a back button for traversing browse tab
-- If user already purchase a moment pack, don't let them purchase it again.
 
 
 
 ## 🎯 Features
-- As a user, I should be able to pay for the core collection.
-- As a couple, I want to sign up for a newsletter
 - As an owner, I want to send monthly moments to users via newsletter
 
 
@@ -56,10 +56,7 @@ Every task should be simple enough to implement in 1-2 hours
 - Don't let user resubmit moment capture more than once in a day
 - Add a completed badge to the date
 - Don't show capture moment button if moment has been completed already?
-
-
-
-## 📋 Backlog
+- Add a back button for traversing browse tab
 - Show recent completed moments in dashboard
 - As a user, I want to collect badges for moments I've shared with my partner
 - Create a dedicated Pricing page when I have more than 1 collection to purchase
