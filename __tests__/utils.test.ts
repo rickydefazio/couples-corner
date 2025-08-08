@@ -236,10 +236,7 @@ describe('daysUntilNextFeaturedMoment', () => {
 });
 
 describe('getCurrentFeaturedMoment', () => {
-  const createMockMoment = (
-    id: string,
-    isFeatured: boolean = false
-  ): MomentType => ({
+  const createMockMoment = (id: string): MomentType => ({
     id: id as any,
     slug: `moment-${id}`,
     title: `Test Moment ${id}`,
@@ -252,7 +249,14 @@ describe('getCurrentFeaturedMoment', () => {
     image: 'test.jpg',
     instructions: ['Step 1'],
     discussionPrompts: ['Prompt 1'],
-    isFeatured,
+  });
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it('should return null for empty array', () => {
@@ -260,38 +264,30 @@ describe('getCurrentFeaturedMoment', () => {
     expect(result).toBeNull();
   });
 
-  it('should return null when no moments are featured', () => {
+  it('rotates deterministically by month using NY time', () => {
     const moments = [
-      createMockMoment('1', false),
-      createMockMoment('2', false),
-      createMockMoment('3', false),
+      createMockMoment('1'),
+      createMockMoment('2'),
+      createMockMoment('3'),
     ];
-    const result = getCurrentFeaturedMoment(moments);
-    expect(result).toBeNull();
+
+    vi.setSystemTime(new Date('2025-01-15T05:00:00.000Z'));
+    expect(getCurrentFeaturedMoment(moments)?.slug).toBe('moment-1');
+
+    vi.setSystemTime(new Date('2025-02-15T05:00:00.000Z'));
+    expect(getCurrentFeaturedMoment(moments)?.slug).toBe('moment-2');
+
+    vi.setSystemTime(new Date('2025-03-15T05:00:00.000Z'));
+    expect(getCurrentFeaturedMoment(moments)?.slug).toBe('moment-3');
+
+    vi.setSystemTime(new Date('2025-04-15T05:00:00.000Z'));
+    expect(getCurrentFeaturedMoment(moments)?.slug).toBe('moment-1');
   });
 
-  it('should return the featured moment when only one is featured', () => {
-    const featuredMoment = createMockMoment('2', true);
-    const moments = [
-      createMockMoment('1', false),
-      featuredMoment,
-      createMockMoment('3', false),
-    ];
-    const result = getCurrentFeaturedMoment(moments);
-    expect(result).toBe(featuredMoment);
-    expect(result?.id).toBe('2');
-  });
-
-  it('should handle array with only one moment that is featured', () => {
-    const featuredMoment = createMockMoment('1', true);
-    const result = getCurrentFeaturedMoment([featuredMoment]);
-    expect(result).toBe(featuredMoment);
-  });
-
-  it('should handle array with only one moment that is not featured', () => {
-    const nonFeaturedMoment = createMockMoment('1', false);
-    const result = getCurrentFeaturedMoment([nonFeaturedMoment]);
-    expect(result).toBeNull();
+  it('returns the only item when array has one element', () => {
+    const only = createMockMoment('42');
+    vi.setSystemTime(new Date('2025-06-01T05:00:00.000Z'));
+    expect(getCurrentFeaturedMoment([only])).toBe(only);
   });
 });
 
@@ -599,7 +595,6 @@ describe('generateTags', () => {
     image: 'test.jpg',
     instructions: ['Step 1'],
     discussionPrompts: ['Prompt 1'],
-    isFeatured: false,
     ...overrides,
   });
 

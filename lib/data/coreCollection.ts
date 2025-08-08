@@ -35,7 +35,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Remember to choose a secluded but safe location, respect public spaces, and prioritize consent and comfort throughout your adventure.',
     },
-    isFeatured: true,
   },
   {
     id: 'f8b1b5a2-3c3d-4e9b-8e1a-5a6b7c8d9e0f',
@@ -68,7 +67,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Be playful and imaginative—this date is about escape and indulgence.',
     },
-    isFeatured: false,
   },
   {
     id: 'a2c3d4e5-6f7a-4b8c-9d0e-1f2a3b4c5d6e',
@@ -102,7 +100,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Let nature inspire both artistic expression and physical closeness. Focus on being present with each other.',
     },
-    isFeatured: false,
   },
   {
     id: 'd5e6f7a8-9b0c-4d1e-8f2a-3b4c5d6e7f89',
@@ -135,7 +132,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: "It's all about spontaneity—let the journey spark the chemistry.",
     },
-    isFeatured: false,
   },
   {
     id: '1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d',
@@ -169,7 +165,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Focus on synchronizing your movements and breath. Let the wellness practice strengthen your bond on multiple levels.',
     },
-    isFeatured: false,
   },
   {
     id: '6e7f8a9b-0c1d-4e2f-8a3b-4c5d6e7f8a9b',
@@ -203,7 +198,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Let the joy of giving to others inspire you to give deeply to each other. Kindness is contagious.',
     },
-    isFeatured: false,
   },
   {
     id: 'b4c5d6e7-f8a9-4b0c-8d1e-2f3a4b5c6d7e',
@@ -237,7 +231,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Let the emotions from the films inspire deeper conversations and physical closeness between you.',
     },
-    isFeatured: false,
   },
   {
     id: 'e9f0a1b2-c3d4-4e5f-8a6b-7c8d9e0f1a2b',
@@ -270,7 +263,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Being vulnerable while learning creates natural opportunities for closeness and encouragement.',
     },
-    isFeatured: false,
   },
   {
     id: '3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f',
@@ -303,7 +295,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Let nostalgia inspire new moments of connection and affection between you.',
     },
-    isFeatured: false,
   },
   {
     id: '8d9e0f1a-2b3c-4d4e-8f5a-6b7c8d9e0f1a',
@@ -336,7 +327,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Let the competitive spirit fuel passion and playfulness in your relationship.',
     },
-    isFeatured: false,
   },
   {
     id: 'f1a2b3c4-d5e6-4f7a-8b8c-9d0e1f2a3b4c',
@@ -369,7 +359,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Keep communication open and always prioritize emotional and physical safety.',
     },
-    isFeatured: false,
   },
   {
     id: '4d5e6f7a-8b9c-4d0e-8f1a-2b3c4d5e6f7a',
@@ -402,7 +391,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Let literature inspire both intellectual and physical intimacy between you.',
     },
-    isFeatured: false,
   },
   {
     id: 'a8b9c0d1-e2f3-4a4b-8c5d-6e7f8a9b0c1d',
@@ -435,7 +423,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Let the competitive energy translate into passionate chemistry between you.',
     },
-    isFeatured: false,
   },
   {
     id: '5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b',
@@ -468,7 +455,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Let the relaxation and pampering naturally lead to deeper physical and emotional intimacy.',
     },
-    isFeatured: false,
   },
   {
     id: 'c7d8e9f0-a1b2-4c3d-8e4f-5a6b7c8d9e0f',
@@ -501,7 +487,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Enjoy responsibly and let the sophistication of the experience inspire elegant romance.',
     },
-    isFeatured: false,
   },
   {
     id: 'f02d5f1c-a678-4d3d-bc91-f0c5b0a8931f',
@@ -534,7 +519,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Choose a private but safe location. Keep comfort and consent front and center.',
     },
-    isFeatured: false,
   },
   {
     id: 'fb8e113c-57da-438d-8a42-d373e5d294e2',
@@ -567,7 +551,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Giving back isn’t just for the community—it can enrich your relationship too.',
     },
-    isFeatured: false,
   },
   {
     id: 'ab1c2d3e-4f5g-6h7i-8j9k-lmnopqrstuvw',
@@ -602,7 +585,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'The intimacy is in the effort and the shared stillness—let it unfold naturally.',
     },
-    isFeatured: false,
   },
   {
     id: 'mnop1234-qrst-5678-uvwx-90yzabcdef01',
@@ -635,7 +617,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'This date thrives on spontaneity, trust, and lighthearted energy.',
     },
-    isFeatured: false,
   },
   {
     id: 'a3b8c1d9-e4f5-4a6b-8c7d-9e0f1a2b3c4d',
@@ -669,7 +650,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Respect the geocaching rules and environment. The real treasure is the shared adventure.',
     },
-    isFeatured: false,
   },
   {
     id: 'b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e',
@@ -702,7 +682,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Keep it playful and flirty. The competition is just an excuse to have fun together.',
     },
-    isFeatured: false,
   },
   {
     id: 'd9e0f1a2-b3c4-4d5e-8f6a-7b8c9d0e1f2a',
@@ -736,7 +715,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'This date is about finding the wild in the mundane and sharing a secret world together.',
     },
-    isFeatured: false,
   },
   {
     id: '9a8b7c6d-5e4f-4a3b-8c2d-1e9f8a7b6c5d',
@@ -770,7 +748,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Trust and communication under pressure can be a huge aphrodisiac.',
     },
-    isFeatured: false,
   },
   {
     id: '1a2b3c4d-e5f6-4a7b-8c9d-0e1f2a3b4c5d',
@@ -803,7 +780,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'The physical and emotional trust required for climbing can deeply strengthen your bond.',
     },
-    isFeatured: false,
   },
   {
     id: 'c5d6e7f8-a9b0-4c1d-8e2f-3a4b5c6d7e8f',
@@ -836,7 +812,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Enjoy the sophisticated and playful atmosphere. Let the creativity lead to a memorable night.',
     },
-    isFeatured: false,
   },
   {
     id: 'b8c9d0e1-f2a3-4b4c-8d5e-6f7a8b9c0d1e',
@@ -872,7 +847,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'The vulnerability of being blindfolded and the intimate act of feeding each other creates natural opportunities for closeness and trust-building.',
     },
-    isFeatured: false,
   },
   {
     id: '2a3b4c5d-6e7f-4a8b-9c0d-1e2f3a4b5c6d',
@@ -907,7 +881,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'This requires honesty and a willingness to be seen. It’s a powerful tool for deepening an established bond.',
     },
-    isFeatured: false,
   },
   {
     id: '7d8e9f0a-1b2c-4d3e-8f4a-5b6c7d8e9f0a',
@@ -944,7 +917,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Laughter and physical support naturally bring you closer. Embrace the silliness and let your guard down together.',
     },
-    isFeatured: false,
   },
   {
     id: '8a9b0c1d-2e3f-4a5b-8c6d-7e8f9a0b1c2d',
@@ -977,7 +949,6 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'Dance is a physical conversation. Embrace the physical closeness and chemistry.',
     },
-    isFeatured: false,
   },
   {
     id: '4d5e6f7a-8b9c-4d0e-8f1a-2b3c4a5e6f7a',
@@ -1012,6 +983,5 @@ export const coreCollection: readonly MomentType[] = [
       ],
       note: 'This is a profound act of faith in your future. Let the optimism and commitment deepen your connection.',
     },
-    isFeatured: false,
   },
 ] as const;

@@ -57,9 +57,9 @@ describe('getCouple', () => {
     it('should return null when user is not authenticated', async () => {
       (auth as any).mockResolvedValue({ userId: null });
 
-      const result = await getCouple();
-
-      expect(result).toBeNull();
+      await expect(getCouple()).rejects.toThrow(
+        'Authentication failed: No user ID found.'
+      );
       expect(createServerSupabaseClient).not.toHaveBeenCalled();
     });
 
@@ -73,9 +73,9 @@ describe('getCouple', () => {
         },
       });
 
-      const result = await getCouple();
-
-      expect(result).toBeNull();
+      await expect(getCouple()).rejects.toThrow(
+        'User has not completed onboarding.'
+      );
       expect(createServerSupabaseClient).not.toHaveBeenCalled();
     });
 
@@ -87,9 +87,9 @@ describe('getCouple', () => {
         },
       });
 
-      const result = await getCouple();
-
-      expect(result).toBeNull();
+      await expect(getCouple()).rejects.toThrow(
+        'User has not completed onboarding.'
+      );
       expect(createServerSupabaseClient).not.toHaveBeenCalled();
     });
 
@@ -99,9 +99,9 @@ describe('getCouple', () => {
         sessionClaims: null,
       });
 
-      const result = await getCouple();
-
-      expect(result).toBeNull();
+      await expect(getCouple()).rejects.toThrow(
+        'User has not completed onboarding.'
+      );
       expect(createServerSupabaseClient).not.toHaveBeenCalled();
     });
 
@@ -196,7 +196,7 @@ describe('getCouple', () => {
       expect(mockEq).toHaveBeenCalledWith('clerk_id', 'user-123');
     });
 
-    it('should return null when database query fails', async () => {
+    it('should throw when database query fails', async () => {
       const mockSelect = vi.fn().mockReturnValue({
         eq: vi.fn().mockReturnValue({
           single: vi.fn().mockResolvedValue({
@@ -210,13 +210,13 @@ describe('getCouple', () => {
         select: mockSelect,
       });
 
-      const result = await getCouple();
-
-      expect(result).toBeNull();
+      await expect(getCouple()).rejects.toThrow(
+        'An unexpected error occurred while fetching user data.'
+      );
       expect(DatabaseCoupleSchema.safeParse).not.toHaveBeenCalled();
     });
 
-    it('should return null when no couple is found', async () => {
+    it('should throw when no couple is found', async () => {
       const mockSelect = vi.fn().mockReturnValue({
         eq: vi.fn().mockReturnValue({
           single: vi.fn().mockResolvedValue({
@@ -230,17 +230,10 @@ describe('getCouple', () => {
         select: mockSelect,
       });
 
-      // Mock safeParse to return failure when called with null
-      (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
-        success: false,
-        error: { issues: [{ message: 'Invalid data' }] },
-      });
-
-      const result = await getCouple();
-
-      expect(result).toBeNull();
-      // The function DOES call safeParse even with null data, so this expectation was wrong
-      expect(DatabaseCoupleSchema.safeParse).toHaveBeenCalledWith(null);
+      await expect(getCouple()).rejects.toThrow(
+        'An unexpected error occurred while fetching user data.'
+      );
+      expect(DatabaseCoupleSchema.safeParse).not.toHaveBeenCalled();
     });
   });
 
@@ -284,7 +277,7 @@ describe('getCouple', () => {
       );
     });
 
-    it('should return null when database validation fails', async () => {
+    it('should throw when database validation fails', async () => {
       (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
         success: false,
         error: {
@@ -292,9 +285,9 @@ describe('getCouple', () => {
         },
       });
 
-      const result = await getCouple();
-
-      expect(result).toBeNull();
+      await expect(getCouple()).rejects.toThrow(
+        'An unexpected error occurred while fetching user data.'
+      );
       expect(transformCoupleData).not.toHaveBeenCalled();
     });
 
@@ -312,7 +305,7 @@ describe('getCouple', () => {
       expect(result).toEqual(mockTransformedCouple);
     });
 
-    it('should handle transformation edge cases', async () => {
+    it('should throw on transformation edge cases', async () => {
       const invalidDatabaseData = {
         ...mockDatabaseCouple,
         relationship_start_date: null,
@@ -338,9 +331,9 @@ describe('getCouple', () => {
         select: mockSelect,
       });
 
-      const result = await getCouple();
-
-      expect(result).toBeNull();
+      await expect(getCouple()).rejects.toThrow(
+        'An unexpected error occurred while fetching user data.'
+      );
       expect(transformCoupleData).not.toHaveBeenCalled();
     });
   });
@@ -370,9 +363,9 @@ describe('getCouple', () => {
         new Error('Failed to create client')
       );
 
-      const result = await getCouple();
-
-      expect(result).toBeNull();
+      await expect(getCouple()).rejects.toThrow(
+        'An unexpected error occurred while fetching user data.'
+      );
     });
 
     it('should handle database connection errors', async () => {
@@ -380,9 +373,9 @@ describe('getCouple', () => {
         throw new Error('Database connection failed');
       });
 
-      const result = await getCouple();
-
-      expect(result).toBeNull();
+      await expect(getCouple()).rejects.toThrow(
+        'An unexpected error occurred while fetching user data.'
+      );
     });
 
     it('should handle transformation errors', async () => {
@@ -408,9 +401,9 @@ describe('getCouple', () => {
         throw new Error('Transformation failed');
       });
 
-      const result = await getCouple();
-
-      expect(result).toBeNull();
+      await expect(getCouple()).rejects.toThrow(
+        'An unexpected error occurred while fetching user data.'
+      );
     });
   });
 

@@ -18,7 +18,6 @@ export interface MomentType {
     additions: string[];
     note: string;
   };
-  isFeatured: boolean;
 }
 
 export interface Testimonial {

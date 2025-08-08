@@ -11,7 +11,6 @@ Every task should be simple enough to implement in 1-2 hours
 - Add Feedback page
 - Deploy to Vercel
 - Add a back button for traversing browse tab
-- Add ability to change featured moment each month
 - If user already purchase a moment pack, don't let them purchase it again.
 
 
@@ -19,7 +18,7 @@ Every task should be simple enough to implement in 1-2 hours
 ## 🎯 Features
 - As a user, I should be able to pay for the core collection.
 - As a couple, I want to sign up for a newsletter
-- As an owner, I want to send monthly moments to users
+- As an owner, I want to send monthly moments to users via newsletter
 
 
 
