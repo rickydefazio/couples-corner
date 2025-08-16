@@ -8,6 +8,8 @@ const isPublicRoute = createRouteMatcher([
   '/sign-in',
   '/sign-up',
   '/not-found',
+  '/terms',
+  '/privacy',
   '/api/webhooks/stripe(.*)',
 ]);
 
