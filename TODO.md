@@ -5,9 +5,6 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Before Launch
-- Create a Supabase Edge Function for my Stripe Webhook
-- Add Terms and Conditions
-- Add Privacy Policy
 - Add Feedback page
 - Create an LLC
 - Create a business bank account
@@ -26,8 +23,6 @@ Every task should be simple enough to implement in 1-2 hours
 ## ⚙️ Tasks
 - Setup Posthog or Google Analytics tracking
 - Enable and configure newsletter integration
-- Add a Terms of Service to the footer
-- Add a Privacy Policy to the footer?
 - Currently not tracking whether or not couples have done the intimacy
 - Create table for storing Moments
 - Add Moments to DB
@@ -42,6 +37,7 @@ Every task should be simple enough to implement in 1-2 hours
 
 
 ## ✨ Improvements
+- Leverage Supabase Edge Functions
 - Standardize copy/messaging throughout app
 - Establish consistent color scheme across all pages
 - Refactor pages and components to be more maintainable

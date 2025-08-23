@@ -3,7 +3,9 @@ description:
 globs:
 alwaysApply: true
 ---
+
 # CRITICAL PRIORITIES
+
 - TypeScript with strict typing and proper interfaces for all code
 - React functional components with proper hook usage
 - Next.js 15+ App Router patterns
@@ -11,10 +13,28 @@ alwaysApply: true
 - Accessibility (ARIA, semantic HTML)
 
 # CODE STYLE
-- Maintainable, readable code over clever solutions
+
+- TypeScript with strict typing and proper interfaces
+- React functional components with hooks (avoid classes)
+- Next.js 15+ App Router patterns with proper server/client components
+- Tailwind CSS for styling with `cn` utility for class merging
+- Import order: React/Next → External → Internal → Types
+- Use absolute imports with `@/` prefix
+- Organize components using atomic design principles
+- Use vitest + RTL for testing core functionality
+- Use proper motion/react patterns for animations
+- Error handling: use try/catch blocks and log errors appropriately
 - JSDoc comments for complex logic
-- Atomic design for component organization
+- Responsive design with Tailwind CSS (mobile-first approach)
+- Maintainable, readable code over clever solutions
 
 # ANIMATION & TESTING
+
 - Motion for animations with performance considerations
 - Vitest and React Testing Library focused on core functionality
+
+# RESPONSIVE DESIGN
+
+- Always take a responsive mobile-first approach when styling elements
+- Prioritize maintainable, readable code over clever solutions
+- Use Tailwind CSS breakpoint utilities consistently
