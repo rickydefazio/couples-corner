@@ -164,7 +164,7 @@ export default function OnboardingForm() {
                   htmlFor="firstName"
                   className="mb-3 block text-center text-base font-semibold text-slate-700 sm:text-lg"
                 >
-                  What's your first name?
+                  What&apos;s your first name?
                 </label>
                 <div className="relative flex flex-col items-center">
                   <div className="relative w-full max-w-md">
@@ -198,7 +198,7 @@ export default function OnboardingForm() {
                   htmlFor="partnerFirstName"
                   className="mb-3 block text-center text-base font-semibold text-slate-700 sm:text-lg"
                 >
-                  What's your partner's first name?
+                  What&apos;s your partner&apos;s first name?
                 </label>
                 <div className="relative flex flex-col items-center">
                   <div className="relative w-full max-w-md">
@@ -212,7 +212,7 @@ export default function OnboardingForm() {
                       type="text"
                       id="partnerFirstName"
                       name="partnerFirstName"
-                      placeholder="Your partner's first name"
+                      placeholder="Your partner&apos;s first name"
                       className="focus:border-primary focus:ring-primary w-full rounded-xl border-2 border-slate-200 bg-gradient-to-r from-rose-50 to-pink-50 p-4 pl-12 text-slate-800 shadow-sm transition-all duration-200 hover:border-pink-300 focus:shadow-md focus:ring-2 focus:outline-none"
                       defaultValue={state.formData?.partnerFirstName}
                       required
@@ -258,7 +258,7 @@ export default function OnboardingForm() {
                     transition={{ delay: 0.5 }}
                     className="mt-3 rounded-full bg-slate-50 px-3 py-1 text-xs text-slate-500"
                   >
-                    💡 Don't worry, you can change this later!
+                    💡 Don&apos;t worry, you can change this later!
                   </motion.span>
                 </div>
               </motion.div>
@@ -293,7 +293,7 @@ export default function OnboardingForm() {
                     </>
                   ) : (
                     <>
-                      Let's Begin!
+                      Let&apos;s Begin!
                       <span className="transition-transform duration-200 group-hover:translate-x-1">
                         ✨
                       </span>

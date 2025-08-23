@@ -13,13 +13,14 @@ const PrivacyPolicyPage = () => {
             1. Introduction
           </h2>
           <p className="mb-4 leading-relaxed text-gray-700">
-            Welcome to Couples Corner ('we', 'our', or 'us'). We are committed
-            to protecting your privacy and handling your data in an open and
-            transparent manner. This Privacy Policy explains how we collect,
-            use, disclose, and safeguard your information when you visit our
-            website https://www.couples-corner.com (the 'Service'). Please read
-            this Privacy Policy carefully. If you do not agree with the terms of
-            this Privacy Policy, please do not access the Service.
+            Welcome to Couples Corner (&apos;we&apos;, &apos;our&apos;, or
+            &apos;us&apos;). We are committed to protecting your privacy and
+            handling your data in an open and transparent manner. This Privacy
+            Policy explains how we collect, use, disclose, and safeguard your
+            information when you visit our website https://www.couples-corner.com
+            (the &apos;Service&apos;). Please read this Privacy Policy carefully.
+            If you do not agree with the terms of this Privacy Policy, please do
+            not access the Service.
           </p>
         </section>
 
@@ -47,9 +48,10 @@ const PrivacyPolicyPage = () => {
             </li>
             <li className="mb-2">
               <strong>Couple Information:</strong> During the onboarding
-              process, we collect your first name, your partner's first name,
-              and your relationship start date. We then generate a couple name
-              (e.g., '[Your Name] & [Partner's Name]') which is stored.
+              process, we collect your first name, your partner&apos;s first
+              name, and your relationship start date. We then generate a couple
+              name (e.g., &apos;[Your Name] & [Partner&apos;s Name]&apos;) which
+              is stored.
             </li>
             <li className="mb-2">
               <strong>Usage Data:</strong> We track your progress within the
@@ -217,7 +219,7 @@ const PrivacyPolicyPage = () => {
 
         <section className="mb-8">
           <h2 className="text-primary mb-4 text-2xl font-bold">
-            7. Children's Privacy
+            7. Children&apos;s Privacy
           </h2>
           <p className="mb-4 leading-relaxed text-gray-700">
             Our Service is not intended for individuals under the age of 18. We

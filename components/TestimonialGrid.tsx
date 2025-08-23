@@ -42,7 +42,6 @@ export default function TestimonialGrid() {
             transition={{
               delay: 0.2,
               duration: 0.3,
-              willChange: 'auto',
             }}
             tabIndex={0}
           >
@@ -53,7 +52,6 @@ export default function TestimonialGrid() {
               transition={{
                 delay: 0.2,
                 duration: 0.3,
-                willChange: 'auto',
               }}
             >
               {renderStars(testimonial.rating)}

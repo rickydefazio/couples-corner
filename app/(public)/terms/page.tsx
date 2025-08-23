@@ -13,11 +13,11 @@ const TermsOfServicePage = () => {
             1. Acceptance of Terms
           </h2>
           <p className="mb-4 leading-relaxed text-gray-700">
-            By accessing and using Couples Corner ('the Service'), you agree to
-            be bound by these Terms of Service ('Terms'), our Privacy Policy,
-            and all applicable laws and regulations. If you do not agree with
-            any of these Terms, you are prohibited from using or accessing this
-            site.
+            By accessing and using Couples Corner (&apos;the Service&apos;), you
+            agree to be bound by these Terms of Service (&apos;Terms&apos;), our
+            Privacy Policy, and all applicable laws and regulations. If you do
+            not agree with any of these Terms, you are prohibited from using or
+            accessing this site.
           </p>
         </section>
 
@@ -27,11 +27,11 @@ const TermsOfServicePage = () => {
           </h2>
           <p className="mb-4 leading-relaxed text-gray-700">
             Couples Corner provides a platform for couples to explore and engage
-            in various interactive 'moments' designed to foster connection,
-            communication, and intimacy. The Service includes curated content,
-            activity suggestions, and progress tracking features. Some features
-            may be free, while others may require a paid subscription or
-            purchase.
+            in various interactive &apos;moments&apos; designed to foster
+            connection, communication, and intimacy. The Service includes
+            curated content, activity suggestions, and progress tracking
+            features. Some features may be free, while others may require a
+            paid subscription or purchase.
           </p>
           <p className="mb-4 leading-relaxed text-gray-700">
             We are continuously improving our Service, and new features may be
@@ -79,8 +79,8 @@ const TermsOfServicePage = () => {
             which explains how we collect, use, and disclose information from
             our users. By using the Service, you consent to our collection and
             use of personal data as outlined therein. We store limited personal
-            information, such as your name, partner's name, relationship start
-            date, and records of completed moments. Payment information is
+            information, such as your name, partner&apos;s name, relationship
+            start date, and records of completed moments. Payment information is
             handled by a third-party processor (Stripe) and not directly stored
             on our servers.
           </p>
@@ -136,7 +136,7 @@ const TermsOfServicePage = () => {
             7. Disclaimers
           </h2>
           <p className="mb-4 leading-relaxed text-gray-700">
-            THE SERVICE IS PROVIDED "AS IS," WITHOUT WARRANTY OF ANY KIND,
+            THE SERVICE IS PROVIDED &quot;AS IS,&quot; WITHOUT WARRANTY OF ANY KIND,
             EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
             MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
             NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS
@@ -181,7 +181,7 @@ const TermsOfServicePage = () => {
           <p className="mb-4 leading-relaxed text-gray-700">
             We reserve the right, at our sole discretion, to modify or replace
             these Terms at any time. If a revision is material, we will provide
-            at least 30 days' notice prior to any new terms taking effect. What
+            at least 30 days&apos; notice prior to any new terms taking effect. What
             constitutes a material change will be determined at our sole
             discretion.
           </p>

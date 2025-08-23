@@ -37,7 +37,7 @@ export default function LandingCTA() {
               viewport={{ once: true, amount: 0.5 }}
               className="mx-auto mb-8 max-w-2xl text-base text-slate-300 md:text-lg"
             >
-              Join couples who've discovered that novel experiences create
+              Join couples who&apos;ve discovered that novel experiences create
               lasting memories and stronger bonds.
             </motion.p>
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'motion/react';
+import { motion, Variants } from 'motion/react';
 
 interface AnimatedTextProps {
   text: string;
@@ -22,7 +22,7 @@ export default function AnimatedText({
   // Track overall letter index for consistent animation timing
   let letterCounter = 0;
 
-  const animations = {
+  const animations: Record<string, Variants> = {
     fadeUp: {
       hidden: { opacity: 0, y: 20 },
       visible: (i: number) => ({

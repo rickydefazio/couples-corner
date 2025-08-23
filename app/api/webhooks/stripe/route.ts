@@ -17,12 +17,22 @@ export async function POST(req: NextRequest) {
 
   try {
     event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
-  } catch (err: any) {
-    console.error(`❌ Error message: ${err.message}`);
-    return NextResponse.json(
-      { error: `Webhook Error: ${err.message}` },
-      { status: 400 }
-    );
+  } catch (err) {
+    if (err instanceof Error) {
+      console.error(`❌ Error message: ${err.message}`);
+
+      return NextResponse.json(
+        { error: `Webhook Error: ${err.message}` },
+        { status: 400 }
+      );
+    } else {
+      console.error(`❌ Error message: ${err}`);
+
+      return NextResponse.json(
+        { error: `Webhook Error: ${err}` },
+        { status: 400 }
+      );
+    }
   }
 
   // Handle the 'checkout.session.completed' event

@@ -87,7 +87,7 @@ export default function MomentCollection({
       if (timeFilter !== 'all' && moment.timeOfDay !== timeFilter) return false;
       return true;
     });
-  }, [budgetFilter, durationFilter, locationFilter, timeFilter]);
+  }, [data, budgetFilter, durationFilter, locationFilter, timeFilter]);
 
   const activeFiltersCount = [
     budgetFilter,
@@ -124,7 +124,7 @@ export default function MomentCollection({
               {/* Description */}
               <p className="mb-8 max-w-2xl text-base text-slate-600 sm:text-lg">
                 To view and explore all the amazing moments in our Core
-                Collection, you'll need to purchase the Core Collection.
+                Collection, you&apos;ll need to purchase the Core Collection.
               </p>
               {/* Features List */}
               <div className="mx-auto mb-8 max-w-2xl">

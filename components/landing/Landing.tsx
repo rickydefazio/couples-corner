@@ -136,7 +136,7 @@ export default function Landing({
               transition={{ duration: 0.8 }}
               className="text-center text-lg text-slate-500"
             >
-              <span className="font-bold">Start free</span>, add on when you're
+              <span className="font-bold">Start free</span>, add on when you&apos;re
               ready for more
             </motion.p>
           </div>

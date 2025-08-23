@@ -12,7 +12,7 @@ interface KitResponse {
     email_address: string;
     state: string;
     created_at: string;
-    fields: Record<string, any>;
+    fields: Record<string, unknown>;
   };
 }
 

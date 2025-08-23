@@ -2,7 +2,7 @@
 
 import { DynamicIcon } from '@/components/DynamicIcon';
 import { getTagColors } from '@/utils';
-import { motion } from 'motion/react';
+import { motion, Variants } from 'motion/react';
 
 interface Tag {
   iconName: string;
@@ -14,7 +14,7 @@ interface TagListProps {
 }
 
 export default function TagList({ tags }: TagListProps) {
-  const tagVariants = {
+  const tagVariants: Variants = {
     initial: { scale: 1 },
     hover: {
       scale: 1.1,
