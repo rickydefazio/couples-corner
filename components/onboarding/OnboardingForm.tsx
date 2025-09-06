@@ -42,7 +42,9 @@ export default function OnboardingForm() {
             await session?.reload();
           }
 
-          router.push('/dashboard');
+          setTimeout(() => {
+            router.push('/dashboard');
+          }, 1000);
         } catch (error) {
           setIsNavigating(false);
           console.error('Error reloading user:', error);
