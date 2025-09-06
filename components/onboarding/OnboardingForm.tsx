@@ -6,7 +6,7 @@ import {
 } from '@/app/_actions/completeOnboarding';
 import PageContainer from '@/components/layout/PageContainer';
 import Logo from '@/components/Logo';
-import { useUser } from '@clerk/nextjs';
+import { useSession, useUser } from '@clerk/nextjs';
 import { motion } from 'motion/react';
 import { useRouter } from 'next/navigation';
 import { useActionState, useEffect, useState } from 'react';
@@ -20,6 +20,7 @@ export const INITIAL_STATE: OnboardingFormState = {
 export default function OnboardingForm() {
   const today = new Date().toISOString().split('T')[0];
   const router = useRouter();
+  const { session } = useSession();
   const { user } = useUser();
 
   const [state, formAction, isPending] = useActionState(
@@ -38,6 +39,7 @@ export default function OnboardingForm() {
         try {
           if (user) {
             await user.reload();
+            await session?.reload();
           }
 
           router.push('/dashboard');
@@ -49,7 +51,7 @@ export default function OnboardingForm() {
 
       updateUserAndNavigate();
     }
-  }, [state.success, router, user, isNavigating]);
+  }, [state.success, router, user, isNavigating, session]);
 
   return (
     <PageContainer className="px-4 py-6 sm:py-12 md:py-16 lg:py-20">
