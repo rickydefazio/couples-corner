@@ -36,19 +36,9 @@ export default function OnboardingForm() {
 
       const updateUserAndNavigate = async () => {
         try {
-          console.log(
-            'user?.publicMetadata.onboardingComplete',
-            user?.publicMetadata.onboardingComplete
-          );
-
           if (user) {
             await user.reload();
           }
-
-          console.log(
-            'user?.publicMetadata.onboardingComplete',
-            user?.publicMetadata.onboardingComplete
-          );
 
           router.push('/dashboard');
         } catch (error) {
@@ -59,13 +49,7 @@ export default function OnboardingForm() {
 
       updateUserAndNavigate();
     }
-  }, [
-    state.success,
-    router,
-    user,
-    isNavigating,
-    user?.publicMetadata?.onboardingComplete,
-  ]);
+  }, [state.success, router, user, isNavigating]);
 
   return (
     <PageContainer className="px-4 py-6 sm:py-12 md:py-16 lg:py-20">
