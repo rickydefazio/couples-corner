@@ -84,7 +84,7 @@ export async function completeOnboarding(
       .single();
 
     if (error) {
-      console.error('Supabase error:', error);
+      console.log('Supabase error:', error);
       return {
         success: false,
         message: 'Error creating couple',
