@@ -12,15 +12,11 @@ import { type MomentType } from '@/lib/data/types';
 import { StarIcon } from 'lucide-react';
 import { motion } from 'motion/react';
 
-
-
 export default function Landing({
   featuredMoment,
 }: {
   featuredMoment: MomentType;
 }) {
-
-
   return (
     <PageContainer className="py-20">
       <Hero featuredMoment={featuredMoment} />
@@ -88,10 +84,6 @@ export default function Landing({
 
         <TestimonialGrid />
       </section>
-
-      {/* <Divider /> */}
-
-      {/* <SimplePricingCTA /> */}
 
       <Divider />
 

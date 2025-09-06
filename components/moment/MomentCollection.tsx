@@ -12,7 +12,6 @@ import {
 } from '@/components/ui/select';
 import { useMemo, useState } from 'react';
 
-// import { createCheckoutSession } from '@/app/_actions/createCheckoutSession';
 import { type MomentType } from '@/lib/data/types';
 import { getTagColors } from '@/utils';
 import { generateTags } from '@/utils/generateTags';
@@ -23,20 +22,10 @@ import {
   Search,
   SlidersHorizontal,
   Sun,
-  X
+  X,
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-
-// type CheckoutFormState = {
-//   success: boolean;
-//   message: string;
-// };
-
-// const INITIAL_STATE: CheckoutFormState = {
-//   success: false,
-//   message: '',
-// };
 
 export default function MomentCollection({
   collection,
@@ -45,27 +34,6 @@ export default function MomentCollection({
   collection: string;
   data: readonly MomentType[];
 }) {
-  // const [state, formAction, isPending] = useActionState(
-  //   async (prevState: CheckoutFormState, formData: FormData) => {
-  //     try {
-  //       await createCheckoutSession(formData);
-  //       return { success: true, message: '' };
-  //     } catch (error) {
-  //       return {
-  //         success: false,
-  //         message:
-  //           error instanceof Error
-  //             ? error.message
-  //             : 'Something went wrong. Please try again.',
-  //       };
-  //     }
-  //   },
-  //   INITIAL_STATE
-  // );
-
-  // const pathname = usePathname();
-  // const { hasCoreCollection } = useCoupleContext();
-
   const [budgetFilter, setBudgetFilter] = useState<string>('all');
   const [durationFilter, setDurationFilter] = useState<string>('all');
   const [locationFilter, setLocationFilter] = useState<string>('all');
@@ -98,134 +66,6 @@ export default function MomentCollection({
     setLocationFilter('all');
     setTimeFilter('all');
   };
-
-  // TODO: Should eventually handle other collections — dynamically
-  // TODO: Uncomment after enabling Stripe
-  // if (!hasCoreCollection && pathname === '/browse/core') {
-  //   return (
-  //     <div className="flex min-h-screen items-center justify-center">
-  //       <div className="mx-auto max-w-4xl">
-  //         {/* Purchase Prompt Card */}
-  //         <div className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 via-white to-slate-50/50 p-8 shadow-lg backdrop-blur-sm sm:p-12 md:p-16">
-  //           <div className="flex flex-col items-center text-center">
-  //             {/* Icon */}
-  //             <div className="bg-primary/10 mx-auto mb-6 w-fit rounded-full p-4">
-  //               <div className="bg-primary/20 rounded-full p-3">
-  //                 <DollarSign className="text-primary h-8 w-8" />
-  //               </div>
-  //             </div>
-  //             {/* Heading */}
-  //             <h2 className="mb-4 text-2xl font-bold text-slate-800 sm:text-3xl">
-  //               Unlock the Core Collection
-  //             </h2>
-  //             {/* Description */}
-  //             <p className="mb-8 max-w-2xl text-base text-slate-600 sm:text-lg">
-  //               To view and explore all the amazing moments in our Core
-  //               Collection, you&apos;ll need to purchase the Core Collection.
-  //             </p>
-  //             {/* Features List */}
-  //             <div className="mx-auto mb-8 max-w-2xl">
-  //               <div className="grid gap-6 sm:grid-cols-2 sm:gap-8">
-  //                 <div className="flex items-center gap-4 text-left">
-  //                   <div className="flex-shrink-0 rounded-full bg-green-100 p-2">
-  //                     <div className="h-3 w-3 rounded-full bg-green-500"></div>
-  //                   </div>
-  //                   <div>
-  //                     <h3 className="font-semibold text-slate-800">
-  //                       30+ Curated Moments
-  //                     </h3>
-  //                   </div>
-  //                 </div>
-
-  //                 <div className="flex items-center gap-4 text-left">
-  //                   <div className="flex-shrink-0 rounded-full bg-blue-100 p-2">
-  //                     <div className="h-3 w-3 rounded-full bg-blue-500"></div>
-  //                   </div>
-  //                   <div>
-  //                     <h3 className="font-semibold text-slate-800">
-  //                       Budget Friendly
-  //                     </h3>
-  //                   </div>
-  //                 </div>
-
-  //                 <div className="flex items-center gap-4 text-left">
-  //                   <div className="flex-shrink-0 rounded-full bg-purple-100 p-2">
-  //                     <div className="h-3 w-3 rounded-full bg-purple-500"></div>
-  //                   </div>
-  //                   <div>
-  //                     <h3 className="font-semibold text-slate-800">
-  //                       Intimate Opportunities
-  //                     </h3>
-  //                   </div>
-  //                 </div>
-
-  //                 <div className="flex items-center gap-4 text-left">
-  //                   <div className="flex-shrink-0 rounded-full bg-orange-100 p-2">
-  //                     <div className="h-3 w-3 rounded-full bg-orange-500"></div>
-  //                   </div>
-  //                   <div>
-  //                     <h3 className="font-semibold text-slate-800">
-  //                       Lifetime Access
-  //                     </h3>
-  //                   </div>
-  //                 </div>
-  //               </div>
-  //             </div>
-
-  //             <div className="relative">
-  //               {/* Error Message */}
-  //               <AnimatePresence>
-  //                 {!state.success && state.message && (
-  //                   <motion.div
-  //                     initial={{ opacity: 0, y: -10 }}
-  //                     animate={{ opacity: 1, y: 0 }}
-  //                     exit={{ opacity: 0, y: -10 }}
-  //                     className="mb-4 rounded-md bg-red-50 p-3 text-sm text-red-700"
-  //                     role="alert"
-  //                     aria-live="polite"
-  //                   >
-  //                     {state.message}
-  //                   </motion.div>
-  //                 )}
-  //               </AnimatePresence>
-
-  //               <form action={formAction}>
-  //                 <input type="hidden" name="price" value={1999} />
-  //                 <input type="hidden" name="name" value="Core Collection" />
-  //                 <input
-  //                   type="hidden"
-  //                   name="description"
-  //                   value="Access to all moments in the Core Collection"
-  //                 />
-  //                 <button
-  //                   type="submit"
-  //                   disabled={isPending}
-  //                   className="bg-primary hover:bg-primary-dark transform cursor-pointer rounded-xl px-8 py-4 text-lg font-semibold text-white shadow-lg transition-all duration-200 hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-70"
-  //                   aria-describedby={
-  //                     state.message ? 'error-message' : undefined
-  //                   }
-  //                 >
-  //                   {isPending ? (
-  //                     <div className="flex items-center justify-center gap-2">
-  //                       <Loader2 className="h-5 w-5 animate-spin" />
-  //                       <span>Redirecting...</span>
-  //                     </div>
-  //                   ) : (
-  //                     'Purchase Now'
-  //                   )}
-  //                 </button>
-  //               </form>
-  //             </div>
-  //             {/* Additional Info */}
-  //             <p className="mt-6 text-sm text-slate-500">
-  //               One-time purchase • Instant access
-  //             </p>
-  //           </div>
-  //         </div>
-  //       </div>
-  //     </div>
-  //   );
-  // }
 
   return (
     <PageContainer className="py-12">
