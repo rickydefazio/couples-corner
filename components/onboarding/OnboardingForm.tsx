@@ -37,6 +37,7 @@ export default function OnboardingForm() {
       const updateUserAndNavigate = async () => {
         try {
           if (user) {
+            console.log('user', user);
             await user.reload();
           }
 
@@ -212,7 +213,7 @@ export default function OnboardingForm() {
                       type="text"
                       id="partnerFirstName"
                       name="partnerFirstName"
-                      placeholder="Your partner&apos;s first name"
+                      placeholder="Your partner's first name"
                       className="focus:border-primary focus:ring-primary w-full rounded-xl border-2 border-slate-200 bg-gradient-to-r from-rose-50 to-pink-50 p-4 pl-12 text-slate-800 shadow-sm transition-all duration-200 hover:border-pink-300 focus:shadow-md focus:ring-2 focus:outline-none"
                       defaultValue={state.formData?.partnerFirstName}
                       required

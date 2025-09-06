@@ -19,6 +19,8 @@ export default clerkMiddleware(async (auth, req) => {
 
   // Redirect to onboarding if user hasn't completed onboarding
   if (userId && !sessionClaims?.metadata?.onboardingComplete) {
+    console.log('userId', userId);
+    console.log('sessionClaims', sessionClaims);
     const onboardingUrl = new URL('/onboarding', req.url);
     return NextResponse.redirect(onboardingUrl);
   }
