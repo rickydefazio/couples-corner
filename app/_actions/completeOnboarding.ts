@@ -115,7 +115,7 @@ export async function completeOnboarding(
       }
     }
 
-    await client.users.updateUser(userId, {
+    await client.users.updateUserMetadata(userId, {
       publicMetadata: {
         onboardingComplete: true,
       },
