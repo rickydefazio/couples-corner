@@ -32,6 +32,7 @@ export default function OnboardingForm() {
   const isLoading = isPending || isNavigating;
 
   useEffect(() => {
+    let timeoutId: NodeJS.Timeout;
     if (state.success && !isNavigating) {
       setIsNavigating(true);
 
@@ -42,7 +43,7 @@ export default function OnboardingForm() {
             await session?.reload();
           }
 
-          setTimeout(() => {
+          timeoutId = setTimeout(() => {
             router.push('/dashboard');
           }, 1000);
         } catch (error) {
@@ -52,6 +53,8 @@ export default function OnboardingForm() {
       };
 
       updateUserAndNavigate();
+
+      return () => clearTimeout(timeoutId);
     }
   }, [state.success, router, user, isNavigating, session]);
 
