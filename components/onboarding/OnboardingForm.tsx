@@ -32,26 +32,21 @@ export default function OnboardingForm() {
   const isLoading = isPending || isNavigating;
 
   useEffect(() => {
-    if (state.success && !isNavigating) {
-      setIsNavigating(true);
+    if (!state.success || isNavigating) return;
 
-      const updateUserAndNavigate = async () => {
-        try {
-          if (user) {
-            await user.reload();
-            await session?.reload();
-          }
+    const updateUserAndNavigate = async () => {
+      try {
+        await session?.reload();
+        router.replace('/dashboard');
+      } catch (error) {
+        setIsNavigating(false);
+        console.error('Error reloading user:', error);
+      }
+    };
 
-          window.location.href = '/dashboard';
-        } catch (error) {
-          setIsNavigating(false);
-          console.error('Error reloading user:', error);
-        }
-      };
-
-      updateUserAndNavigate();
-    }
-  }, [state.success, router, user, isNavigating]);
+    setIsNavigating(true);
+    void updateUserAndNavigate();
+  }, [state.success, router, user, isNavigating, session]);
 
   return (
     <PageContainer className="px-4 py-6 sm:py-12 md:py-16 lg:py-20">
