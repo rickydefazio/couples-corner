@@ -34,7 +34,7 @@ export default function FeatureGrid() {
           subtitle: 'Unlock 30+ curated experiences',
           description:
             'Skip the planning with our carefully crafted collection of proven date ideas. One purchase, yours forever.',
-          badge: 'Free (Limited Time)',
+          badge: 'Free for a Limited Time',
         },
         {
           icon: <Trophy className="h-10 w-10 text-purple-500" />,
