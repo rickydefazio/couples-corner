@@ -10,7 +10,6 @@ Every task should be simple enough to implement in 1-2 hours
 - Create a business bank account
 - If user already purchase a moment pack, don't let them purchase it again
 - Make sure I have a dev and prod environment to continue working on project after launch
-- Deploy to Vercel
 - Create business email and use in the privacy policy and terms of service
 
 

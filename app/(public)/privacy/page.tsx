@@ -17,10 +17,10 @@ const PrivacyPolicyPage = () => {
             &apos;us&apos;). We are committed to protecting your privacy and
             handling your data in an open and transparent manner. This Privacy
             Policy explains how we collect, use, disclose, and safeguard your
-            information when you visit our website https://www.couples-corner.com
-            (the &apos;Service&apos;). Please read this Privacy Policy carefully.
-            If you do not agree with the terms of this Privacy Policy, please do
-            not access the Service.
+            information when you visit our website
+            https://www.couples-corner.com (the &apos;Service&apos;). Please
+            read this Privacy Policy carefully. If you do not agree with the
+            terms of this Privacy Policy, please do not access the Service.
           </p>
         </section>
 
@@ -245,7 +245,7 @@ const PrivacyPolicyPage = () => {
           </p>
         </section>
 
-        <section>
+        {/* <section>
           <h2 className="text-primary mb-4 text-2xl font-bold">
             9. Contact Us
           </h2>
@@ -254,13 +254,13 @@ const PrivacyPolicyPage = () => {
             us by email at:
             <a
               className="text-primary ml-1 hover:underline"
-              href="mailto:rickysdefazio@gmail.com"
+              href="mailto:example@test.com"
             >
-              rickysdefazio@gmail.com
+              example@test.com
             </a>
             .
           </p>
-        </section>
+        </section> */}
       </article>
     </PageContainer>
   );

@@ -69,18 +69,6 @@ export default function TestimonialGrid() {
               &quot;{testimonial.quote}&quot;
             </motion.p>
             <motion.div
-              className="text-primary mt-2 font-medium"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{
-                delay: 0.3 + 0.1,
-                duration: 0.4,
-              }}
-            >
-              - {testimonial.author}
-            </motion.div>
-            <motion.div
               className="mt-3 flex flex-wrap justify-center gap-3"
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}

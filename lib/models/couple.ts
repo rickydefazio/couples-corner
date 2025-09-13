@@ -6,7 +6,6 @@ import { z } from 'zod/v4';
 export const DatabaseCoupleSchema = z.object({
   id: z.uuid(),
   relationship_start_date: z.string(),
-  has_core_collection: z.boolean().default(false),
   couple_name: z.string(),
   total_moments_completed: z.number().int().min(0).default(0),
 });
@@ -17,7 +16,6 @@ export const DatabaseCoupleSchema = z.object({
 export const ClientCoupleDataSchema = z.object({
   id: z.uuid(),
   relationshipStartDate: z.string(),
-  hasCoreCollection: z.boolean().default(false),
   coupleName: z.string(),
   totalMomentsCompleted: z.number().int().min(0).default(0),
 });
@@ -32,7 +30,6 @@ export function transformCoupleData(dbData: DatabaseCoupleData) {
   return {
     id: dbData.id,
     relationshipStartDate: dbData.relationship_start_date,
-    hasCoreCollection: dbData.has_core_collection,
     coupleName: dbData.couple_name,
     totalMomentsCompleted: dbData.total_moments_completed,
   };

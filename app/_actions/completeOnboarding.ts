@@ -2,7 +2,6 @@
 
 import { z } from 'zod/v4';
 
-import { safeSubscribeToKit } from '@/lib/kit/safeSubscribeToKit';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { auth, clerkClient } from '@clerk/nextjs/server';
 
@@ -90,29 +89,6 @@ export async function completeOnboarding(
         message: 'Error creating couple',
         coupleId: '',
       };
-    }
-
-    // TODO: Uncomment this when we want to include Kit subscriptions
-    if (false) {
-      // Get the user data for Kit subscription
-      const user = await client.users.getUser(userId!);
-
-      // Subscribe to Kit newsletter (safe - won't break onboarding if it fails)
-      const kitResult = await safeSubscribeToKit({
-        email_address: user.emailAddresses[0].emailAddress,
-      });
-
-      if (kitResult.success) {
-        console.log(
-          '✅ Successfully subscribed user to Kit newsletter:',
-          kitResult.data?.subscriber.id
-        );
-      } else {
-        console.warn(
-          '⚠️ Kit newsletter subscription failed (continuing onboarding):',
-          kitResult.error
-        );
-      }
     }
 
     await client.users.updateUserMetadata(userId, {

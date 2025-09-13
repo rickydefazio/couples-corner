@@ -1,8 +1,12 @@
-import { CoupleProvider, useCoupleContext, type CoupleContextData } from '@/contexts/CoupleContext';
+import {
+  CoupleProvider,
+  useCoupleContext,
+  type CoupleContextData,
+} from '@/contexts/CoupleContext';
 import { ClientCoupleDataSchema, type CoupleData } from '@/lib/models/couple';
 import { getDaysUntilAnniversary } from '@/utils';
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Mock dependencies
 vi.mock('@/utils', () => ({
@@ -19,7 +23,6 @@ describe('CoupleContext', () => {
   const validCoupleData: CoupleData = {
     id: '123e4567-e89b-12d3-a456-426614174000',
     relationshipStartDate: '2023-01-01',
-    hasCoreCollection: true,
     coupleName: 'John & Jane',
     totalMomentsCompleted: 5,
   };
@@ -55,7 +58,9 @@ describe('CoupleContext', () => {
         </CoupleProvider>
       );
 
-      expect(ClientCoupleDataSchema.parse).toHaveBeenCalledWith(validCoupleData);
+      expect(ClientCoupleDataSchema.parse).toHaveBeenCalledWith(
+        validCoupleData
+      );
     });
 
     it('should calculate days until anniversary', () => {
@@ -65,7 +70,9 @@ describe('CoupleContext', () => {
         </CoupleProvider>
       );
 
-      expect(getDaysUntilAnniversary).toHaveBeenCalledWith(validCoupleData.relationshipStartDate);
+      expect(getDaysUntilAnniversary).toHaveBeenCalledWith(
+        validCoupleData.relationshipStartDate
+      );
     });
 
     it('should handle schema validation errors', () => {
@@ -104,10 +111,15 @@ describe('CoupleContext', () => {
           <div>
             <span data-testid="id">{context.id}</span>
             <span data-testid="couple-name">{context.coupleName}</span>
-            <span data-testid="start-date">{context.relationshipStartDate}</span>
-            <span data-testid="core-collection">{String(context.hasCoreCollection)}</span>
-            <span data-testid="total-moments">{context.totalMomentsCompleted}</span>
-            <span data-testid="days-until-anniversary">{context.daysUntilAnniversary}</span>
+            <span data-testid="start-date">
+              {context.relationshipStartDate}
+            </span>
+            <span data-testid="total-moments">
+              {context.totalMomentsCompleted}
+            </span>
+            <span data-testid="days-until-anniversary">
+              {context.daysUntilAnniversary}
+            </span>
           </div>
         );
       };
@@ -121,7 +133,6 @@ describe('CoupleContext', () => {
       expect(screen.getByTestId('id')).toBeDefined();
       expect(screen.getByTestId('couple-name')).toBeDefined();
       expect(screen.getByTestId('start-date')).toBeDefined();
-      expect(screen.getByTestId('core-collection')).toBeDefined();
       expect(screen.getByTestId('total-moments')).toBeDefined();
       expect(screen.getByTestId('days-until-anniversary')).toBeDefined();
     });
@@ -135,7 +146,9 @@ describe('CoupleContext', () => {
           <div>
             <span data-testid="context-id">{context.id}</span>
             <span data-testid="context-name">{context.coupleName}</span>
-            <span data-testid="context-days">{context.daysUntilAnniversary}</span>
+            <span data-testid="context-days">
+              {context.daysUntilAnniversary}
+            </span>
           </div>
         );
       };
@@ -146,9 +159,15 @@ describe('CoupleContext', () => {
         </CoupleProvider>
       );
 
-      expect(screen.getByTestId('context-id').textContent).toBe(validCoupleData.id);
-      expect(screen.getByTestId('context-name').textContent).toBe(validCoupleData.coupleName);
-      expect(screen.getByTestId('context-days').textContent).toBe(String(mockDaysUntilAnniversary));
+      expect(screen.getByTestId('context-id').textContent).toBe(
+        validCoupleData.id
+      );
+      expect(screen.getByTestId('context-name').textContent).toBe(
+        validCoupleData.coupleName
+      );
+      expect(screen.getByTestId('context-days').textContent).toBe(
+        String(mockDaysUntilAnniversary)
+      );
     });
 
     it('should throw error when used outside provider', () => {
@@ -193,8 +212,12 @@ describe('CoupleContext', () => {
         </CoupleProvider>
       );
 
-      expect(screen.getByTestId('consumer1-name').textContent).toBe(validCoupleData.coupleName);
-      expect(screen.getByTestId('consumer2-name').textContent).toBe(validCoupleData.coupleName);
+      expect(screen.getByTestId('consumer1-name').textContent).toBe(
+        validCoupleData.coupleName
+      );
+      expect(screen.getByTestId('consumer2-name').textContent).toBe(
+        validCoupleData.coupleName
+      );
     });
   });
 
@@ -207,14 +230,19 @@ describe('CoupleContext', () => {
 
       const TestComponent = () => {
         const context = useCoupleContext();
-        
+
         // Verify all fields are present and correct
         expect(context.id).toBe(expectedContextData.id);
-        expect(context.relationshipStartDate).toBe(expectedContextData.relationshipStartDate);
-        expect(context.hasCoreCollection).toBe(expectedContextData.hasCoreCollection);
+        expect(context.relationshipStartDate).toBe(
+          expectedContextData.relationshipStartDate
+        );
         expect(context.coupleName).toBe(expectedContextData.coupleName);
-        expect(context.totalMomentsCompleted).toBe(expectedContextData.totalMomentsCompleted);
-        expect(context.daysUntilAnniversary).toBe(expectedContextData.daysUntilAnniversary);
+        expect(context.totalMomentsCompleted).toBe(
+          expectedContextData.totalMomentsCompleted
+        );
+        expect(context.daysUntilAnniversary).toBe(
+          expectedContextData.daysUntilAnniversary
+        );
 
         return <div data-testid="success">Context validated</div>;
       };
@@ -241,7 +269,11 @@ describe('CoupleContext', () => {
 
         const TestComponent = () => {
           const context = useCoupleContext();
-          return <span data-testid={`days-${description.replace(/ /g, '-')}`}>{context.daysUntilAnniversary}</span>;
+          return (
+            <span data-testid={`days-${description.replace(/ /g, '-')}`}>
+              {context.daysUntilAnniversary}
+            </span>
+          );
         };
 
         render(
@@ -250,7 +282,10 @@ describe('CoupleContext', () => {
           </CoupleProvider>
         );
 
-        expect(screen.getByTestId(`days-${description.replace(/ /g, '-')}`).textContent).toBe(String(days));
+        expect(
+          screen.getByTestId(`days-${description.replace(/ /g, '-')}`)
+            .textContent
+        ).toBe(String(days));
       });
     });
 
@@ -259,14 +294,12 @@ describe('CoupleContext', () => {
         {
           id: '123e4567-e89b-12d3-a456-426614174000',
           relationshipStartDate: '2020-02-29', // Leap year
-          hasCoreCollection: false,
           coupleName: 'Alice & Bob',
           totalMomentsCompleted: 0,
         },
         {
           id: '987f6543-e21c-34b5-a678-426614174999',
           relationshipStartDate: '2023-12-31', // End of year
-          hasCoreCollection: true,
           coupleName: 'María & José',
           totalMomentsCompleted: 999,
         },
@@ -279,8 +312,12 @@ describe('CoupleContext', () => {
           const context = useCoupleContext();
           return (
             <div>
-              <span data-testid={`variation-${index}-name`}>{context.coupleName}</span>
-              <span data-testid={`variation-${index}-moments`}>{context.totalMomentsCompleted}</span>
+              <span data-testid={`variation-${index}-name`}>
+                {context.coupleName}
+              </span>
+              <span data-testid={`variation-${index}-moments`}>
+                {context.totalMomentsCompleted}
+              </span>
             </div>
           );
         };
@@ -291,8 +328,12 @@ describe('CoupleContext', () => {
           </CoupleProvider>
         );
 
-        expect(screen.getByTestId(`variation-${index}-name`).textContent).toBe(coupleData.coupleName);
-        expect(screen.getByTestId(`variation-${index}-moments`).textContent).toBe(String(coupleData.totalMomentsCompleted));
+        expect(screen.getByTestId(`variation-${index}-name`).textContent).toBe(
+          coupleData.coupleName
+        );
+        expect(
+          screen.getByTestId(`variation-${index}-moments`).textContent
+        ).toBe(String(coupleData.totalMomentsCompleted));
       });
     });
   });
@@ -329,12 +370,12 @@ describe('CoupleContext', () => {
     it('should maintain error boundaries around context usage', () => {
       const ProblematicConsumer = () => {
         const context = useCoupleContext();
-        
+
         // Simulate an error in the consumer
         if (context.id === validCoupleData.id) {
           throw new Error('Consumer error');
         }
-        
+
         return <div>This should not render</div>;
       };
 
@@ -353,5 +394,7 @@ describe('CoupleContext', () => {
 const TestConsumer = ({ expectedDays }: { expectedDays: number }) => {
   const context = useCoupleContext();
   expect(context.daysUntilAnniversary).toBe(expectedDays);
-  return <div data-testid="test-consumer">Days: {context.daysUntilAnniversary}</div>;
+  return (
+    <div data-testid="test-consumer">Days: {context.daysUntilAnniversary}</div>
+  );
 };

@@ -10,7 +10,6 @@ const isPublicRoute = createRouteMatcher([
   '/not-found',
   '/terms',
   '/privacy',
-  '/api/webhooks/stripe(.*)',
 ]);
 
 export default clerkMiddleware(async (auth, req) => {

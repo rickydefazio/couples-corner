@@ -31,24 +31,20 @@ export default function OnboardingForm() {
   const isLoading = isPending || isNavigating;
 
   useEffect(() => {
-    if (state.success && !isNavigating) {
-      setIsNavigating(true);
+    if (!state.success || isNavigating) return;
 
-      const updateUserAndNavigate = async () => {
-        try {
-          if (user) {
-            await user.reload();
-          }
+    const updateUserAndNavigate = async () => {
+      try {
+        await user?.reload();
+        window.location.href = '/dashboard';
+      } catch (error) {
+        setIsNavigating(false);
+        console.error('Error reloading user:', error);
+      }
+    };
 
-          router.push('/dashboard');
-        } catch (error) {
-          setIsNavigating(false);
-          console.error('Error reloading user:', error);
-        }
-      };
-
-      updateUserAndNavigate();
-    }
+    setIsNavigating(true);
+    void updateUserAndNavigate();
   }, [state.success, router, user, isNavigating]);
 
   return (
@@ -212,7 +208,7 @@ export default function OnboardingForm() {
                       type="text"
                       id="partnerFirstName"
                       name="partnerFirstName"
-                      placeholder="Your partner&apos;s first name"
+                      placeholder="Your partner's first name"
                       className="focus:border-primary focus:ring-primary w-full rounded-xl border-2 border-slate-200 bg-gradient-to-r from-rose-50 to-pink-50 p-4 pl-12 text-slate-800 shadow-sm transition-all duration-200 hover:border-pink-300 focus:shadow-md focus:ring-2 focus:outline-none"
                       defaultValue={state.formData?.partnerFirstName}
                       required

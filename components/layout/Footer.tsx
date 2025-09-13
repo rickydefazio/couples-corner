@@ -9,7 +9,7 @@ export default function Footer() {
       { name: 'Home', href: '/' },
       { name: 'Dashboard', href: '/dashboard', protected: true },
       { name: 'Featured', href: '/featured', protected: true },
-      { name: 'Browse', href: '/browse', protected: true },
+      { name: 'Browse', href: '/browse/core', protected: true },
       { name: 'Terms of Service', href: '/terms' },
       { name: 'Privacy Policy', href: '/privacy' },
     ],

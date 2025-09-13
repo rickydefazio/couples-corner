@@ -54,11 +54,11 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${poppins.variable} ${pacifico.variable} ${giveYouGlory.variable} ${loveLight.variable}`}
-    >
-      <ClerkProvider>
+    <ClerkProvider>
+      <html
+        lang="en"
+        className={`${poppins.variable} ${pacifico.variable} ${giveYouGlory.variable} ${loveLight.variable}`}
+      >
         <body
           className="font-secondary flex min-h-screen flex-col overflow-x-hidden text-slate-900 antialiased"
           suppressHydrationWarning
@@ -74,7 +74,7 @@ export default async function RootLayout({
 
           <Footer />
         </body>
-      </ClerkProvider>
-    </html>
+      </html>
+    </ClerkProvider>
   );
 }
