@@ -19,7 +19,6 @@ export type Database = {
           clerk_id: string
           couple_name: string
           created_at: string
-          has_core_collection: boolean
           id: string
           relationship_start_date: string
           total_moments_completed: number
@@ -28,7 +27,6 @@ export type Database = {
           clerk_id: string
           couple_name: string
           created_at?: string
-          has_core_collection?: boolean
           id?: string
           relationship_start_date: string
           total_moments_completed?: number
@@ -37,7 +35,6 @@ export type Database = {
           clerk_id?: string
           couple_name?: string
           created_at?: string
-          has_core_collection?: boolean
           id?: string
           relationship_start_date?: string
           total_moments_completed?: number

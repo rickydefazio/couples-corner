@@ -1,9 +1,9 @@
 import {
-  DatabaseCoupleSchema,
   ClientCoupleDataSchema,
+  DatabaseCoupleSchema,
   transformCoupleData,
-  type DatabaseCoupleData,
   type CoupleData,
+  type DatabaseCoupleData,
 } from '@/lib/models/couple';
 import { describe, expect, it } from 'vitest';
 
@@ -12,7 +12,6 @@ describe('Couple Models', () => {
   const validDatabaseCouple: DatabaseCoupleData = {
     id: '123e4567-e89b-12d3-a456-426614174000',
     relationship_start_date: '2023-01-01',
-    has_core_collection: true,
     couple_name: 'John & Jane',
     total_moments_completed: 5,
   };
@@ -20,7 +19,6 @@ describe('Couple Models', () => {
   const validClientCouple: CoupleData = {
     id: '123e4567-e89b-12d3-a456-426614174000',
     relationshipStartDate: '2023-01-01',
-    hasCoreCollection: true,
     coupleName: 'John & Jane',
     totalMomentsCompleted: 5,
   };
@@ -44,7 +42,6 @@ describe('Couple Models', () => {
       const result = DatabaseCoupleSchema.safeParse(minimalData);
       expect(result.success).toBe(true);
       if (result.success) {
-        expect(result.data.has_core_collection).toBe(false);
         expect(result.data.total_moments_completed).toBe(0);
       }
     });
@@ -81,7 +78,9 @@ describe('Couple Models', () => {
       const result = DatabaseCoupleSchema.safeParse(invalidData);
       expect(result.success).toBe(false);
       if (!result.success) {
-        expect(result.error.issues[0].path).toContain('total_moments_completed');
+        expect(result.error.issues[0].path).toContain(
+          'total_moments_completed'
+        );
       }
     });
 
@@ -99,16 +98,6 @@ describe('Couple Models', () => {
       const invalidData = {
         ...validDatabaseCouple,
         relationship_start_date: 123,
-      };
-
-      const result = DatabaseCoupleSchema.safeParse(invalidData);
-      expect(result.success).toBe(false);
-    });
-
-    it('should reject invalid has_core_collection type', () => {
-      const invalidData = {
-        ...validDatabaseCouple,
-        has_core_collection: 'true',
       };
 
       const result = DatabaseCoupleSchema.safeParse(invalidData);
@@ -173,7 +162,6 @@ describe('Couple Models', () => {
       const result = ClientCoupleDataSchema.safeParse(minimalData);
       expect(result.success).toBe(true);
       if (result.success) {
-        expect(result.data.hasCoreCollection).toBe(false);
         expect(result.data.totalMomentsCompleted).toBe(0);
       }
     });
@@ -244,17 +232,15 @@ describe('Couple Models', () => {
       const minimalDbData: DatabaseCoupleData = {
         id: '123e4567-e89b-12d3-a456-426614174000',
         relationship_start_date: '2023-06-15',
-        has_core_collection: false,
         couple_name: 'Alice & Bob',
         total_moments_completed: 0,
       };
 
       const result = transformCoupleData(minimalDbData);
-      
+
       expect(result).toEqual({
         id: '123e4567-e89b-12d3-a456-426614174000',
         relationshipStartDate: '2023-06-15',
-        hasCoreCollection: false,
         coupleName: 'Alice & Bob',
         totalMomentsCompleted: 0,
       });
@@ -274,18 +260,20 @@ describe('Couple Models', () => {
       const testData: DatabaseCoupleData = {
         id: 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',
         relationship_start_date: '2020-02-29', // Leap year date
-        has_core_collection: true,
         couple_name: 'Test & Partner',
         total_moments_completed: 42,
       };
 
       const result = transformCoupleData(testData);
-      
+
       expect(result.id).toBe(testData.id);
-      expect(result.relationshipStartDate).toBe(testData.relationship_start_date);
-      expect(result.hasCoreCollection).toBe(testData.has_core_collection);
+      expect(result.relationshipStartDate).toBe(
+        testData.relationship_start_date
+      );
       expect(result.coupleName).toBe(testData.couple_name);
-      expect(result.totalMomentsCompleted).toBe(testData.total_moments_completed);
+      expect(result.totalMomentsCompleted).toBe(
+        testData.total_moments_completed
+      );
     });
 
     it('should handle edge case with empty strings (if they pass validation)', () => {
@@ -293,7 +281,6 @@ describe('Couple Models', () => {
       const edgeData = {
         id: '123e4567-e89b-12d3-a456-426614174000',
         relationship_start_date: '',
-        has_core_collection: false,
         couple_name: 'Test Couple',
         total_moments_completed: 0,
       } as DatabaseCoupleData;
@@ -322,11 +309,11 @@ describe('Couple Models', () => {
       if (dbValidation.success) {
         // Transform to client format
         const clientData = transformCoupleData(dbValidation.data);
-        
+
         // Validate client format
         const clientValidation = ClientCoupleDataSchema.safeParse(clientData);
         expect(clientValidation.success).toBe(true);
-        
+
         if (clientValidation.success) {
           expect(clientValidation.data).toEqual(validClientCouple);
         }
@@ -347,13 +334,12 @@ describe('Couple Models', () => {
       if (dbValidation.success) {
         // Transform
         const clientData = transformCoupleData(dbValidation.data);
-        
+
         // Client validation
         const clientValidation = ClientCoupleDataSchema.safeParse(clientData);
         expect(clientValidation.success).toBe(true);
-        
+
         if (clientValidation.success) {
-          expect(clientValidation.data.hasCoreCollection).toBe(false);
           expect(clientValidation.data.totalMomentsCompleted).toBe(0);
         }
       }
@@ -368,7 +354,7 @@ describe('Couple Models', () => {
 
       const dbValidation = DatabaseCoupleSchema.safeParse(invalidData);
       expect(dbValidation.success).toBe(false);
-      
+
       // Should not proceed to transformation
       if (!dbValidation.success) {
         expect(dbValidation.error.issues.length).toBeGreaterThan(0);

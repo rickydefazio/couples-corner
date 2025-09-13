@@ -28,7 +28,6 @@ describe('getCouple', () => {
   const mockDatabaseCouple = {
     id: 'couple-123',
     relationship_start_date: '2023-01-01',
-    has_core_collection: true,
     couple_name: 'John & Jane',
     total_moments_completed: 5,
     clerk_id: 'user-123',
@@ -39,7 +38,6 @@ describe('getCouple', () => {
   const mockTransformedCouple = {
     id: 'couple-123',
     relationshipStartDate: '2023-01-01',
-    hasCoreCollection: true,
     coupleName: 'John & Jane',
     totalMomentsCompleted: 5,
   };
