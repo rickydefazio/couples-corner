@@ -22,7 +22,6 @@ export type Database = {
           has_core_collection: boolean
           id: string
           relationship_start_date: string
-          stripe_customer_id: string | null
           total_moments_completed: number
         }
         Insert: {
@@ -32,7 +31,6 @@ export type Database = {
           has_core_collection?: boolean
           id?: string
           relationship_start_date: string
-          stripe_customer_id?: string | null
           total_moments_completed?: number
         }
         Update: {
@@ -42,7 +40,6 @@ export type Database = {
           has_core_collection?: boolean
           id?: string
           relationship_start_date?: string
-          stripe_customer_id?: string | null
           total_moments_completed?: number
         }
         Relationships: []
@@ -72,47 +69,6 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "moment_history_couple_id_fkey"
-            columns: ["couple_id"]
-            isOneToOne: false
-            referencedRelation: "couples"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      orders: {
-        Row: {
-          amount: number | null
-          collection_id: string
-          couple_id: string
-          created_at: string
-          currency: string | null
-          id: number
-          status: string | null
-          stripe_session_id: string
-        }
-        Insert: {
-          amount?: number | null
-          collection_id: string
-          couple_id: string
-          created_at?: string
-          currency?: string | null
-          id?: number
-          status?: string | null
-          stripe_session_id?: string
-        }
-        Update: {
-          amount?: number | null
-          collection_id?: string
-          couple_id?: string
-          created_at?: string
-          currency?: string | null
-          id?: number
-          status?: string | null
-          stripe_session_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "orders_couple_id_fkey"
             columns: ["couple_id"]
             isOneToOne: false
             referencedRelation: "couples"

@@ -30,8 +30,8 @@ const TermsOfServicePage = () => {
             in various interactive &apos;moments&apos; designed to foster
             connection, communication, and intimacy. The Service includes
             curated content, activity suggestions, and progress tracking
-            features. Some features may be free, while others may require a
-            paid subscription or purchase.
+            features. Some features may be free, while others may require a paid
+            subscription or purchase.
           </p>
           <p className="mb-4 leading-relaxed text-gray-700">
             We are continuously improving our Service, and new features may be
@@ -136,9 +136,9 @@ const TermsOfServicePage = () => {
             7. Disclaimers
           </h2>
           <p className="mb-4 leading-relaxed text-gray-700">
-            THE SERVICE IS PROVIDED &quot;AS IS,&quot; WITHOUT WARRANTY OF ANY KIND,
-            EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-            MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+            THE SERVICE IS PROVIDED &quot;AS IS,&quot; WITHOUT WARRANTY OF ANY
+            KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+            WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
             NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS
             BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN
             ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN
@@ -181,13 +181,13 @@ const TermsOfServicePage = () => {
           <p className="mb-4 leading-relaxed text-gray-700">
             We reserve the right, at our sole discretion, to modify or replace
             these Terms at any time. If a revision is material, we will provide
-            at least 30 days&apos; notice prior to any new terms taking effect. What
-            constitutes a material change will be determined at our sole
+            at least 30 days&apos; notice prior to any new terms taking effect.
+            What constitutes a material change will be determined at our sole
             discretion.
           </p>
         </section>
 
-        <section>
+        {/* <section>
           <h2 className="text-primary mb-4 text-2xl font-bold">
             11. Contact Us
           </h2>
@@ -195,13 +195,13 @@ const TermsOfServicePage = () => {
             If you have any questions about these Terms, please contact us at:{' '}
             <a
               className="text-primary hover:underline"
-              href="mailto:rickysdefazio@gmail.com"
+              href="mailto:example@test.com"
             >
-              rickysdefazio@gmail.com
+              example@test.com
             </a>
             .
           </p>
-        </section>
+        </section> */}
       </article>
     </PageContainer>
   );

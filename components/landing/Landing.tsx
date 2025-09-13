@@ -78,7 +78,7 @@ export default function Landing({
               <StarIcon fill="currentColor" className="text-primary h-4 w-4" />
               <StarIcon fill="currentColor" className="text-primary h-4 w-4" />
             </div>
-            <p className="text-slate-500">4.9/5 from early users</p>
+            <p className="text-slate-500">4.75/5 from early users</p>
           </motion.div>
         </div>
 
