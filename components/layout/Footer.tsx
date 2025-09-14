@@ -101,17 +101,17 @@ export default function Footer() {
     });
   };
 
-  const renderSocialLinks = () =>
-    navigation.social.map((item) => (
-      <a
-        key={item.name}
-        href={item.href}
-        className="hover:text-primary text-slate-700"
-      >
-        <span className="sr-only">{item.name}</span>
-        <item.icon aria-hidden="true" className="size-6" />
-      </a>
-    ));
+  // const renderSocialLinks = () =>
+  //   navigation.social.map((item) => (
+  //     <a
+  //       key={item.name}
+  //       href={item.href}
+  //       className="hover:text-primary text-slate-700"
+  //     >
+  //       <span className="sr-only">{item.name}</span>
+  //       <item.icon aria-hidden="true" className="size-6" />
+  //     </a>
+  //   ));
 
   return (
     <footer className="border-t border-slate-200 bg-white">
