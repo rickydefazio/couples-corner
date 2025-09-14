@@ -42,7 +42,8 @@ const loveLight = Love_Light({
 
 export const metadata: Metadata = {
   title: 'Couples Corner',
-  description: '',
+  description:
+    'Break out of date night routine with carefully curated experiences. Science shows that novelty is what keeps relationships thriving — we provide the spark.',
   icons: {
     icon: '/logo.png',
   },
