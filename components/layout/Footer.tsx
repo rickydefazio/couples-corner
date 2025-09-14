@@ -122,11 +122,19 @@ export default function Footer() {
         >
           {renderNavLinks()}
         </nav>
-        <div className="mt-16 flex justify-center gap-x-10">
+        {/* <div className="mt-16 flex justify-center gap-x-10">
           {renderSocialLinks()}
-        </div>
+        </div> */}
+        <br />
         <p className="mt-10 text-center text-sm/6 text-slate-700">
-          &copy; 2025
+          &copy; 2025 - Developed By{' '}
+          <a
+            href="https://linkedin.com/in/rickydefazio"
+            target="_blank"
+            className="text-primary font-bold"
+          >
+            Ricky DeFazio
+          </a>
         </p>
       </section>
     </footer>

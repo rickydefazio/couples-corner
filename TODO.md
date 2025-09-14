@@ -5,6 +5,7 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Before Launch
+- Add Facebook SSO
 - Add Feedback page
 - Create an LLC
 - Create a business bank account
