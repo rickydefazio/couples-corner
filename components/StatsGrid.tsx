@@ -17,23 +17,28 @@ interface StatsGridProps {
 function StatBox({ icon, title, value, className }: StatBoxProps) {
   return (
     <Card
-      className={`group hover:shadow-primary/10 relative overflow-hidden border-0 bg-gradient-to-br from-white to-gray-50/50 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg ${className || ''}`}
+      className={`group hover:shadow-primary/20 hover:shadow-primary/10 relative overflow-hidden border-0 bg-gradient-to-br from-slate-800 via-slate-700 to-slate-800 shadow-lg backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl ${className || ''}`}
     >
-      <div className="from-primary/5 absolute inset-0 bg-gradient-to-r to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      {/* Animated background gradient overlay */}
+      <div className="from-primary/10 absolute inset-0 bg-gradient-to-br via-transparent to-purple-500/10 opacity-0 transition-all duration-500 group-hover:opacity-100" />
+
+      {/* Subtle animated pattern overlay */}
+      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+
       <CardContent className="relative flex items-center justify-between px-4 py-0">
         <div className="flex items-center gap-3">
-          <div className="from-primary/15 to-primary/10 group-hover:from-primary/20 group-hover:to-primary/15 rounded-full bg-gradient-to-br p-2 transition-all duration-300 group-hover:scale-105">
+          <div className="from-primary/20 to-primary/10 group-hover:from-primary/30 group-hover:to-primary/20 group-hover:shadow-primary/20 rounded-full bg-gradient-to-br p-2 transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg">
             <DynamicIcon
               name={icon}
               size={20}
               className="text-primary transition-transform duration-300 group-hover:scale-110"
             />
           </div>
-          <h3 className="text-muted-foreground group-hover:text-foreground text-sm font-medium transition-colors duration-300">
+          <h3 className="text-sm font-medium text-slate-300 transition-colors duration-300 group-hover:text-white">
             {title}
           </h3>
         </div>
-        <p className="from-foreground to-muted-foreground group-hover:from-primary group-hover:to-primary/80 bg-gradient-to-r bg-clip-text text-xl font-bold text-transparent transition-all duration-300">
+        <p className="group-hover:from-primary group-hover:to-primary/80 bg-gradient-to-r from-white to-slate-200 bg-clip-text text-xl font-bold text-transparent transition-all duration-300">
           {value}
         </p>
       </CardContent>
