@@ -5,7 +5,7 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Before Launch
-- Add Facebook SSO
+- Add a Sign Up button
 - Add Feedback page
 - Create an LLC
 - Create a business bank account
@@ -33,6 +33,7 @@ Every task should be simple enough to implement in 1-2 hours
 
 
 ## ✨ Improvements
+- Add Facebook SSO
 - Leverage Supabase Edge Functions
 - Standardize copy/messaging throughout app
 - Establish consistent color scheme across all pages
