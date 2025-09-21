@@ -50,6 +50,16 @@ export const metadata: Metadata = {
   icons: {
     icon: '/logo.png',
   },
+  keywords: [
+    'couples activities',
+    'date night ideas',
+    'relationship building',
+    'romantic experiences',
+    'couple bonding',
+    'relationship activities',
+    'date ideas',
+    'couples corner',
+  ],
 };
 
 export default async function RootLayout({
