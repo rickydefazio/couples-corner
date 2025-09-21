@@ -17,7 +17,7 @@ interface StatsGridProps {
 function StatBox({ icon, title, value, className }: StatBoxProps) {
   return (
     <Card
-      className={`group hover:shadow-primary/20 hover:shadow-primary/10 relative overflow-hidden border-0 bg-gradient-to-br from-slate-800 via-slate-700 to-slate-800 shadow-lg backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl ${className || ''}`}
+      className={`group hover:shadow-primary/20 relative overflow-hidden border-0 bg-gradient-to-br from-slate-800 via-slate-700 to-slate-800 shadow-lg backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl ${className || ''}`}
     >
       {/* Animated background gradient overlay */}
       <div className="from-primary/10 absolute inset-0 bg-gradient-to-br via-transparent to-purple-500/10 opacity-0 transition-all duration-500 group-hover:opacity-100" />
@@ -34,7 +34,7 @@ function StatBox({ icon, title, value, className }: StatBoxProps) {
               className="text-primary transition-transform duration-300 group-hover:scale-110"
             />
           </div>
-          <h3 className="text-sm font-medium text-slate-300 transition-colors duration-300 group-hover:text-white">
+          <h3 className="text-md font-medium text-slate-300 transition-colors duration-300 group-hover:text-white sm:text-lg">
             {title}
           </h3>
         </div>
