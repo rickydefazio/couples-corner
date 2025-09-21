@@ -3,7 +3,9 @@ import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import { MouseFollower } from '@/components/layout/MouseFollower';
 import { ClerkProvider } from '@clerk/nextjs';
+import { Analytics } from '@vercel/analytics/next';
 import type { Metadata } from 'next';
+
 import {
   Give_You_Glory,
   Love_Light,
@@ -74,6 +76,7 @@ export default async function RootLayout({
           </main>
 
           <Footer />
+          <Analytics />
         </body>
       </html>
     </ClerkProvider>
