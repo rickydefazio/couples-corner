@@ -10,26 +10,22 @@ Every task should be simple enough to implement in 1-2 hours
 - Create an LLC
 - Create a business bank account
 - If user already purchase a moment pack, don't let them purchase it again
-- Make sure I have a dev and prod environment to continue working on project after launch
 - Create business email and use in the privacy policy and terms of service
 
 
 
 ## 🎯 Features
-- As an owner, I want to send monthly moments to users via newsletter
+
 
 
 
 ## ⚙️ Tasks
-- Setup Posthog or Google Analytics tracking
 - Enable and configure newsletter integration
+- Enable payments
 - Currently not tracking whether or not couples have done the intimacy
-- Create table for storing Moments
 - Add Moments to DB
-- Automate the ability to update the featured moment each month
 - Refine core moment content
 - Handle loading states on pages
-- Create production environment using production env keys for each service
 
 
 ## 🐛 Bugs

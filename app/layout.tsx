@@ -4,6 +4,7 @@ import Header from '@/components/layout/Header';
 import { MouseFollower } from '@/components/layout/MouseFollower';
 import { ClerkProvider } from '@clerk/nextjs';
 import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata } from 'next';
 
 import {
@@ -76,7 +77,9 @@ export default async function RootLayout({
           </main>
 
           <Footer />
+
           <Analytics />
+          <SpeedInsights />
         </body>
       </html>
     </ClerkProvider>
