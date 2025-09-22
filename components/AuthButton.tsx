@@ -1,4 +1,10 @@
-import { SignedIn, SignedOut, SignInButton, UserButton } from '@clerk/nextjs';
+import {
+  SignedIn,
+  SignedOut,
+  SignInButton,
+  SignUpButton,
+  UserButton,
+} from '@clerk/nextjs';
 
 export default function AuthButton({ onClick }: { onClick?: () => void }) {
   return (
@@ -7,11 +13,19 @@ export default function AuthButton({ onClick }: { onClick?: () => void }) {
         <SignInButton forceRedirectUrl={'/dashboard'}>
           <button
             onClick={onClick}
-            className={`border-primary bg-primary hover:bg-primary-dark inline-flex h-10 w-28 cursor-pointer items-center justify-center rounded-md border text-lg font-bold text-white shadow-sm transition-colors active:scale-95 lg:h-8 lg:w-24 lg:text-base`}
+            className={`border-primary text-primary hover:bg-primary/10 inline-flex h-10 w-28 cursor-pointer items-center justify-center rounded-md border bg-transparent text-lg font-bold shadow-sm transition-colors active:scale-95 lg:h-8 lg:w-24 lg:text-base`}
           >
             Sign In
           </button>
         </SignInButton>
+        <SignUpButton forceRedirectUrl={'/dashboard'}>
+          <button
+            onClick={onClick}
+            className={`border-primary bg-primary hover:bg-primary-dark inline-flex h-10 w-28 cursor-pointer items-center justify-center rounded-md border text-lg font-bold text-white shadow-sm transition-colors active:scale-95 lg:h-8 lg:w-24 lg:text-base`}
+          >
+            Sign Up
+          </button>
+        </SignUpButton>
       </SignedOut>
       <SignedIn>
         <UserButton
