@@ -43,7 +43,7 @@ export async function getCouple() {
     const dbValidationResult = DatabaseCoupleSchema.safeParse(couple);
     if (!dbValidationResult.success) {
       throw new Error('Couple data validation failed.', {
-        // ✨ Chain the original Zod error for better debugging!
+        // Chains the original Zod error for better debugging
         cause: dbValidationResult.error,
       });
     }

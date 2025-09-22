@@ -1,6 +1,6 @@
 'use server';
 
-import { z } from 'zod/v4';
+import { z } from 'zod';
 
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { auth, clerkClient } from '@clerk/nextjs/server';
