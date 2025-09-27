@@ -7,6 +7,7 @@ import {
 import PageContainer from '@/components/layout/PageContainer';
 import Logo from '@/components/Logo';
 import { useUser } from '@clerk/nextjs';
+import { format, startOfToday, subYears } from 'date-fns';
 import { motion } from 'motion/react';
 import { useRouter } from 'next/navigation';
 import { useActionState, useEffect, useState } from 'react';
@@ -18,7 +19,9 @@ export const INITIAL_STATE: OnboardingFormState = {
 };
 
 export default function OnboardingForm() {
-  const today = new Date().toISOString().split('T')[0];
+  const maxStartDate = format(startOfToday(), 'yyyy-MM-dd');
+  const minStartDate = format(subYears(startOfToday(), 100), 'yyyy-MM-dd');
+
   const router = useRouter();
   const { user } = useUser();
 
@@ -243,7 +246,8 @@ export default function OnboardingForm() {
                       id="relationshipStartDate"
                       name="relationshipStartDate"
                       className="focus:border-primary focus:ring-primary w-full rounded-xl border-2 border-slate-200 bg-gradient-to-r from-pink-50 to-purple-50 p-4 pl-12 text-slate-800 shadow-sm transition-all duration-200 hover:border-pink-300 focus:shadow-md focus:ring-2 focus:outline-none"
-                      max={today}
+                      max={maxStartDate}
+                      min={minStartDate}
                       defaultValue={state.formData?.relationshipStartDate}
                       required
                     />

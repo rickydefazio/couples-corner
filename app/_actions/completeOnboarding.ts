@@ -6,14 +6,22 @@ import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { auth, clerkClient } from '@clerk/nextjs/server';
 
 const onboardingSchema = z.object({
+  firstName: z
+    .string()
+    .nonempty({ error: 'Please enter your first name.' })
+    .transform(
+      (val) => val.charAt(0).toUpperCase() + val.slice(1).toLowerCase()
+    ),
+
+  partnerFirstName: z
+    .string()
+    .nonempty({ error: "Please enter your partner's first name." })
+    .transform(
+      (val) => val.charAt(0).toUpperCase() + val.slice(1).toLowerCase()
+    ),
+
   relationshipStartDate: z.string().nonempty({
     error: 'A relationship start date is required.',
-  }),
-  firstName: z.string().nonempty({
-    error: 'Please enter your first name.',
-  }),
-  partnerFirstName: z.string().nonempty({
-    error: "Please enter your partner's first name.",
   }),
 });
 
