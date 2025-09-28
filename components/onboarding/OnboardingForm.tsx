@@ -268,7 +268,7 @@ export default function OnboardingForm() {
                 transition={{ delay: 0.5 }}
                 className="rounded-full bg-slate-50 px-3 py-1 text-xs text-slate-500"
               >
-                ⚠️ This information can't be changed later.
+                ⚠️ This information can&apos;t be changed later.
               </motion.span>
             </motion.div>
 
