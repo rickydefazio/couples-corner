@@ -4,8 +4,7 @@
 
 Every task should be simple enough to implement in 1-2 hours
 
-## ⚡️ Before Launch
-- Add Feedback page
+## ⚡️ Before Payments
 - Create an LLC
 - Create a business bank account
 - If user already purchase a moment pack, don't let them purchase it again
@@ -19,6 +18,7 @@ Every task should be simple enough to implement in 1-2 hours
 
 
 ## ⚙️ Tasks
+- Add Feedback page
 - Enable and configure newsletter integration
 - Enable payments
 - Currently not tracking whether or not couples have done the intimacy
