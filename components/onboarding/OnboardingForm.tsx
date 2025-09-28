@@ -252,14 +252,6 @@ export default function OnboardingForm() {
                       required
                     />
                   </div>
-                  <motion.span
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.5 }}
-                    className="mt-3 rounded-full bg-slate-50 px-3 py-1 text-xs text-slate-500"
-                  >
-                    💡 Don&apos;t worry, you can change this later!
-                  </motion.span>
                 </div>
               </motion.div>
             </div>
@@ -268,7 +260,23 @@ export default function OnboardingForm() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="flex justify-center pt-6"
+              className="flex justify-center"
+            >
+              <motion.span
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.5 }}
+                className="rounded-full bg-slate-50 px-3 py-1 text-xs text-slate-500"
+              >
+                ⚠️ This information can't be changed later.
+              </motion.span>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              className="flex justify-center"
             >
               <motion.button
                 type="submit"

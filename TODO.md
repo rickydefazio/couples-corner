@@ -5,7 +5,6 @@
 Every task should be simple enough to implement in 1-2 hours
 
 ## ⚡️ Before Launch
-- Add a Sign Up button
 - Add Feedback page
 - Create an LLC
 - Create a business bank account
@@ -46,7 +45,6 @@ Every task should be simple enough to implement in 1-2 hours
 - Make dashboard quote customizable
 - Add the ability for users to track streaks
 - When moment capture modal closes, reset error state
-- Remove error state when user choose a rating
 - Don't let user resubmit moment capture more than once in a day
 - Add a completed badge to the date
 - Don't show capture moment button if moment has been completed already?
