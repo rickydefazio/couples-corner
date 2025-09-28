@@ -15,6 +15,10 @@
     "supabase:login": "supabase login",
     "supabase:generate-types": "dotenv -e .env supabase gen types typescript --project-id $SUPABASE_PROJECT_ID --schema public --config-file ./lib/supabase/config.toml > database.types.ts"
   },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=10.0.0"
+  },
   "dependencies": {
     "@clerk/nextjs": "^6.32.0",
     "@date-fns/tz": "^1.4.1",

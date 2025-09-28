@@ -5,7 +5,7 @@
 
 ### Prerequisites
 
-- Node.js 18.18.0 or newer
+- Node.js 20.0.0 or newer (LTS recommended)
 - pnpm 10 or newer
 
 ### Installation
