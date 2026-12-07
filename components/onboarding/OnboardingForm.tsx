@@ -6,8 +6,8 @@ import {
 } from '@/app/_actions/completeOnboarding';
 import PageContainer from '@/components/layout/PageContainer';
 import Logo from '@/components/Logo';
+import { useLocalDateBounds } from '@/hooks/useLocalDateBounds';
 import { useUser } from '@clerk/nextjs';
-import { format, startOfToday, subYears } from 'date-fns';
 import { motion } from 'motion/react';
 import { useRouter } from 'next/navigation';
 import { useActionState, useEffect, useState } from 'react';
@@ -19,8 +19,7 @@ export const INITIAL_STATE: OnboardingFormState = {
 };
 
 export default function OnboardingForm() {
-  const maxStartDate = format(startOfToday(), 'yyyy-MM-dd');
-  const minStartDate = format(subYears(startOfToday(), 100), 'yyyy-MM-dd');
+  const { min: minStartDate, max: maxStartDate } = useLocalDateBounds(100);
 
   const router = useRouter();
   const { user } = useUser();
