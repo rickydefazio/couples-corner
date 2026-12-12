@@ -1,7 +1,14 @@
 # Couples Corner
 
+## License
 
-## 🚀 Getting Started
+© 2025–2026 Ricky DeFazio. [All rights reserved](LICENSE).
+
+Prospective employers are welcome to review the source on GitHub. Please
+avoid forking or cloning this repository and ask for written permission
+before reusing my code.
+
+## 🚀 Getting Started (authorized developers only)
 
 ### Prerequisites
 
@@ -10,20 +17,13 @@
 
 ### Installation
 
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/yourusername/couples-corner.git
-   cd couples-corner
-   ```
-
-2. Install dependencies:
+1. Install dependencies:
 
    ```bash
    pnpm install
    ```
 
-3. Set up environment variables:
+2. Set up environment variables:
    Create a `.env.local` file in the root directory with the following variables:
 
    ```
@@ -42,15 +42,13 @@
    # Stripe
    ```
 
-
-
-4. Run the development server:
+3. Run the development server:
 
    ```bash
    pnpm run dev
    ```
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser to see the app!
+4. Open [http://localhost:3000](http://localhost:3000) in your browser to see the app!
 
 ## 🛠️ Technologies Used
 
