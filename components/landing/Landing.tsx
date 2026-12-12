@@ -39,8 +39,8 @@ export default function Landing({
                 to <span className="text-primary underline">Romance</span>
               </h2>
               <p className="mx-auto max-w-2xl text-slate-500 sm:text-lg">
-                Curated experiences to strength your relationship and create a
-                habit of building in novelty.
+                Strengthen your relationship by making a habit of trying
+                something new together.
               </p>
             </motion.div>
           </div>

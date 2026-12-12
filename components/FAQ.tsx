@@ -4,85 +4,92 @@ import { MessageCircleQuestion } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 
+const faqItems = [
+  {
+    question: 'What do we need to get started?',
+    answer:
+      'Create an account, enter both first names, and choose the date your relationship began. Your dashboard shows how long you’ve been together and how many days are left until your next anniversary.',
+  },
+  {
+    question: 'How do we pick a date idea?',
+    answer:
+      'Open Featured for this month’s pick, or choose Browse to filter ideas by budget, duration, location, and time of day. Each Moment includes instructions and questions to talk through together.',
+  },
+  {
+    question: 'When does the featured Moment change?',
+    answer:
+      'A new Moment appears in Featured on the first of each month (New York time). You can still find previous picks in the Core Collection under Browse.',
+  },
+  {
+    question: 'Can we capture the same Moment twice?',
+    answer:
+      'Yes. Select Capture Moment each time you finish an activity. Every saved capture counts toward the Captured Moments total on your dashboard.',
+  },
+  {
+    question: 'Can we use Couples Corner on a phone?',
+    answer:
+      'Yes. Open Couples Corner in your mobile browser. Go to Browse and tap Filter Moments to narrow down the list, then open a Moment to follow the steps on your phone.',
+  },
+];
+
 export default function FAQ() {
-  const faqItems = [
-    {
-      question: 'Can we use this on our mobile devices?',
-      answer:
-        'Yes! We are fully responsive and work on all devices (including mobile).',
-    },
-  ];
-
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
-
-  const toggleFAQ = (index: number) => {
-    if (openFaqIndex === index) {
-      setOpenFaqIndex(null);
-    } else {
-      setOpenFaqIndex(index);
-    }
-  };
 
   return (
     <motion.section
-      className="mx-auto mt-16 max-w-3xl"
+      className="relative mx-auto mt-16 max-w-3xl rounded-2xl bg-white/85 pt-4"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.5 }}
+      viewport={{ once: true }}
       transition={{ duration: 0.5 }}
     >
-      <motion.h2
-        className="mb-6 flex items-center justify-center text-center text-3xl text-shadow-md sm:text-4xl"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, amount: 0.5 }}
-        transition={{ delay: 0.2, duration: 0.4 }}
-      >
-        Frequently Asked
-        <MessageCircleQuestion className="text-primary ml-2 h-8 w-8 sm:h-10 sm:w-10" />
-      </motion.h2>
+      <h2 className="mb-6 flex items-center justify-center gap-2 text-center text-3xl text-shadow-md sm:text-4xl">
+        Frequently asked questions
+        <MessageCircleQuestion
+          aria-hidden="true"
+          className="text-primary hidden h-10 w-10 shrink-0 sm:block"
+        />
+      </h2>
+      {faqItems.map((faq, index) => {
+        const isOpen = openFaqIndex === index;
 
-      {faqItems.map((faq, index) => (
-        <motion.div
-          key={index}
-          className="mb-4 border-b border-slate-200 pb-4"
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ delay: 0.1 * index, duration: 0.4 }}
-        >
-          <motion.button
-            className="flex w-full cursor-pointer items-center justify-between rounded-full px-4 py-2 text-left transition-all hover:bg-slate-50"
-            onClick={() => toggleFAQ(index)}
-            whileHover={{ scale: 1.01 }}
-            whileTap={{ scale: 0.99 }}
+        return (
+          <div
+            key={faq.question}
+            className="mb-4 border-b border-slate-200 pb-4"
           >
-            <h3 className="text-lg font-medium text-slate-700">
-              {faq.question}
-            </h3>
-            <motion.span
-              className="text-primary text-2xl"
-              animate={{ rotate: openFaqIndex === index ? 180 : 0 }}
-              transition={{ duration: 0.3 }}
-            >
-              {openFaqIndex === index ? '−' : '+'}
-            </motion.span>
-          </motion.button>
-          <AnimatePresence>
-            {openFaqIndex === index && (
-              <motion.div
-                className="mt-2 overflow-hidden text-slate-700"
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.3, ease: 'easeInOut' }}
+            <h3>
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={`faq-answer-${index}`}
+                className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-2xl px-4 py-2 text-left text-lg font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                onClick={() => setOpenFaqIndex(isOpen ? null : index)}
               >
-                <p>{faq.answer}</p>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
-      ))}
+                {faq.question}
+                <span aria-hidden="true" className="text-primary text-2xl">
+                  {isOpen ? '−' : '+'}
+                </span>
+              </button>
+            </h3>
+            <div id={`faq-answer-${index}`} aria-hidden={!isOpen}>
+              <AnimatePresence>
+                {isOpen && (
+                  <motion.div
+                    className="overflow-hidden text-slate-700"
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: 'easeInOut' }}
+                  >
+                    <p className="px-4 pt-2">{faq.answer}</p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        );
+      })}
     </motion.section>
   );
 }
