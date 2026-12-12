@@ -60,7 +60,7 @@ export default function Footer() {
         </nav>
         <br />
         <p className="mt-10 text-center text-sm/6 text-slate-700">
-          &copy; 2025 - Developed By{' '}
+          &copy; 2025–{new Date().getFullYear()} · Developed by{' '}
           <a
             href="https://linkedin.com/in/rickydefazio"
             target="_blank"
