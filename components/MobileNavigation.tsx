@@ -9,7 +9,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
-import { SignedIn, SignedOut } from '@clerk/nextjs';
+import { Show } from '@clerk/nextjs';
 import { LockIcon, MenuIcon } from 'lucide-react';
 import { Fragment, useState } from 'react';
 
@@ -33,7 +33,7 @@ export default function MobileNavigation({ items }: MobileNavigationProps) {
       if (item.protected) {
         return (
           <Fragment key={`${item.name}-protected`}>
-            <SignedIn>
+            <Show when="signed-in">
               <NavLink
                 key={item.name}
                 href={item.href}
@@ -42,8 +42,8 @@ export default function MobileNavigation({ items }: MobileNavigationProps) {
               >
                 {item.name}
               </NavLink>
-            </SignedIn>
-            <SignedOut>
+            </Show>
+            <Show when="signed-out">
               <NavLink
                 key={item.name}
                 href={item.href}
@@ -54,7 +54,7 @@ export default function MobileNavigation({ items }: MobileNavigationProps) {
                 {item.name}
                 <LockIcon className="ml-1 h-4 w-4" />
               </NavLink>
-            </SignedOut>
+            </Show>
           </Fragment>
         );
       }

@@ -1,13 +1,8 @@
-onlyBuiltDependencies:
-  - '@clerk/shared'
-  - '@tailwindcss/oxide'
-  - '@vercel/speed-insights'
-  - esbuild
-  - sharp
-  - supabase
-  - unrs-resolver
-
-# next@15.5.x pins postcss@8.4.31, which has several known advisories (GHSA-6g55-p6wh-862q et al.).
-# Remove once next ships a patched postcss.
-overrides:
-  'next>postcss': ^8.5.23
+allowBuilds:
+  '@clerk/shared': true
+  '@tailwindcss/oxide': true
+  '@vercel/speed-insights': true
+  esbuild: true
+  sharp: true
+  supabase: true
+  unrs-resolver: true

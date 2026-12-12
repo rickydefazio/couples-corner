@@ -14,13 +14,13 @@ const FloatingHearts: React.FC<FloatingHeartsProps> = ({
   maxSize = 50,
 }) => {
   const hearts = [...Array(count)].map((_, i) => {
-    const size = Math.floor(Math.random() * (maxSize - minSize)) + minSize;
-
-    const left = `${Math.floor(Math.random() * 80)}%`;
-    const top = `${Math.floor(Math.random() * 80)}%`;
-
-    const animationDelay = `${Math.floor(Math.random() * 10)}s`;
-    const animationDuration = `${Math.floor(Math.random() * 10) + 15}s`;
+    // Use different strides to scatter the hearts consistently across renders.
+    const size =
+      minSize + Math.floor((((i * 37 + 11) % 100) / 100) * (maxSize - minSize));
+    const left = `${(i * 31 + 7) % 80}%`;
+    const top = `${(i * 47 + 19) % 80}%`;
+    const animationDelay = `${(i * 7) % 10}s`;
+    const animationDuration = `${15 + ((i * 3) % 10)}s`;
 
     const colorVariation = i % 4;
     const colorClass = [

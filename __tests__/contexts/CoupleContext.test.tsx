@@ -31,8 +31,10 @@ describe('CoupleContext', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    (ClientCoupleDataSchema.parse as any).mockReturnValue(validCoupleData);
-    (getDaysUntilAnniversary as any).mockReturnValue(mockDaysUntilAnniversary);
+    vi.mocked(ClientCoupleDataSchema.parse).mockReturnValue(validCoupleData);
+    vi.mocked(getDaysUntilAnniversary).mockReturnValue(
+      mockDaysUntilAnniversary
+    );
   });
 
   afterEach(() => {
@@ -77,7 +79,7 @@ describe('CoupleContext', () => {
 
     it('should handle schema validation errors', () => {
       const invalidData = { ...validCoupleData, id: 'invalid-uuid' };
-      (ClientCoupleDataSchema.parse as any).mockImplementation(() => {
+      vi.mocked(ClientCoupleDataSchema.parse).mockImplementation(() => {
         throw new Error('Validation failed');
       });
 
@@ -94,7 +96,7 @@ describe('CoupleContext', () => {
       const testCases = [0, 1, 365, 100];
 
       testCases.forEach((days) => {
-        (getDaysUntilAnniversary as any).mockReturnValue(days);
+        vi.mocked(getDaysUntilAnniversary).mockReturnValue(days);
 
         render(
           <CoupleProvider couple={validCoupleData}>
@@ -176,22 +178,9 @@ describe('CoupleContext', () => {
         return <div>Should not render</div>;
       };
 
-      // Use a custom error boundary to catch the error
-      const ErrorBoundary = ({ children }: { children: React.ReactNode }) => {
-        try {
-          return <>{children}</>;
-        } catch (error) {
-          return <div data-testid="error">{(error as Error).message}</div>;
-        }
-      };
-
-      expect(() => {
-        render(
-          <ErrorBoundary>
-            <TestComponent />
-          </ErrorBoundary>
-        );
-      }).toThrow('useCoupleContext must be used within a CoupleProvider');
+      expect(() => render(<TestComponent />)).toThrow(
+        'useCoupleContext must be used within a CoupleProvider'
+      );
     });
 
     it('should provide consistent context data across multiple consumers', () => {
@@ -265,7 +254,7 @@ describe('CoupleContext', () => {
       ];
 
       edgeCases.forEach(({ days, description }) => {
-        (getDaysUntilAnniversary as any).mockReturnValue(days);
+        vi.mocked(getDaysUntilAnniversary).mockReturnValue(days);
 
         const TestComponent = () => {
           const context = useCoupleContext();
@@ -306,7 +295,7 @@ describe('CoupleContext', () => {
       ];
 
       variations.forEach((coupleData, index) => {
-        (ClientCoupleDataSchema.parse as any).mockReturnValue(coupleData);
+        vi.mocked(ClientCoupleDataSchema.parse).mockReturnValue(coupleData);
 
         const TestComponent = () => {
           const context = useCoupleContext();
@@ -340,7 +329,7 @@ describe('CoupleContext', () => {
 
   describe('Error Scenarios', () => {
     it('should handle schema parse errors gracefully', () => {
-      (ClientCoupleDataSchema.parse as any).mockImplementation(() => {
+      vi.mocked(ClientCoupleDataSchema.parse).mockImplementation(() => {
         throw new Error('Invalid couple data format');
       });
 
@@ -354,7 +343,7 @@ describe('CoupleContext', () => {
     });
 
     it('should handle anniversary calculation errors', () => {
-      (getDaysUntilAnniversary as any).mockImplementation(() => {
+      vi.mocked(getDaysUntilAnniversary).mockImplementation(() => {
         throw new Error('Date calculation failed');
       });
 

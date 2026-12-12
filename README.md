@@ -12,8 +12,8 @@ before reusing my code.
 
 ### Prerequisites
 
-- Node.js 20.0.0 or newer (LTS recommended)
-- pnpm 10 or newer
+- Node.js 24 or newer
+- pnpm 10.26 or newer
 
 ### Installation
 
@@ -52,7 +52,7 @@ before reusing my code.
 
 ## 🛠️ Technologies Used
 
-- [Next.js 15](https://nextjs.org/) - React framework with App Router
+- [Next.js 16](https://nextjs.org/) - React framework with App Router
 - [React 19](https://react.dev/) - UI library
 - [TypeScript](https://www.typescriptlang.org/) - Type-safe JavaScript
 - [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework

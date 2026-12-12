@@ -237,7 +237,7 @@ describe('daysUntilNextFeaturedMoment', () => {
 
 describe('getCurrentFeaturedMoment', () => {
   const createMockMoment = (id: string): MomentType => ({
-    id: id as any,
+    id: id as MomentType['id'],
     slug: `moment-${id}`,
     title: `Test Moment ${id}`,
     budget: 'Low',
@@ -583,7 +583,7 @@ describe('generateTags', () => {
   const createMockMoment = (
     overrides: Partial<MomentType> = {}
   ): MomentType => ({
-    id: 'test-moment' as any,
+    id: 'test-moment' as MomentType['id'],
     slug: 'test-moment',
     title: 'Test Moment',
     budget: 'Low',

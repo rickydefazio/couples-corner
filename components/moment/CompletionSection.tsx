@@ -4,9 +4,11 @@ import CompletionButton from '@/components/moment/CompletionButton';
 import { useCoupleContext } from '@/contexts/CoupleContext';
 import { useConfettiFireworks } from '@/hooks/useConfettiFireworks';
 import { useSupabaseClient } from '@/lib/supabase/useSupabaseClient';
+import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
 
 export default function CompletionSection({ momentId }: { momentId: string }) {
+  const router = useRouter();
   const [isCompleting, setIsCompleting] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const triggerConfetti = useConfettiFireworks(buttonRef);
@@ -74,7 +76,9 @@ export default function CompletionSection({ momentId }: { momentId: string }) {
 
       // Success! Navigate to dashboard after a brief delay to let confetti play
       setTimeout(() => {
-        window.location.href = '/dashboard';
+        router.push('/dashboard');
+        // Refresh the shared layout's couple data after the Supabase update.
+        router.refresh();
       }, 1500);
     } catch (error) {
       console.error('Error completing moment:', error);
