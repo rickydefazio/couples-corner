@@ -12,7 +12,7 @@ before reusing my code.
 
 ### Prerequisites
 
-- Node.js 24 or newer
+- Node.js 26 or newer
 - pnpm 10.26 or newer
 
 ### Installation
