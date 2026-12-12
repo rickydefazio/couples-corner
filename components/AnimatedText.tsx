@@ -5,12 +5,7 @@ import { motion, Variants } from 'motion/react';
 interface AnimatedTextProps {
   text: string;
   animationVariant?:
-    | 'fadeUp'
-    | 'slideIn'
-    | 'bounce'
-    | 'wave'
-    | 'popScale'
-    | 'typing';
+    'fadeUp' | 'slideIn' | 'bounce' | 'wave' | 'popScale' | 'typing';
 }
 
 export default function AnimatedText({
