@@ -8,7 +8,6 @@ import BrowsePage from '@/app/(authenticated)/browse/page';
 import DashboardPage from '@/app/(authenticated)/dashboard/page';
 import FeaturedPage from '@/app/(authenticated)/featured/page';
 import AuthenticatedLayout from '@/app/(authenticated)/layout';
-import SuccessPage from '@/app/checkout/success/page';
 import OnboardingPage from '@/app/onboarding/page';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -40,7 +39,6 @@ describe('Page access without proxy redirects', () => {
     ['collection metadata', () => collectionMetadata({ params })],
     ['moment', () => MomentPage({ params })],
     ['moment metadata', () => momentMetadata({ params })],
-    ['checkout success', SuccessPage],
     ['onboarding', OnboardingPage],
     ['authenticated layout', () => AuthenticatedLayout({ children: null })],
   ] as const)('requires sign-in for %s', async (_, render) => {
