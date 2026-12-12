@@ -1,5 +1,6 @@
 import { getCouple } from '@/app/_actions/getCouple';
 import { CoupleProvider } from '@/contexts/CoupleContext';
+import { requireOnboardedUser } from '@/lib/auth';
 import Link from 'next/link';
 
 export default async function AuthenticatedLayout({
@@ -7,10 +8,10 @@ export default async function AuthenticatedLayout({
 }: {
   children: React.ReactNode;
 }) {
+  await requireOnboardedUser();
   const couple = await getCouple();
 
   if (!couple) {
-    // This should never happen due to middleware, but if it does, it indicates a data integrity issue
     console.error(
       'Critical error: Authenticated user has no couple record. This indicates data corruption or a race condition.'
     );

@@ -1,4 +1,5 @@
 import Dashboard from '@/components/dashboard/Dashboard';
+import { requireOnboardedUser } from '@/lib/auth';
 import { Metadata } from 'next/types';
 
 export const metadata: Metadata = {
@@ -7,5 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default async function DashboardPage() {
+  await requireOnboardedUser();
+
   return <Dashboard />;
 }

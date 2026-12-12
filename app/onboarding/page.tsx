@@ -9,7 +9,7 @@ import { auth } from '@clerk/nextjs/server';
 import { redirect } from 'next/navigation';
 
 export default async function OnboardingPage() {
-  const { sessionClaims } = await auth();
+  const { sessionClaims } = await auth.protect();
 
   if (sessionClaims?.metadata?.onboardingComplete === true) {
     redirect('/dashboard');

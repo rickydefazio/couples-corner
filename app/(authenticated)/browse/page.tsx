@@ -1,4 +1,5 @@
 import PageContainer from '@/components/layout/PageContainer';
+import { requireOnboardedUser } from '@/lib/auth';
 import { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -8,6 +9,8 @@ export const metadata: Metadata = {
 };
 
 export default async function BrowsePage() {
+  await requireOnboardedUser();
+
   return (
     <PageContainer className="py-12">
       <div className="min-h-screen p-6">

@@ -1,4 +1,5 @@
 import MomentCollection from '@/components/moment/MomentCollection';
+import { requireOnboardedUser } from '@/lib/auth';
 import { collections } from '@/lib/data/collections';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next/types';
@@ -8,6 +9,8 @@ export async function generateMetadata({
 }: {
   params: Promise<{ collection: string }>;
 }): Promise<Metadata> {
+  await requireOnboardedUser();
+
   const { collection } = await params;
 
   const isCollectionValid = collections.some((c) => c.name === collection);
@@ -29,6 +32,8 @@ export default async function CollectionPage({
 }: {
   params: Promise<{ collection: string }>;
 }) {
+  await requireOnboardedUser();
+
   const { collection } = await params;
 
   const collectionData = collections.find((c) => c.name === collection);
