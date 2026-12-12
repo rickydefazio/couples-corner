@@ -10,7 +10,7 @@ import { useLocalDateBounds } from '@/hooks/useLocalDateBounds';
 import { useUser } from '@clerk/nextjs';
 import { motion } from 'motion/react';
 import { useRouter } from 'next/navigation';
-import { useActionState, useEffect, useState } from 'react';
+import { useActionState, useState } from 'react';
 
 export const INITIAL_STATE: OnboardingFormState = {
   success: false,
@@ -24,30 +24,25 @@ export default function OnboardingForm() {
   const router = useRouter();
   const { user } = useUser();
 
+  const [isNavigating, setIsNavigating] = useState(false);
   const [state, formAction, isPending] = useActionState(
-    completeOnboarding,
+    async (previous: OnboardingFormState, data: FormData) => {
+      const result = await completeOnboarding(previous, data);
+      if (result.success) {
+        setIsNavigating(true);
+        try {
+          await user?.reload();
+          router.replace('/dashboard');
+        } catch (error) {
+          setIsNavigating(false);
+          console.error('Error reloading user:', error);
+        }
+      }
+      return result;
+    },
     INITIAL_STATE
   );
-
-  const [isNavigating, setIsNavigating] = useState(false);
   const isLoading = isPending || isNavigating;
-
-  useEffect(() => {
-    if (!state.success || isNavigating) return;
-
-    const updateUserAndNavigate = async () => {
-      try {
-        await user?.reload();
-        window.location.href = '/dashboard';
-      } catch (error) {
-        setIsNavigating(false);
-        console.error('Error reloading user:', error);
-      }
-    };
-
-    setIsNavigating(true);
-    void updateUserAndNavigate();
-  }, [state.success, router, user, isNavigating]);
 
   return (
     <PageContainer className="px-4 py-6 sm:py-12 md:py-16 lg:py-20">

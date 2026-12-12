@@ -1,7 +1,10 @@
 'use client';
 
 import { format, startOfToday, subYears } from 'date-fns';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
+
+const subscribe = () => () => {};
+const getToday = () => startOfToday().getTime();
 
 interface LocalDateBounds {
   min: string;
@@ -17,15 +20,11 @@ interface LocalDateBounds {
 export function useLocalDateBounds(
   yearsBack: number
 ): Partial<LocalDateBounds> {
-  const [bounds, setBounds] = useState<LocalDateBounds | null>(null);
+  const today = useSyncExternalStore(subscribe, getToday, () => null);
+  if (today === null) return {};
 
-  useEffect(() => {
-    const today = startOfToday();
-    setBounds({
-      min: format(subYears(today, yearsBack), 'yyyy-MM-dd'),
-      max: format(today, 'yyyy-MM-dd'),
-    });
-  }, [yearsBack]);
-
-  return bounds ?? {};
+  return {
+    min: format(subYears(today, yearsBack), 'yyyy-MM-dd'),
+    max: format(today, 'yyyy-MM-dd'),
+  };
 }

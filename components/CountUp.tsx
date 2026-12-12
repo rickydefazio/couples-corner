@@ -3,6 +3,8 @@
 import { useInView } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 
+const easeOutQuad = (t: number) => t * (2 - t);
+
 const CountUp = ({ value }: { value: number }) => {
   const [count, setCount] = useState(0);
   const ref = useRef(null);
@@ -32,9 +34,6 @@ const CountUp = ({ value }: { value: number }) => {
 
     return () => clearInterval(counter);
   }, [value, isInView]);
-
-  // Easing function for smoother animation
-  const easeOutQuad = (t: number) => t * (2 - t);
 
   return <span ref={ref}>{count.toLocaleString()}</span>;
 };

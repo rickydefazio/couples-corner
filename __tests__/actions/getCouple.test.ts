@@ -1,23 +1,23 @@
 import { getCouple } from '@/app/_actions/getCouple';
-import { DatabaseCoupleSchema, transformCoupleData } from '@/lib/models/couple';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { auth } from '@clerk/nextjs/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-// Mock external dependencies
-vi.mock('@clerk/nextjs/server', () => ({
+const {
+  auth,
+  createServerSupabaseClient,
+  DatabaseCoupleSchema,
+  transformCoupleData,
+} = vi.hoisted(() => ({
   auth: vi.fn(),
-}));
-
-vi.mock('@/lib/supabase/server', () => ({
   createServerSupabaseClient: vi.fn(),
+  DatabaseCoupleSchema: { safeParse: vi.fn() },
+  transformCoupleData: vi.fn(),
 }));
 
+vi.mock('@clerk/nextjs/server', () => ({ auth }));
+vi.mock('@/lib/supabase/server', () => ({ createServerSupabaseClient }));
 vi.mock('@/lib/models/couple', () => ({
-  DatabaseCoupleSchema: {
-    safeParse: vi.fn(),
-  },
-  transformCoupleData: vi.fn(),
+  DatabaseCoupleSchema,
+  transformCoupleData,
 }));
 
 describe('getCouple', () => {
@@ -44,7 +44,7 @@ describe('getCouple', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    (createServerSupabaseClient as any).mockResolvedValue(mockSupabaseClient);
+    createServerSupabaseClient.mockResolvedValue(mockSupabaseClient);
   });
 
   afterEach(() => {
@@ -53,7 +53,7 @@ describe('getCouple', () => {
 
   describe('Authentication Checks', () => {
     it('should return null when user is not authenticated', async () => {
-      (auth as any).mockResolvedValue({ userId: null });
+      auth.mockResolvedValue({ userId: null });
 
       await expect(getCouple()).rejects.toThrow(
         'Authentication failed: No user ID found.'
@@ -62,7 +62,7 @@ describe('getCouple', () => {
     });
 
     it('should return null when onboarding is not complete', async () => {
-      (auth as any).mockResolvedValue({
+      auth.mockResolvedValue({
         userId: 'user-123',
         sessionClaims: {
           metadata: {
@@ -78,7 +78,7 @@ describe('getCouple', () => {
     });
 
     it('should return null when onboarding metadata is missing', async () => {
-      (auth as any).mockResolvedValue({
+      auth.mockResolvedValue({
         userId: 'user-123',
         sessionClaims: {
           metadata: {},
@@ -92,7 +92,7 @@ describe('getCouple', () => {
     });
 
     it('should return null when sessionClaims is missing', async () => {
-      (auth as any).mockResolvedValue({
+      auth.mockResolvedValue({
         userId: 'user-123',
         sessionClaims: null,
       });
@@ -104,7 +104,7 @@ describe('getCouple', () => {
     });
 
     it('should proceed when user is authenticated and onboarding is complete', async () => {
-      (auth as any).mockResolvedValue({
+      auth.mockResolvedValue({
         userId: 'user-123',
         sessionClaims: {
           metadata: {
@@ -126,12 +126,12 @@ describe('getCouple', () => {
         select: mockSelect,
       });
 
-      (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
+      DatabaseCoupleSchema.safeParse.mockReturnValue({
         success: true,
         data: mockDatabaseCouple,
       });
 
-      (transformCoupleData as any).mockReturnValue(mockTransformedCouple);
+      transformCoupleData.mockReturnValue(mockTransformedCouple);
 
       const result = await getCouple();
 
@@ -142,7 +142,7 @@ describe('getCouple', () => {
 
   describe('Database Operations', () => {
     beforeEach(() => {
-      (auth as any).mockResolvedValue({
+      auth.mockResolvedValue({
         userId: 'user-123',
         sessionClaims: {
           metadata: {
@@ -151,8 +151,8 @@ describe('getCouple', () => {
         },
       });
       // Clear mock returns for each test
-      (DatabaseCoupleSchema.safeParse as any).mockClear();
-      (transformCoupleData as any).mockClear();
+      DatabaseCoupleSchema.safeParse.mockClear();
+      transformCoupleData.mockClear();
     });
 
     it('should query couples table with correct parameters', async () => {
@@ -180,12 +180,12 @@ describe('getCouple', () => {
         eq: mockEq,
       });
 
-      (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
+      DatabaseCoupleSchema.safeParse.mockReturnValue({
         success: true,
         data: mockDatabaseCouple,
       });
 
-      (transformCoupleData as any).mockReturnValue(mockTransformedCouple);
+      transformCoupleData.mockReturnValue(mockTransformedCouple);
 
       await getCouple();
 
@@ -237,7 +237,7 @@ describe('getCouple', () => {
 
   describe('Data Validation and Transformation', () => {
     beforeEach(() => {
-      (auth as any).mockResolvedValue({
+      auth.mockResolvedValue({
         userId: 'user-123',
         sessionClaims: {
           metadata: {
@@ -261,12 +261,12 @@ describe('getCouple', () => {
     });
 
     it('should validate database data before transformation', async () => {
-      (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
+      DatabaseCoupleSchema.safeParse.mockReturnValue({
         success: true,
         data: mockDatabaseCouple,
       });
 
-      (transformCoupleData as any).mockReturnValue(mockTransformedCouple);
+      transformCoupleData.mockReturnValue(mockTransformedCouple);
 
       await getCouple();
 
@@ -276,7 +276,7 @@ describe('getCouple', () => {
     });
 
     it('should throw when database validation fails', async () => {
-      (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
+      DatabaseCoupleSchema.safeParse.mockReturnValue({
         success: false,
         error: {
           issues: [{ message: 'Invalid data format' }],
@@ -290,12 +290,12 @@ describe('getCouple', () => {
     });
 
     it('should transform validated data to client format', async () => {
-      (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
+      DatabaseCoupleSchema.safeParse.mockReturnValue({
         success: true,
         data: mockDatabaseCouple,
       });
 
-      (transformCoupleData as any).mockReturnValue(mockTransformedCouple);
+      transformCoupleData.mockReturnValue(mockTransformedCouple);
 
       const result = await getCouple();
 
@@ -309,7 +309,7 @@ describe('getCouple', () => {
         relationship_start_date: null,
       };
 
-      (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
+      DatabaseCoupleSchema.safeParse.mockReturnValue({
         success: false,
         error: {
           issues: [{ message: 'relationship_start_date is required' }],
@@ -338,7 +338,7 @@ describe('getCouple', () => {
 
   describe('Error Handling', () => {
     beforeEach(() => {
-      (auth as any).mockResolvedValue({
+      auth.mockResolvedValue({
         userId: 'user-123',
         sessionClaims: {
           metadata: {
@@ -349,7 +349,7 @@ describe('getCouple', () => {
     });
 
     it('should handle auth service errors', async () => {
-      (auth as any).mockRejectedValue(new Error('Auth service error'));
+      auth.mockRejectedValue(new Error('Auth service error'));
 
       // The auth() call will throw since it's outside the try-catch block
       await expect(getCouple()).rejects.toThrow('Auth service error');
@@ -357,7 +357,7 @@ describe('getCouple', () => {
     });
 
     it('should handle supabase client creation errors', async () => {
-      (createServerSupabaseClient as any).mockRejectedValue(
+      createServerSupabaseClient.mockRejectedValue(
         new Error('Failed to create client')
       );
 
@@ -390,12 +390,12 @@ describe('getCouple', () => {
         select: mockSelect,
       });
 
-      (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
+      DatabaseCoupleSchema.safeParse.mockReturnValue({
         success: true,
         data: mockDatabaseCouple,
       });
 
-      (transformCoupleData as any).mockImplementation(() => {
+      transformCoupleData.mockImplementation(() => {
         throw new Error('Transformation failed');
       });
 
@@ -407,7 +407,7 @@ describe('getCouple', () => {
 
   describe('Integration Scenarios', () => {
     it('should handle complete happy path', async () => {
-      (auth as any).mockResolvedValue({
+      auth.mockResolvedValue({
         userId: 'user-123',
         sessionClaims: {
           metadata: {
@@ -429,12 +429,12 @@ describe('getCouple', () => {
         select: mockSelect,
       });
 
-      (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
+      DatabaseCoupleSchema.safeParse.mockReturnValue({
         success: true,
         data: mockDatabaseCouple,
       });
 
-      (transformCoupleData as any).mockReturnValue(mockTransformedCouple);
+      transformCoupleData.mockReturnValue(mockTransformedCouple);
 
       const result = await getCouple();
 
@@ -452,7 +452,7 @@ describe('getCouple', () => {
     it('should handle edge case with different user ID formats', async () => {
       const specialUserId = 'user_2abc123def456';
 
-      (auth as any).mockResolvedValue({
+      auth.mockResolvedValue({
         userId: specialUserId,
         sessionClaims: {
           metadata: {
@@ -476,12 +476,12 @@ describe('getCouple', () => {
         select: mockSelect,
       });
 
-      (DatabaseCoupleSchema.safeParse as any).mockReturnValue({
+      DatabaseCoupleSchema.safeParse.mockReturnValue({
         success: true,
         data: mockDatabaseCouple,
       });
 
-      (transformCoupleData as any).mockReturnValue(mockTransformedCouple);
+      transformCoupleData.mockReturnValue(mockTransformedCouple);
 
       await getCouple();
 

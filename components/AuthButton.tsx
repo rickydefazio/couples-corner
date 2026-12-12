@@ -1,15 +1,9 @@
-import {
-  SignedIn,
-  SignedOut,
-  SignInButton,
-  SignUpButton,
-  UserButton,
-} from '@clerk/nextjs';
+import { Show, SignInButton, SignUpButton, UserButton } from '@clerk/nextjs';
 
 export default function AuthButton({ onClick }: { onClick?: () => void }) {
   return (
     <div className="flex flex-col items-center gap-2 lg:flex-row">
-      <SignedOut>
+      <Show when="signed-out">
         <SignInButton forceRedirectUrl={'/dashboard'}>
           <button
             onClick={onClick}
@@ -26,8 +20,8 @@ export default function AuthButton({ onClick }: { onClick?: () => void }) {
             Sign Up
           </button>
         </SignUpButton>
-      </SignedOut>
-      <SignedIn>
+      </Show>
+      <Show when="signed-in">
         <UserButton
           fallback={
             <div className="h-7 w-7 animate-pulse rounded-full bg-slate-200" />
@@ -42,7 +36,7 @@ export default function AuthButton({ onClick }: { onClick?: () => void }) {
             },
           }}
         />
-      </SignedIn>
+      </Show>
     </div>
   );
 }

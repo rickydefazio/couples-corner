@@ -217,7 +217,7 @@ describe('useTimeTracking', () => {
       value: 'visible',
     });
 
-    const { result } = renderHook(() => useTimeTracking(startDateStr));
+    renderHook(() => useTimeTracking(startDateStr));
 
     // Clear the spy call counts from initial setup
     setTimeoutSpy.mockClear();

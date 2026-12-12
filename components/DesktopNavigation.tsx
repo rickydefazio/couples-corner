@@ -1,6 +1,6 @@
 import AuthButton from '@/components/AuthButton';
 import NavLink from '@/components/NavLink';
-import { SignedIn, SignedOut } from '@clerk/nextjs';
+import { Show } from '@clerk/nextjs';
 import { LockIcon } from 'lucide-react';
 import { Fragment } from 'react';
 
@@ -18,7 +18,7 @@ export default function DesktopNavigation({ items }: DesktopNavigationProps) {
       if (item.protected) {
         return (
           <Fragment key={`${item.name}-protected`}>
-            <SignedOut>
+            <Show when="signed-out">
               <NavLink
                 key={item.name}
                 href={item.href}
@@ -28,12 +28,12 @@ export default function DesktopNavigation({ items }: DesktopNavigationProps) {
                 {item.name}
                 <LockIcon className="ml-1 h-3 w-3" />
               </NavLink>
-            </SignedOut>
-            <SignedIn>
+            </Show>
+            <Show when="signed-in">
               <NavLink key={item.name} href={item.href}>
                 {item.name}
               </NavLink>
-            </SignedIn>
+            </Show>
           </Fragment>
         );
       }
