@@ -1,9 +1,11 @@
 import RelationshipSummary from '@/components/dashboard/RelationshipSummary';
+import YourMemories from '@/components/dashboard/YourMemories';
 import PageContainer from '@/components/layout/PageContainer';
 import TagList from '@/components/moment/TagList';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import type { MomentType } from '@/lib/data/types';
+import type { Memory } from '@/lib/supabase/memories';
 import { generateTags } from '@/utils/generateTags';
 import { ArrowRight, Heart, Sparkles } from 'lucide-react';
 import Image from 'next/image';
@@ -11,8 +13,10 @@ import Link from 'next/link';
 
 export default function Dashboard({
   featuredMoment,
+  memories,
 }: {
   featuredMoment: MomentType | null;
+  memories: Memory[] | null;
 }) {
   return (
     <PageContainer className="relative max-w-6xl space-y-6 py-8 sm:space-y-8 sm:py-12">
@@ -64,6 +68,8 @@ export default function Dashboard({
           <BrowseLink />
         </div>
       )}
+
+      <YourMemories memories={memories} />
 
       <figure className="mx-auto max-w-2xl px-3 text-center">
         <Heart

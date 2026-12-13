@@ -5,9 +5,11 @@ import { redirect } from 'next/navigation';
 import { cache } from 'react';
 
 export const requireOnboardedUser = cache(async () => {
-  const { sessionClaims } = await auth.protect();
+  const { userId, sessionClaims } = await auth.protect();
 
   if (!sessionClaims?.metadata?.onboardingComplete) {
     redirect('/onboarding');
   }
+
+  return userId;
 });

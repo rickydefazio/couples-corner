@@ -8,6 +8,7 @@ import BrowsePage from '@/app/(authenticated)/browse/page';
 import DashboardPage from '@/app/(authenticated)/dashboard/page';
 import FeaturedPage from '@/app/(authenticated)/featured/page';
 import AuthenticatedLayout from '@/app/(authenticated)/layout';
+import { getMemories } from '@/lib/supabase/memories';
 import OnboardingPage from '@/app/onboarding/page';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
@@ -23,6 +24,7 @@ const { protect, getCouple, getOrCreateOnboardingProfileId } = vi.hoisted(
 vi.mock('server-only', () => ({}));
 vi.mock('@clerk/nextjs/server', () => ({ auth: { protect } }));
 vi.mock('@/app/_actions/getCouple', () => ({ getCouple }));
+vi.mock('@/lib/supabase/memories', () => ({ getMemories: vi.fn() }));
 vi.mock('@/lib/supabase/onboarding', () => ({
   getOrCreateOnboardingProfileId,
 }));
@@ -52,6 +54,7 @@ describe('Page access without proxy redirects', () => {
     protect.mockRejectedValueOnce(new Error('Sign in required'));
 
     await expect(render()).rejects.toThrow('Sign in required');
+    expect(getMemories).not.toHaveBeenCalled();
     expect(getCouple).not.toHaveBeenCalled();
   });
 
@@ -81,10 +84,13 @@ describe('Page access without proxy redirects', () => {
 
   it('sends onboarded users to their dashboard', async () => {
     protect.mockResolvedValue({
+      userId: 'user_a',
       sessionClaims: { metadata: { onboardingComplete: true } },
     });
 
     await expect(OnboardingPage()).rejects.toThrow('Redirect to /dashboard');
-    await expect(DashboardPage()).resolves.toBeDefined();
+    vi.mocked(getMemories).mockResolvedValueOnce([]);
+    expect((await DashboardPage()).props.memories).toEqual([]);
+    expect(getMemories).toHaveBeenCalledWith('user_a');
   });
 });
