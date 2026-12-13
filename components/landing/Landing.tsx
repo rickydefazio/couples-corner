@@ -76,8 +76,7 @@ export default function Landing({
             className="mx-auto max-w-xl text-center text-slate-600 sm:text-lg"
           >
             <p>
-              These reviews come from friends of Ricky DeFazio, the creator of
-              Couples Corner.
+              These reviews come from friends of the creator of Couples Corner.
             </p>
             <p className="mt-3 flex items-center justify-center gap-2">
               <StarIcon
