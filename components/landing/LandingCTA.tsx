@@ -14,7 +14,7 @@ export default function LandingCTA() {
       className="relative overflow-hidden px-2 py-8 sm:py-12 md:py-16"
     >
       <div className="relative mx-auto max-w-5xl">
-        <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-8 shadow-xl sm:p-12 md:p-16">
+        <div className="rounded-3xl bg-linear-to-br from-slate-900 via-slate-800 to-slate-900 p-8 shadow-xl sm:p-12 md:p-16">
           <div className="text-center">
             <motion.h2
               initial={{ opacity: 0, y: 10 }}
@@ -24,7 +24,7 @@ export default function LandingCTA() {
               className="mb-6 text-3xl font-bold sm:text-4xl md:text-5xl"
             >
               <span className="text-white">Ready to </span>
-              <span className="from-primary to-primary-light bg-gradient-to-r bg-clip-text text-transparent">
+              <span className="from-primary to-primary-light bg-linear-to-r bg-clip-text text-transparent">
                 Escape the Routine
               </span>
               <span className="text-white">?</span>

@@ -37,7 +37,7 @@ export default function CompletionButton({
     >
       <motion.button
         ref={buttonRef}
-        className="group relative my-2 flex w-fit cursor-pointer items-center justify-center overflow-hidden rounded-full bg-gradient-to-r from-rose-400 via-pink-500 to-rose-500 px-8 py-4 font-bold text-white shadow-lg hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-75"
+        className="group relative my-2 flex w-fit cursor-pointer items-center justify-center overflow-hidden rounded-full bg-linear-to-r from-rose-400 via-pink-500 to-rose-500 px-8 py-4 font-bold text-white shadow-lg hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-75"
         variants={{
           hidden: { opacity: 0 },
           visible: {

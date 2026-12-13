@@ -69,7 +69,7 @@ export default function FeatureGrid() {
           transition={{ duration: 0.5, delay: index * 0.1 }}
         >
           <div className="h-full rounded-xl">
-            <div className="hover:border-primary/50 h-full rounded-xl border border-slate-800/50 bg-gradient-to-b from-slate-800 to-slate-900 p-6 backdrop-blur-sm transition-colors">
+            <div className="hover:border-primary/50 h-full rounded-xl border border-slate-800/50 bg-linear-to-b from-slate-800 to-slate-900 p-6 backdrop-blur-sm transition-colors">
               <div className="mb-4 flex items-center justify-between">
                 <div className="inline-block rounded-lg bg-gray-800/30 p-3">
                   {feature.icon}
