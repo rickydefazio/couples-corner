@@ -1,6 +1,7 @@
 import Dashboard from '@/components/dashboard/Dashboard';
 import { requireOnboardedUser } from '@/lib/auth';
 import { coreCollection } from '@/lib/data/coreCollection';
+import { getMemories } from '@/lib/supabase/memories';
 import { getCurrentFeaturedMoment } from '@/utils/getCurrentFeaturedMoment';
 import { Metadata } from 'next/types';
 
@@ -11,9 +12,13 @@ export const metadata: Metadata = {
 };
 
 export default async function DashboardPage() {
-  await requireOnboardedUser();
+  const userId = await requireOnboardedUser();
+  const memories = await getMemories(userId);
 
   return (
-    <Dashboard featuredMoment={getCurrentFeaturedMoment(coreCollection)} />
+    <Dashboard
+      memories={memories}
+      featuredMoment={getCurrentFeaturedMoment(coreCollection)}
+    />
   );
 }
