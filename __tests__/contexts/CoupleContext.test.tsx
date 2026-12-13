@@ -68,7 +68,7 @@ describe('CoupleContext', () => {
     it('should calculate days until anniversary', () => {
       render(
         <CoupleProvider couple={validCoupleData}>
-          <div>Test</div>
+          <TestConsumer expectedDays={mockDaysUntilAnniversary} />
         </CoupleProvider>
       );
 
@@ -350,7 +350,7 @@ describe('CoupleContext', () => {
       expect(() => {
         render(
           <CoupleProvider couple={validCoupleData}>
-            <div>Test</div>
+            <TestConsumer expectedDays={mockDaysUntilAnniversary} />
           </CoupleProvider>
         );
       }).toThrow('Date calculation failed');

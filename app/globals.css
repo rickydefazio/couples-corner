@@ -47,7 +47,6 @@
   --font-primary: var(--font-pacifico);
   --font-secondary: var(--font-poppins);
   --font-glory: var(--font-glory);
-  --font-love: var(--font-love-light);
   --animate-float: var(--animate-float);
 }
 
@@ -94,7 +93,6 @@
   --font-primary: 'Pacifico', cursive;
   --font-secondary: 'Poppins', sans-serif;
   --font-glory: 'Give You Glory', cursive;
-  --font-love-light: 'Love Light', cursive;
 
   --animate-float: float 4s ease-in-out infinite;
 }

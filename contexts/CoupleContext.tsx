@@ -8,7 +8,7 @@ export type CoupleContextData = CoupleData & {
   daysUntilAnniversary: number;
 };
 
-const CoupleContext = createContext<CoupleContextData | undefined>(undefined);
+const CoupleContext = createContext<CoupleData | undefined>(undefined);
 
 export function CoupleProvider({
   children,
@@ -19,28 +19,25 @@ export function CoupleProvider({
 }) {
   const safeCouple = ClientCoupleDataSchema.parse(couple);
 
-  const daysUntilAnniversary = getDaysUntilAnniversary(
-    couple.relationshipStartDate
-  );
-
-  const contextData = {
-    ...safeCouple,
-    daysUntilAnniversary,
-  };
-
   return (
-    <CoupleContext.Provider value={contextData}>
+    <CoupleContext.Provider value={safeCouple}>
       {children}
     </CoupleContext.Provider>
   );
 }
 
-export const useCoupleContext = () => {
+export const useCoupleContext = (): CoupleContextData => {
   const context = useContext(CoupleContext);
 
   if (!context) {
     throw new Error('useCoupleContext must be used within a CoupleProvider');
   }
 
-  return context;
+  // The dashboard clock re-renders at midnight even if the layout stays mounted.
+  return {
+    ...context,
+    daysUntilAnniversary: getDaysUntilAnniversary(
+      context.relationshipStartDate
+    ),
+  };
 };

@@ -1,14 +1,19 @@
 import Dashboard from '@/components/dashboard/Dashboard';
 import { requireOnboardedUser } from '@/lib/auth';
+import { coreCollection } from '@/lib/data/coreCollection';
+import { getCurrentFeaturedMoment } from '@/utils/getCurrentFeaturedMoment';
 import { Metadata } from 'next/types';
 
 export const metadata: Metadata = {
   title: 'Dashboard | Couples Corner',
-  description: '',
+  description:
+    'See your time together, celebrate milestones, and find your next moment.',
 };
 
 export default async function DashboardPage() {
   await requireOnboardedUser();
 
-  return <Dashboard />;
+  return (
+    <Dashboard featuredMoment={getCurrentFeaturedMoment(coreCollection)} />
+  );
 }

@@ -7,12 +7,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata } from 'next';
 
-import {
-  Give_You_Glory,
-  Love_Light,
-  Pacifico,
-  Poppins,
-} from 'next/font/google';
+import { Give_You_Glory, Pacifico, Poppins } from 'next/font/google';
 import './globals.css';
 
 const pacifico = Pacifico({
@@ -33,13 +28,6 @@ const giveYouGlory = Give_You_Glory({
   subsets: ['latin'],
   weight: '400',
   variable: '--font-give-you-glory',
-  display: 'swap',
-});
-
-const loveLight = Love_Light({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-love-light',
   display: 'swap',
 });
 
@@ -71,7 +59,7 @@ export default async function RootLayout({
     <ClerkProvider>
       <html
         lang="en"
-        className={`${poppins.variable} ${pacifico.variable} ${giveYouGlory.variable} ${loveLight.variable}`}
+        className={`${poppins.variable} ${pacifico.variable} ${giveYouGlory.variable}`}
       >
         <body
           className="font-secondary flex min-h-screen flex-col overflow-x-hidden text-slate-900 antialiased"

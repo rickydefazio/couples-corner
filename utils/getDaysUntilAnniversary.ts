@@ -16,16 +16,18 @@ export const getDaysUntilAnniversary = (startDate: string) => {
     )
   );
 
-  // Determine the next anniversary
-  const nextAnniversary = isBefore(anniversaryThisYear, today)
-    ? startOfDay(
-        new Date(
-          currentYear + 1,
-          relationshipStart.getMonth(),
-          relationshipStart.getDate()
+  // The relationship start itself isn't an anniversary.
+  const nextAnniversary =
+    currentYear === relationshipStart.getFullYear() ||
+    isBefore(anniversaryThisYear, today)
+      ? startOfDay(
+          new Date(
+            currentYear + 1,
+            relationshipStart.getMonth(),
+            relationshipStart.getDate()
+          )
         )
-      )
-    : anniversaryThisYear;
+      : anniversaryThisYear;
 
   return differenceInDays(nextAnniversary, today);
 };

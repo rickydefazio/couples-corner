@@ -1,6 +1,7 @@
 'use client';
 
 import { DynamicIcon } from '@/components/DynamicIcon';
+import { cn } from '@/lib/utils';
 import { getTagColors } from '@/utils';
 import { motion, Variants } from 'motion/react';
 
@@ -11,9 +12,10 @@ interface Tag {
 
 interface TagListProps {
   tags: Tag[];
+  className?: string;
 }
 
-export default function TagList({ tags }: TagListProps) {
+export default function TagList({ tags, className }: TagListProps) {
   const tagVariants: Variants = {
     initial: { scale: 1 },
     hover: {
@@ -26,7 +28,7 @@ export default function TagList({ tags }: TagListProps) {
   };
 
   return (
-    <div className="mb-8 flex flex-wrap justify-center gap-3">
+    <div className={cn('mb-8 flex flex-wrap justify-center gap-3', className)}>
       {tags.map((tag, index) => (
         <motion.div
           variants={tagVariants}
