@@ -26,6 +26,7 @@ beforeAll(async () => {
     $$;
     grant usage on schema auth to authenticated, anon;
     alter default privileges in schema public grant all on tables to anon, authenticated;
+    alter default privileges in schema public grant execute on functions to anon, authenticated;
   `);
   for (const file of readdirSync(migrations)
     .filter((name) => name.endsWith('.sql'))
@@ -38,9 +39,9 @@ beforeEach(async () => {
   await db.exec(`
     reset role;
     truncate public.moment_history, public.couples;
-    insert into public.couples (id, clerk_id, couple_name, relationship_start_date)
-    values ('${alice}', 'user_a', 'A & A', '2020-01-01'),
-           ('${bob}', 'user_b', 'B & B', '2021-01-01');
+    insert into public.couples (id, clerk_id, couple_name, relationship_start_date, total_moments_completed)
+    values ('${alice}', 'user_a', 'A & A', '2020-01-01', 1),
+           ('${bob}', 'user_b', 'B & B', '2021-01-01', 1);
     insert into public.moment_history (couple_id, moment_id)
     values ('${alice}', 'shared'), ('${bob}', 'shared');
   `);
@@ -156,5 +157,134 @@ describe('Supabase app roles', () => {
         [bob]
       )
     ).rejects.toMatchObject({ code: '42501' });
+  });
+});
+
+describe('capture_moment', () => {
+  const capture = (id: string | null) =>
+    db.query('select public.capture_moment($1) as saved', [id]);
+
+  async function counts() {
+    const result = await db.query(`
+      select c.total_moments_completed::int as total,
+             jsonb_object_agg(h.moment_id, h.times_completed) as history
+      from public.couples c join public.moment_history h on h.couple_id = c.id
+      group by c.id
+    `);
+    return result.rows;
+  }
+
+  it('records first and repeat captures against the signed-in profile only', async () => {
+    await signIn('user_a');
+    expect((await capture('new')).rows).toEqual([{ saved: true }]);
+    await capture('new');
+    await capture('shared');
+    expect(await counts()).toEqual([
+      { total: 4, history: { shared: 2, new: 2 } },
+    ]);
+    await signIn('user_b');
+    expect(await counts()).toEqual([{ total: 1, history: { shared: 1 } }]);
+  });
+
+  it('accepts a first capture with no existing history', async () => {
+    await signIn('user_new');
+    await db.exec(`insert into couples (clerk_id, couple_name, relationship_start_date)
+      values ('user_new', 'C & C', '2022-01-01')`);
+    await capture('mnop1234-qrst-5678-uvwx-90yzabcdef01');
+    expect(await counts()).toEqual([
+      { total: 1, history: { 'mnop1234-qrst-5678-uvwx-90yzabcdef01': 1 } },
+    ]);
+  });
+
+  it('counts every queued request across activities', async () => {
+    // PGlite serializes queries on one connection. Test real lock contention separately.
+    await signIn('user_a');
+    await Promise.all(
+      Array.from({ length: 20 }, (_, i) => capture(i % 2 ? 'new' : 'shared'))
+    );
+    expect(await counts()).toEqual([
+      { total: 21, history: { shared: 11, new: 10 } },
+    ]);
+  });
+
+  it('denies anonymous, missing-subject and unknown-profile calls', async () => {
+    await db.exec(`set role anon; set request.jwt.claims = '{"sub":"user_a"}'`);
+    await expect(capture('shared')).rejects.toMatchObject({ code: '42501' });
+    await signIn();
+    await expect(capture('shared')).rejects.toMatchObject({ code: '42501' });
+    await signIn('user_missing');
+    await expect(capture('shared')).rejects.toMatchObject({ code: 'P0002' });
+    await signIn('user_a');
+    expect(await counts()).toEqual([{ total: 1, history: { shared: 1 } }]);
+  });
+
+  it('applies the caller’s history policy inside the function', async () => {
+    await db.exec(`create policy block_capture on moment_history as restrictive
+      for insert to authenticated with check (false)`);
+    try {
+      await signIn('user_a');
+      await expect(capture('new')).rejects.toMatchObject({ code: '42501' });
+      expect(await counts()).toEqual([{ total: 1, history: { shared: 1 } }]);
+    } finally {
+      await db.exec('reset role; drop policy block_capture on moment_history');
+    }
+  });
+
+  it('rejects invalid activity IDs without incrementing either count', async () => {
+    await signIn('user_a');
+    for (const id of [null, '', '   ', 'a'.repeat(129)]) {
+      await expect(capture(id)).rejects.toMatchObject({ code: '22023' });
+    }
+    expect(await counts()).toEqual([{ total: 1, history: { shared: 1 } }]);
+  });
+
+  it('refuses to run when history RLS is disabled', async () => {
+    await db.exec('alter table moment_history disable row level security');
+    try {
+      await signIn('user_a');
+      await expect(capture('shared')).rejects.toMatchObject({ code: '42501' });
+    } finally {
+      await db.exec(
+        'reset role; alter table moment_history enable row level security'
+      );
+    }
+  });
+
+  it('rejects invalid history even if the sum matches the dashboard', async () => {
+    await signIn('user_a');
+    await db.exec(
+      'update moment_history set times_completed = 0; update couples set total_moments_completed = 0'
+    );
+    await expect(capture('shared')).rejects.toMatchObject({ code: 'PCC01' });
+    expect(await counts()).toEqual([{ total: 0, history: { shared: 0 } }]);
+  });
+
+  it.each([0, 3])(
+    'preserves discrepancies when the stored total is %i',
+    async (total) => {
+      await signIn('user_a');
+      await db.query('update couples set total_moments_completed = $1', [
+        total,
+      ]);
+      await expect(capture('shared')).rejects.toMatchObject({ code: 'PCC01' });
+      expect(await counts()).toEqual([{ total, history: { shared: 1 } }]);
+    }
+  );
+
+  it('rolls back both inserts and increments if the profile update fails', async () => {
+    await db.exec(
+      'alter table couples add constraint reject_total check (total_moments_completed < 2)'
+    );
+    try {
+      await signIn('user_a');
+      for (const id of ['new', 'shared']) {
+        await expect(capture(id)).rejects.toMatchObject({ code: '23514' });
+        expect(await counts()).toEqual([{ total: 1, history: { shared: 1 } }]);
+      }
+    } finally {
+      await db.exec(
+        'reset role; alter table couples drop constraint reject_total'
+      );
+    }
   });
 });

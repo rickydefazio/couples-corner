@@ -28,7 +28,7 @@ The authenticated layout calls [getCouple](app/_actions/getCouple.ts) on the ser
 
 The [server](lib/supabase/server.ts) and [browser](lib/supabase/useSupabaseClient.ts) clients both use a Supabase publishable key and a Clerk session token. The [row-level security policies](lib/supabase/migrations/20261212000100_couples_and_history.sql) match the token’s `sub` claim to the profile’s `clerk_id` and check profile ownership for each history row.
 
-When a couple [captures a moment](components/moment/CompletionSection.tsx), the browser updates the count for that activity in `moment_history`, then updates the dashboard total in a separate write. Repeating a favorite activity increases both counts without creating a duplicate history row.
+When a couple [captures a moment](components/moment/CompletionSection.tsx), one [PostgreSQL function](lib/supabase/migrations/20261212000300_capture_moment.sql) updates the activity count and dashboard total in the same transaction. It locks the couple’s profile so simultaneous captures count separately. Repeating a favorite activity increments the existing history row. If either write fails, both roll back.
 
 ### One monthly pick, local anniversaries
 

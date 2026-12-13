@@ -1,89 +1,69 @@
 'use client';
 
 import CompletionButton from '@/components/moment/CompletionButton';
-import { useCoupleContext } from '@/contexts/CoupleContext';
 import { useConfettiFireworks } from '@/hooks/useConfettiFireworks';
 import { useSupabaseClient } from '@/lib/supabase/useSupabaseClient';
 import { useRouter } from 'next/navigation';
-import { useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+const errors = {
+  rejected: 'We couldn’t save this moment. Please try again.',
+  review:
+    'Your capture counts need review. Please contact support before trying again.',
+  unconfirmed:
+    'We couldn’t confirm the save. Check your dashboard total before trying again.',
+};
+
+type Status = 'idle' | 'saving' | 'saved' | keyof typeof errors;
 
 export default function CompletionSection({ momentId }: { momentId: string }) {
   const router = useRouter();
-  const [isCompleting, setIsCompleting] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
   const buttonRef = useRef<HTMLButtonElement>(null);
   const triggerConfetti = useConfettiFireworks(buttonRef);
   const supabase = useSupabaseClient();
-  const couple = useCoupleContext();
+  const busy = status === 'saving' || status === 'saved';
+
+  const showDashboard = useCallback(() => {
+    router.push('/dashboard');
+    router.refresh();
+  }, [router]);
+
+  useEffect(() => {
+    if (status !== 'saved') return;
+    const timer = setTimeout(showDashboard, 1500);
+    return () => clearTimeout(timer);
+  }, [showDashboard, status]);
 
   const handleButtonClick = async () => {
-    if (isCompleting) return; // Prevent double submissions
-
-    setIsCompleting(true);
-    triggerConfetti();
+    if (busy) return;
+    setStatus('saving');
 
     try {
-      // Get existing moment history entry
-      const { data: existingEntry } = await supabase
-        .from('moment_history')
-        .select('times_completed')
-        .eq('couple_id', couple.id)
-        .eq('moment_id', momentId)
-        .single();
+      const {
+        data,
+        error,
+        status: httpStatus,
+      } = await supabase.rpc('capture_moment', { p_moment_id: momentId });
 
-      const newTimesCompleted = existingEntry
-        ? existingEntry.times_completed + 1
-        : 1;
-
-      // Upsert the moment history entry
-      const { error: momentHistoryError } = await supabase
-        .from('moment_history')
-        .upsert(
-          {
-            couple_id: couple.id,
-            moment_id: momentId,
-            times_completed: newTimesCompleted,
-          },
-          {
-            onConflict: 'couple_id, moment_id',
-          }
-        )
-        .select()
-        .single();
-
-      if (momentHistoryError) {
-        console.error('Error saving moment history:', momentHistoryError);
-        setIsCompleting(false);
+      if (error?.code === 'PCC01') {
+        setStatus('review');
         return;
       }
-
-      // Update the couple's total moments completed
-      const { error: coupleUpdateError } = await supabase
-        .from('couples')
-        .update({
-          total_moments_completed: couple.totalMomentsCompleted + 1,
-        })
-        .eq('id', couple.id)
-        .single();
-
-      if (coupleUpdateError) {
-        console.error(
-          'Error updating couple total moments completed:',
-          coupleUpdateError
+      if (error || data !== true) {
+        setStatus(
+          httpStatus >= 400 && httpStatus < 500 ? 'rejected' : 'unconfirmed'
         );
-        setIsCompleting(false);
         return;
       }
-
-      // Success! Navigate to dashboard after a brief delay to let confetti play
-      setTimeout(() => {
-        router.push('/dashboard');
-        // Refresh the shared layout's couple data after the Supabase update.
-        router.refresh();
-      }, 1500);
-    } catch (error) {
-      console.error('Error completing moment:', error);
-      setIsCompleting(false);
+    } catch {
+      // A lost response can follow a successful commit. Never retry automatically.
+      setStatus('unconfirmed');
+      return;
     }
+
+    setStatus('saved');
+    triggerConfetti();
   };
 
   return (
@@ -91,8 +71,22 @@ export default function CompletionSection({ momentId }: { momentId: string }) {
       <CompletionButton
         onComplete={handleButtonClick}
         buttonRef={buttonRef}
-        isCompleting={isCompleting}
+        status={busy ? status : 'idle'}
       />
+      {!busy && status !== 'idle' && (
+        <p role="alert" className="text-center text-sm text-red-700">
+          {errors[status]}
+          {status === 'unconfirmed' && (
+            <button
+              type="button"
+              className="ml-1 cursor-pointer underline"
+              onClick={showDashboard}
+            >
+              View dashboard
+            </button>
+          )}
+        </p>
+      )}
     </>
   );
 }

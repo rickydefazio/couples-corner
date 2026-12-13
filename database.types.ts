@@ -78,6 +78,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      capture_moment: {
+        Args: { p_moment_id: string }
+        Returns: boolean
+      }
       get_auth_user_id: {
         Args: Record<PropertyKey, never>
         Returns: string

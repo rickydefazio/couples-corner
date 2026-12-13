@@ -7,14 +7,15 @@ import { RefObject } from 'react';
 interface CompletionButtonProps {
   onComplete: () => void;
   buttonRef: RefObject<HTMLButtonElement | null>;
-  isCompleting?: boolean;
+  status: 'idle' | 'saving' | 'saved';
 }
 
 export default function CompletionButton({
   onComplete,
   buttonRef,
-  isCompleting = false,
+  status,
 }: CompletionButtonProps) {
+  const isCompleting = status !== 'idle';
   return (
     <motion.div
       className="flex flex-col items-center justify-center gap-4 pt-2"
@@ -67,8 +68,12 @@ export default function CompletionButton({
         disabled={isCompleting}
       >
         <div className="relative z-10 flex items-center">
-          <span className="relative">
-            {isCompleting ? 'Capturing...' : 'Capture Moment'}
+          <span className="relative" aria-live="polite">
+            {status === 'saved'
+              ? 'Moment saved!'
+              : isCompleting
+                ? 'Capturing...'
+                : 'Capture Moment'}
             <motion.span
               className="absolute -bottom-1 left-0 h-0.5 bg-white/60"
               initial={{ width: 0 }}
@@ -77,7 +82,7 @@ export default function CompletionButton({
             />
           </span>
 
-          {isCompleting ? (
+          {status === 'saving' ? (
             <Loader2 className="ml-3 h-5 w-5 animate-spin" />
           ) : (
             <CheckCircle className="ml-3 h-5 w-5" />
