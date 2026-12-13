@@ -1,121 +1,138 @@
 'use server';
 
+import { getOrCreateOnboardingProfileId } from '@/lib/supabase/onboarding';
+import { auth, clerkClient } from '@clerk/nextjs/server';
+import { TZDate } from '@date-fns/tz';
+import { format, subYears } from 'date-fns';
 import { z } from 'zod';
 
-import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { auth, clerkClient } from '@clerk/nextjs/server';
+const name = (error: string) =>
+  z
+    .string()
+    .min(1, error)
+    .transform(
+      (value) => value.charAt(0).toUpperCase() + value.slice(1).toLowerCase()
+    );
 
 const onboardingSchema = z.object({
-  firstName: z
-    .string()
-    .nonempty({ error: 'Please enter your first name.' })
-    .transform(
-      (val) => val.charAt(0).toUpperCase() + val.slice(1).toLowerCase()
-    ),
-
-  partnerFirstName: z
-    .string()
-    .nonempty({ error: "Please enter your partner's first name." })
-    .transform(
-      (val) => val.charAt(0).toUpperCase() + val.slice(1).toLowerCase()
-    ),
-
-  relationshipStartDate: z.string().nonempty({
-    error: 'A relationship start date is required.',
-  }),
+  firstName: name('Please enter your first name.'),
+  partnerFirstName: name("Please enter your partner's first name."),
+  relationshipStartDate: z.iso.date('Enter a valid relationship start date.'),
 });
 
 export type OnboardingFormState = {
   success: boolean;
   message: string;
   coupleId: string;
-  formData?: {
-    relationshipStartDate: string;
-    firstName: string;
-    partnerFirstName: string;
-  };
+  formData?: z.input<typeof onboardingSchema>;
+  resume?: boolean;
 };
 
-export async function completeOnboarding(
-  prevState: OnboardingFormState,
-  formData: FormData
-): Promise<OnboardingFormState> {
-  const client = await clerkClient();
-  const { userId } = await auth();
+function readText(data: FormData, key: string) {
+  const value = data.get(key);
+  return typeof value === 'string' ? value : '';
+}
 
-  if (!userId) {
-    console.warn('No Logged In User');
-    return {
-      success: false,
-      message: 'No Logged In User',
-      coupleId: '',
-    };
+function validateDate(date: string, zone: FormDataEntryValue | null) {
+  // Match the browser's local calendar, but take the time from the server.
+  const timeZone = zone ?? 'UTC';
+  const invalidZone = 'Check your device time zone and try again.';
+  if (typeof timeZone !== 'string' || !/^[A-Za-z]/.test(timeZone)) {
+    return invalidZone;
   }
 
   try {
-    // Parse and validate the form data
-    const validationData = {
-      relationshipStartDate: formData.get('relationshipStartDate') as string,
-      firstName: formData.get('firstName') as string,
-      partnerFirstName: formData.get('partnerFirstName') as string,
-    };
-
-    // Validate with the schema
-    const result = onboardingSchema.safeParse(validationData);
-
-    if (!result.success) {
-      return {
-        success: false,
-        message: result.error.issues[0].message,
-        coupleId: '',
-        formData: {
-          relationshipStartDate: validationData.relationshipStartDate,
-          firstName: validationData.firstName,
-          partnerFirstName: validationData.partnerFirstName,
-        },
-      };
+    const zoneName = new Intl.DateTimeFormat('en', {
+      timeZone,
+    }).resolvedOptions().timeZone;
+    const now = TZDate.tz(zoneName);
+    if (date > format(now, 'yyyy-MM-dd')) {
+      return 'Choose today or an earlier relationship start date.';
     }
-
-    const validatedData = result.data;
-
-    const supabase = await createServerSupabaseClient();
-
-    const { data: couple, error } = await supabase
-      .from('couples')
-      .insert({
-        clerk_id: userId,
-        relationship_start_date: validatedData.relationshipStartDate,
-        couple_name: `${validatedData.firstName} & ${validatedData.partnerFirstName}`,
-      })
-      .select()
-      .single();
-
-    if (error) {
-      console.error('Supabase error:', error);
-      return {
-        success: false,
-        message: 'Error creating couple',
-        coupleId: '',
-      };
+    if (date < format(subYears(now, 100), 'yyyy-MM-dd')) {
+      return 'Choose a relationship start date within the last 100 years.';
     }
+  } catch {
+    return invalidZone;
+  }
+}
 
-    await client.users.updateUserMetadata(userId, {
-      publicMetadata: {
-        onboardingComplete: true,
-      },
-    });
+export async function completeOnboarding(
+  _previous: OnboardingFormState,
+  formData: FormData
+): Promise<OnboardingFormState> {
+  const resume = formData.get('intent') === 'resume';
+  const fields = {
+    firstName: readText(formData, 'firstName').trim(),
+    partnerFirstName: readText(formData, 'partnerFirstName').trim(),
+    relationshipStartDate: readText(formData, 'relationshipStartDate'),
+  };
+  const failure = (message: string): OnboardingFormState => ({
+    success: false,
+    message,
+    coupleId: '',
+    ...(resume ? { resume: true } : { formData: fields }),
+  });
 
-    return {
-      success: true,
-      message: 'Onboarding completed successfully',
-      coupleId: couple.id,
-    };
-  } catch (e) {
-    console.error('error', e);
-    return {
-      success: false,
-      message: 'Error Updating User Metadata',
-      coupleId: '',
+  let session;
+  try {
+    session = await auth();
+  } catch {
+    return failure('We couldn’t check your session. Please try again.');
+  }
+  const { userId, sessionClaims } = session;
+  if (!userId) return failure('Please sign in again to finish setup.');
+
+  const completed = sessionClaims?.metadata?.onboardingComplete === true;
+  let details;
+  if (!resume && !completed) {
+    const result = onboardingSchema.safeParse(fields);
+    if (!result.success) return failure(result.error.issues[0].message);
+    const { firstName, partnerFirstName, relationshipStartDate } = result.data;
+    const dateError = validateDate(
+      relationshipStartDate,
+      formData.get('timeZone')
+    );
+    if (dateError) return failure(dateError);
+    details = {
+      couple_name: `${firstName} & ${partnerFirstName}`,
+      relationship_start_date: relationshipStartDate,
     };
   }
+
+  let coupleId;
+  try {
+    coupleId = await getOrCreateOnboardingProfileId(userId, details);
+  } catch {
+    return failure(
+      'We couldn’t confirm your profile. Try again or reload the page to check what was saved.'
+    );
+  }
+  if (!coupleId) {
+    return failure(
+      'We couldn’t find your profile. Reload this page to restart setup.'
+    );
+  }
+
+  if (!completed) {
+    try {
+      const client = await clerkClient();
+      await client.users.updateUserMetadata(userId, {
+        publicMetadata: { onboardingComplete: true },
+      });
+    } catch {
+      return {
+        success: false,
+        message: 'Your profile is saved. Try again to finish setup.',
+        coupleId: '',
+        resume: true,
+      };
+    }
+  }
+
+  return {
+    success: true,
+    message: 'Onboarding completed successfully',
+    coupleId,
+  };
 }

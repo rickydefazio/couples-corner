@@ -123,6 +123,39 @@ describe('Supabase app roles', () => {
     ).rejects.toMatchObject({ code: '42501' });
   });
 
+  it('keeps the first profile and all existing history on onboarding retries', async () => {
+    const insert = (subject: string, name: string) =>
+      db.query(
+        `insert into couples (clerk_id, couple_name, relationship_start_date)
+         values ($1, $2, '2024-02-29')
+         on conflict (clerk_id) do nothing`,
+        [subject, name]
+      );
+    const saved = async () =>
+      (
+        await db.query(`select to_jsonb(c) as profile, to_jsonb(h) as history
+        from couples c left join moment_history h on c.id = h.couple_id`)
+      ).rows;
+
+    await signIn('user_new');
+    await insert('user_new', 'First');
+    const first = await saved();
+    expect(first).toMatchObject([{ profile: { couple_name: 'First' } }]);
+    await insert('user_new', 'Second');
+    expect(await saved()).toEqual(first);
+
+    await signIn('user_a');
+    const existing = await saved();
+    expect(existing).toMatchObject([
+      { profile: { id: alice }, history: { moment_id: 'shared' } },
+    ]);
+    await insert('user_a', 'Replacement');
+    await expect(insert('user_b', 'Other')).rejects.toMatchObject({
+      code: '42501',
+    });
+    expect(await saved()).toEqual(existing);
+  });
+
   it('allows repeat captures but rejects duplicate history rows', async () => {
     await signIn('user_a');
     const insert =

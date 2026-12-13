@@ -10,7 +10,7 @@ import { useLocalDateBounds } from '@/hooks/useLocalDateBounds';
 import { useUser } from '@clerk/nextjs';
 import { motion } from 'motion/react';
 import { useRouter } from 'next/navigation';
-import { useActionState, useState } from 'react';
+import { useActionState, useTransition } from 'react';
 
 export const INITIAL_STATE: OnboardingFormState = {
   success: false,
@@ -18,31 +18,63 @@ export const INITIAL_STATE: OnboardingFormState = {
   coupleId: '',
 };
 
-export default function OnboardingForm() {
+type FormState = OnboardingFormState & { refreshOnly?: boolean };
+
+export default function OnboardingForm({
+  hasProfile = false,
+}: {
+  hasProfile?: boolean;
+}) {
   const { min: minStartDate, max: maxStartDate } = useLocalDateBounds(100);
 
   const router = useRouter();
   const { user } = useUser();
 
-  const [isNavigating, setIsNavigating] = useState(false);
+  const [isNavigating, startNavigation] = useTransition();
   const [state, formAction, isPending] = useActionState(
-    async (previous: OnboardingFormState, data: FormData) => {
-      const result = await completeOnboarding(previous, data);
-      if (result.success) {
-        setIsNavigating(true);
+    async (previous: FormState, data: FormData): Promise<FormState> => {
+      let result = previous;
+      if (!previous.refreshOnly) {
+        data.set('timeZone', Intl.DateTimeFormat().resolvedOptions().timeZone);
         try {
-          await user?.reload();
-          router.replace('/dashboard');
-        } catch (error) {
-          setIsNavigating(false);
-          console.error('Error reloading user:', error);
+          result = await completeOnboarding(previous, data);
+        } catch {
+          return {
+            ...INITIAL_STATE,
+            message:
+              'We lost the connection. Try again or reload to check what was saved.',
+            resume: previous.resume,
+            formData: {
+              firstName: String(data.get('firstName') ?? ''),
+              partnerFirstName: String(data.get('partnerFirstName') ?? ''),
+              relationshipStartDate: String(
+                data.get('relationshipStartDate') ?? ''
+              ),
+            },
+          };
         }
+        if (!result.success) return result;
       }
-      return result;
+
+      try {
+        if (!user) throw new Error('Session unavailable');
+        await user.reload();
+      } catch {
+        return {
+          ...INITIAL_STATE,
+          message:
+            'Setup is complete. Try again to refresh your session, or sign in again.',
+          refreshOnly: true,
+          resume: true,
+        };
+      }
+      startNavigation(() => router.replace('/dashboard'));
+      return { ...result, success: true, resume: true, refreshOnly: true };
     },
     INITIAL_STATE
   );
   const isLoading = isPending || isNavigating;
+  const resume = hasProfile || state.resume;
 
   return (
     <PageContainer className="px-4 py-6 sm:py-12 md:py-16 lg:py-20">
@@ -125,27 +157,37 @@ export default function OnboardingForm() {
 
           <div className="mb-10 text-center">
             <h2 className="font-primary text-primary mb-3 text-3xl leading-normal sm:text-4xl">
-              One Last Step!
+              {resume ? 'Finish setup' : 'One Last Step!'}
             </h2>
             <p className="mx-auto max-w-md text-sm text-slate-600 sm:text-base">
-              Help us personalize your experience by sharing a few details about
-              your relationship
+              {resume
+                ? 'Your profile is saved. Continue with your existing details.'
+                : 'Help us personalize your experience by sharing a few details about your relationship'}
             </p>
           </div>
 
           {state.message && !state.success && (
             <motion.div
+              role="alert"
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               className="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-center text-red-700"
             >
               <span className="mr-2 text-red-500">⚠️</span>
               {state.message}
+              <a href="/onboarding" className="mt-2 block underline">
+                Reload setup
+              </a>
             </motion.div>
           )}
 
           <form action={formAction} className="space-y-6">
-            <div className="space-y-10">
+            {resume && <input type="hidden" name="intent" value="resume" />}
+            <fieldset
+              className="space-y-10"
+              disabled={isLoading || resume}
+              hidden={resume}
+            >
               {/* Your First Name */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
@@ -248,23 +290,25 @@ export default function OnboardingForm() {
                   </div>
                 </div>
               </motion.div>
-            </div>
+            </fieldset>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="flex justify-center"
-            >
-              <motion.span
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                className="rounded-full bg-slate-50 px-3 py-1 text-xs text-slate-500"
+            {!resume && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+                className="flex justify-center"
               >
-                ⚠️ This information can&apos;t be changed later.
-              </motion.span>
-            </motion.div>
+                <motion.span
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.5 }}
+                  className="rounded-full bg-slate-50 px-3 py-1 text-xs text-slate-500"
+                >
+                  ⚠️ This information can&apos;t be changed later.
+                </motion.span>
+              </motion.div>
+            )}
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -293,6 +337,12 @@ export default function OnboardingForm() {
                       />
                       Creating your love story...
                     </>
+                  ) : resume ? (
+                    state.message && !state.success ? (
+                      'Try again'
+                    ) : (
+                      'Continue to dashboard'
+                    )
                   ) : (
                     <>
                       Let&apos;s Begin!

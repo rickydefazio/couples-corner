@@ -9,16 +9,23 @@ import DashboardPage from '@/app/(authenticated)/dashboard/page';
 import FeaturedPage from '@/app/(authenticated)/featured/page';
 import AuthenticatedLayout from '@/app/(authenticated)/layout';
 import OnboardingPage from '@/app/onboarding/page';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
-const { protect, getCouple } = vi.hoisted(() => ({
-  protect: vi.fn(),
-  getCouple: vi.fn(),
-}));
+const { protect, getCouple, getOrCreateOnboardingProfileId } = vi.hoisted(
+  () => ({
+    protect: vi.fn(),
+    getCouple: vi.fn(),
+    getOrCreateOnboardingProfileId: vi.fn(),
+  })
+);
 
 vi.mock('server-only', () => ({}));
 vi.mock('@clerk/nextjs/server', () => ({ auth: { protect } }));
 vi.mock('@/app/_actions/getCouple', () => ({ getCouple }));
+vi.mock('@/lib/supabase/onboarding', () => ({
+  getOrCreateOnboardingProfileId,
+}));
 vi.mock('next/navigation', () => ({
   redirect(path: string) {
     throw new Error(`Redirect to ${path}`);
@@ -49,10 +56,27 @@ describe('Page access without proxy redirects', () => {
   });
 
   it('sends users with missing onboarding metadata to the onboarding form', async () => {
-    protect.mockResolvedValue({ sessionClaims: {} });
+    protect.mockResolvedValue({ userId: 'user_a', sessionClaims: {} });
+    getOrCreateOnboardingProfileId.mockResolvedValueOnce(null);
 
     await expect(DashboardPage()).rejects.toThrow('Redirect to /onboarding');
-    await expect(OnboardingPage()).resolves.toBeDefined();
+    expect((await OnboardingPage()).props.hasProfile).toBe(false);
+  });
+
+  it('offers resume after a reload with a profile but no completed claim', async () => {
+    protect.mockResolvedValueOnce({ userId: 'user_b', sessionClaims: {} });
+    getOrCreateOnboardingProfileId.mockResolvedValueOnce('saved');
+    expect((await OnboardingPage()).props.hasProfile).toBe(true);
+    expect(getOrCreateOnboardingProfileId).toHaveBeenLastCalledWith('user_b');
+  });
+
+  it('offers a retry when the profile lookup fails', async () => {
+    protect.mockResolvedValueOnce({ userId: 'user_b', sessionClaims: {} });
+    getOrCreateOnboardingProfileId.mockRejectedValueOnce(new Error('internal'));
+    const page = renderToStaticMarkup(await OnboardingPage());
+    expect(page).toContain('Try again');
+    expect(page).not.toContain('internal');
+    expect(page).not.toContain('<form');
   });
 
   it('sends onboarded users to their dashboard', async () => {
