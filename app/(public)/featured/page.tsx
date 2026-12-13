@@ -1,9 +1,9 @@
 import Moment from '@/components/moment/Moment';
-import { requireOnboardedUser } from '@/lib/auth';
 import { coreCollection } from '@/lib/data/coreCollection';
 import { getCurrentFeaturedMoment } from '@/utils/getCurrentFeaturedMoment';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { connection } from 'next/server';
 
 export const metadata: Metadata = {
   title: 'Featured | Couples Corner',
@@ -14,7 +14,8 @@ export const metadata: Metadata = {
  * This page showcases a moment from the core collection every month.
  */
 export default async function FeaturedPage() {
-  await requireOnboardedUser();
+  // Select the current month at request time, even for guests.
+  await connection();
 
   const featuredMoment = getCurrentFeaturedMoment(coreCollection);
   if (!featuredMoment) return notFound();
