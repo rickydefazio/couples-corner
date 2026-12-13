@@ -1,9 +1,9 @@
 import {
   Calendar,
   Clock,
+  Images,
   MapPlus,
   Smartphone,
-  Trophy,
   Zap,
 } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -37,11 +37,11 @@ export default function FeatureGrid() {
           badge: 'Free',
         },
         {
-          icon: <Trophy className="h-10 w-10 text-purple-500" />,
-          title: 'Progress Tracking',
-          subtitle: 'Build momentum together',
+          icon: <Images className="h-10 w-10 text-purple-500" />,
+          title: 'Capture Your Moments',
+          subtitle: 'Look back on your favorite dates',
           description:
-            'Track completed Moments and celebrate your progress as you invest in your relationship together.',
+            'After a date, tap Capture Moment to add its illustration to Your Memories.',
           badge: null,
         },
         {
