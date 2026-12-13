@@ -24,6 +24,13 @@
 .DS_Store
 *.pem
 
+# Local project notes and editor rules
+/TODO.md
+/IMAGE_GEN.md
+/MOTION_CHEATSHEET.md
+/PUBLIC_RELEASE_PLAN.md
+/.cursor/rules/
+
 # debug
 npm-debug.log*
 yarn-debug.log*
@@ -32,6 +39,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!/.env.example
 
 # vercel
 .vercel

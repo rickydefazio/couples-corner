@@ -6,11 +6,15 @@ import Hero from '@/components/landing/Hero';
 import LandingCTA from '@/components/landing/LandingCTA';
 import Divider from '@/components/layout/Divider';
 import PageContainer from '@/components/layout/PageContainer';
-
 import TestimonialGrid from '@/components/TestimonialGrid';
+import { testimonials } from '@/lib/data/testimonials';
 import { type MomentType } from '@/lib/data/types';
 import { StarIcon } from 'lucide-react';
 import { motion } from 'motion/react';
+
+const averageRating =
+  testimonials.reduce((sum, review) => sum + review.rating, 0) /
+  testimonials.length;
 
 export default function Landing({
   featuredMoment,
@@ -61,7 +65,7 @@ export default function Landing({
             transition={{ duration: 0.8 }}
             className="mb-6 text-center text-3xl font-semibold text-slate-700 drop-shadow-md text-shadow-md sm:mb-8 sm:text-4xl md:text-5xl"
           >
-            Couples Are <span className="text-primary">Loving </span>It
+            What <span className="text-primary">Couples</span> Say
           </motion.h2>
 
           <motion.div
@@ -69,16 +73,20 @@ export default function Landing({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="flex items-center justify-center gap-1 sm:text-lg"
+            className="mx-auto max-w-xl text-center text-slate-600 sm:text-lg"
           >
-            <div className="flex">
-              <StarIcon fill="currentColor" className="text-primary h-4 w-4" />
-              <StarIcon fill="currentColor" className="text-primary h-4 w-4" />
-              <StarIcon fill="currentColor" className="text-primary h-4 w-4" />
-              <StarIcon fill="currentColor" className="text-primary h-4 w-4" />
-              <StarIcon fill="currentColor" className="text-primary h-4 w-4" />
-            </div>
-            <p className="text-slate-500">4.75/5 from early users</p>
+            <p>
+              These reviews come from friends of Ricky DeFazio, the creator of
+              Couples Corner.
+            </p>
+            <p className="mt-3 flex items-center justify-center gap-2">
+              <StarIcon
+                aria-hidden="true"
+                fill="currentColor"
+                className="text-primary h-5 w-5"
+              />
+              {averageRating.toFixed(2)}/5 from {testimonials.length} ratings
+            </p>
           </motion.div>
         </div>
 

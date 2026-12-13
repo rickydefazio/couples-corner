@@ -1,4 +1,5 @@
 import PageContainer from '@/components/layout/PageContainer';
+import Link from 'next/link';
 
 const TermsOfServicePage = () => {
   return (
@@ -26,12 +27,10 @@ const TermsOfServicePage = () => {
             2. Description of Service
           </h2>
           <p className="mb-4 leading-relaxed text-gray-700">
-            Couples Corner provides a platform for couples to explore and engage
-            in various interactive &apos;moments&apos; designed to foster
-            connection, communication, and intimacy. The Service includes
-            curated content, activity suggestions, and progress tracking
-            features. Some features may be free, while others may require a paid
-            subscription or purchase.
+            Couples Corner is free to use. You can browse date ideas, follow
+            step-by-step instructions, and track the moments you complete
+            together. Some activities, such as going out to dinner, may involve
+            expenses you pay directly to others.
           </p>
           <p className="mb-4 leading-relaxed text-gray-700">
             We are continuously improving our Service, and new features may be
@@ -54,11 +53,10 @@ const TermsOfServicePage = () => {
               current, and complete.
             </li>
             <li className="mb-2">
-              <strong>Couple Accounts:</strong> The Service is designed for use
-              by couples. Your account is intended to be used by both you and
-              your partner to facilitate the Service. Certain data (e.g., couple
-              name, relationship start date, completed moments) will be shared
-              between you and your partner to facilitate the Service.
+              <strong>Couple Profile:</strong> Your couple profile and progress
+              are tied to the account you use to sign in. Adding your
+              partner&apos;s first name does not create or link a separate
+              account for them.
             </li>
             <li className="mb-2">
               <strong>Account Security:</strong> You are responsible for
@@ -75,14 +73,14 @@ const TermsOfServicePage = () => {
             4. Data Privacy
           </h2>
           <p className="mb-4 leading-relaxed text-gray-700">
-            Your privacy is important to us. Please refer to our Privacy Policy,
-            which explains how we collect, use, and disclose information from
-            our users. By using the Service, you consent to our collection and
-            use of personal data as outlined therein. We store limited personal
-            information, such as your name, partner&apos;s name, relationship
-            start date, and records of completed moments. Payment information is
-            handled by a third-party processor (Stripe) and not directly stored
-            on our servers.
+            Our{' '}
+            <Link href="/privacy" className="text-primary underline">
+              Privacy Policy
+            </Link>{' '}
+            explains how we collect, use, and share information, including both
+            first names, your relationship start date, and your completed
+            moments. By using the Service, you consent to the collection and use
+            of your data as described in that policy.
           </p>
         </section>
 
@@ -169,8 +167,8 @@ const TermsOfServicePage = () => {
           </h2>
           <p className="mb-4 leading-relaxed text-gray-700">
             These Terms shall be governed and construed in accordance with the
-            laws of [Your State/Country], without regard to its conflict of law
-            provisions.
+            laws of the Commonwealth of Virginia, United States, without regard
+            to its conflict of law provisions.
           </p>
         </section>
 
@@ -187,21 +185,21 @@ const TermsOfServicePage = () => {
           </p>
         </section>
 
-        {/* <section>
+        <section>
           <h2 className="text-primary mb-4 text-2xl font-bold">
             11. Contact Us
           </h2>
           <p className="mb-4 leading-relaxed text-gray-700">
-            If you have any questions about these Terms, please contact us at:{' '}
+            For questions about these Terms, email{' '}
             <a
-              className="text-primary hover:underline"
-              href="mailto:example@test.com"
+              className="text-primary wrap-anywhere underline"
+              href="mailto:rickysdefazio@gmail.com"
             >
-              example@test.com
+              rickysdefazio@gmail.com
             </a>
             .
           </p>
-        </section> */}
+        </section>
       </article>
     </PageContainer>
   );

@@ -31,10 +31,10 @@ export default function FeatureGrid() {
         {
           icon: <MapPlus className="h-10 w-10 text-yellow-500" />,
           title: 'Core Collection',
-          subtitle: 'Unlock 30+ curated experiences',
+          subtitle: 'Explore 30 date ideas',
           description:
-            'Skip the planning with our carefully crafted collection of proven date ideas. One purchase, yours forever.',
-          badge: 'Free for a Limited Time',
+            'Filter by budget, duration, location, and time of day to find a date that fits your plans.',
+          badge: 'Free',
         },
         {
           icon: <Trophy className="h-10 w-10 text-purple-500" />,
@@ -49,7 +49,7 @@ export default function FeatureGrid() {
           title: 'Always With You',
           subtitle: 'Date inspiration in your pocket',
           description:
-            'Access your purchased collections anytime, anywhere. Perfect for those "we have 2 hours free" moments.',
+            'Open a Moment on your phone to follow the steps and talk through the conversation prompts together.',
           badge: null,
         },
         {
@@ -79,11 +79,7 @@ export default function FeatureGrid() {
                     className={`rounded-full px-3 py-1 text-xs font-medium ${
                       feature.badge === 'Coming Soon'
                         ? 'border border-orange-500/30 bg-orange-500/20 text-orange-400'
-                        : feature.badge === 'Free Forever'
-                          ? 'border border-green-500/30 bg-green-500/20 text-green-400'
-                          : feature.badge === 'Premium'
-                            ? 'border border-blue-500/30 bg-blue-500/20 text-blue-400'
-                            : 'border border-gray-500/30 bg-gray-500/20 text-gray-400'
+                        : 'border border-green-500/30 bg-green-500/20 text-green-400'
                     }`}
                   >
                     {feature.badge}

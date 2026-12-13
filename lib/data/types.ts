@@ -22,7 +22,6 @@ export interface MomentType {
 
 export interface Testimonial {
   quote: string;
-  isPremiumMember: boolean;
   rating: number; // Out of 5
   yearsTogether: number;
 }

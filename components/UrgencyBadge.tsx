@@ -8,11 +8,10 @@ export default function UrgencyBadge({
 }: {
   daysRemaining: number;
 }) {
-  const renderTimeRemaining = () => {
-    if (daysRemaining > 1) return `${daysRemaining} Days Left`;
-
-    return `< 24 Hours Left`;
-  };
+  const nextPick =
+    daysRemaining === 1
+      ? 'New pick tomorrow'
+      : `New pick in ${daysRemaining} days`;
 
   return (
     <motion.div
@@ -29,7 +28,7 @@ export default function UrgencyBadge({
           fill="currentColor"
         />
       </span>
-      <span className="text-sm sm:text-base">{renderTimeRemaining()}</span>
+      <span className="text-sm sm:text-base">{nextPick}</span>
     </motion.div>
   );
 }

@@ -13,14 +13,15 @@ const PrivacyPolicyPage = () => {
             1. Introduction
           </h2>
           <p className="mb-4 leading-relaxed text-gray-700">
-            Welcome to Couples Corner (&apos;we&apos;, &apos;our&apos;, or
-            &apos;us&apos;). We are committed to protecting your privacy and
-            handling your data in an open and transparent manner. This Privacy
-            Policy explains how we collect, use, disclose, and safeguard your
-            information when you visit our website
-            https://www.couples-corner.com (the &apos;Service&apos;). Please
-            read this Privacy Policy carefully. If you do not agree with the
-            terms of this Privacy Policy, please do not access the Service.
+            This policy explains how Couples Corner handles your information
+            when you visit{' '}
+            <a
+              className="text-primary underline"
+              href="https://couples-corner.com"
+            >
+              couples-corner.com
+            </a>{' '}
+            (the &apos;Service&apos;), create an account, or capture a moment.
           </p>
         </section>
 
@@ -28,58 +29,33 @@ const PrivacyPolicyPage = () => {
           <h2 className="text-primary mb-4 text-2xl font-bold">
             2. Information We Collect
           </h2>
-          <p className="mb-4 leading-relaxed text-gray-700">
-            We collect various types of information to provide and improve our
-            Service to you:
-          </p>
-          <h3 className="text-primary mb-2 text-xl font-semibold">
-            Personal Data
-          </h3>
-          <p className="mb-4 leading-relaxed text-gray-700">
-            When you create an account and use our Service, we may collect
-            personally identifiable information, such as:
-          </p>
-          <ul className="mb-4 list-disc pl-5 leading-relaxed text-gray-700">
+          <ul className="list-disc pl-5 leading-relaxed text-gray-700">
             <li className="mb-2">
-              <strong>Authentication Data:</strong> We use Clerk for
-              authentication, which handles your user ID and manages your
-              session. While we do not store your passwords directly, Clerk
-              provides us with a unique identifier for your account.
+              <strong>Account and session.</strong> Clerk handles the sign-in
+              details you provide and uses cookies to manage your session. We
+              use your Clerk user ID to identify your account and record in
+              Clerk whether you have finished setting up your profile.
             </li>
             <li className="mb-2">
-              <strong>Couple Information:</strong> During the onboarding
-              process, we collect your first name, your partner&apos;s first
-              name, and your relationship start date. We then generate a couple
-              name (e.g., &apos;[Your Name] & [Partner&apos;s Name]&apos;) which
-              is stored.
+              <strong>Couple profile.</strong> We combine your first name and
+              your partner&apos;s first name into a display name. We store it
+              with your relationship start date and Clerk user ID.
             </li>
             <li className="mb-2">
-              <strong>Usage Data:</strong> We track your progress within the
-              app, including the total moments you have completed and which
-              moments you have access to. This helps us personalize your
-              experience and track your engagement.
+              <strong>Activity history.</strong> When you capture a moment, we
+              record which activity you completed, how many times you have
+              completed it, and your total number of captures. We also store
+              when we first created your profile and each activity record.
+            </li>
+            <li className="mb-2">
+              <strong>Site usage and performance.</strong> Vercel hosts the site
+              and processes requests from your browser, including your IP
+              address. Vercel Web Analytics measures page views and traffic
+              sources. Vercel Speed Insights measures how quickly pages load and
+              respond to interactions. These tools can collect the page URL,
+              browser, and device information.
             </li>
           </ul>
-
-          <h3 className="text-primary mb-2 text-xl font-semibold">
-            Payment Information
-          </h3>
-          <p className="mb-4 leading-relaxed text-gray-700">
-            We use Stripe for all payment processing. We do not directly collect
-            or store your credit card details or other sensitive payment
-            information on our servers. All payment transactions are securely
-            processed by Stripe, and their privacy policy governs the collection
-            and use of your payment data.
-          </p>
-
-          <h3 className="text-primary mb-2 text-xl font-semibold">
-            Non-Personal Data
-          </h3>
-          <p className="mb-4 leading-relaxed text-gray-700">
-            We may also collect non-personal information such as browser type,
-            operating system, and IP addresses to help us understand how users
-            interact with our Service and to improve its functionality.
-          </p>
         </section>
 
         <section className="mb-8">
@@ -87,32 +63,17 @@ const PrivacyPolicyPage = () => {
             3. How We Use Your Information
           </h2>
           <p className="mb-4 leading-relaxed text-gray-700">
-            We use the information we collect for various purposes, including:
+            We use your account information to sign you in and load your
+            profile. Your dashboard uses your relationship start date to show
+            how long you have been together and when your next anniversary
+            falls. Your activity history lets you keep track of completed
+            moments.
           </p>
-          <ul className="list-disc pl-5 leading-relaxed text-gray-700">
-            <li className="mb-2">
-              To provide, operate, and maintain our Service.
-            </li>
-            <li className="mb-2">
-              To improve, personalize, and expand our Service.
-            </li>
-            <li className="mb-2">
-              To understand and analyze how you use our Service.
-            </li>
-            <li className="mb-2">
-              To develop new products, services, features, and functionality.
-            </li>
-            <li className="mb-2">
-              To communicate with you, either directly or through one of our
-              partners, including for customer service, to provide you with
-              updates and other information relating to the Service, and for
-              marketing and promotional purposes.
-            </li>
-            <li className="mb-2">
-              To process your transactions and manage your subscriptions.
-            </li>
-            <li className="mb-2">To find and prevent fraud.</li>
-          </ul>
+          <p className="mb-4 leading-relaxed text-gray-700">
+            We use site usage and performance information to understand which
+            pages people visit and where the site is slow. If you contact us, we
+            use the information you provide to respond to your request.
+          </p>
         </section>
 
         <section className="mb-8">
@@ -120,20 +81,16 @@ const PrivacyPolicyPage = () => {
             4. How We Share Your Information
           </h2>
           <p className="mb-4 leading-relaxed text-gray-700">
-            We may share your information in the following situations:
+            Your couple profile belongs to the account that created it. Entering
+            your partner&apos;s name does not give another account access to
+            your profile or history.
           </p>
           <ul className="list-disc pl-5 leading-relaxed text-gray-700">
             <li className="mb-2">
-              <strong>With Your Partner:</strong> As the Service is designed for
-              couples, certain information (such as your couple name,
-              relationship start date, and completed moments) is accessible by
-              both you and your linked partner.
-            </li>
-            <li className="mb-2">
-              <strong>Service Providers:</strong> We may share your information
-              with third-party vendors, service providers, contractors, or
-              agents who perform services for us or on our behalf, including
-              payment processing (Stripe) and authentication (Clerk).
+              <strong>Service providers.</strong> We use Clerk for sign-in and
+              session management, Supabase to store your couple profile and
+              activity history, and Vercel for hosting, analytics, and
+              performance monitoring.
             </li>
             <li className="mb-2">
               <strong>Business Transfers:</strong> We may share or transfer your
@@ -163,12 +120,10 @@ const PrivacyPolicyPage = () => {
             5. Data Security
           </h2>
           <p className="mb-4 leading-relaxed text-gray-700">
-            We use administrative, technical, and physical security measures to
-            help protect your personal information. While we have taken
-            reasonable steps to secure the personal information you provide to
-            us, please be aware that despite our efforts, no security measures
-            are perfect or impenetrable, and no method of data transmission can
-            be guaranteed against any interception or other type of misuse.
+            We check your sign-in status before loading your dashboard and use
+            your Clerk session to authenticate requests to Supabase. No online
+            service can guarantee complete security. If you suspect someone has
+            accessed your account, please contact us using the email below.
           </p>
         </section>
 
@@ -245,22 +200,21 @@ const PrivacyPolicyPage = () => {
           </p>
         </section>
 
-        {/* <section>
+        <section>
           <h2 className="text-primary mb-4 text-2xl font-bold">
             9. Contact Us
           </h2>
           <p className="mb-4 leading-relaxed text-gray-700">
-            If you have any questions about this Privacy Policy, please contact
-            us by email at:
+            For privacy questions or requests about your data, email{' '}
             <a
-              className="text-primary ml-1 hover:underline"
-              href="mailto:example@test.com"
+              className="text-primary wrap-anywhere underline"
+              href="mailto:rickysdefazio@gmail.com"
             >
-              example@test.com
+              rickysdefazio@gmail.com
             </a>
             .
           </p>
-        </section> */}
+        </section>
       </article>
     </PageContainer>
   );

@@ -1,26 +1,24 @@
 # Couples Corner
 
-Couples Corner helps couples plan date nights and track their time together. Each activity, called a **moment**, comes with an illustration, step-by-step instructions, and conversation prompts.
+Couples Corner is a free date night planner with 30 illustrated activities. Each activity, called a **moment**, includes step-by-step instructions and conversation prompts. Couples can record the moments they’ve tried and see how long they’ve been together.
 
-<!-- Add the approved live demo link here. -->
+[Try the live demo](https://couples-corner.com) · [How it works](#how-it-works) · [Run the tests](#tests-and-checks)
 
-## Demo walkthrough
+## Try Skill Swap Night
 
-You can preview the **Monthly Moment** on the home page without signing in. To explore the full collection and dashboard, sign up and enter both first names and a relationship start date.
+Preview the **Monthly Moment** on the home page without signing in. To explore the full collection, create one account for the couple and enter both first names and a relationship start date.
 
-<!-- Add desktop and mobile screenshots of the home page, dashboard, and a moment using fictional data. -->
-
-1. **Find a date.** Open **Browse** to filter 30 ideas by budget, duration, location, and time of day. For an evening at home, choose **Free** and **Indoor**.
-2. **Try Skill Swap Night.** Take turns teaching each other a skill in 30 minutes or less. Afterward, use the prompts to talk about what surprised you and what you’d like to learn together.
-3. **See your progress.** Select **Capture Moment** to record the activity. You’ll return to the dashboard, where you can see your running total, time together, and days until your next anniversary.
+1. **Find an idea.** Open **Browse** and choose **Free** and **Indoor** to find **Skill Swap Night**. On a phone, tap **Filter Moments** first. You can also filter by duration and time of day.
+2. **Trade skills.** Set aside one to two hours. Take up to 30 minutes each to teach a skill, like sketching a portrait or playing a guitar chord. Show each other what you learned, then open **Discussion Prompts** to talk about what surprised you.
+3. **See your progress.** Select **Capture Moment** to record the activity and return to the dashboard. It shows your running total, time together, and days until your next anniversary.
 
 ## How it works
 
-The app uses the Next.js App Router, React, and TypeScript. Tailwind CSS handles responsive layouts and Motion animates transitions.
+The app uses the Next.js App Router, React, and TypeScript. Clerk handles authentication and Supabase stores profiles and activity history in PostgreSQL. Tailwind CSS handles responsive layouts and Motion animates transitions.
 
 ### Sign-in and onboarding
 
-Clerk handles sign-in. The [proxy](proxy.ts) sends signed-in users who haven’t finished onboarding to the form. Protected pages [check the session](lib/auth.ts) and its `metadata.onboardingComplete` claim directly, so access checks still run if the redirect is skipped.
+The [proxy](proxy.ts) sends signed-in users who haven’t finished onboarding to the form. Protected pages [check the session](lib/auth.ts) and its `metadata.onboardingComplete` claim directly, so access checks still run if the redirect is skipped.
 
 The [onboarding Server Action](app/_actions/completeOnboarding.ts) checks the user’s identity and uses Zod to require nonempty fields and normalize name capitalization. It inserts a `couples` row with the Clerk user ID, then sets `onboardingComplete` in Clerk’s public metadata. The [form](components/onboarding/OnboardingForm.tsx) reloads the user before opening the dashboard.
 
@@ -28,7 +26,9 @@ The [onboarding Server Action](app/_actions/completeOnboarding.ts) checks the us
 
 The authenticated layout calls [getCouple](app/_actions/getCouple.ts) on the server. It queries Supabase by Clerk user ID and uses a [Zod schema](lib/models/couple.ts) to validate the row before converting database column names to camelCase. A [React context](contexts/CoupleContext.tsx) shares the result across the signed-in pages.
 
-The [server](lib/supabase/server.ts) and [browser](lib/supabase/useSupabaseClient.ts) clients both use a Supabase publishable key and a Clerk session token. The browser [records completions](components/moment/CompletionSection.tsx) by updating the count for that activity in `moment_history`, then updating the couple’s total in a separate write. Database policies must restrict access to each user’s own records.
+The [server](lib/supabase/server.ts) and [browser](lib/supabase/useSupabaseClient.ts) clients both use a Supabase publishable key and a Clerk session token. The [row-level security policies](lib/supabase/migrations/20261212000100_couples_and_history.sql) match the token’s `sub` claim to the profile’s `clerk_id` and check profile ownership for each history row.
+
+When a couple [captures a moment](components/moment/CompletionSection.tsx), the browser updates the count for that activity in `moment_history`, then updates the dashboard total in a separate write. Repeating a favorite activity increases both counts without creating a duplicate history row.
 
 ### One monthly pick, local anniversaries
 
@@ -38,9 +38,10 @@ For anniversaries, [date parsing](utils/parseLocalDate.ts) treats the start date
 
 ## Tests and checks
 
-With Node.js 26 or newer and pnpm 10.26 or newer, run `pnpm install --frozen-lockfile`. The tests mock Clerk and Supabase, so you can run them without service credentials.
+The tests run without service credentials or Docker. From the repository root, use Node.js 26.15.0 and pnpm 12.18.0 to reproduce these checks.
 
 ```sh
+pnpm install --frozen-lockfile
 pnpm test run          # Run the full Vitest suite once
 pnpm lint              # Run ESLint
 pnpm format:check      # Check formatting with Prettier
@@ -51,20 +52,13 @@ Use `pnpm test` for watch mode during development.
 
 The [date tests](__tests__/utils.test.ts) cover midnight UTC, New York standard and daylight time, month and year boundaries, and February 29 anniversaries. [Timer tests](__tests__/hooks/useTimeTracking.test.ts) simulate midnight and returning to a background tab. [Page access tests](__tests__/pageAccess.test.ts) exercise protected routes independently of the proxy.
 
-## Local development
+The [database tests](__tests__/database.test.ts) apply the migrations to a fresh in-memory PostgreSQL database using [PGlite](https://pglite.dev/docs/). They simulate the API roles and Clerk claims for two users and a signed-out visitor. They exercise real database permissions, policies, and constraints. They do not verify live token validation or a hosted project’s configuration.
 
-Authorized developers need a Clerk application and a Supabase project configured to accept Clerk session tokens. The app expects the onboarding flag in the session’s `metadata` claim and the `couples` and `moment_history` tables described in the [database types](database.types.ts). The repository does not include database migrations or access policies.
+## Development environment
 
-After installing dependencies, set these values in `.env.local` using development credentials.
+Running the full Next.js app locally requires a Clerk application for authentication and a Supabase project for data storage. The automated tests run without either service.
 
-```dotenv
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
-CLERK_SECRET_KEY=
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
-```
-
-Run `pnpm dev` and open [localhost:3000](http://localhost:3000).
+You can explore Couples Corner in the [live demo](https://couples-corner.com).
 
 ## Deployment
 

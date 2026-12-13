@@ -74,9 +74,7 @@ export default function LandingCTA() {
               viewport={{ once: true }}
               className="mt-6 flex items-center justify-center gap-2 text-xs text-slate-400 sm:text-sm"
             >
-              <span>Less than 30 seconds</span>
-              <span className="mx-2 text-cyan-400">•</span>
-              <span>No credit card required</span>
+              <span>Free to use</span>
             </motion.div>
           </div>
         </div>
