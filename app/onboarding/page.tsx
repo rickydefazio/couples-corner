@@ -1,4 +1,5 @@
 import OnboardingForm from '@/components/onboarding/OnboardingForm';
+import { hasCompletedOnboarding } from '@/lib/auth';
 import { getOrCreateOnboardingProfileId } from '@/lib/supabase/onboarding';
 import { auth } from '@clerk/nextjs/server';
 import { Metadata } from 'next';
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 export default async function OnboardingPage() {
   const { userId, sessionClaims } = await auth.protect();
 
-  if (sessionClaims?.metadata?.onboardingComplete === true) {
+  if (await hasCompletedOnboarding(userId, sessionClaims)) {
     redirect('/dashboard');
   }
 

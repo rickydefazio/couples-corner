@@ -1,5 +1,6 @@
 'use server';
 
+import { hasCompletedOnboarding } from '@/lib/auth';
 import { DatabaseCoupleSchema, transformCoupleData } from '@/lib/models/couple';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { auth } from '@clerk/nextjs/server';
@@ -16,7 +17,7 @@ export async function getCouple() {
     throw new Error('Authentication failed: No user ID found.');
   }
 
-  if (!sessionClaims?.metadata?.onboardingComplete) {
+  if (!(await hasCompletedOnboarding(userId, sessionClaims))) {
     throw new Error('User has not completed onboarding.');
   }
 

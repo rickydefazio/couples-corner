@@ -8,21 +8,26 @@ import BrowsePage from '@/app/(authenticated)/browse/page';
 import DashboardPage from '@/app/(authenticated)/dashboard/page';
 import AuthenticatedLayout from '@/app/(authenticated)/layout';
 import FeaturedPage from '@/app/(public)/featured/page';
+import PublicLayout from '@/app/(public)/layout';
 import OnboardingPage from '@/app/onboarding/page';
 import { getMemories } from '@/lib/supabase/memories';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { protect, getCouple, getOrCreateOnboardingProfileId } = vi.hoisted(
-  () => ({
+const { auth, protect, getUser, getCouple, getOrCreateOnboardingProfileId } =
+  vi.hoisted(() => ({
+    auth: vi.fn(),
     protect: vi.fn(),
+    getUser: vi.fn(async (id: string) => ({ id, publicMetadata: {} })),
     getCouple: vi.fn(),
     getOrCreateOnboardingProfileId: vi.fn(),
-  })
-);
+  }));
 
 vi.mock('server-only', () => ({}));
-vi.mock('@clerk/nextjs/server', () => ({ auth: { protect } }));
+vi.mock('@clerk/nextjs/server', () => ({
+  auth: Object.assign(auth, { protect }),
+  clerkClient: async () => ({ users: { getUser } }),
+}));
 vi.mock('@/app/_actions/getCouple', () => ({ getCouple }));
 vi.mock('@/lib/supabase/memories', () => ({ getMemories: vi.fn() }));
 vi.mock('@/lib/supabase/onboarding', () => ({
@@ -36,6 +41,10 @@ vi.mock('next/navigation', () => ({
 }));
 
 describe('Page access without proxy redirects', () => {
+  beforeEach(() => {
+    vi.resetAllMocks();
+  });
+
   const params = Promise.resolve({
     collection: 'core',
     slug: 'sunset-adventure',
@@ -74,12 +83,61 @@ describe('Page access without proxy redirects', () => {
     expect((await OnboardingPage()).props.hasProfile).toBe(false);
   });
 
+  it('only redirects signed-in visitors with unfinished setup on public pages', async () => {
+    const session = { userId: 'user_a', sessionClaims: {} };
+    auth.mockResolvedValueOnce({ userId: null }).mockResolvedValue(session);
+    const render = () => PublicLayout({ children: 'Home' });
+    expect(await render()).toBe('Home');
+    await expect(render()).rejects.toThrow('Redirect to /onboarding');
+    getUser.mockResolvedValueOnce({
+      id: session.userId,
+      publicMetadata: { onboardingComplete: true },
+    });
+    expect(await render()).toBe('Home');
+  });
+
+  it('does not use another account’s completion status', async () => {
+    protect.mockResolvedValueOnce({ userId: 'user_a', sessionClaims: {} });
+    getUser.mockResolvedValueOnce({
+      id: 'user_b',
+      publicMetadata: { onboardingComplete: true },
+    });
+    await expect(DashboardPage()).rejects.toThrow('Redirect to /onboarding');
+    expect(getMemories).not.toHaveBeenCalled();
+  });
+
+  it('stops before reading dashboard data if Clerk cannot verify completion', async () => {
+    protect.mockResolvedValueOnce({ userId: 'user_a', sessionClaims: {} });
+    getUser.mockRejectedValueOnce(new Error('Clerk unavailable'));
+
+    await expect(DashboardPage()).rejects.toThrow('Clerk unavailable');
+    expect(getMemories).not.toHaveBeenCalled();
+  });
+
   it('offers resume after a reload with a profile but no completed claim', async () => {
     protect.mockResolvedValueOnce({ userId: 'user_b', sessionClaims: {} });
     getOrCreateOnboardingProfileId.mockResolvedValueOnce('saved');
     expect((await OnboardingPage()).props.hasProfile).toBe(true);
     expect(getOrCreateOnboardingProfileId).toHaveBeenLastCalledWith('user_b');
   });
+
+  it.each([{}, { metadata: { onboardingComplete: false } }])(
+    'opens the dashboard when Clerk has saved completion but the token still has %j',
+    async (sessionClaims) => {
+      protect.mockResolvedValue({ userId: 'user_b', sessionClaims });
+      const user = {
+        id: 'user_b',
+        publicMetadata: { onboardingComplete: true },
+      };
+      getUser.mockResolvedValue(user);
+      vi.mocked(getMemories).mockResolvedValueOnce([]);
+
+      await expect(OnboardingPage()).rejects.toThrow('Redirect to /dashboard');
+      expect((await DashboardPage()).props.memories).toEqual([]);
+      expect(getUser).toHaveBeenLastCalledWith('user_b');
+      expect(getMemories).toHaveBeenLastCalledWith('user_b');
+    }
+  );
 
   it('offers a retry when the profile lookup fails', async () => {
     protect.mockResolvedValueOnce({ userId: 'user_b', sessionClaims: {} });
@@ -100,5 +158,6 @@ describe('Page access without proxy redirects', () => {
     vi.mocked(getMemories).mockResolvedValueOnce([]);
     expect((await DashboardPage()).props.memories).toEqual([]);
     expect(getMemories).toHaveBeenCalledWith('user_a');
+    expect(getUser).not.toHaveBeenCalled();
   });
 });

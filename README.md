@@ -18,9 +18,9 @@ The app uses the Next.js App Router, React, and TypeScript. Clerk handles authen
 
 ### Sign-in and onboarding
 
-The [proxy](proxy.ts) sends signed-in users who haven’t finished onboarding to the form. Protected pages [check the session](lib/auth.ts) and its `metadata.onboardingComplete` claim directly, so access checks still run if the redirect is skipped.
+The [proxy](proxy.ts) initializes Clerk for each request. The [public layout](app/(public)/layout.tsx), protected pages and profile reads [check onboarding](lib/auth.ts) on the server. If the session lacks a true `metadata.onboardingComplete` claim, the server checks the signed-in account’s public metadata directly. This lets a newly completed account open the dashboard while its session token still has the old value.
 
-The [onboarding Server Action](app/_actions/completeOnboarding.ts) checks the user’s identity and uses Zod to require nonempty fields and normalize name capitalization. It inserts a `couples` row with the Clerk user ID, then sets `onboardingComplete` in Clerk’s public metadata. The [form](components/onboarding/OnboardingForm.tsx) reloads the user before opening the dashboard.
+The [onboarding Server Action](app/_actions/completeOnboarding.ts) checks the user’s identity and uses Zod to require nonempty fields and normalize name capitalization. It creates or verifies the existing `couples` row for that Clerk user ID, then sets `onboardingComplete` in Clerk’s public metadata. The [form](components/onboarding/OnboardingForm.tsx) refreshes the session and makes a fresh request for the dashboard.
 
 ### From Supabase to the dashboard
 

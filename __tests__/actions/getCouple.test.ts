@@ -3,17 +3,23 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const {
   auth,
+  getUser,
   createServerSupabaseClient,
   DatabaseCoupleSchema,
   transformCoupleData,
 } = vi.hoisted(() => ({
   auth: vi.fn(),
+  getUser: vi.fn(async (id: string) => ({ id, publicMetadata: {} })),
   createServerSupabaseClient: vi.fn(),
   DatabaseCoupleSchema: { safeParse: vi.fn() },
   transformCoupleData: vi.fn(),
 }));
 
-vi.mock('@clerk/nextjs/server', () => ({ auth }));
+vi.mock('server-only', () => ({}));
+vi.mock('@clerk/nextjs/server', () => ({
+  auth,
+  clerkClient: async () => ({ users: { getUser } }),
+}));
 vi.mock('@/lib/supabase/server', () => ({ createServerSupabaseClient }));
 vi.mock('@/lib/models/couple', () => ({
   DatabaseCoupleSchema,
@@ -103,41 +109,46 @@ describe('getCouple', () => {
       expect(createServerSupabaseClient).not.toHaveBeenCalled();
     });
 
-    it('should proceed when user is authenticated and onboarding is complete', async () => {
-      auth.mockResolvedValue({
-        userId: 'user-123',
-        sessionClaims: {
-          metadata: {
-            onboardingComplete: true,
-          },
-        },
-      });
+    it.each([true, false])(
+      'loads the profile when onboarding is complete (session flag %s)',
+      async (onboardingComplete) => {
+        auth.mockResolvedValue({
+          userId: 'user-123',
+          sessionClaims: { metadata: { onboardingComplete } },
+        });
+        if (!onboardingComplete) {
+          getUser.mockResolvedValueOnce({
+            id: 'user-123',
+            publicMetadata: { onboardingComplete: true },
+          });
+        }
 
-      const mockSelect = vi.fn().mockReturnValue({
-        eq: vi.fn().mockReturnValue({
-          single: vi.fn().mockResolvedValue({
-            data: mockDatabaseCouple,
-            error: null,
+        const mockSelect = vi.fn().mockReturnValue({
+          eq: vi.fn().mockReturnValue({
+            single: vi.fn().mockResolvedValue({
+              data: mockDatabaseCouple,
+              error: null,
+            }),
           }),
-        }),
-      });
+        });
 
-      mockSupabaseClient.from.mockReturnValue({
-        select: mockSelect,
-      });
+        mockSupabaseClient.from.mockReturnValue({
+          select: mockSelect,
+        });
 
-      DatabaseCoupleSchema.safeParse.mockReturnValue({
-        success: true,
-        data: mockDatabaseCouple,
-      });
+        DatabaseCoupleSchema.safeParse.mockReturnValue({
+          success: true,
+          data: mockDatabaseCouple,
+        });
 
-      transformCoupleData.mockReturnValue(mockTransformedCouple);
+        transformCoupleData.mockReturnValue(mockTransformedCouple);
 
-      const result = await getCouple();
+        const result = await getCouple();
 
-      expect(createServerSupabaseClient).toHaveBeenCalled();
-      expect(result).toEqual(mockTransformedCouple);
-    });
+        expect(createServerSupabaseClient).toHaveBeenCalled();
+        expect(result).toEqual(mockTransformedCouple);
+      }
+    );
   });
 
   describe('Database Operations', () => {

@@ -7,7 +7,7 @@ import {
   screen,
   waitFor,
 } from '@testing-library/react';
-import { afterEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 const { reload, replace, useUser } = vi.hoisted(() => ({
   reload: vi.fn(),
@@ -21,10 +21,14 @@ vi.mock('@/app/_actions/completeOnboarding', () => ({
 vi.mock('@clerk/nextjs', () => ({
   useUser: () => useUser() ?? { user: { reload } },
 }));
-vi.mock('next/navigation', () => ({ useRouter: () => ({ replace }) }));
+
+beforeEach(() => {
+  vi.stubGlobal('location', { ...window.location, replace });
+});
 
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
   vi.resetAllMocks();
 });
 
@@ -166,12 +170,15 @@ it('can finish after a metadata failure without submitting the fields again', as
   expect(retry.has('relationshipStartDate')).toBe(false);
 });
 
-it('can resume from a fresh page load with no fields', async () => {
+it('requests a fresh dashboard document after resuming with no fields', async () => {
   vi.mocked(completeOnboarding).mockResolvedValueOnce(saved);
   render(<OnboardingForm hasProfile />);
   expect(screen.queryByRole('textbox')).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: /continue/i }));
-  await waitFor(() => expect(replace).toHaveBeenCalledOnce());
+  await waitFor(() =>
+    expect(replace).toHaveBeenCalledExactlyOnceWith('/dashboard')
+  );
+  expect(reload).toHaveBeenCalledOnce();
   expect(vi.mocked(completeOnboarding).mock.calls[0][1].get('intent')).toBe(
     'resume'
   );

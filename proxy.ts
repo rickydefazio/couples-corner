@@ -1,16 +1,7 @@
 import { clerkMiddleware } from '@clerk/nextjs/server';
-import { NextResponse } from 'next/server';
 
-export default clerkMiddleware(async (auth, req) => {
-  // Keep the onboarding redirect on public pages too. Protected resources
-  // enforce their own access checks independently of this redirect.
-  if (req.nextUrl.pathname === '/onboarding') return;
-
-  const { userId, sessionClaims } = await auth();
-  if (userId && !sessionClaims?.metadata?.onboardingComplete) {
-    return NextResponse.redirect(new URL('/onboarding', req.url));
-  }
-});
+// Let the server routes verify onboarding before redirecting on a stale token.
+export default clerkMiddleware();
 
 export const config = {
   matcher: [

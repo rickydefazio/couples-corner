@@ -9,8 +9,7 @@ import Logo from '@/components/Logo';
 import { useLocalDateBounds } from '@/hooks/useLocalDateBounds';
 import { useUser } from '@clerk/nextjs';
 import { motion } from 'motion/react';
-import { useRouter } from 'next/navigation';
-import { useActionState, useTransition } from 'react';
+import { useActionState } from 'react';
 
 export const INITIAL_STATE: OnboardingFormState = {
   success: false,
@@ -27,10 +26,8 @@ export default function OnboardingForm({
 }) {
   const { min: minStartDate, max: maxStartDate } = useLocalDateBounds(100);
 
-  const router = useRouter();
   const { user } = useUser();
 
-  const [isNavigating, startNavigation] = useTransition();
   const [state, formAction, isPending] = useActionState(
     async (previous: FormState, data: FormData): Promise<FormState> => {
       let result = previous;
@@ -68,11 +65,14 @@ export default function OnboardingForm({
           resume: true,
         };
       }
-      startNavigation(() => router.replace('/dashboard'));
+      // A dashboard link may have prefetched a redirect before setup finished.
+      // Request a fresh document with the refreshed Clerk session.
+      window.location.replace('/dashboard');
       return { ...result, success: true, resume: true, refreshOnly: true };
     },
     INITIAL_STATE
   );
+  const isNavigating = state.success;
   const isLoading = isPending || isNavigating;
   const resume = hasProfile || state.resume;
 
