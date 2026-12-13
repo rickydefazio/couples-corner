@@ -3,7 +3,9 @@
 import CompletionButton from '@/components/moment/CompletionButton';
 import { useConfettiFireworks } from '@/hooks/useConfettiFireworks';
 import { useSupabaseClient } from '@/lib/supabase/useSupabaseClient';
-import { useRouter } from 'next/navigation';
+import { SignInButton, useSession } from '@clerk/nextjs';
+import { LockIcon } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 const errors = {
@@ -17,6 +19,33 @@ const errors = {
 type Status = 'idle' | 'saving' | 'saved' | keyof typeof errors;
 
 export default function CompletionSection({ momentId }: { momentId: string }) {
+  const { isLoaded, isSignedIn } = useSession();
+  const pathname = usePathname();
+
+  if (!isLoaded) return null;
+  if (isSignedIn) return <SignedInCapture momentId={momentId} />;
+
+  return (
+    <div className="flex justify-center pt-2">
+      <SignInButton forceRedirectUrl={pathname}>
+        <button
+          type="button"
+          className="group my-2 flex cursor-pointer items-center gap-3 rounded-full border border-rose-200 bg-rose-50 px-6 py-4 font-bold text-rose-800 shadow-sm transition-colors hover:bg-rose-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-600"
+        >
+          <span>
+            <span className="sr-only group-hover:not-sr-only group-focus-visible:not-sr-only pointer-coarse:not-sr-only">
+              Log In to
+            </span>{' '}
+            Capture Moment
+          </span>
+          <LockIcon aria-hidden="true" className="h-5 w-5 shrink-0" />
+        </button>
+      </SignInButton>
+    </div>
+  );
+}
+
+function SignedInCapture({ momentId }: { momentId: string }) {
   const router = useRouter();
   const [status, setStatus] = useState<Status>('idle');
   const buttonRef = useRef<HTMLButtonElement>(null);

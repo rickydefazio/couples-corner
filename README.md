@@ -6,7 +6,7 @@ Couples Corner is a free date night planner with 30 illustrated activities. Each
 
 ## Try Skill Swap Night
 
-Preview the **Monthly Moment** on the home page without signing in. To explore the full collection, create one account for the couple and enter both first names and a relationship start date.
+Open **Featured** to see this month’s instructions and discussion prompts without signing in. To capture a moment or explore the full collection, create one account for the couple and enter both first names and a relationship start date.
 
 1. **Find an idea.** Open **Browse** and choose **Free** and **Indoor** to find **Skill Swap Night**. On a phone, tap **Filter Moments** first. You can also filter by duration and time of day.
 2. **Trade skills.** Set aside one to two hours. Take up to 30 minutes each to teach a skill, like sketching a portrait or playing a guitar chord. Show each other what you learned, then open **Discussion Prompts** to talk about what surprised you.

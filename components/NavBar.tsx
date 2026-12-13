@@ -5,7 +5,7 @@ export default function NavBar() {
   const navigationItems = [
     { name: 'Home', href: '/' },
     { name: 'Dashboard', href: '/dashboard', protected: true },
-    { name: 'Featured', href: '/featured', protected: true },
+    { name: 'Featured', href: '/featured' },
     { name: 'Browse', href: '/browse/core', protected: true },
   ];
 

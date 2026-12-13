@@ -6,10 +6,10 @@ import CollectionPage, {
 } from '@/app/(authenticated)/browse/[collection]/page';
 import BrowsePage from '@/app/(authenticated)/browse/page';
 import DashboardPage from '@/app/(authenticated)/dashboard/page';
-import FeaturedPage from '@/app/(authenticated)/featured/page';
 import AuthenticatedLayout from '@/app/(authenticated)/layout';
-import { getMemories } from '@/lib/supabase/memories';
+import FeaturedPage from '@/app/(public)/featured/page';
 import OnboardingPage from '@/app/onboarding/page';
+import { getMemories } from '@/lib/supabase/memories';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -28,6 +28,7 @@ vi.mock('@/lib/supabase/memories', () => ({ getMemories: vi.fn() }));
 vi.mock('@/lib/supabase/onboarding', () => ({
   getOrCreateOnboardingProfileId,
 }));
+vi.mock('next/server', () => ({ connection: vi.fn() }));
 vi.mock('next/navigation', () => ({
   redirect(path: string) {
     throw new Error(`Redirect to ${path}`);
@@ -40,9 +41,16 @@ describe('Page access without proxy redirects', () => {
     slug: 'sunset-adventure',
   });
 
+  it('shows the featured moment without sign-in or a couple profile', async () => {
+    const page = await FeaturedPage();
+    expect(page.props.moment.title).toBeTruthy();
+    expect(protect).not.toHaveBeenCalled();
+    expect(getMemories).not.toHaveBeenCalled();
+    expect(getCouple).not.toHaveBeenCalled();
+  });
+
   it.each([
     ['dashboard', DashboardPage],
-    ['featured', FeaturedPage],
     ['browse', BrowsePage],
     ['collection', () => CollectionPage({ params })],
     ['collection metadata', () => collectionMetadata({ params })],

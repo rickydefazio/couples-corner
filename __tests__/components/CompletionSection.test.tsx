@@ -6,30 +6,48 @@ import {
   render,
   screen,
 } from '@testing-library/react';
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
-const { rpc, confetti, router } = vi.hoisted(() => ({
+const { rpc, confetti, router, useSession, signIn } = vi.hoisted(() => ({
+  useSession: vi.fn(),
+  signIn: vi.fn(),
   rpc: vi.fn(),
   confetti: vi.fn(),
   router: { push: vi.fn(), refresh: vi.fn() },
 }));
 
+vi.mock('@clerk/nextjs', () => ({
+  useSession,
+  SignInButton: ({
+    children,
+    forceRedirectUrl,
+  }: {
+    children: ReactNode;
+    forceRedirectUrl: string;
+  }) => <div onClick={() => signIn(forceRedirectUrl)}>{children}</div>,
+}));
 vi.mock('@/lib/supabase/useSupabaseClient', () => ({
   useSupabaseClient: () => ({ rpc }),
 }));
 vi.mock('@/hooks/useConfettiFireworks', () => ({
   useConfettiFireworks: () => confetti,
 }));
-vi.mock('next/navigation', () => ({ useRouter: () => router }));
+vi.mock('next/navigation', () => ({
+  useRouter: () => router,
+  usePathname: () => '/featured',
+}));
 
 beforeEach(() => {
   vi.useFakeTimers();
+  useSession.mockReturnValue({ isLoaded: true, isSignedIn: true });
 });
 
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
-  vi.resetAllMocks();
+  vi.clearAllMocks();
+  rpc.mockReset();
 });
 
 function renderCapture() {
@@ -44,6 +62,21 @@ function expectNoSuccess() {
   expect(router.push).not.toHaveBeenCalled();
   expect(router.refresh).not.toHaveBeenCalled();
 }
+
+it('offers sign-in without capturing while signed out', () => {
+  useSession.mockReturnValue({ isLoaded: false });
+  const { rerender } = render(<CompletionSection momentId="activity" />);
+  expect(screen.queryByRole('button')).toBeNull();
+
+  useSession.mockReturnValue({ isLoaded: true, isSignedIn: false });
+  rerender(<CompletionSection momentId="activity" />);
+  fireEvent.click(
+    screen.getByRole('button', { name: 'Log In to Capture Moment' })
+  );
+  expect(signIn).toHaveBeenCalledExactlyOnceWith('/featured');
+  expect(rpc).not.toHaveBeenCalled();
+  expectNoSuccess();
+});
 
 it('submits once, waits for persistence and then refreshes the dashboard', async () => {
   const pending = Promise.withResolvers<unknown>();
